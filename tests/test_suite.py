@@ -167,10 +167,20 @@ def test_variation_matrix_and_custom_recipe():
     print(f"[PASS] VariationMatrix: 12 worlds x 10 cameras, 52-var catalog & custom JSON recipe ({len(out)}/{len(out)} passing) verified")
 
 
+def test_adaptive_hyperrealism_8_architectures():
+    from adaptive_hyperrealism.benchmark_arena import run_arena
+    res = run_arena()
+    assert res["architectures_tested"] == 8, f"Expected 8 architectures, got {res['architectures_tested']}"
+    assert res["all_zero_cracks"], "Every modern adaptive architecture must achieve 0 T-junction cracks!"
+    assert res["all_passed_critic"], "All 8 adaptive architectures must pass the weighted FidelityCritic!"
+    assert os.path.exists(os.path.join(ROOT, "adaptive_hyperrealism", "BENCHMARK_REPORT.md"))
+    print(f"[PASS] AdaptiveHyperrealism: all 8 modern architectures verified (0 cracks, 8/8 critic PASS) vs. Classic Quadtree baseline")
+
+
 def test_workbench_and_open_html():
     node = shutil.which("node") or os.environ.get("NODE_BIN", "")
     assert os.path.exists(os.path.join(ROOT, "index.html"))
-    for fn in ("Open.html", "Workbench.html"):
+    for fn in ("Open.html", "Workbench.html", "AdaptiveWorkbench.html"):
         with open(os.path.join(ROOT, fn)) as f:
             txt = f.read()
         m = re.search(r"<script>(.*)</script>", txt, re.S)
@@ -178,7 +188,7 @@ def test_workbench_and_open_html():
         if node and os.path.exists(node):
             p = subprocess.run([node, "--check"], input=m.group(1), text=True, capture_output=True)
             assert p.returncode == 0, f"JS syntax error in {fn}: {p.stderr}"
-    print("[PASS] index.html, Open.html & Workbench.html: markup & inline JS syntax verified cleanly")
+    print("[PASS] index.html, Open.html, Workbench.html & AdaptiveWorkbench.html: markup & inline JS syntax verified cleanly")
 
 
 if __name__ == "__main__":
@@ -188,5 +198,6 @@ if __name__ == "__main__":
     test_neural_mlp_training_insert_blend_export()
     test_prompt_studio_and_generated_packs()
     test_variation_matrix_and_custom_recipe()
+    test_adaptive_hyperrealism_8_architectures()
     test_workbench_and_open_html()
-    print("\nALL 7 END-TO-END VERIFICATION SUITES PASSED!")
+    print("\nALL 8 END-TO-END VERIFICATION SUITES PASSED!")

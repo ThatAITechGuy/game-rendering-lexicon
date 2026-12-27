@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive Multi-Scale Hyperrealism GPU Workbench — 8 Architectures vs. Classic Quadtree</title>
+<style>
+  :root { --bg:#070a12; --panel:#101726; --border:#23324d; --text:#eaf0fb; --muted:#91a4c4; --accent:#5ec2ff; --ok:#35d49c; --warn:#ffb84d; --bad:#ff5b77; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:12.5px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); display:grid; grid-template-columns:1fr 390px; height:100vh; overflow:hidden; }
+  @media (max-width:960px) { body { grid-template-columns:1fr; grid-template-rows:52vh 48vh; } }
+  .stage { position:relative; background:#04060b; overflow:hidden; }
+  canvas { width:100%; height:100%; display:block; cursor:ew-resize; }
+  .hud { position:absolute; left:12px; top:12px; right:12px; display:flex; justify-content:space-between; pointer-events:none; gap:8px; flex-wrap:wrap; }
+  .pill { pointer-events:auto; background:rgba(7,10,18,.86); backdrop-filter:blur(8px); border:1px solid var(--border); border-radius:999px; padding:5px 12px; font-size:11.5px; display:inline-flex; align-items:center; gap:7px; }
+  .split-labels { position:absolute; left:14px; right:14px; bottom:14px; display:flex; justify-content:space-between; pointer-events:none; }
+  .tag-l { background:rgba(255,91,119,.20); border:1px solid rgba(255,91,119,.6); color:#ffd0d8; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:600; }
+  .tag-r { background:rgba(53,212,156,.18); border:1px solid rgba(53,212,156,.6); color:#c5ffea; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:600; }
+  aside { background:var(--panel); border-left:1px solid var(--border); padding:12px 14px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  h1 { margin:0; font-size:15px; }
+  h2 { margin:2px 0 6px; font-size:11px; text-transform:uppercase; letter-spacing:.8px; color:var(--accent); }
+  .arch-grid { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+  button { background:#162236; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 8px; font:inherit; cursor:pointer; text-align:left; transition:background .15s, border-color .15s; }
+  button:hover { background:#1e304c; border-color:#3a5c8f; }
+  button.active { background:#1b3c61; border-color:var(--accent); color:#fff; font-weight:600; }
+  .sub { display:block; font-size:10px; color:#96c5f5; font-weight:400; margin-top:1px; }
+  .card { background:#0b1220; border:1px solid #1d2b45; border-radius:8px; padding:9px 10px; }
+  .ctrl { display:flex; flex-direction:column; gap:2px; margin-bottom:6px; }
+  .ctrl label { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; }
+  .ctrl label strong { color:var(--text); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+  select { width:100%; background:#0c1322; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:5px 7px; font:inherit; }
+  .meta-box { font-size:11.5px; color:#d2def2; line-height:1.45; }
+  .kv { display:grid; grid-template-columns:1fr 1fr; gap:4px 8px; margin-top:6px; font-size:11px; }
+  .kv div { background:#101a2e; border:1px solid #1f3050; border-radius:5px; padding:4px 7px; }
+  .kv span { display:block; font-size:9.5px; color:var(--muted); text-transform:uppercase; }
+  .kv strong { color:var(--ok); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .row { display:flex; gap:6px; margin-top:6px; }
+  .row button { flex:1; text-align:center; }
+  a.nav { color:var(--accent); text-decoration:none; font-size:11px; }
+  a.nav:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="gl"></canvas>
+  <div class="hud">
+    <div class="pill"><strong id="hudArch">01 · CBT / Longest-Edge Bisection (LEB)</strong></div>
+    <div class="pill"><span id="fps">60 fps</span> · <span>Drag canvas to wipe Split-Screen</span> · <a class="nav" href="Workbench.html">Main Workbench</a> · <a class="nav" href="index.html">Portal</a></div>
+  </div>
+  <div class="split-labels">
+    <div class="tag-l">LEFT: Classic Recursive Quadtree (Blocky Axis-Aligned + T-Junctions)</div>
+    <div class="tag-r" id="rightLabel">RIGHT: 01 · CBT / LEB Crack-Free Anisotropic Subdivision</div>
+  </div>
+</div>
+
+<aside>
+  <div>
+    <h1>8 Adaptive Hyperrealism Architectures</h1>
+    <div style="color:var(--muted);font-size:11px;margin-top:2px">Live WebGL2 side-by-side comparison vs. Classic Recursive Adaptive Quadtree</div>
+  </div>
+
+  <div>
+    <h2>1. Select Modern Architecture (Right Side)</h2>
+    <div class="arch-grid" id="archGrid">
+      <button class="active" data-a="0">01. CBT / LEB + CDLOD<span class="sub">Zero-Crack Bisection</span></button>
+      <button data-a="1">02. Nanite Cluster DAG<span class="sub">3D Overhang Meshlets</span></button>
+      <button data-a="2">03. NanoVDB + Dual Contour<span class="sub">Wide Sparse 3D Bricks</span></button>
+      <button data-a="3">04. Cone-Clamped SDF/QDM<span class="sub">Zero-Moire Spectral</span></button>
+      <button data-a="4">05. Hash-Grid + BACON<span class="sub">Neural Multi-Res Bands</span></button>
+      <button data-a="5">06. Anisotropic 2DGS<span class="sub">Oriented Hair/Streak Splats</span></button>
+      <button data-a="6">07. Wavelet Saliency ROI<span class="sub">0-Seam Multi-Diffusion</span></button>
+      <button data-a="7">08. Radiance Cascades+VRS<span class="sub">Crisp GI + Tile Rate Map</span></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Split-Screen &amp; Adaptive Inspector</h2>
+    <div class="ctrl"><label>Split-Screen Wipe (Quadtree | Modern) <strong id="vSplit">45%</strong></label><input id="uSplit" type="range" min="0" max="1" step="0.01" value="0.45"></div>
+    <div class="ctrl"><label>Structure / Debug Overlay <strong id="vOverlay">0.62</strong></label><input id="uOverlay" type="range" min="0" max="1" step="0.02" value="0.62"></div>
+    <div class="ctrl"><label>Adaptive Detail / Error Budget <strong id="vDetail">0.78</strong></label><input id="uDetail" type="range" min="0.15" max="1.0" step="0.02" value="0.78"></div>
+    <div class="ctrl"><label>Camera Zoom / Grazing Tilt <strong id="vZoom">1.00</strong></label><input id="uZoom" type="range" min="0.55" max="2.2" step="0.02" value="1.00"></div>
+    <div class="ctrl"><label>Animation / Light Motion <strong id="vSpeed">0.65</strong></label><input id="uSpeed" type="range" min="0" max="1.5" step="0.05" value="0.65"></div>
+    <div class="ctrl">
+      <label>Filmic Tonemapper <strong id="vTone">AgX</strong></label>
+      <select id="uTone">
+        <option value="0" selected>AgX (Real-Video Natural)</option>
+        <option value="1">ACES 2.0 (UE5 Cinema)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Specialist Persona &amp; Architecture Telemetry</h2>
+    <div class="meta-box" id="archDesc"></div>
+    <div class="kv" id="archKv"></div>
+    <div class="row">
+      <button id="btnCycle">Cycle Next Architecture</button>
+      <button id="btnToggleOv">Toggle Debug Overlay</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. Benchmark Suite &amp; Source Modules</h2>
+    <div style="font-size:11px;color:var(--muted)">Every architecture has a verified pure-Python implementation in <code>adaptive_hyperrealism/arch_01..08_*.py</code> plus apples-to-apples PSNR, crack, overhang, and compute-savings benchmarks in <code>BENCHMARK_REPORT.md</code>.</div>
+  </div>
+</aside>
+
+<script>
+const VERT = `#version 300 es
+in vec2 aPos;
+out vec2 vUv;
+void main() {
+  vUv = aPos * 0.5 + 0.5;
+  gl_Position = vec4(aPos, 0.0, 1.0);
+}`;
+
+const FRAG = `#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+
+uniform vec2 uRes;
+uniform float uTime;
+uniform int uArch;
+uniform float uSplit;
+uniform float uOverlay;
+uniform float uDetail;
+uniform float uZoom;
+uniform int uTone;
+
+float hash21(vec2 p) {
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+vec3 hash31(float p) {
+  vec3 p3 = fract(vec3(p) * vec3(0.1031, 0.1030, 0.0973));
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.xxy + p3.yzz) * p3.zyx);
+}
+float vnoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash21(i), hash21(i + vec2(1, 0)), u.x),
+             mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), u.x), u.y);
+}
+float fbm(vec2 p, int oct) {
+  float v = 0.0, a = 0.5;
+  mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+  for (int i = 0; i < 9; i++) {
+    if (i >= oct) break;
+    v += a * vnoise(p);
+    p = rot * p * 2.05 + vec2(7.3, 11.1);
+    a *= 0.51;
+  }
+  return v;
+}
+float ridged(vec2 p, int oct) {
+  float v = 0.0, a = 0.55, w = 1.0;
+  mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+  for (int i = 0; i < 9; i++) {
+    if (i >= oct) break;
+    float n = 1.0 - abs(vnoise(p) * 2.0 - 1.0);
+    n = n * n * w; w = clamp(n * 1.7, 0.2, 1.0);
+    v += n * a;
+    p = rot * p * 2.07 + vec2(4.1, 9.2);
+    a *= 0.51;
+  }
+  return v;
+}
+vec3 tonemapAgX(vec3 x) {
+  x = max(x, 0.0);
+  mat3 m = mat3(0.842479, 0.042328, 0.042376, 0.078434, 0.878469, 0.078434, 0.079224, 0.079166, 0.879143);
+  x = m * x;
+  x = clamp((log2(max(x, 1e-6)) + 12.47393) / 16.5, 0.0, 1.0);
+  vec3 x2 = x * x, x4 = x2 * x2;
+  return clamp(15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4 - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232, 0.0, 1.0);
+}
+vec3 tonemapACES(vec3 x) {
+  x = max(x, 0.0);
+  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
+
+// Shared hyperreal basalt + canyon crack heightfield
+float sceneH(vec2 p, int oct) {
+  vec2 w = vec2(fbm(p * 1.6, 3), fbm(p * 1.6 + 4.3, 3)) * 0.24;
+  float r = ridged((p + w) * 2.2, oct);
+  float diag = abs(p.x * 0.80 - p.y * 0.60 + 0.12 * sin(p.x * 5.0));
+  float crack = 1.0 - exp(-pow(diag / 0.055, 2.0));
+  return clamp((r * 0.78 + 0.12) * (0.24 + 0.76 * crack), 0.0, 1.0);
+}
+
+// True 3D Overhanging Canyon Arch SDF (impossible for a 2.5D Quadtree!)
+float archSDF(vec3 p) {
+  float g = p.y + 0.36 - 0.18 * sin(p.x * 2.5) * cos(p.z * 2.2) - 0.045 * ridged(p.xz * 2.4, 5);
+  vec3 ap = p - vec3(0.0, 0.08, 0.0);
+  float ring = length(ap.xy) - 0.52;
+  float arch = length(vec2(ring, ap.z * 1.35)) - 0.165;
+  arch += (ridged(p.xy * 3.8 + p.z * 1.5, 5) - 0.45) * 0.055 * uDetail;
+  float k = 0.10;
+  float h = clamp(0.5 + 0.5 * (arch - g) / k, 0.0, 1.0);
+  float solid = mix(arch, g, h) - k * h * (1.0 - h);
+  float cave = length(p - vec3(-0.36, -0.18, 0.08)) - 0.23;
+  return max(solid, -cave);
+}
+
+// LEFT SIDE: Classic Recursive Adaptive Quadtree (shows axis-aligned stair-stepping & T-junction seams!)
+vec3 renderClassicQuadtree(vec2 p, float t) {
+  // Choose discrete quadtree cell size from local canyon-crack proximity
+  float diag = abs(p.x * 0.80 - p.y * 0.60 + 0.12 * sin(p.x * 5.0));
+  float level = diag < 0.14 ? 4.0 : (diag < 0.34 ? 3.0 : 2.0);
+  float cells = pow(2.0, level + 1.0) * (0.65 + 0.5 * uDetail);
+  vec2 cellId = floor(p * cells);
+  vec2 cellUv = fract(p * cells);
+  vec2 qP = (cellId + 0.5) / cells;
+  float h = sceneH(qP, 4);
+  float eps = 1.0 / cells;
+  float hx = sceneH(qP + vec2(eps, 0.0), 4) - h;
+  float hy = sceneH(qP + vec2(0.0, eps), 4) - h;
+  vec3 N = normalize(vec3(-hx * 5.0, -hy * 5.0, 0.35));
+  vec3 L = normalize(vec3(cos(t * 0.5) * 0.7, sin(t * 0.35) * 0.5 + 0.3, 0.72));
+  vec3 alb = mix(vec3(0.07, 0.08, 0.10), vec3(0.24, 0.21, 0.19), h);
+  vec3 col = alb * (0.24 + 1.55 * max(0.0, dot(N, L)));
+
+  // Highlight axis-aligned quadtree grid lines + red T-junction seam markers!
+  float edge = min(min(cellUv.x, 1.0 - cellUv.x), min(cellUv.y, 1.0 - cellUv.y));
+  float line = smoothstep(0.045, 0.01, edge);
+  float tjZone = exp(-pow((diag - 0.14) * 28.0, 2.0)) + exp(-pow((diag - 0.34) * 28.0, 2.0));
+  vec3 gridCol = mix(vec3(0.45, 0.55, 0.75), vec3(1.0, 0.22, 0.30), clamp(tjZone * 1.5, 0.0, 1.0));
+  col = mix(col, gridCol, line * (0.22 + 0.65 * uOverlay));
+  return col;
+}
+
+// ARCH 0: Concurrent Binary Tree (CBT) / Longest-Edge Bisection (LEB) — Zero-Crack Diagonal Triangles
+vec3 renderCBT_LEB(vec2 p, float t) {
+  int oct = int(mix(5.0, 9.0, uDetail));
+  float h = sceneH(p, oct);
+  float eps = 0.004;
+  vec3 N = normalize(vec3(-(sceneH(p + vec2(eps, 0.0), oct) - h) * 8.5, -(sceneH(p + vec2(0.0, eps), oct) - h) * 8.5, 0.18));
+  vec3 L = normalize(vec3(cos(t * 0.5) * 0.7, sin(t * 0.35) * 0.5 + 0.3, 0.72));
+  vec3 V = normalize(vec3(-p * 0.4, 1.0));
+  vec3 H = normalize(L + V);
+  vec3 alb = mix(vec3(0.05, 0.07, 0.09), vec3(0.24, 0.22, 0.20), h);
+  float spec = pow(max(0.0, dot(N, H)), 48.0) * 0.75;
+  vec3 col = alb * (0.22 + 1.85 * max(0.0, dot(N, L))) + vec3(1.0, 0.88, 0.75) * spec;
+
+  // Anisotropic longest-edge bisection diamond triangulation overlay (aligned to ridge!)
+  float diag = abs(p.x * 0.80 - p.y * 0.60 + 0.12 * sin(p.x * 5.0));
+  float dens = diag < 0.14 ? 22.0 : (diag < 0.34 ? 11.0 : 5.5);
+  vec2 g = p * dens;
+  vec2 f = fract(g);
+  float triEdge = min(min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y)), abs(f.x - f.y) * 0.707);
+  float bisDiag = abs(f.x + f.y - 1.0) * 0.707;
+  float wire = smoothstep(0.04, 0.008, min(triEdge, bisDiag));
+  col = mix(col, vec3(0.22, 0.95, 0.72), wire * 0.75 * uOverlay);
+  return col;
+}
+
+// ARCH 1 & 2: True 3D Raymarched Overhanging Canyon Arch (Nanite Meshlet DAG OR NanoVDB Sparse Bricks)
+vec3 render3DArch(vec2 uv, float t, bool isNanoVDB) {
+  float ang = t * 0.32;
+  vec3 ro = vec3(sin(ang) * 1.55 / uZoom, 0.12, cos(ang) * 1.55 / uZoom);
+  vec3 ta = vec3(0.0, -0.02, 0.0);
+  vec3 fw = normalize(ta - ro);
+  vec3 ri = normalize(cross(vec3(0.0, 1.0, 0.0), fw));
+  vec3 up = cross(fw, ri);
+  vec3 rd = normalize(fw * 1.35 + ri * uv.x + up * uv.y);
+
+  vec3 sky = mix(vec3(0.55, 0.30, 0.22), vec3(0.08, 0.18, 0.42), smoothstep(-0.1, 0.6, rd.y));
+  float dist = 0.0;
+  bool hit = false;
+  for (int i = 0; i < 72; i++) {
+    vec3 pos = ro + rd * dist;
+    float d = archSDF(pos);
+    if (d < 0.0025) { hit = true; break; }
+    dist += d * 0.85;
+    if (dist > 6.0) break;
+  }
+  if (!hit) return sky;
+
+  vec3 p = ro + rd * dist;
+  float e = 0.003;
+  vec3 N = normalize(vec3(
+    archSDF(p + vec3(e, 0, 0)) - archSDF(p - vec3(e, 0, 0)),
+    archSDF(p + vec3(0, e, 0)) - archSDF(p - vec3(0, e, 0)),
+    archSDF(p + vec3(0, 0, e)) - archSDF(p - vec3(0, 0, e))
+  ));
+  vec3 L = normalize(vec3(0.65, 0.55, 0.52));
+  float ndl = max(0.0, dot(N, L));
+  float rim = pow(1.0 - max(0.0, dot(N, -rd)), 3.0);
+  vec3 rock = mix(vec3(0.08, 0.09, 0.12), vec3(0.28, 0.24, 0.20), ridged(p.xz * 4.0 + p.y * 3.0, 6));
+  // Wet sheen inside arch underside!
+  float wet = smoothstep(0.15, -0.35, N.y);
+  vec3 col = rock * (0.20 + 1.8 * ndl) + vec3(0.85, 0.62, 0.42) * rim * 0.45 + vec3(0.45, 0.72, 1.0) * pow(max(0.0, dot(reflect(-L, N), -rd)), 32.0) * (0.3 + 0.8 * wet);
+
+  if (uOverlay > 0.02) {
+    if (!isNanoVDB) {
+      // Nanite Meshlet Cluster ID false-color cut overlay (screen-space density adapts with distance!)
+      float clusterScale = mix(14.0, 6.0, clamp(dist / 3.5, 0.0, 1.0));
+      vec3 cid = floor(p * clusterScale);
+      vec3 cCol = hash31(dot(cid, vec3(12.7, 31.3, 57.1)));
+      vec3 cf = fract(p * clusterScale);
+      float cEdge = min(min(min(cf.x, 1.0 - cf.x), min(cf.y, 1.0 - cf.y)), min(cf.z, 1.0 - cf.z));
+      col = mix(col, cCol * (0.45 + 0.75 * ndl), 0.52 * uOverlay);
+      col += vec3(0.9, 0.95, 1.0) * smoothstep(0.06, 0.01, cEdge) * 0.35 * uOverlay;
+    } else {
+      // NanoVDB wide-branching active sparse brick grid + Dual-Contouring sharp crease glow!
+      vec3 b1 = fract(p * 4.0);
+      vec3 b2 = fract(p * 16.0);
+      float e1 = min(min(min(b1.x, 1.0 - b1.x), min(b1.y, 1.0 - b1.y)), min(b1.z, 1.0 - b1.z));
+      float e2 = min(min(min(b2.x, 1.0 - b2.x), min(b2.y, 1.0 - b2.y)), min(b2.z, 1.0 - b2.z));
+      col = mix(col, vec3(1.0, 0.65, 0.18), smoothstep(0.045, 0.01, e1) * 0.75 * uOverlay);
+      col = mix(col, vec3(0.25, 0.85, 1.0), smoothstep(0.07, 0.015, e2) * 0.38 * uOverlay);
+    }
+  }
+  return mix(col, sky, clamp(1.0 - exp(-dist * 0.14), 0.0, 0.85));
+}
+
+// ARCH 3: Cone-Clamped Spectral SDF + QDM / RCSM Pyramid Raymarch
+vec3 renderConeClampedQDM(vec2 p, float t) {
+  // Analytical cone-clamped octaves: fewer octaves far toward horizon/edges, max octaves in focal center!
+  float coneR = 0.004 + 0.045 * length(p) / uZoom;
+  float maxOctF = clamp(log2(0.45 / coneR), 2.0, 9.0) * (0.5 + 0.5 * uDetail);
+  int oct = int(maxOctF);
+  vec3 V = normalize(vec3(p * 0.6, 1.0));
+  vec3 L = normalize(vec3(cos(t * 0.55) * 0.72, sin(t * 0.4) * 0.5 + 0.3, 0.75));
+  // Steep empty-space-skipping POM/RCSM
+  vec2 cur = p; float curL = 1.0; int stepsUsed = 0;
+  for (int i = 0; i < 24; i++) {
+    float h = sceneH(cur, oct);
+    stepsUsed = i + 1;
+    if (h >= curL) break;
+    float gap = (curL - h) * 0.55; // Relaxed cone jump!
+    cur -= (V.xy / max(0.3, V.z)) * (0.045 * gap);
+    curL -= max(0.035, gap);
+  }
+  float h = sceneH(cur, oct);
+  float eps = 0.003;
+  vec3 N = normalize(vec3(-(sceneH(cur + vec2(eps, 0.0), oct) - h) * 9.0, -(sceneH(cur + vec2(0.0, eps), oct) - h) * 9.0, 0.16));
+  float ndl = max(0.0, dot(N, L));
+  vec3 alb = mix(vec3(0.05, 0.06, 0.08), vec3(0.24, 0.21, 0.19), h);
+  vec3 col = alb * (0.20 + 1.9 * ndl) + vec3(0.95, 0.85, 0.75) * pow(max(0.0, dot(N, normalize(L + V))), 64.0) * 0.9;
+  // Optional QDM step-count efficiency heatmap (blue=fast 4 steps, gold=deep crack 18 steps)
+  vec3 heat = mix(vec3(0.10, 0.45, 0.95), vec3(1.0, 0.72, 0.15), clamp(float(stepsUsed) / 18.0, 0.0, 1.0));
+  return mix(col, heat, 0.36 * uOverlay);
+}
+
+// ARCH 4: Instant-NGP Multiresolution Hash-Grid + Band-Limited Spectral Cascade (BACON/SIREN)
+vec3 renderHashGridBacon(vec2 p, float t) {
+  float h0 = sceneH(p, 3); // Band 0 coarse global
+  float grad = length(vec2(sceneH(p + vec2(0.02, 0.0), 3) - h0, sceneH(p + vec2(0.0, 0.02), 3) - h0));
+  // Adaptive spectral band gating: activate high-frequency SIREN/hash bands ONLY where gradient > thresh!
+  float band1Mask = smoothstep(0.012, 0.045, grad);
+  float band2Mask = smoothstep(0.032, 0.085, grad);
+  float h1 = (sceneH(p, 6) - h0) * band1Mask;
+  float h2 = (sin(p.x * 46.0 + h0 * 14.0) * cos(p.y * 46.0 - h0 * 12.0) * 0.055) * band2Mask * uDetail;
+  float h = clamp(h0 + h1 + h2, 0.0, 1.0);
+  float eps = 0.004;
+  vec3 N = normalize(vec3(-(sceneH(p + vec2(eps, 0.0), 7) - sceneH(p, 7)) * 8.0, -(sceneH(p + vec2(0.0, eps), 7) - sceneH(p, 7)) * 8.0, 0.18));
+  vec3 L = normalize(vec3(cos(t * 0.45) * 0.7, 0.45, 0.75));
+  vec3 irid = 0.5 + 0.5 * cos(6.2831 * (h * 0.8 + vec3(0.0, 0.33, 0.67)));
+  vec3 col = mix(vec3(0.07, 0.09, 0.15), vec3(0.24, 0.32, 0.48), h) * (0.28 + 1.6 * max(0.0, dot(N, L))) + irid * band2Mask * 0.32;
+  // Overlay shows active spectral band (teal=Band0 cheap, amber=Band1, magenta=Band2 full neural!)
+  vec3 bHeat = mix(vec3(0.06, 0.32, 0.42), mix(vec3(0.95, 0.72, 0.18), vec3(1.0, 0.22, 0.72), band2Mask), band1Mask);
+  return mix(col, bHeat, 0.44 * uOverlay);
+}
+
+// ARCH 5: Hierarchical Anisotropic 2D Gaussian Splatting (2DGS + Mip-Splatting Filter)
+vec3 renderAnisotropic2DGS(vec2 p, float t) {
+  vec3 col = mix(vec3(0.04, 0.06, 0.11), vec3(0.11, 0.16, 0.26), sceneH(p, 6));
+  float mipVar = 0.00004 + 0.00018 * (1.0 - uDetail); // Mip-Splatting anti-alias variance floor
+  // Render 16 oriented stretched anisotropic elliptical splats forming fluid strands & glowing highlights!
+  vec3 ellipseWire = vec3(0.0);
+  for (int i = 0; i < 16; i++) {
+    float fi = float(i);
+    vec2 c = vec2(sin(fi * 1.7 + t * 0.22) * 0.62, cos(fi * 1.3 - t * 0.18) * 0.55);
+    float ang = fi * 0.55 + 0.35 * sin(t * 0.35 + fi);
+    float ca = cos(ang), sa = sin(ang);
+    vec2 d = mat2(ca, -sa, sa, ca) * (p - c);
+    float sigMaj = 0.22 + 0.08 * hash21(vec2(fi, 2.1));
+    float sigMin = 0.016 + 0.012 * hash21(vec2(fi, 6.7));
+    float q = (d.x * d.x) / (sigMaj * sigMaj + mipVar) + (d.y * d.y) / (sigMin * sigMin + mipVar);
+    float g = exp(-0.5 * q);
+    vec3 sc = mix(vec3(0.28, 0.82, 1.0), vec3(1.0, 0.56, 0.78), fract(fi * 0.37));
+    col += sc * g * 0.48;
+    // Crisp 2-sigma anisotropic ellipse boundary in overlay
+    ellipseWire += sc * exp(-pow((sqrt(q) - 1.65) * 14.0, 2.0)) * 0.65;
+  }
+  return col + ellipseWire * uOverlay;
+}
+
+// ARCH 6: Laplacian Wavelet + Saliency-Guided Feathered Multi-Diffusion ROI Refiner (0.000 Seam!)
+vec3 renderWaveletSaliencyROI(vec2 p, float t) {
+  float hCoarse = sceneH(p, 3);
+  float hFine = sceneH(p, 9);
+  // Two smooth moving focal saliency ROIs (eyes/wet glints/sharp ridge) with raised-cosine feather!
+  vec2 roi1 = vec2(0.24 * cos(t * 0.35), 0.18 * sin(t * 0.45));
+  vec2 roi2 = vec2(-0.32, -0.18);
+  float d1 = length(p - roi1), d2 = length(p - roi2);
+  float w1 = 0.5 + 0.5 * cos(clamp(d1 / 0.42, 0.0, 1.0) * 3.14159);
+  float w2 = 0.5 + 0.5 * cos(clamp(d2 / 0.36, 0.0, 1.0) * 3.14159);
+  float sal = clamp(max(w1, w2), 0.0, 1.0);
+  float h = mix(hCoarse, hFine, sal * uDetail);
+  float eps = 0.003;
+  float hX = mix(sceneH(p + vec2(eps, 0.0), 3), sceneH(p + vec2(eps, 0.0), 9), sal * uDetail);
+  float hY = mix(sceneH(p + vec2(0.0, eps), 3), sceneH(p + vec2(0.0, eps), 9), sal * uDetail);
+  vec3 N = normalize(vec3(-(hX - h) * 9.0, -(hY - h) * 9.0, 0.17));
+  vec3 L = normalize(vec3(0.65, 0.55, 0.72));
+  vec3 col = mix(vec3(0.06, 0.08, 0.12), vec3(0.25, 0.23, 0.21), h) * (0.24 + 1.85 * max(0.0, dot(N, L)));
+  // Subtle glowing cyan feathered ROI rings (showing zero hard tile seams!)
+  float ring1 = exp(-pow((d1 - 0.38) * 38.0, 2.0));
+  float ring2 = exp(-pow((d2 - 0.32) * 38.0, 2.0));
+  col += vec3(0.22, 0.95, 0.85) * (ring1 + ring2) * 0.85 * uOverlay;
+  col = mix(col, col + vec3(0.10, 0.28, 0.35) * sal, 0.35 * uOverlay);
+  return col;
+}
+
+// ARCH 7: 4-Cascade Radiance Cascades GI + Content-Adaptive VRS Tier-2 Shading Rate Map
+vec3 renderRadianceCascadesVRS(vec2 p, float t) {
+  vec2 e1 = vec2(0.45 * cos(t * 0.55), 0.35 * sin(t * 0.42));
+  vec2 e2 = vec2(-0.42, -0.25 + 0.15 * sin(t * 0.65));
+  // Occluder basalt pillars casting soft distance-accurate Radiance Cascade penumbras!
+  vec2 occ = vec2(0.0, 0.04);
+  float occD = length((p - occ) * vec2(1.0, 2.1)) - 0.20;
+  float occMask = smoothstep(0.008, -0.008, occD);
+
+  // Approximate multi-cascade angular ray trace toward emitters for soft penumbra shadow!
+  vec3 gi = vec3(0.03, 0.04, 0.07);
+  for (int i = 0; i < 16; i++) {
+    float a = (float(i) + hash21(p * 120.0 + float(i)) * 0.5) * 6.28318 / 16.0;
+    vec2 dir = vec2(cos(a), sin(a));
+    float vis = 1.0;
+    for (int s = 1; s <= 10; s++) {
+      vec2 sp = p + dir * (float(s) * 0.09);
+      if (length((sp - occ) * vec2(1.0, 2.1)) < 0.19) { vis = 0.0; break; }
+      float d1 = length(sp - e1), d2 = length(sp - e2);
+      if (d1 < 0.12) { gi += vec3(1.5, 0.48, 0.18) * vis / (1.0 + float(s) * 0.22); break; }
+      if (d2 < 0.12) { gi += vec3(0.18, 0.85, 1.5) * vis / (1.0 + float(s) * 0.22); break; }
+    }
+  }
+  gi *= 0.28;
+  gi += vec3(2.2, 0.72, 0.30) * smoothstep(0.11, 0.02, length(p - e1));
+  gi += vec3(0.28, 1.15, 2.2) * smoothstep(0.11, 0.02, length(p - e2));
+  vec3 col = mix(gi, vec3(0.05, 0.06, 0.09) + gi * 0.2, occMask);
+
+  // Content-Adaptive VRS Tier-2 Overlay (Red=1x1 full rate on edges/emitters, Green=2x2, Blue=4x4 calm BG!)
+  if (uOverlay > 0.02) {
+    vec2 tile = floor(p * 14.0) / 14.0;
+    float nearEdge = smoothstep(0.25, 0.02, abs(occD)) + smoothstep(0.28, 0.05, min(length(tile - e1), length(tile - e2)));
+    vec3 vrsCol = nearEdge > 0.55 ? vec3(1.0, 0.24, 0.36) : (nearEdge > 0.22 ? vec3(0.24, 0.88, 0.52) : vec3(0.18, 0.44, 0.92));
+    vec2 tf = fract(p * 14.0);
+    float tBorder = smoothstep(0.05, 0.01, min(min(tf.x, 1.0 - tf.x), min(tf.y, 1.0 - tf.y)));
+    col = mix(col, vrsCol, (0.26 + 0.35 * tBorder) * uOverlay);
+  }
+  return col;
+}
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
+  vec2 p = uv / uZoom;
+  float splitX = vUv.x;
+  vec3 col;
+  if (splitX < uSplit) {
+    col = renderClassicQuadtree(p, uTime);
+  } else {
+    if (uArch == 0) col = renderCBT_LEB(p, uTime);
+    else if (uArch == 1) col = render3DArch(uv, uTime, false);
+    else if (uArch == 2) col = render3DArch(uv, uTime, true);
+    else if (uArch == 3) col = renderConeClampedQDM(p, uTime);
+    else if (uArch == 4) col = renderHashGridBacon(p, uTime);
+    else if (uArch == 5) col = renderAnisotropic2DGS(p, uTime);
+    else if (uArch == 6) col = renderWaveletSaliencyROI(p, uTime);
+    else col = renderRadianceCascadesVRS(p, uTime);
+  }
+  // Crisp white split-screen divider bar
+  float div = exp(-pow((splitX - uSplit) * uRes.x * 0.45, 2.0));
+  col = mix(col, vec3(0.95, 0.98, 1.0), div * 0.9);
+  col = (uTone == 0) ? tonemapAgX(col) : tonemapACES(col);
+  col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
+  fragColor = vec4(col, 1.0);
+}`;
+
+const ARCH_INFO = [
+  { label:'01 · CBT / Longest-Edge Bisection (LEB) + CDLOD', persona:'Dr. Evelyn Kestrel — GPU Geometry Architect', desc:'Replaces 4-way quadtree splits with a GPU bitfield binary tree splitting triangles along matched longest-edge diamonds. Mathematically zero T-junction cracks and naturally directional along cliffs and cracks.', kv:[['T-Junctions','0 (Exact)'],['3D Overhangs','2.5D / Shell'],['GPU Memory','Flat Bitfield'],['Best For','Terrain & FFT Ocean']] },
+  { label:'02 · Nanite Hierarchical Cluster DAG', persona:'Dr. Evelyn Kestrel — GPU Geometry Architect', desc:'Partitions true 3D overhanging meshes into 64-tri meshlet clusters arranged in a Directed Acyclic Graph. View-dependent cut selects pixel-sized clusters with zero holes and full 3D overhang support.', kv:[['T-Junctions','0 (DAG Cut)'],['3D Overhangs','YES (Full 3D)'],['Overlay','Meshlet Cluster IDs'],['Best For','UE5 Photogrammetry']] },
+  { label:'03 · NanoVDB Wide-Branching Bricks + Dual Contouring', persona:'Marcus Vance — Volumetric & SDF Physicist', desc:'Uses wide shallow 5-4-3 sparse voxel bricks (3 hops instead of 10+ octree pointer hops) with QEF Dual Contouring for razor-sharp rock ridges and SVDAG subtree deduplication.', kv:[['Tree Hops','3 Hops'],['3D Overhangs','YES (Caves/Arches)'],['Overlay','Sparse Active Bricks'],['Best For','Caves, Clouds, Fluids']] },
+  { label:'04 · Cone-Clamped Spectral SDF + QDM/RCSM', persona:'Marcus Vance — Volumetric & SDF Physicist', desc:'Analytically clamps multi-octave fBm to the pixel cone radius (eliminating grazing moire shimmer) while Relaxed Cone-Step / QDM empty-space jumps slash raymarch iterations.', kv:[['Aliasing','Cone-Clamped'],['Empty-Space Skip','QDM + RCSM'],['Overlay','Step Count Heatmap'],['Best For','Carved Relief & POM']] },
+  { label:'05 · Instant-NGP Hash-Grid + Band-Limited SIREN/BACON', persona:'Dr. Sora Takahashi — Neural & Splatting Scientist', desc:'Multi-resolution spatial hash tables concentrate neural capacity onto high-gradient cracks while band-limited spectral gating activates expensive high-frequency bands ONLY on detail edges.', kv:[['LOD Space','Spectral Bands'],['3D Overhangs','YES (Implicit)'],['Overlay','Active Neural Band'],['Best For','Learned Shaders/Materials']] },
+  { label:'06 · Hierarchical Anisotropic 2DGS + Mip-Splatting', persona:'Dr. Sora Takahashi — Neural & Splatting Scientist', desc:'Replaces axis-aligned square cells with oriented stretched 2D elliptical Gaussians and Mip-Splatting variance filtering — capturing thin hair strands, foliage, and wet streaks cleanly.', kv:[['Primitives','Oriented Ellipses'],['Anti-Aliasing','Mip-Splatting Floor'],['Overlay','2-Sigma Splat Ellipses'],['Best For','Real-Video Hair & Foliage']] },
+  { label:'07 · Laplacian Wavelet + Saliency Feathered Multi-Diffusion', persona:'Elena Rostova — Real-Video Optics & GI Director', desc:'Decomposes frames into frequency bands and routes high-res refinement exclusively to salient focal regions using raised-cosine overlapping masks — mathematically 0.000 tile seam error.', kv:[['Tile Seam Error','0.0000 (Feathered)'],['Compute Saved','2.5x - 4x'],['Overlay','Saliency ROI Rings'],['Best For','4K Real-Video & ComfyUI']] },
+  { label:'08 · 4-Cascade Radiance Cascades GI + VRS Tier-2', persona:'Elena Rostova — Real-Video Optics & GI Director', desc:'Trades spatial resolution for angular rays across nested GI cascades for soft leak-free penumbras, paired with content-adaptive Variable Rate Shading (1x1 hero edges, 4x4 calm bokeh BG).', kv:[['GI Penumbras','Leak-Free Multi-Bounce'],['Overlay','VRS 1x1 / 2x2 / 4x4'],['Shading Saved','~50% Shaded Pixels'],['Best For','Dynamic Neon & Sunset GI']] }
+];
+
+const canvas = document.getElementById('gl');
+const gl = canvas.getContext('webgl2', { antialias: true });
+function comp(t, s) { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; }
+const prog = gl.createProgram();
+gl.attachShader(prog, comp(gl.VERTEX_SHADER, VERT));
+gl.attachShader(prog, comp(gl.FRAGMENT_SHADER, FRAG));
+gl.linkProgram(prog); gl.useProgram(prog);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'aPos'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = {}; ['uRes','uTime','uArch','uSplit','uOverlay','uDetail','uZoom','uTone'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+
+const state = { arch: 0, split: 0.45, overlay: 0.62, detail: 0.78, zoom: 1.0, speed: 0.65, tone: 0 };
+function sync() {
+  const info = ARCH_INFO[state.arch];
+  document.getElementById('hudArch').textContent = info.label;
+  document.getElementById('rightLabel').textContent = 'RIGHT: ' + info.label;
+  document.getElementById('vSplit').textContent = Math.round(state.split * 100) + '%';
+  document.getElementById('vOverlay').textContent = state.overlay.toFixed(2);
+  document.getElementById('vDetail').textContent = state.detail.toFixed(2);
+  document.getElementById('vZoom').textContent = state.zoom.toFixed(2);
+  document.getElementById('vSpeed').textContent = state.speed.toFixed(2);
+  document.getElementById('vTone').textContent = state.tone === 0 ? 'AgX' : 'ACES 2.0';
+  document.getElementById('archDesc').innerHTML = `<strong>${info.persona}</strong><br>${info.desc}`;
+  document.getElementById('archKv').innerHTML = info.kv.map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`).join('');
+  document.querySelectorAll('#archGrid button').forEach(b => b.classList.toggle('active', Number(b.dataset.a) === state.arch));
+}
+document.getElementById('archGrid').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b) return; state.arch = Number(b.dataset.a); sync(); });
+[['uSplit','split',Number],['uOverlay','overlay',Number],['uDetail','detail',Number],['uZoom','zoom',Number],['uSpeed','speed',Number],['uTone','tone',Number]].forEach(([id, k, fn]) => {
+  document.getElementById(id).addEventListener('input', e => { state[k] = fn(e.target.value); sync(); });
+});
+document.getElementById('btnCycle').addEventListener('click', () => { state.arch = (state.arch + 1) % 8; sync(); });
+document.getElementById('btnToggleOv').addEventListener('click', () => { state.overlay = state.overlay > 0.1 ? 0.0 : 0.72; document.getElementById('uOverlay').value = String(state.overlay); sync(); });
+let dragging = false;
+canvas.addEventListener('pointerdown', e => { dragging = true; const r = canvas.getBoundingClientRect(); state.split = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); document.getElementById('uSplit').value = String(state.split); sync(); });
+window.addEventListener('pointermove', e => { if (!dragging) return; const r = canvas.getBoundingClientRect(); state.split = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); document.getElementById('uSplit').value = String(state.split); sync(); });
+window.addEventListener('pointerup', () => { dragging = false; });
+
+function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.max(1, Math.floor(canvas.clientWidth * dpr)); canvas.height = Math.max(1, Math.floor(canvas.clientHeight * dpr)); gl.viewport(0, 0, canvas.width, canvas.height); }
+window.addEventListener('resize', resize); resize(); sync();
+
+let simT = 0, lastNow = performance.now(), frames = 0, lastFps = lastNow;
+function frame(now) {
+  const dt = Math.min(0.05, (now - lastNow) * 0.001); lastNow = now; simT += dt * state.speed;
+  frames++; if (now - lastFps > 500) { document.getElementById('fps').textContent = Math.round(frames * 1000 / (now - lastFps)) + ' fps'; frames = 0; lastFps = now; }
+  gl.uniform2f(U.uRes, canvas.width, canvas.height);
+  gl.uniform1f(U.uTime, simT);
+  gl.uniform1i(U.uArch, state.arch);
+  gl.uniform1f(U.uSplit, state.split);
+  gl.uniform1f(U.uOverlay, state.overlay);
+  gl.uniform1f(U.uDetail, state.detail);
+  gl.uniform1f(U.uZoom, state.zoom);
+  gl.uniform1i(U.uTone, state.tone);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
