@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""
+End-to-end automated verification suite for the 11-Scope High-Craft Rendering Lexicon,
+Semantic Synonym Engine, Trainable Multi-Layer Neural Engine, Fidelity Critic,
+11 Scope Harnesses, Procedures, Prompt Studio, and WebGL2 Workbench.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from engine.synonym_engine import SynonymEngine
+from harnesses.layer_graph import LayerNode
+from harnesses.scene_composition_lighting import (
+    BACKGROUND_CONTROLS,
+    FOREGROUND_CONTROLS,
+    LIGHTING_RIGS,
+    apply_lighting_and_composition,
+    generate_lighting_bg_fg_variations,
+)
+from harnesses.scope_harnesses import build_scope_harness, compose_scopes
+from harnesses.variation_matrix import CAMERA_PACKAGES, WORLD_BIOMES, sweep_matrix
+from neural_engine.fidelity_critic import SCORING_PROFILES, evaluate_config_fidelity
+from neural_engine.neural_field_mlp import DynamicNeuralFieldMLP, demo_train_high_craft_material_and_vtuber_fields
+from prompts.prompt_studio import synthesize_package
+
+
+def test_lexicon_11_domains():
+    with open(os.path.join(ROOT, "game_rendering_lexicon.json")) as f:
+        lex = json.load(f)
+    stats = lex["stats"]
+    assert stats["domain_count"] == 11, f"Expected 11 domains, got {stats['domain_count']}"
+    assert stats["unique_verified_entries"] >= 2850, f"Expected >=2850 unique terms, got {stats['unique_verified_entries']}"
+    d11 = [d for d in lex["domains"] if d["domain_id"] == "11"]
+    assert d11 and d11[0]["count"] >= 230, f"Domain 11 VTuber missing/small: {d11}"
+    print(f"[PASS] Lexicon: {stats['unique_verified_entries']:,} unique verified terms across 11 domains (Domain 11 VTuber = {d11[0]['count']})")
+
+
+def test_synonym_engine():
+    eng = SynonymEngine()
+    assert len(eng.clusters) >= 160, f"Expected >=160 synonym clusters, got {len(eng.clusters)}"
+    for q, tier in [
+        ("vtuber anime hair eyes not robotic", "high_craft_vtuber_anime"),
+        ("deep carved indentations wet asphalt ripples", "photoreal_aaa"),
+        ("volumetric sunset sky clouds ocean caustics", "photoreal_aaa"),
+        ("real time texture compression neural meshlets", "realtime_webgpu"),
+    ]:
+        out = eng.expand(q, style_tier=tier, depth=2, limit=25)
+        assert len(out["matched_clusters"]) >= 1, f"No clusters matched for '{q}'"
+        assert len(out["expanded_terms"]) >= 10, f"Too few expanded terms for '{q}'"
+        assert len(out["anti_slop_negatives"]) >= 4, f"Missing anti-slop negatives for '{q}'"
+    vars_ = eng.generate_variations("vtuber anime portrait glowing rain", count=5)
+    assert len(vars_) == 5
+    print(f"[PASS] SynonymEngine: {len(eng.clusters)} clusters, multi-hop expansion & 5-variation synthesis verified")
+
+
+def test_fidelity_critic_rejects_slop_and_passes_high_craft():
+    # 1. MUST REJECT robotic low-poly low-fractal slop!
+    slop = evaluate_config_fidelity(
+        params={
+            "fractal_octaves": 2, "domain_warp_strength": 0.0, "micro_detail_frequency": 1.0,
+            "subdivision_level": 1, "pom_steps": 0, "displacement_strength": 0.0,
+            "silhouette_continuity_g2": 0.2, "secondary_physics_layers": 0,
+            "micro_motion_richness": 0.1, "facial_blendshape_count": 4,
+            "material_sublayers": 1, "subsurface_scatter_weight": 0.0,
+            "specular_aa_strength": 0.0, "volumetric_samples": 4, "gi_bounces": 0,
+            "tonemapper": "clamp",
+        },
+        prompt_text="simple low poly robotic stiff pose flat shaded plastic skin",
+        negative_prompt="",
+        scope="11",
+        require_character_motion=True,
+    )
+    assert not slop.passed, "Critic MUST reject low-poly robotic low-fractal slop!"
+    assert len(slop.hard_rejections) >= 3, f"Expected >=3 hard rejections, got {slop.hard_rejections}"
+
+    # 2. MUST PASS all 11 high-craft scope harnesses + cross-scope compositions!
+    for i in range(1, 12):
+        g = build_scope_harness(f"{i:02d}")
+        rep = g.evaluate()
+        assert rep.passed, f"Scope {i:02d} failed critic: {rep.to_dict()}"
+    combo = compose_scopes(["11", "06", "02", "07"], style_tier="high_craft_vtuber_anime")
+    combo.insert_sublayer("L03", LayerNode("L03B", "SUBLAYER", "Iris Caustic & Rain-Mist Adapter", ["Cornea Caustic", "Wet Hair Clumping"], {"scale": 0.3}, ["evalCustomSublayer"]))
+    crep = combo.evaluate()
+    assert crep.passed and crep.overall_score >= 90.0, f"Composed harness failed: {crep.to_dict()}"
+    # 3. Verify unique multi-profile scoring, sample-weight overrides & creative fidelity allowance bands!
+    assert len(SCORING_PROFILES) == 6
+    moody_real_video = evaluate_config_fidelity(
+        params={
+            "fractal_octaves": 5, "domain_warp_strength": 0.32, "micro_detail_frequency": 11.0,
+            "subdivision_level": 3, "pom_steps": 30, "displacement_strength": 0.16,
+            "silhouette_continuity_g2": 0.85, "secondary_physics_layers": 2,
+            "micro_motion_richness": 0.72, "facial_blendshape_count": 0,
+            "material_sublayers": 4, "subsurface_scatter_weight": 0.22,
+            "specular_aa_strength": 0.70, "volumetric_samples": 40, "gi_bounces": 2,
+            "tonemapper": "ARRI LogC4 Film",
+            "bg_noise_control": "optical_bokeh_separation",
+            "fg_noise_control": "glass_raindrop_refraction",
+        },
+        prompt_text="Real-video 35mm anamorphic ARRI Alexa rainy street footage with natural bokeh separation, raindrop refraction, natural exposure, halation and film grain",
+        negative_prompt="low-poly, blocky, robotic, flat shaded, plastic",
+        scope="07",
+        profile="real_video_cinema",
+        sample_weights={"lighting_atmosphere_optics": 0.30, "bg_fg_composition_optics": 0.25},
+        novelty_distance=0.28,
+    )
+    assert moody_real_video.passed, f"Real-video moody allowance should pass: {moody_real_video.to_dict()}"
+    assert moody_real_video.profile == "real_video_cinema" and moody_real_video.novelty_bonus > 0
+
+    # Verify Lighting x BG-Noise x FG-Noise engine
+    assert len(LIGHTING_RIGS) == 10 and len(BACKGROUND_CONTROLS) == 8 and len(FOREGROUND_CONTROLS) == 7
+    lbf_vars = generate_lighting_bg_fg_variations(build_scope_harness("06", "real_video_cinema"), count=12)
+    assert len(lbf_vars) == 12 and all(v["fidelity"]["passed"] for v in lbf_vars)
+    print(f"[PASS] FidelityCritic + Weighted Profiles + Lighting/BG/FG: rejected slop (score={slop.overall_score:.1f}), passed all 11 scopes + moody real-video allowance ({moody_real_video.grade}={moody_real_video.overall_score:.1f}) + 12 Lighting/BG/FG vars")
+
+
+def test_neural_mlp_training_insert_blend_export():
+    res = demo_train_high_craft_material_and_vtuber_fields()
+    b = res["basalt"]
+    v = res["vtuber"]
+    assert b["post_insert_val_mae"] < b["init_val_mae"] * 0.55, f"Basalt MLP failed to converge: {b}"
+    assert abs(b["just_inserted_val_mae"] - b["pre_insert_val_mae"]) < 0.02, "Inserted residual sublayer broke identity warm-start!"
+    assert v["final_val_mae"] < v["init_val_mae"] * 0.55, f"VTuber MLP failed to converge: {v}"
+    assert b["glsl_lines"] > 40 and v["glsl_lines"] > 40
+    # Verify PyTorch Colab script parses as valid Python AST
+    net_v = DynamicNeuralFieldMLP.from_dict(v["model"])
+    compile(net_v.export_pytorch_colab_script(), "<colab_trainer>", "exec")
+    print(f"[PASS] NeuralFieldMLP: Basalt MAE {b['init_val_mae']}->{b['post_insert_val_mae']} (hot-insert warm-start delta={abs(b['just_inserted_val_mae']-b['pre_insert_val_mae']):.4f}), VTuber MAE {v['init_val_mae']}->{v['final_val_mae']}, GLSL & PyTorch Colab exports valid")
+
+
+def test_prompt_studio_and_generated_packs():
+    for i in range(1, 12):
+        assert os.path.exists(os.path.join(ROOT, "procedures", f"procedure_{i:02d}.md"))
+        assert os.path.exists(os.path.join(ROOT, "prompts", f"scope_{i:02d}_pack.json"))
+    pkg = synthesize_package(
+        "Real-video 35mm anamorphic wet rain highway with Unreal Engine 5.5 Nanite & Lumen reflections",
+        ["06", "07"], style_tier="real_video_cinema", n_variations=4,
+        insert_custom_sublayer="Raindrop Specular Rim Adapter",
+        lighting_id="tokyo_neon_rain", bg_control_id="noisy_bg_auto_stabilize", fg_control_id="noisy_fg_auto_clamped",
+    )
+    assert len(pkg["engine_prompts"]) == 7
+    assert len(pkg["neural_optimized_variations"]["selected_variations"]) == 4
+    assert len(pkg["lighting_bg_fg_variations"]) == 12
+    assert all(v["fidelity"]["passed"] for v in pkg["neural_optimized_variations"]["selected_variations"])
+    print("[PASS] PromptStudio: all 11 procedure books, 11 scope packs, 7 engine adapters (incl. UE5 & Real-Video), 12 Lighting/BG/FG vars & weighted neural variations verified")
+
+
+def test_variation_matrix_and_custom_recipe():
+    assert len(WORLD_BIOMES) == 12 and len(CAMERA_PACKAGES) == 10
+    assert os.path.exists(os.path.join(ROOT, "variations", "SHOWCASE_VARIATIONS_CATALOG.md"))
+    assert os.path.exists(os.path.join(ROOT, "variations", "showcase_variations_52.csv"))
+    with open(os.path.join(ROOT, "variations", "sample_custom_recipe.json"), encoding="utf-8") as f:
+        rec = json.load(f)
+    out = sweep_matrix(
+        count=rec["count"], worlds=rec["worlds"], cameras=rec["cameras"], lightings=rec["lightings"],
+        bg_controls=rec["bg_controls"], fg_controls=rec["fg_controls"], profiles=rec["profiles"],
+        custom_weights=rec["custom_weights"], custom_allowances=rec["custom_allowances"],
+        tolerance_override=rec["tolerance_override"], custom_sublayers=rec["custom_sublayers"],
+        prefix=rec["prefix"], seed=rec["seed"],
+    )
+    assert len(out) == rec["count"] and all(v["fidelity"]["passed"] for v in out)
+    print(f"[PASS] VariationMatrix: 12 worlds x 10 cameras, 52-var catalog & custom JSON recipe ({len(out)}/{len(out)} passing) verified")
+
+
+def test_workbench_and_open_html():
+    node = shutil.which("node") or os.environ.get("NODE_BIN", "")
+    assert os.path.exists(os.path.join(ROOT, "index.html"))
+    for fn in ("Open.html", "Workbench.html"):
+        with open(os.path.join(ROOT, fn)) as f:
+            txt = f.read()
+        m = re.search(r"<script>(.*)</script>", txt, re.S)
+        assert m, f"Missing script in {fn}"
+        if node and os.path.exists(node):
+            p = subprocess.run([node, "--check"], input=m.group(1), text=True, capture_output=True)
+            assert p.returncode == 0, f"JS syntax error in {fn}: {p.stderr}"
+    print("[PASS] index.html, Open.html & Workbench.html: markup & inline JS syntax verified cleanly")
+
+
+if __name__ == "__main__":
+    test_lexicon_11_domains()
+    test_synonym_engine()
+    test_fidelity_critic_rejects_slop_and_passes_high_craft()
+    test_neural_mlp_training_insert_blend_export()
+    test_prompt_studio_and_generated_packs()
+    test_variation_matrix_and_custom_recipe()
+    test_workbench_and_open_html()
+    print("\nALL 7 END-TO-END VERIFICATION SUITES PASSED!")

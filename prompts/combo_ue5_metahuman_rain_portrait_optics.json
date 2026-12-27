@@ -1,0 +1,1486 @@
+{
+  "idea": "Hyper-realistic MetaHuman / live-action digital human in rain-soaked twilight city with dual-lobe skin SSS, FACS micro-expressions, Marschner wet hair, shallow f/1.6 bokeh BG isolation and Rembrandt rim lighting",
+  "scope_ids": [
+    "09",
+    "05",
+    "07",
+    "06"
+  ],
+  "style_tier": "unreal_engine_hyperreal",
+  "scoring_profile": "unreal_engine_hyperreal",
+  "synonym_expansion": {
+    "matched_clusters": [
+      "anti_robotic_digital_humans",
+      "d09_facial_rigging_skin_eyes_digital_hum_p2",
+      "hyperreal_ue5_pipeline",
+      "lighting_studio_three_point",
+      "d09_facial_rigging_skin_eyes_digital_hum_p1",
+      "d09_facial_rigging_skin_eyes_digital_hum_p3"
+    ],
+    "expanded_keyword_count": 30,
+    "tier_keywords": [
+      "Unreal Engine 5.5 Nanite Displacement",
+      "UE5 Substrate Multi-Slab BSDF",
+      "Lumen Hardware Ray Tracing GI",
+      "MegaLights Stochastic Direct Lighting",
+      "Virtual Shadow Maps VSM",
+      "Temporal Super Resolution TSR",
+      "Quixel Megascans Photogrammetry",
+      "OpenPBR Surface",
+      "Froxel Volumetric Fog",
+      "ACES 2.0 Output Transform",
+      "Toksvig Specular Anti-Aliasing",
+      "Reoriented Normal Mapping RNM",
+      "XeGTAO Bent-Normal Occlusion"
+    ]
+  },
+  "harness": {
+    "harness_id": "HARNESS_COMPOSED_09_05_07_06_unreal_engine_hyperreal",
+    "scope_id": "09+05+07+06",
+    "name": "Digital Human, Strand Hair, XPBD Cloth, Foliage Wind & Physics Rendering + Stochastic Direct Lighting, Global Illumination, Shadows & Ray Tracing + Post-Processing, Temporal AA/Upscaling, Cinema Optics & High-Craft Stylized VFX + Volumetric Lighting, Physical Sky Maps, Nubis Clouds & FFT Ocean (Unified Multi-Layer Harness)",
+    "style_tier": "unreal_engine_hyperreal",
+    "description": "Cross-scope composed multi-layer harness uniting: [09] Anti-robotic character & living-nature pipeline with Dual-Quaternion/Delta-Mush skinning, Motion Matching, FACS wrinkle maps, Marschner strand hair, XPBD cloth, and Pivot Painter wind.; [05] Cinema-grade real-time light transport combining MegaLights/ReSTIR DI-GI-PT, Radiance Cascades, Virtual Shadow Maps, Hardware RT reflections, and NRD/SVGF denoising.; [07] Artifact-free temporal reconstruction (TSR/DLSS 4/FSR 4), ACES 2.0/AgX color science, physical bokeh/motion blur, and rich high-craft painterly/comic NPR (NEVER flat cheap toon).; [06] Physically based planetary atmosphere (Hillaire/Bruneton), Worley-Perlin eroded volumetric clouds, froxel god rays, Tessendorf FFT/Gerstner oceans, and underwater caustics.",
+    "require_character_motion": true,
+    "layer_count": 7,
+    "layers": [
+      {
+        "layer_id": "L01",
+        "stage": "GEOMETRY",
+        "title": "Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh",
+        "techniques": [
+          "Dual-Quaternion Skinning DQS",
+          "Delta Mush Smoothing",
+          "Pose-Space Deformation PSD + RBF Correctives",
+          "Strand-Based Hair Groom",
+          "GPU Instanced Grass Blades",
+          "Visibility Buffer V-Buffer",
+          "PLOC BVH Build",
+          "Shader Execution Reordering SER",
+          "Ray Cones Texture LOD",
+          "Per-Object Dynamic Motion Vectors",
+          "Closest-Depth Velocity Dilation",
+          "Weighted Blended / Moment OIT",
+          "Reactive Transparency Mask",
+          "Multi-Cascade Projected Water Grid",
+          "Tessendorf FFT Butterfly Compute",
+          "JONSWAP / TMA Wave Spectra",
+          "Gerstner Trochoidal Crest Displacement"
+        ],
+        "parameters": {
+          "subdiv": 4,
+          "hair_strands": 85000,
+          "blas_compact": true,
+          "jitter_seq": "Halton23",
+          "fft_cascades": 3,
+          "fft_size": 512
+        },
+        "shader_hooks": [
+          "evalDQS",
+          "applyRBFCorrective",
+          "traceRayInline",
+          "serReorder",
+          "dilateVelocity3x3",
+          "ifft2DButterfly",
+          "evalGerstnerWave"
+        ],
+        "enabled": true,
+        "is_inserted_sublayer": false,
+        "notes": ""
+      },
+      {
+        "layer_id": "L02",
+        "stage": "MICRO_DETAIL",
+        "title": "Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail",
+        "techniques": [
+          "FACS Dynamic Wrinkle Maps",
+          "Micro-Normal Pore Maps",
+          "Blood-Flow Hemoglobin Flushing Maps",
+          "Anisotropic Fabric Knit/Weave Normals",
+          "Procedural Bark Blending",
+          "Receiver-Plane Depth Bias",
+          "Normal-Offset Shadow Bias",
+          "Screen-Space Contact Shadows",
+          "Micro-Geometry Self-Shadowing",
+          "Anisotropic Kuwahara Painterly Filter",
+          "Tonal Art Maps TAM Cross-Hatching",
+          "Blue-Noise Threshold Dithering",
+          "Watercolor Paper Granulation & Wet-Edge",
+          "3D Perlin-Worley Shape Noise",
+          "High-Frequency Worley Curl Erosion",
+          "Capillary Micro-Wave Normal Cascade",
+          "Raindrop Ripple Concentric Heightfield"
+        ],
+        "parameters": {
+          "wrinkle_regions": 16,
+          "normal_bias": 0.015,
+          "kuwahara_radius": 5,
+          "cloud_octaves": 7
+        },
+        "shader_hooks": [
+          "blendWrinkleNormals",
+          "computeReceiverBias",
+          "anisotropicKuwahara",
+          "erodeCloudDensity",
+          "sampleRippleNormals"
+        ],
+        "enabled": true,
+        "is_inserted_sublayer": false,
+        "notes": ""
+      },
+      {
+        "layer_id": "L03",
+        "stage": "MATERIAL",
+        "title": "Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair",
+        "techniques": [
+          "Dual-Lobe Skin Roughness + Random-Walk SSS",
+          "Peach-Fuzz Vellus Sheen",
+          "Dual-Layer Cornea Refraction Eye Shader",
+          "Tear-Line Meniscus & Limbus Darkening",
+          "Chiang / Marschner Hair R/TT/TRT Scattering",
+          "Two-Sided Backlit Foliage Transmission",
+          "Cook-Torrance GGX VNDF",
+          "Burley Normalized Diffusion SSS",
+          "Random-Walk Subsurface Scattering",
+          "LTC Linearly Transformed Cosines Area Lights",
+          "IES Photometric Profiles",
+          "High-Craft Ramp + Subsurface Rim",
+          "Depth-Normal Discontinuity Ink Outlines",
+          "MTSDF Sharp Vector Typography",
+          "Iridescent Hologram & Dissolve Glow",
+          "Fresnel Schlick Water Grazing",
+          "Snell Screen-Space Refraction",
+          "Beer-Lambert Depth Absorption",
+          "Chromatic Dispersion Underwater Caustics",
+          "Jacobian Folding Foam & Whitecaps",
+          "Wetness Porosity Darkening"
+        ],
+        "parameters": {
+          "eye_ior": 1.376,
+          "hair_melanin": 0.35,
+          "sss_samples": 16,
+          "outline_px": 1.25,
+          "ior_water": 1.333
+        },
+        "shader_hooks": [
+          "evalChiangHair",
+          "evalCorneaRefraction",
+          "evalLTCRect",
+          "sampleGGX_VNDF",
+          "evalEdgeOutline",
+          "sampleMTSDF",
+          "evalWaterAbsorption",
+          "projectChromaticCaustics"
+        ],
+        "enabled": true,
+        "is_inserted_sublayer": false,
+        "notes": ""
+      },
+      {
+        "layer_id": "L04",
+        "stage": "LIGHTING",
+        "title": "Deep Opacity Hair Shadows & Portrait Studio GI",
+        "techniques": [
+          "Deep Opacity Maps Hair Self-Shadowing",
+          "Ear/Nose/Finger Thin-Region Translucency",
+          "Soft Contact Neck/Collar AO",
+          "Three-Point Key/Fill/Rim Studio Lighting",
+          "MegaLights Stochastic Direct Lighting",
+          "ReSTIR DI / GI / PT",
+          "Radiance Cascades",
+          "Lumen Hardware RT + Surface Cache",
+          "Virtual Shadow Maps VSM",
+          "PCSS Soft Shadows",
+          "XeGTAO / Visibility Bitmask AO",
+          "EV100 Physical Camera",
+          "Luminance Histogram Auto-Exposure",
+          "Purkinje Mesopic Night Shift",
+          "Karis Average Firefly Suppression",
+          "Hillaire Sky & Atmosphere LUTs",
+          "Bruneton Transmittance & Multi-Scattering LUT",
+          "Rayleigh Molecular + Mie Aerosol + Ozone Chappuis",
+          "Dual-Lobe Henyey-Greenstein + Powder Effect",
+          "Cloud Shadow Maps"
+        ],
+        "parameters": {
+          "dom_layers": 4,
+          "restir_m_cap": 20,
+          "rc_cascades": 6,
+          "iso": 200,
+          "shutter": 0.020833333333333332,
+          "sun_elevation_deg": 14.0
+        },
+        "shader_hooks": [
+          "sampleDeepOpacity",
+          "restirSpatialReuse",
+          "mergeRadianceCascade",
+          "karisAverage4",
+          "sampleSkyViewLUT",
+          "evalDualHG"
+        ],
+        "enabled": true,
+        "is_inserted_sublayer": false,
+        "notes": ""
+      },
+      {
+        "layer_id": "L05",
+        "stage": "VOLUMETRICS",
+        "title": "Atmospheric Backlit Hair Halo & Deformable Snow/Mud",
+        "techniques": [
+          "Backlit Hair Rim Halo",
+          "Deformable Snow/Mud Render-Target Trails",
+          "Interactive Foliage Bend Fields",
+          "Ray-Traced Reflections RTR",
+          "Hi-Z Stochastic SSR Fallback",
+          "Volumetric Shadow Maps",
+          "Neural Radiance Caching NRC",
+          "GPU Compute Curl-Noise Particles",
+          "Soft Depth-Faded Particles",
+          "Screen-Space Heat Haze Refraction",
+          "Ribbon Beam Trails",
+          "Frustum-Aligned Froxel Volumetric Fog",
+          "Blue-Noise Jittered Ray Marching",
+          "Temporal Checkerboard Cloud Reprojection",
+          "Crepuscular God Rays",
+          "Blackbody Radiation Ramp & 6-Way Smoke Lightmaps"
+        ],
+        "parameters": {
+          "trail_res": 1024,
+          "ssr_max_rough": 0.45,
+          "particle_count": 200000,
+          "froxel_z_slices": 128,
+          "cloud_steps": 64
+        },
+        "shader_hooks": [
+          "updateFoliageBendField",
+          "traceHiZSSR",
+          "queryNRC",
+          "stepCurlParticles",
+          "marchFroxels",
+          "marchNubisClouds"
+        ],
+        "enabled": true,
+        "is_inserted_sublayer": false,
+        "notes": ""
+      },
+      {
+        "layer_id": "L06",
+        "stage": "MOTION",
+        "title": "Anti-Robotic Motion Matching, Inertialization & XPBD Physics",
+        "techniques": [
+          "Learned Motion Matching + Inertialization",
+          "Full-Body IK + Foot Locking + Stride Warping",
+          "XPBD Hair & Garment Cloth Simulation",
+          "Eye Micro-Saccades + Asymmetric Blinks + Breathing",
+          "Pivot Painter Multi-Frequency Wind",
+          "Dynamic TLAS Refit",
+          "Temporal Disocclusion Clamping",
+          "McGuire Tile-Max / Neighbor-Max Motion Blur",
+          "180-Degree Cinema Shutter Angle",
+          "DLSS 4 / FSR 4 / XeSS 2 Temporal Reconstruction",
+          "Shallow Water Equations SWE",
+          "Boat Kelvin Wake Field",
+          "Windshield Raindrop Trails",
+          "Aurora Borealis Ribbon Curtains"
+        ],
+        "parameters": {
+          "xpbd_substeps": 8,
+          "tl_refit": true,
+          "shutter_angle": 180,
+          "wind_mps": 11.5
+        },
+        "shader_hooks": [
+          "stepXPBDCloth",
+          "inertializePose",
+          "refitTLAS",
+          "mcguireMotionBlur",
+          "advectWeatherMap"
+        ],
+        "enabled": true,
+        "is_inserted_sublayer": false,
+        "notes": ""
+      },
+      {
+        "layer_id": "L07",
+        "stage": "POSTFX",
+        "title": "Portrait Cinema Optics & Clean Hair Alpha-to-Coverage",
+        "techniques": [
+          "Alpha-to-Coverage / Visibility-Buffer Hair AA",
+          "Shallow f/1.8 Portrait Bokeh DoF",
+          "AgX Filmic Skin-Tone Preservation",
+          "NRD ReBLUR / ReLAX",
+          "SVGF Atrous Wavelet Filter",
+          "DLSS 3.5 Ray Reconstruction",
+          "ACES 2.0 Output Transform",
+          "Cat's-Eye Anamorphic Scatter-as-Gather Bokeh DoF",
+          "FFT / Dual-Kawase Physical Bloom",
+          "Red-Fringe Film Halation",
+          "Tetrahedral 3D LUT Grading",
+          "ACES 2.0 / AgX Tonemapper",
+          "Scanned Film Grain",
+          "Physical Camera EV100 Auto-Exposure",
+          "AgX Filmic Tonemapping",
+          "Atmospheric Diffraction Halos & Rainbows",
+          "Dual-Kawase Sun Bloom"
+        ],
+        "parameters": {
+          "aperture_f": 1.8,
+          "atrous_iters": 4,
+          "lut_size": 33,
+          "bloom_intensity": 0.28
+        },
+        "shader_hooks": [
+          "tonemapAgX",
+          "denoiseSVGF",
+          "tetrahedralLUT3D",
+          "applyHalation",
+          "applyDualKawaseBloom"
+        ],
+        "enabled": true,
+        "is_inserted_sublayer": false,
+        "notes": ""
+      }
+    ],
+    "global_params": {
+      "fractal_octaves": 9,
+      "domain_warp_strength": 0.68,
+      "micro_detail_frequency": 20.0,
+      "subdivision_level": 5,
+      "pom_steps": 44,
+      "displacement_strength": 0.48,
+      "silhouette_continuity_g2": 0.97,
+      "secondary_physics_layers": 6,
+      "micro_motion_richness": 0.94,
+      "facial_blendshape_count": 72,
+      "material_sublayers": 7,
+      "subsurface_scatter_weight": 0.62,
+      "specular_aa_strength": 0.92,
+      "volumetric_samples": 72,
+      "gi_bounces": 4,
+      "tonemapper": "AgX"
+    },
+    "anti_slop_negatives": [
+      "low-poly",
+      "faceted blocky geometry",
+      "primitive cubes or spheres",
+      "robotic stiff pose",
+      "stiff linear joint keyframes",
+      "flat shaded plastic surfaces",
+      "single-octave smooth noise",
+      "low-fractal blobby terrain",
+      "uncanny dead stare",
+      "uniform roughness without micro-detail",
+      "harsh aliased edges",
+      "unblended UV seams"
+    ],
+    "procedure_steps": [
+      {
+        "step": "01_PREFLIGHT",
+        "title": "Workspace, Hardware & Synonym Expansion Preflight",
+        "action": "Load Scope 09 (Digital Human, Strand Hair, XPBD Cloth, Foliage Wind & Physics Rendering Harness) synonym graph, verify GPU/VRAM/disk budget, lock target color space (Linear/ACEScg), and assert Anti-Slop Negative Guards."
+      },
+      {
+        "step": "02_HIGH_DENSITY_GEOMETRY",
+        "title": "Establish High-Subdivision / Organic Silhouette Baseline",
+        "action": "Reject coarse low-poly base primitives. Enforce Catmull-Clark/OpenSubdiv >=3, Nanite/Tessellation, MikkTSpace weighted normals, or high-density strand/ArtMesh silhouettes."
+      },
+      {
+        "step": "03_FRACTAL_AND_MICRO_DETAIL",
+        "title": "Stack Multi-Octave Fractal & Micro-Indentation Sublayers",
+        "action": "Apply >=6-octave domain-warped fBm/Worley/erosion harmonics plus POM/Cone-Step/VDM micro-indentations and Reoriented Normal Mapping (RNM) micro-detail."
+      },
+      {
+        "step": "04_NEURAL_AND_PBR_MATERIAL",
+        "title": "Bind Multi-Layer PBR / Anime-PBR / Neural Appearance Fields",
+        "action": "Attach >=4 material sublayers (base, micro-roughness/cavity, SSS or anisotropic angel-ring/sheen, clearcoat/wetness) with Toksvig/Kaplanyan-Hill Specular AA or SIREN neural residuals."
+      },
+      {
+        "step": "05_LIGHTING_VOLUMETRICS_PHYSICS",
+        "title": "Integrate Multi-Bounce GI, Volumetrics & Secondary Organic Physics",
+        "action": "Enable soft penumbra shadows, GI/IBL/sky atmosphere, froxel volumetrics, and secondary XPBD/SpringBone/wind/fluid motion so zero elements look frozen or robotic."
+      },
+      {
+        "step": "06_SUBLAYER_INSERTION",
+        "title": "Hot-Insert Custom Intermediate Refinement Sublayers",
+        "action": "Use `RenderLayerGraph.insert_sublayer()` or `DynamicNeuralFieldMLP.insert_residual_sublayer()` to inject domain-specific corrective passes (e.g., cornea caustics, wet specular glints, edge curvature wear) without disturbing verified base layers."
+      },
+      {
+        "step": "07_CRITIC_AND_NEURAL_OPTIMIZATION",
+        "title": "Run FidelityCritic Gate & AdaptiveNeuralController Sweep",
+        "action": "Evaluate all 6 fidelity dimensions (must clear overall >=82 and 0 hard rejections). Run surrogate-guided evolutionary mutations to emit Pareto-diverse passing variations measured via Zero candy-wrapper skinning collapse, continuous spring follow-through, FACS/wrinkle sync."
+      },
+      {
+        "step": "08_EXPORT_AND_PUBLISH",
+        "title": "Export Multi-Engine Artifacts, Shaders & Verification Receipts",
+        "action": "Export GLSL/WGSL/PyTorch code, engine-specific prompts, deterministic seeds, visual contact proofs, and SHA-256 verification receipts."
+      }
+    ],
+    "baseline_fidelity": {
+      "overall_score": 98.97,
+      "raw_overall_score": 98.25,
+      "passed": true,
+      "grade": "PLATINUM_CRAFT",
+      "profile": "unreal_engine_hyperreal",
+      "novelty_bonus": 0.0,
+      "dimension_scores": {
+        "anti_slop_compliance": 100.0,
+        "fractal_complexity": 100.0,
+        "geometric_density": 99.4,
+        "organic_motion_anti_robotic": 98.2,
+        "material_micro_fidelity": 100.0,
+        "lighting_atmosphere_optics": 100.0,
+        "bg_fg_composition_optics": 92.0
+      },
+      "effective_weights": {
+        "anti_slop_compliance": 0.13,
+        "fractal_complexity": 0.16,
+        "geometric_density": 0.18,
+        "organic_motion_anti_robotic": 0.11,
+        "material_micro_fidelity": 0.18,
+        "lighting_atmosphere_optics": 0.15,
+        "bg_fg_composition_optics": 0.09
+      },
+      "applied_allowances": {
+        "fractal_complexity": 4.0,
+        "geometric_density": 3.0,
+        "organic_motion_anti_robotic": 6.0,
+        "material_micro_fidelity": 3.0,
+        "lighting_atmosphere_optics": 4.0,
+        "bg_fg_composition_optics": 8.0
+      },
+      "allowed_variance_notes": [],
+      "hard_rejections": [],
+      "improvement_actions": []
+    }
+  },
+  "engine_prompts": {
+    "threejs_webgpu_glsl": "Build a high-craft WebGL2 / WebGPU Three.js TSL scene for: Hyper-realistic MetaHuman / live-action digital human in rain-soaked twilight city with dual-lobe skin SSS, FACS micro-expressions, Marschner wet hair, shallow f/1.6 bokeh BG isolation and Rembrandt rim lighting. Enforce subdivision_level>=5, fractal_octaves>=9, domain_warp=0.68, pom_steps=44, specular_aa=0.92, tonemapper=AgX. Active multi-layer stack: Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement, FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching. STRICTLY AVOID: low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams.",
+    "unreal_engine_5": "UE5.5+ Hyper-Real scene architecture for: Hyper-realistic MetaHuman / live-action digital human in rain-soaked twilight city with dual-lobe skin SSS, FACS micro-expressions, Marschner wet hair, shallow f/1.6 bokeh BG isolation and Rembrandt rim lighting. Use Nanite Displacement/Tessellation, Quixel Megascans Photogrammetry, UE5 Substrate multi-slab BSDF, Lumen Hardware RT GI (4 bounces), MegaLights Stochastic Direct Lighting, Virtual Shadow Maps, Froxel Volumetric Fog (72 samples), TSR, and AgX. Key techniques: Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement, FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching. Reject: low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams.",
+    "real_video_camera_live_action": "Real-Video Live-Action 35mm Cinema Footage of: Hyper-realistic MetaHuman / live-action digital human in rain-soaked twilight city with dual-lobe skin SSS, FACS micro-expressions, Marschner wet hair, shallow f/1.6 bokeh BG isolation and Rembrandt rim lighting. Shot on ARRI Alexa 35 (LogC4) / Sony Venice 2 with 35mm anamorphic prime at f/1.8, natural 180-degree shutter motion blur, authentic optical depth-of-field background separation, subtle handheld camera breathing, natural imperfect real-world micro-roughness and weathering, subtle red-fringe film halation, organic scanned 35mm film grain, focal safe-zone protected foreground atmosphere, and AgX film print color science. Active visual cues: Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement, FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching. STRICTLY AVOID: low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams.",
+    "blender_cycles_eevee": "Blender 4.x high-craft lookdev & Geometry Nodes setup for: Hyper-realistic MetaHuman / live-action digital human in rain-soaked twilight city with dual-lobe skin SSS, FACS micro-expressions, Marschner wet hair, shallow f/1.6 bokeh BG isolation and Rembrandt rim lighting. Use OpenSubdiv Catmull-Clark >= 5, OpenPBR / Principled BSDF v2 with 7 layered sub-nodes (SSS=0.62, anisotropic specular/sheen, micro-normal detail freq=20.0), Hair Curves / Cloth XPBD physics, and AgX color management. Techniques: Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement, FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching. Avoid: low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams.",
+    "vtuber_vrm_live2d": "Broadcast-grade expressive VTuber / anime digital-human setup for: Hyper-realistic MetaHuman / live-action digital human in rain-soaked twilight city with dual-lobe skin SSS, FACS micro-expressions, Marschner wet hair, shallow f/1.6 bokeh BG isolation and Rembrandt rim lighting. Use VRM 1.0 + LilToon/MToon 1.0 PBR-NPR hybrid (or high-density Live2D Cubism ArtMesh + Warp Deformers), SDF Face Shadow Map + Proxy Ellipsoid Face Normals (zero harsh polygon nose shadows), Cornea-dome parallax iris caustics + tear meniscus + micro-saccades + asymmetric blinks, Kajiya-Kay anisotropic angel-ring strand hair with >= 6 SpringBone/XPBD physics chains, ARKit 52 + VBridger (72 blendshapes), One-Euro filter smoothing, three-point studio rim lighting, and Syphon/Spout2 alpha output. Additional layers: Blue-Noise Threshold Dithering, Watercolor Paper Granulation & Wet-Edge, 3D Perlin-Worley Shape Noise, High-Frequency Worley Curl Erosion, Capillary Micro-Wave Normal Cascade, Raindrop Ripple Concentric Heightfield, Dual-Lobe Skin Roughness + Random-Walk SSS, Peach-Fuzz Vellus Sheen, Dual-Layer Cornea Refraction Eye Shader, Tear-Line Meniscus & Limbus Darkening, Chiang / Marschner Hair R/TT/TRT Scattering, Two-Sided Backlit Foliage Transmission, Cook-Torrance GGX VNDF, Burley Normalized Diffusion SSS, Random-Walk Subsurface Scattering, LTC Linearly Transformed Cosines Area Lights, IES Photometric Profiles, High-Craft Ramp + Subsurface Rim, Depth-Normal Discontinuity Ink Outlines, MTSDF Sharp Vector Typography, Iridescent Hologram & Dissolve Glow, Fresnel Schlick Water Grazing, Snell Screen-Space Refraction, Beer-Lambert Depth Absorption. STRICTLY AVOID: low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams.",
+    "comfyui_controlnet_diffusion": "POSITIVE: masterpiece high-craft cinematic rendering of Hyper-realistic MetaHuman / live-action digital human in rain-soaked twilight city with dual-lobe skin SSS, FACS micro-expressions, Marschner wet hair, shallow f/1.6 bokeh BG isolation and Rembrandt rim lighting, Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement, FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching, intricate multi-octave organic micro-detail, G2 continuous curved silhouettes, natural secondary motion, physically plausible lighting and AgX filmic color science. [PIPELINE: DepthPro2 + Marigold Normal ControlNet + Depth-Anchored Temporal Continuity + StableMaterials PBR pass] | NEGATIVE: low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams",
+    "agent_code_harness_spec": "{\n  \"objective\": \"Hyper-realistic MetaHuman / live-action digital human in rain-soaked twilight city with dual-lobe skin SSS, FACS micro-expressions, Marschner wet hair, shallow f/1.6 bokeh BG isolation and Rembrandt rim lighting\",\n  \"harness_id\": \"HARNESS_COMPOSED_09_05_07_06_unreal_engine_hyperreal\",\n  \"scope_id\": \"09+05+07+06\",\n  \"style_tier\": \"unreal_engine_hyperreal\",\n  \"mandatory_fidelity_floors\": {\n    \"min_overall_score\": 82.0,\n    \"min_fractal_octaves\": 9,\n    \"min_subdivision_level\": 5,\n    \"zero_hard_rejections\": true\n  },\n  \"layers\": [\n    \"L01:Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh\",\n    \"L02:Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail\",\n    \"L03:Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair\",\n    \"L04:Deep Opacity Hair Shadows & Portrait Studio GI\",\n    \"L05:Atmospheric Backlit Hair Halo & Deformable Snow/Mud\",\n    \"L06:Anti-Robotic Motion Matching, Inertialization & XPBD Physics\",\n    \"L07:Portrait Cinema Optics & Clean Hair Alpha-to-Coverage\"\n  ],\n  \"top_techniques\": [\n    \"Dual-Quaternion Skinning DQS\",\n    \"Delta Mush Smoothing\",\n    \"Pose-Space Deformation PSD + RBF Correctives\",\n    \"Strand-Based Hair Groom\",\n    \"GPU Instanced Grass Blades\",\n    \"Visibility Buffer V-Buffer\",\n    \"PLOC BVH Build\",\n    \"Shader Execution Reordering SER\",\n    \"Ray Cones Texture LOD\",\n    \"Per-Object Dynamic Motion Vectors\",\n    \"Closest-Depth Velocity Dilation\",\n    \"Weighted Blended / Moment OIT\",\n    \"Reactive Transparency Mask\",\n    \"Multi-Cascade Projected Water Grid\",\n    \"Tessendorf FFT Butterfly Compute\",\n    \"JONSWAP / TMA Wave Spectra\",\n    \"Gerstner Trochoidal Crest Displacement\",\n    \"FACS Dynamic Wrinkle Maps\",\n    \"Micro-Normal Pore Maps\",\n    \"Blood-Flow Hemoglobin Flushing Maps\",\n    \"Anisotropic Fabric Knit/Weave Normals\",\n    \"Procedural Bark Blending\",\n    \"Receiver-Plane Depth Bias\",\n    \"Normal-Offset Shadow Bias\",\n    \"Screen-Space Contact Shadows\",\n    \"Micro-Geometry Self-Shadowing\",\n    \"Anisotropic Kuwahara Painterly Filter\",\n    \"Tonal Art Maps TAM Cross-Hatching\",\n    \"Blue-Noise Threshold Dithering\",\n    \"Watercolor Paper Granulation & Wet-Edge\",\n    \"3D Perlin-Worley Shape Noise\",\n    \"High-Frequency Worley Curl Erosion\"\n  ],\n  \"forbidden_patterns\": [\n    \"low-poly\",\n    \"faceted blocky geometry\",\n    \"primitive cubes or spheres\",\n    \"robotic stiff pose\",\n    \"stiff linear joint keyframes\",\n    \"flat shaded plastic surfaces\",\n    \"single-octave smooth noise\",\n    \"low-fractal blobby terrain\",\n    \"uncanny dead stare\",\n    \"uniform roughness without micro-detail\",\n    \"harsh aliased edges\",\n    \"unblended UV seams\"\n  ]\n}"
+  },
+  "neural_optimized_variations": {
+    "scope": "09+05+07+06",
+    "default_profile": "unreal_engine_hyperreal",
+    "surrogate_params": 1238,
+    "evaluations_total": 70,
+    "passing_rate_total": 1.0,
+    "distinct_weight_lenses_used": [
+      "baseline_default",
+      "hyperreal_material_wet_glints",
+      "living_organic_motion_priority",
+      "moody_volumetric_atmosphere",
+      "ue5_nanite_microsculpt"
+    ],
+    "generation_trace": [
+      {
+        "generation": 1,
+        "best_score": 100.0,
+        "pass_rate": 1.0,
+        "surrogate_mae": 0.4653
+      },
+      {
+        "generation": 2,
+        "best_score": 100.0,
+        "pass_rate": 1.0,
+        "surrogate_mae": 0.2759
+      },
+      {
+        "generation": 3,
+        "best_score": 100.0,
+        "pass_rate": 1.0,
+        "surrogate_mae": 0.1908
+      },
+      {
+        "generation": 4,
+        "best_score": 100.0,
+        "pass_rate": 1.0,
+        "surrogate_mae": 0.0818
+      },
+      {
+        "generation": 5,
+        "best_score": 100.0,
+        "pass_rate": 1.0,
+        "surrogate_mae": 0.0566
+      }
+    ],
+    "selected_variations": [
+      {
+        "variation_id": "VAR-09+05+07+06-01",
+        "weight_lens": "baseline_default",
+        "scoring_profile": "unreal_engine_hyperreal",
+        "params": {
+          "tonemapper": "AgX",
+          "fractal_octaves": 9,
+          "domain_warp_strength": 0.68,
+          "micro_detail_frequency": 20.0,
+          "subdivision_level": 5,
+          "pom_steps": 44,
+          "displacement_strength": 0.48,
+          "silhouette_continuity_g2": 0.97,
+          "secondary_physics_layers": 6,
+          "micro_motion_richness": 0.94,
+          "facial_blendshape_count": 72,
+          "material_sublayers": 7,
+          "subsurface_scatter_weight": 0.62,
+          "specular_aa_strength": 0.92,
+          "volumetric_samples": 72,
+          "gi_bounces": 4
+        },
+        "fidelity": {
+          "overall_score": 100.0,
+          "raw_overall_score": 98.25,
+          "passed": true,
+          "grade": "PLATINUM_CRAFT",
+          "profile": "unreal_engine_hyperreal",
+          "novelty_bonus": 2.2,
+          "dimension_scores": {
+            "anti_slop_compliance": 100.0,
+            "fractal_complexity": 100.0,
+            "geometric_density": 99.4,
+            "organic_motion_anti_robotic": 98.2,
+            "material_micro_fidelity": 100.0,
+            "lighting_atmosphere_optics": 100.0,
+            "bg_fg_composition_optics": 92.0
+          },
+          "effective_weights": {
+            "anti_slop_compliance": 0.13,
+            "fractal_complexity": 0.16,
+            "geometric_density": 0.18,
+            "organic_motion_anti_robotic": 0.11,
+            "material_micro_fidelity": 0.18,
+            "lighting_atmosphere_optics": 0.15,
+            "bg_fg_composition_optics": 0.09
+          },
+          "applied_allowances": {
+            "fractal_complexity": 4.0,
+            "geometric_density": 3.0,
+            "organic_motion_anti_robotic": 6.0,
+            "material_micro_fidelity": 3.0,
+            "lighting_atmosphere_optics": 4.0,
+            "bg_fg_composition_optics": 8.0
+          },
+          "allowed_variance_notes": [],
+          "hard_rejections": [],
+          "improvement_actions": []
+        }
+      },
+      {
+        "variation_id": "VAR-09+05+07+06-02",
+        "weight_lens": "hyperreal_material_wet_glints",
+        "scoring_profile": "unreal_engine_hyperreal",
+        "params": {
+          "tonemapper": "GT7 Perceptual",
+          "fractal_octaves": 11,
+          "domain_warp_strength": 0.95,
+          "micro_detail_frequency": 18.467,
+          "subdivision_level": 5,
+          "pom_steps": 83,
+          "displacement_strength": 0.65,
+          "silhouette_continuity_g2": 0.918,
+          "secondary_physics_layers": 4,
+          "micro_motion_richness": 1.0,
+          "facial_blendshape_count": 91,
+          "material_sublayers": 7,
+          "subsurface_scatter_weight": 0.325,
+          "specular_aa_strength": 0.969,
+          "volumetric_samples": 32,
+          "gi_bounces": 3
+        },
+        "fidelity": {
+          "overall_score": 100.0,
+          "raw_overall_score": 96.61,
+          "passed": true,
+          "grade": "PLATINUM_CRAFT",
+          "profile": "unreal_engine_hyperreal",
+          "novelty_bonus": 3.48,
+          "dimension_scores": {
+            "anti_slop_compliance": 100.0,
+            "fractal_complexity": 100.0,
+            "geometric_density": 98.36,
+            "organic_motion_anti_robotic": 100.0,
+            "material_micro_fidelity": 98.57,
+            "lighting_atmosphere_optics": 90.0,
+            "bg_fg_composition_optics": 92.0
+          },
+          "effective_weights": {
+            "anti_slop_compliance": 0.113,
+            "fractal_complexity": 0.1739,
+            "geometric_density": 0.1391,
+            "organic_motion_anti_robotic": 0.0957,
+            "material_micro_fidelity": 0.2435,
+            "lighting_atmosphere_optics": 0.1565,
+            "bg_fg_composition_optics": 0.0783
+          },
+          "applied_allowances": {
+            "fractal_complexity": 4.0,
+            "geometric_density": 3.0,
+            "organic_motion_anti_robotic": 6.0,
+            "material_micro_fidelity": 3.0,
+            "lighting_atmosphere_optics": 4.0,
+            "bg_fg_composition_optics": 8.0
+          },
+          "allowed_variance_notes": [],
+          "hard_rejections": [],
+          "improvement_actions": []
+        }
+      },
+      {
+        "variation_id": "VAR-09+05+07+06-03",
+        "weight_lens": "moody_volumetric_atmosphere",
+        "scoring_profile": "creative_explorer_flexible",
+        "params": {
+          "tonemapper": "Khronos PBR Neutral",
+          "fractal_octaves": 11,
+          "domain_warp_strength": 0.346,
+          "micro_detail_frequency": 15.799,
+          "subdivision_level": 5,
+          "pom_steps": 28,
+          "displacement_strength": 0.65,
+          "silhouette_continuity_g2": 1.0,
+          "secondary_physics_layers": 7,
+          "micro_motion_richness": 1.0,
+          "facial_blendshape_count": 116,
+          "material_sublayers": 5,
+          "subsurface_scatter_weight": 0.578,
+          "specular_aa_strength": 0.864,
+          "volumetric_samples": 69,
+          "gi_bounces": 2
+        },
+        "fidelity": {
+          "overall_score": 100.0,
+          "raw_overall_score": 94.23,
+          "passed": true,
+          "grade": "PLATINUM_CRAFT",
+          "profile": "creative_explorer_flexible",
+          "novelty_bonus": 7.5,
+          "dimension_scores": {
+            "anti_slop_compliance": 100.0,
+            "fractal_complexity": 91.53,
+            "geometric_density": 100.0,
+            "organic_motion_anti_robotic": 100.0,
+            "material_micro_fidelity": 100.0,
+            "lighting_atmosphere_optics": 91.67,
+            "bg_fg_composition_optics": 93.0
+          },
+          "effective_weights": {
+            "anti_slop_compliance": 0.1008,
+            "fractal_complexity": 0.1008,
+            "geometric_density": 0.1176,
+            "organic_motion_anti_robotic": 0.1261,
+            "material_micro_fidelity": 0.1345,
+            "lighting_atmosphere_optics": 0.2353,
+            "bg_fg_composition_optics": 0.1849
+          },
+          "applied_allowances": {
+            "fractal_complexity": 12.0,
+            "geometric_density": 10.0,
+            "organic_motion_anti_robotic": 10.0,
+            "material_micro_fidelity": 10.0,
+            "lighting_atmosphere_optics": 9.0,
+            "bg_fg_composition_optics": 9.0
+          },
+          "allowed_variance_notes": [],
+          "hard_rejections": [],
+          "improvement_actions": []
+        }
+      },
+      {
+        "variation_id": "VAR-09+05+07+06-04",
+        "weight_lens": "living_organic_motion_priority",
+        "scoring_profile": "hyperreal_digital_human",
+        "params": {
+          "tonemapper": "Khronos PBR Neutral",
+          "fractal_octaves": 10,
+          "domain_warp_strength": 0.65,
+          "micro_detail_frequency": 12.174,
+          "subdivision_level": 6,
+          "pom_steps": 59,
+          "displacement_strength": 0.25,
+          "silhouette_continuity_g2": 0.943,
+          "secondary_physics_layers": 7,
+          "micro_motion_richness": 1.0,
+          "facial_blendshape_count": 128,
+          "material_sublayers": 8,
+          "subsurface_scatter_weight": 0.85,
+          "specular_aa_strength": 0.896,
+          "volumetric_samples": 39,
+          "gi_bounces": 4
+        },
+        "fidelity": {
+          "overall_score": 99.63,
+          "raw_overall_score": 97.03,
+          "passed": true,
+          "grade": "PLATINUM_CRAFT",
+          "profile": "hyperreal_digital_human",
+          "novelty_bonus": 1.79,
+          "dimension_scores": {
+            "anti_slop_compliance": 100.0,
+            "fractal_complexity": 100.0,
+            "geometric_density": 98.86,
+            "organic_motion_anti_robotic": 100.0,
+            "material_micro_fidelity": 100.0,
+            "lighting_atmosphere_optics": 94.38,
+            "bg_fg_composition_optics": 90.0
+          },
+          "effective_weights": {
+            "anti_slop_compliance": 0.1102,
+            "fractal_complexity": 0.0932,
+            "geometric_density": 0.1186,
+            "organic_motion_anti_robotic": 0.2373,
+            "material_micro_fidelity": 0.1864,
+            "lighting_atmosphere_optics": 0.1186,
+            "bg_fg_composition_optics": 0.1356
+          },
+          "applied_allowances": {
+            "fractal_complexity": 9.0,
+            "geometric_density": 5.0,
+            "organic_motion_anti_robotic": 2.0,
+            "material_micro_fidelity": 3.0,
+            "lighting_atmosphere_optics": 6.0,
+            "bg_fg_composition_optics": 6.0
+          },
+          "allowed_variance_notes": [],
+          "hard_rejections": [],
+          "improvement_actions": []
+        }
+      },
+      {
+        "variation_id": "VAR-09+05+07+06-05",
+        "weight_lens": "ue5_nanite_microsculpt",
+        "scoring_profile": "unreal_engine_hyperreal",
+        "params": {
+          "tonemapper": "ARRI LogC4 Film",
+          "fractal_octaves": 11,
+          "domain_warp_strength": 0.322,
+          "micro_detail_frequency": 18.296,
+          "subdivision_level": 4,
+          "pom_steps": 61,
+          "displacement_strength": 0.356,
+          "silhouette_continuity_g2": 0.891,
+          "secondary_physics_layers": 4,
+          "micro_motion_richness": 0.821,
+          "facial_blendshape_count": 103,
+          "material_sublayers": 7,
+          "subsurface_scatter_weight": 0.85,
+          "specular_aa_strength": 1.0,
+          "volumetric_samples": 86,
+          "gi_bounces": 5
+        },
+        "fidelity": {
+          "overall_score": 99.57,
+          "raw_overall_score": 95.97,
+          "passed": true,
+          "grade": "PLATINUM_CRAFT",
+          "profile": "unreal_engine_hyperreal",
+          "novelty_bonus": 2.98,
+          "dimension_scores": {
+            "anti_slop_compliance": 100.0,
+            "fractal_complexity": 90.73,
+            "geometric_density": 97.82,
+            "organic_motion_anti_robotic": 94.63,
+            "material_micro_fidelity": 100.0,
+            "lighting_atmosphere_optics": 100.0,
+            "bg_fg_composition_optics": 92.0
+          },
+          "effective_weights": {
+            "anti_slop_compliance": 0.113,
+            "fractal_complexity": 0.1913,
+            "geometric_density": 0.2261,
+            "organic_motion_anti_robotic": 0.0957,
+            "material_micro_fidelity": 0.1739,
+            "lighting_atmosphere_optics": 0.1217,
+            "bg_fg_composition_optics": 0.0783
+          },
+          "applied_allowances": {
+            "fractal_complexity": 4.0,
+            "geometric_density": 3.0,
+            "organic_motion_anti_robotic": 6.0,
+            "material_micro_fidelity": 3.0,
+            "lighting_atmosphere_optics": 4.0,
+            "bg_fg_composition_optics": 8.0
+          },
+          "allowed_variance_notes": [],
+          "hard_rejections": [],
+          "improvement_actions": []
+        }
+      }
+    ]
+  },
+  "lighting_bg_fg_variations": [
+    {
+      "variation_id": "LBF-01",
+      "lighting_id": "candlelit_warm_volumetric",
+      "lighting_name": "Intimate Candlelit Amber & Deep Indigo Shadow",
+      "bg_control_id": "optical_bokeh_separation",
+      "bg_control_name": "Physical Shallow-DoF Optical Bokeh Separation",
+      "fg_control_id": "clean_unobstructed_lens",
+      "fg_control_name": "Clean Unobstructed Hero Optics",
+      "key_kelvin": 2100,
+      "key_elevation_deg": 8.0,
+      "key_azimuth_deg": 14.1,
+      "rim_intensity": 0.87,
+      "fractal_octaves": 9,
+      "domain_warp_strength": 0.72,
+      "tonemapper": "AgX",
+      "fidelity": {
+        "overall_score": 99.69,
+        "raw_overall_score": 99.69,
+        "passed": true,
+        "grade": "PLATINUM_CRAFT",
+        "profile": "unreal_engine_hyperreal",
+        "novelty_bonus": 0.0,
+        "dimension_scores": {
+          "anti_slop_compliance": 100.0,
+          "fractal_complexity": 100.0,
+          "geometric_density": 99.4,
+          "organic_motion_anti_robotic": 98.2,
+          "material_micro_fidelity": 100.0,
+          "lighting_atmosphere_optics": 100.0,
+          "bg_fg_composition_optics": 100.0
+        },
+        "effective_weights": {
+          "anti_slop_compliance": 0.13,
+          "fractal_complexity": 0.16,
+          "geometric_density": 0.18,
+          "organic_motion_anti_robotic": 0.11,
+          "material_micro_fidelity": 0.18,
+          "lighting_atmosphere_optics": 0.15,
+          "bg_fg_composition_optics": 0.09
+        },
+        "applied_allowances": {
+          "fractal_complexity": 4.0,
+          "geometric_density": 3.0,
+          "organic_motion_anti_robotic": 6.0,
+          "material_micro_fidelity": 3.0,
+          "lighting_atmosphere_optics": 4.0,
+          "bg_fg_composition_optics": 8.0
+        },
+        "allowed_variance_notes": [],
+        "hard_rejections": [],
+        "improvement_actions": []
+      },
+      "positive_prompt": "[GEOMETRY: Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh] Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement | [MICRO_DETAIL: Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail] FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching, Blue-Noise Threshold Dithering, Watercolor Paper Granulation & Wet-Edge, 3D Perlin-Worley Shape Noise, High-Frequency Worley Curl Erosion, Capillary Micro-Wave Normal Cascade, Raindrop Ripple Concentric Heightfield | [MATERIAL: Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair] Dual-Lobe Skin Roughness + Random-Walk SSS, Peach-Fuzz Vellus Sheen, Dual-Layer Cornea Refraction Eye Shader, Tear-Line Meniscus & Limbus Darkening, Chiang / Marschner Hair R/TT/TRT Scattering, Two-Sided Backlit Foliage Transmission, Cook-Torrance GGX VNDF, Burley Normalized Diffusion SSS, Random-Walk Subsurface Scattering, LTC Linearly Transformed Cosines Area Lights, IES Photometric Profiles, High-Craft Ramp + Subsurface Rim, Depth-Normal Discontinuity Ink Outlines, MTSDF Sharp Vector Typography, Iridescent Hologram & Dissolve Glow, Fresnel Schlick Water Grazing, Snell Screen-Space Refraction, Beer-Lambert Depth Absorption, Chromatic Dispersion Underwater Caustics, Jacobian Folding Foam & Whitecaps, Wetness Porosity Darkening | [LIGHTING: Deep Opacity Hair Shadows & Portrait Studio GI] Deep Opacity Maps Hair Self-Shadowing, Ear/Nose/Finger Thin-Region Translucency, Soft Contact Neck/Collar AO, Three-Point Key/Fill/Rim Studio Lighting, MegaLights Stochastic Direct Lighting, ReSTIR DI / GI / PT, Radiance Cascades, Lumen Hardware RT + Surface Cache, Virtual Shadow Maps VSM, PCSS Soft Shadows, XeGTAO / Visibility Bitmask AO, EV100 Physical Camera, Luminance Histogram Auto-Exposure, Purkinje Mesopic Night Shift, Karis Average Firefly Suppression, Hillaire Sky & Atmosphere LUTs, Bruneton Transmittance & Multi-Scattering LUT, Rayleigh Molecular + Mie Aerosol + Ozone Chappuis, Dual-Lobe Henyey-Greenstein + Powder Effect, Cloud Shadow Maps | [LIGHTING_RIG: Dynamic Lighting Rig: Intimate Candlelit Amber & Deep Indigo Shadow] 2100K Blackbody Flickering Point-Light Key, Deep Subsurface Warm Skin & Wax Transmission, Cool Indigo Moonlit Window Rim Counter-Balance, Micro-Dust Volumetric Light Cone Scattering, ReSTIR GI Multi-Bounce Warm Interior Radiance | [VOLUMETRICS: Atmospheric Backlit Hair Halo & Deformable Snow/Mud] Backlit Hair Rim Halo, Deformable Snow/Mud Render-Target Trails, Interactive Foliage Bend Fields, Ray-Traced Reflections RTR, Hi-Z Stochastic SSR Fallback, Volumetric Shadow Maps, Neural Radiance Caching NRC, GPU Compute Curl-Noise Particles, Soft Depth-Faded Particles, Screen-Space Heat Haze Refraction, Ribbon Beam Trails, Frustum-Aligned Froxel Volumetric Fog, Blue-Noise Jittered Ray Marching, Temporal Checkerboard Cloud Reprojection, Crepuscular God Rays, Blackbody Radiation Ramp & 6-Way Smoke Lightmaps | [BG_NOISE_CONTROL: Background Control: Physical Shallow-DoF Optical Bokeh Separation] Physical Scatter-as-Gather Cat's-Eye Bokeh DoF (f/1.6), Depth-Gated High-Frequency Spatial Attenuation, Highlight Bokeh Thresholding (Zero Muddy Gray Blur), Shadow-Masked Silhouette Fresnel Rim Boost | [MOTION: Anti-Robotic Motion Matching, Inertialization & XPBD Physics] Learned Motion Matching + Inertialization, Full-Body IK + Foot Locking + Stride Warping, XPBD Hair & Garment Cloth Simulation, Eye Micro-Saccades + Asymmetric Blinks + Breathing, Pivot Painter Multi-Frequency Wind, Dynamic TLAS Refit, Temporal Disocclusion Clamping, McGuire Tile-Max / Neighbor-Max Motion Blur, 180-Degree Cinema Shutter Angle, DLSS 4 / FSR 4 / XeSS 2 Temporal Reconstruction, Shallow Water Equations SWE, Boat Kelvin Wake Field, Windshield Raindrop Trails, Aurora Borealis Ribbon Curtains | [FG_NOISE_CONTROL: Foreground Control: Clean Unobstructed Hero Optics] Zero-Clutter Unobstructed Focal Plane, Gentle Physical Cos^4 Optical Lens Vignette, Clean Reactive Transparency Mask | [POSTFX: Portrait Cinema Optics & Clean Hair Alpha-to-Coverage] Alpha-to-Coverage / Visibility-Buffer Hair AA, Shallow f/1.8 Portrait Bokeh DoF, AgX Filmic Skin-Tone Preservation, NRD ReBLUR / ReLAX, SVGF Atrous Wavelet Filter, DLSS 3.5 Ray Reconstruction, ACES 2.0 Output Transform, Cat's-Eye Anamorphic Scatter-as-Gather Bokeh DoF, FFT / Dual-Kawase Physical Bloom, Red-Fringe Film Halation, Tetrahedral 3D LUT Grading, ACES 2.0 / AgX Tonemapper, Scanned Film Grain, Physical Camera EV100 Auto-Exposure, AgX Filmic Tonemapping, Atmospheric Diffraction Halos & Rainbows, Dual-Kawase Sun Bloom",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams, chaotic noisy background competing with subject silhouette, harsh noisy foreground occluders blocking eyes or focal landmarks, firefly specular shimmer and temporal TAA ghosting, flat unmotivated single-direction ambient lighting",
+      "layer_count": 10
+    },
+    {
+      "variation_id": "LBF-02",
+      "lighting_id": "golden_hour_rim",
+      "lighting_name": "Golden Hour Low-Sun Rim & God Rays",
+      "bg_control_id": "noisy_bg_auto_stabilize",
+      "bg_control_name": "Noisy Background Stress-Test -> Karis + STBN + Bilateral De-Clutter",
+      "fg_control_id": "atmospheric_mist_wisps",
+      "fg_control_name": "Low-Frequency Atmospheric Foreground Mist Wisps",
+      "key_kelvin": 3100,
+      "key_elevation_deg": 11.0,
+      "key_azimuth_deg": 142.4,
+      "rim_intensity": 1.83,
+      "fractal_octaves": 9,
+      "domain_warp_strength": 0.706,
+      "tonemapper": "AgX",
+      "fidelity": {
+        "overall_score": 99.69,
+        "raw_overall_score": 99.69,
+        "passed": true,
+        "grade": "PLATINUM_CRAFT",
+        "profile": "unreal_engine_hyperreal",
+        "novelty_bonus": 0.0,
+        "dimension_scores": {
+          "anti_slop_compliance": 100.0,
+          "fractal_complexity": 100.0,
+          "geometric_density": 99.4,
+          "organic_motion_anti_robotic": 98.2,
+          "material_micro_fidelity": 100.0,
+          "lighting_atmosphere_optics": 100.0,
+          "bg_fg_composition_optics": 100.0
+        },
+        "effective_weights": {
+          "anti_slop_compliance": 0.13,
+          "fractal_complexity": 0.16,
+          "geometric_density": 0.18,
+          "organic_motion_anti_robotic": 0.11,
+          "material_micro_fidelity": 0.18,
+          "lighting_atmosphere_optics": 0.15,
+          "bg_fg_composition_optics": 0.09
+        },
+        "applied_allowances": {
+          "fractal_complexity": 4.0,
+          "geometric_density": 3.0,
+          "organic_motion_anti_robotic": 6.0,
+          "material_micro_fidelity": 3.0,
+          "lighting_atmosphere_optics": 4.0,
+          "bg_fg_composition_optics": 8.0
+        },
+        "allowed_variance_notes": [],
+        "hard_rejections": [],
+        "improvement_actions": []
+      },
+      "positive_prompt": "[GEOMETRY: Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh] Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement | [MICRO_DETAIL: Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail] FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching, Blue-Noise Threshold Dithering, Watercolor Paper Granulation & Wet-Edge, 3D Perlin-Worley Shape Noise, High-Frequency Worley Curl Erosion, Capillary Micro-Wave Normal Cascade, Raindrop Ripple Concentric Heightfield | [MATERIAL: Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair] Dual-Lobe Skin Roughness + Random-Walk SSS, Peach-Fuzz Vellus Sheen, Dual-Layer Cornea Refraction Eye Shader, Tear-Line Meniscus & Limbus Darkening, Chiang / Marschner Hair R/TT/TRT Scattering, Two-Sided Backlit Foliage Transmission, Cook-Torrance GGX VNDF, Burley Normalized Diffusion SSS, Random-Walk Subsurface Scattering, LTC Linearly Transformed Cosines Area Lights, IES Photometric Profiles, High-Craft Ramp + Subsurface Rim, Depth-Normal Discontinuity Ink Outlines, MTSDF Sharp Vector Typography, Iridescent Hologram & Dissolve Glow, Fresnel Schlick Water Grazing, Snell Screen-Space Refraction, Beer-Lambert Depth Absorption, Chromatic Dispersion Underwater Caustics, Jacobian Folding Foam & Whitecaps, Wetness Porosity Darkening | [LIGHTING: Deep Opacity Hair Shadows & Portrait Studio GI] Deep Opacity Maps Hair Self-Shadowing, Ear/Nose/Finger Thin-Region Translucency, Soft Contact Neck/Collar AO, Three-Point Key/Fill/Rim Studio Lighting, MegaLights Stochastic Direct Lighting, ReSTIR DI / GI / PT, Radiance Cascades, Lumen Hardware RT + Surface Cache, Virtual Shadow Maps VSM, PCSS Soft Shadows, XeGTAO / Visibility Bitmask AO, EV100 Physical Camera, Luminance Histogram Auto-Exposure, Purkinje Mesopic Night Shift, Karis Average Firefly Suppression, Hillaire Sky & Atmosphere LUTs, Bruneton Transmittance & Multi-Scattering LUT, Rayleigh Molecular + Mie Aerosol + Ozone Chappuis, Dual-Lobe Henyey-Greenstein + Powder Effect, Cloud Shadow Maps | [LIGHTING_RIG: Dynamic Lighting Rig: Golden Hour Low-Sun Rim & God Rays] Hillaire Low-Angle Sunset Rayleigh/Mie Sky, Backlit Golden Subsurface Hair & Ear Halo, Crepuscular Froxel God Rays (Dual-Lobe Henyey-Greenstein), Warm Key / Cool Cerulean Shadow Value Separation, Anamorphic Warm Sun Halation | [VOLUMETRICS: Atmospheric Backlit Hair Halo & Deformable Snow/Mud] Backlit Hair Rim Halo, Deformable Snow/Mud Render-Target Trails, Interactive Foliage Bend Fields, Ray-Traced Reflections RTR, Hi-Z Stochastic SSR Fallback, Volumetric Shadow Maps, Neural Radiance Caching NRC, GPU Compute Curl-Noise Particles, Soft Depth-Faded Particles, Screen-Space Heat Haze Refraction, Ribbon Beam Trails, Frustum-Aligned Froxel Volumetric Fog, Blue-Noise Jittered Ray Marching, Temporal Checkerboard Cloud Reprojection, Crepuscular God Rays, Blackbody Radiation Ramp & 6-Way Smoke Lightmaps | [BG_NOISE_CONTROL: Background Control: Noisy Background Stress-Test -> Karis + STBN + Bilateral De-Clutter] Karis-Average Firefly & Specular Shimmer Suppression, STBN Spatiotemporal Blue-Noise Dithered Stabilization, Variance-Guided Background Clutter Attenuation, Mip-Bias + Toksvig Specular AA Background Pre-Filtering, Strong Subject Value & Edge Rim Lock | [MOTION: Anti-Robotic Motion Matching, Inertialization & XPBD Physics] Learned Motion Matching + Inertialization, Full-Body IK + Foot Locking + Stride Warping, XPBD Hair & Garment Cloth Simulation, Eye Micro-Saccades + Asymmetric Blinks + Breathing, Pivot Painter Multi-Frequency Wind, Dynamic TLAS Refit, Temporal Disocclusion Clamping, McGuire Tile-Max / Neighbor-Max Motion Blur, 180-Degree Cinema Shutter Angle, DLSS 4 / FSR 4 / XeSS 2 Temporal Reconstruction, Shallow Water Equations SWE, Boat Kelvin Wake Field, Windshield Raindrop Trails, Aurora Borealis Ribbon Curtains | [FG_NOISE_CONTROL: Foreground Control: Low-Frequency Atmospheric Foreground Mist Wisps] Curl-Advected Soft Foreground Mist Wisps, Lower-Third / Frame-Edge Density Masking, Depth-Fade Soft Intersection Blending, Subject Local Contrast Protection | [POSTFX: Portrait Cinema Optics & Clean Hair Alpha-to-Coverage] Alpha-to-Coverage / Visibility-Buffer Hair AA, Shallow f/1.8 Portrait Bokeh DoF, AgX Filmic Skin-Tone Preservation, NRD ReBLUR / ReLAX, SVGF Atrous Wavelet Filter, DLSS 3.5 Ray Reconstruction, ACES 2.0 Output Transform, Cat's-Eye Anamorphic Scatter-as-Gather Bokeh DoF, FFT / Dual-Kawase Physical Bloom, Red-Fringe Film Halation, Tetrahedral 3D LUT Grading, ACES 2.0 / AgX Tonemapper, Scanned Film Grain, Physical Camera EV100 Auto-Exposure, AgX Filmic Tonemapping, Atmospheric Diffraction Halos & Rainbows, Dual-Kawase Sun Bloom",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams, chaotic noisy background competing with subject silhouette, harsh noisy foreground occluders blocking eyes or focal landmarks, firefly specular shimmer and temporal TAA ghosting, flat unmotivated single-direction ambient lighting",
+      "layer_count": 10
+    },
+    {
+      "variation_id": "LBF-03",
+      "lighting_id": "overcast_diffused_softbox",
+      "lighting_name": "Overcast Diffused Sky-Dome Softbox",
+      "bg_control_id": "shadow_bounce_grounding",
+      "bg_control_name": "Contact-Shadow & Colored Bounce Environmental Grounding",
+      "fg_control_id": "noisy_fg_auto_clamped",
+      "fg_control_name": "Noisy Foreground Stress-Test -> Safe-Zone + Alpha/Luma Auto-Clamping",
+      "key_kelvin": 6200,
+      "key_elevation_deg": 68.0,
+      "key_azimuth_deg": 6.5,
+      "rim_intensity": 1.01,
+      "fractal_octaves": 9,
+      "domain_warp_strength": 0.69,
+      "tonemapper": "Khronos PBR Neutral",
+      "fidelity": {
+        "overall_score": 99.69,
+        "raw_overall_score": 99.69,
+        "passed": true,
+        "grade": "PLATINUM_CRAFT",
+        "profile": "unreal_engine_hyperreal",
+        "novelty_bonus": 0.0,
+        "dimension_scores": {
+          "anti_slop_compliance": 100.0,
+          "fractal_complexity": 100.0,
+          "geometric_density": 99.4,
+          "organic_motion_anti_robotic": 98.2,
+          "material_micro_fidelity": 100.0,
+          "lighting_atmosphere_optics": 100.0,
+          "bg_fg_composition_optics": 100.0
+        },
+        "effective_weights": {
+          "anti_slop_compliance": 0.13,
+          "fractal_complexity": 0.16,
+          "geometric_density": 0.18,
+          "organic_motion_anti_robotic": 0.11,
+          "material_micro_fidelity": 0.18,
+          "lighting_atmosphere_optics": 0.15,
+          "bg_fg_composition_optics": 0.09
+        },
+        "applied_allowances": {
+          "fractal_complexity": 4.0,
+          "geometric_density": 3.0,
+          "organic_motion_anti_robotic": 6.0,
+          "material_micro_fidelity": 3.0,
+          "lighting_atmosphere_optics": 4.0,
+          "bg_fg_composition_optics": 8.0
+        },
+        "allowed_variance_notes": [],
+        "hard_rejections": [],
+        "improvement_actions": []
+      },
+      "positive_prompt": "[GEOMETRY: Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh] Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement | [MICRO_DETAIL: Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail] FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching, Blue-Noise Threshold Dithering, Watercolor Paper Granulation & Wet-Edge, 3D Perlin-Worley Shape Noise, High-Frequency Worley Curl Erosion, Capillary Micro-Wave Normal Cascade, Raindrop Ripple Concentric Heightfield | [MATERIAL: Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair] Dual-Lobe Skin Roughness + Random-Walk SSS, Peach-Fuzz Vellus Sheen, Dual-Layer Cornea Refraction Eye Shader, Tear-Line Meniscus & Limbus Darkening, Chiang / Marschner Hair R/TT/TRT Scattering, Two-Sided Backlit Foliage Transmission, Cook-Torrance GGX VNDF, Burley Normalized Diffusion SSS, Random-Walk Subsurface Scattering, LTC Linearly Transformed Cosines Area Lights, IES Photometric Profiles, High-Craft Ramp + Subsurface Rim, Depth-Normal Discontinuity Ink Outlines, MTSDF Sharp Vector Typography, Iridescent Hologram & Dissolve Glow, Fresnel Schlick Water Grazing, Snell Screen-Space Refraction, Beer-Lambert Depth Absorption, Chromatic Dispersion Underwater Caustics, Jacobian Folding Foam & Whitecaps, Wetness Porosity Darkening | [LIGHTING: Deep Opacity Hair Shadows & Portrait Studio GI] Deep Opacity Maps Hair Self-Shadowing, Ear/Nose/Finger Thin-Region Translucency, Soft Contact Neck/Collar AO, Three-Point Key/Fill/Rim Studio Lighting, MegaLights Stochastic Direct Lighting, ReSTIR DI / GI / PT, Radiance Cascades, Lumen Hardware RT + Surface Cache, Virtual Shadow Maps VSM, PCSS Soft Shadows, XeGTAO / Visibility Bitmask AO, EV100 Physical Camera, Luminance Histogram Auto-Exposure, Purkinje Mesopic Night Shift, Karis Average Firefly Suppression, Hillaire Sky & Atmosphere LUTs, Bruneton Transmittance & Multi-Scattering LUT, Rayleigh Molecular + Mie Aerosol + Ozone Chappuis, Dual-Lobe Henyey-Greenstein + Powder Effect, Cloud Shadow Maps | [LIGHTING_RIG: Dynamic Lighting Rig: Overcast Diffused Sky-Dome Softbox] Multi-Scattering Diffuse Sky-Dome IBL, Bent-Normal Specular Occlusion & Soft Ambient Wrap, Zero Harsh Terminator Shadow Transitions, Wet Foliage & Skin Micro-Sheen Specular AA, Khronos PBR Neutral True-Albedo Preservation | [VOLUMETRICS: Atmospheric Backlit Hair Halo & Deformable Snow/Mud] Backlit Hair Rim Halo, Deformable Snow/Mud Render-Target Trails, Interactive Foliage Bend Fields, Ray-Traced Reflections RTR, Hi-Z Stochastic SSR Fallback, Volumetric Shadow Maps, Neural Radiance Caching NRC, GPU Compute Curl-Noise Particles, Soft Depth-Faded Particles, Screen-Space Heat Haze Refraction, Ribbon Beam Trails, Frustum-Aligned Froxel Volumetric Fog, Blue-Noise Jittered Ray Marching, Temporal Checkerboard Cloud Reprojection, Crepuscular God Rays, Blackbody Radiation Ramp & 6-Way Smoke Lightmaps | [BG_NOISE_CONTROL: Background Control: Contact-Shadow & Colored Bounce Environmental Grounding] Screen-Space Contact Micro-Shadows, XeGTAO Bent-Normal Ambient Grounding, Environment-Sampled Colored Floor/Wall Bounce Radiance, Depth-Matched Fog & Specular IBL Integration | [MOTION: Anti-Robotic Motion Matching, Inertialization & XPBD Physics] Learned Motion Matching + Inertialization, Full-Body IK + Foot Locking + Stride Warping, XPBD Hair & Garment Cloth Simulation, Eye Micro-Saccades + Asymmetric Blinks + Breathing, Pivot Painter Multi-Frequency Wind, Dynamic TLAS Refit, Temporal Disocclusion Clamping, McGuire Tile-Max / Neighbor-Max Motion Blur, 180-Degree Cinema Shutter Angle, DLSS 4 / FSR 4 / XeSS 2 Temporal Reconstruction, Shallow Water Equations SWE, Boat Kelvin Wake Field, Windshield Raindrop Trails, Aurora Borealis Ribbon Curtains | [FG_NOISE_CONTROL: Foreground Control: Noisy Foreground Stress-Test -> Safe-Zone + Alpha/Luma Auto-Clamping] Automatic Focal Safe-Zone Occluder Repulsion & Fade, Foreground Alpha & Karis Luminance Clamping (Kills Harsh Noise), Near-Plane Optical CoC Softening on Debris/Rain, Per-Pixel TAA Reactive Mask (Zero Temporal Smear/Trails), STBN Spatiotemporal Blue-Noise Dithered Fade | [POSTFX: Portrait Cinema Optics & Clean Hair Alpha-to-Coverage] Alpha-to-Coverage / Visibility-Buffer Hair AA, Shallow f/1.8 Portrait Bokeh DoF, AgX Filmic Skin-Tone Preservation, NRD ReBLUR / ReLAX, SVGF Atrous Wavelet Filter, DLSS 3.5 Ray Reconstruction, ACES 2.0 Output Transform, Cat's-Eye Anamorphic Scatter-as-Gather Bokeh DoF, FFT / Dual-Kawase Physical Bloom, Red-Fringe Film Halation, Tetrahedral 3D LUT Grading, ACES 2.0 / AgX Tonemapper, Scanned Film Grain, Physical Camera EV100 Auto-Exposure, AgX Filmic Tonemapping, Atmospheric Diffraction Halos & Rainbows, Dual-Kawase Sun Bloom",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams, chaotic noisy background competing with subject silhouette, harsh noisy foreground occluders blocking eyes or focal landmarks, firefly specular shimmer and temporal TAA ghosting, flat unmotivated single-direction ambient lighting",
+      "layer_count": 10
+    },
+    {
+      "variation_id": "LBF-04",
+      "lighting_id": "rembrandt_chiaroscuro",
+      "lighting_name": "Rembrandt Chiaroscuro Raking Sculpt",
+      "bg_control_id": "atmospheric_depth_veil",
+      "bg_control_name": "Aerial Perspective & Directional Froxel Depth Veil",
+      "fg_control_id": "depth_faded_soft_particles",
+      "fg_control_name": "Audio/Beat-Reactive Soft Volumetric Motes & Depth Fade",
+      "key_kelvin": 3800,
+      "key_elevation_deg": 42.0,
+      "key_azimuth_deg": 48.0,
+      "rim_intensity": 1.39,
+      "fractal_octaves": 8,
+      "domain_warp_strength": 0.608,
+      "tonemapper": "ACES 2.0",
+      "fidelity": {
+        "overall_score": 99.69,
+        "raw_overall_score": 99.69,
+        "passed": true,
+        "grade": "PLATINUM_CRAFT",
+        "profile": "unreal_engine_hyperreal",
+        "novelty_bonus": 0.0,
+        "dimension_scores": {
+          "anti_slop_compliance": 100.0,
+          "fractal_complexity": 100.0,
+          "geometric_density": 99.4,
+          "organic_motion_anti_robotic": 98.2,
+          "material_micro_fidelity": 100.0,
+          "lighting_atmosphere_optics": 100.0,
+          "bg_fg_composition_optics": 100.0
+        },
+        "effective_weights": {
+          "anti_slop_compliance": 0.13,
+          "fractal_complexity": 0.16,
+          "geometric_density": 0.18,
+          "organic_motion_anti_robotic": 0.11,
+          "material_micro_fidelity": 0.18,
+          "lighting_atmosphere_optics": 0.15,
+          "bg_fg_composition_optics": 0.09
+        },
+        "applied_allowances": {
+          "fractal_complexity": 4.0,
+          "geometric_density": 3.0,
+          "organic_motion_anti_robotic": 6.0,
+          "material_micro_fidelity": 3.0,
+          "lighting_atmosphere_optics": 4.0,
+          "bg_fg_composition_optics": 8.0
+        },
+        "allowed_variance_notes": [],
+        "hard_rejections": [],
+        "improvement_actions": []
+      },
+      "positive_prompt": "[GEOMETRY: Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh] Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement | [MICRO_DETAIL: Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail] FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching, Blue-Noise Threshold Dithering, Watercolor Paper Granulation & Wet-Edge, 3D Perlin-Worley Shape Noise, High-Frequency Worley Curl Erosion, Capillary Micro-Wave Normal Cascade, Raindrop Ripple Concentric Heightfield | [MATERIAL: Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair] Dual-Lobe Skin Roughness + Random-Walk SSS, Peach-Fuzz Vellus Sheen, Dual-Layer Cornea Refraction Eye Shader, Tear-Line Meniscus & Limbus Darkening, Chiang / Marschner Hair R/TT/TRT Scattering, Two-Sided Backlit Foliage Transmission, Cook-Torrance GGX VNDF, Burley Normalized Diffusion SSS, Random-Walk Subsurface Scattering, LTC Linearly Transformed Cosines Area Lights, IES Photometric Profiles, High-Craft Ramp + Subsurface Rim, Depth-Normal Discontinuity Ink Outlines, MTSDF Sharp Vector Typography, Iridescent Hologram & Dissolve Glow, Fresnel Schlick Water Grazing, Snell Screen-Space Refraction, Beer-Lambert Depth Absorption, Chromatic Dispersion Underwater Caustics, Jacobian Folding Foam & Whitecaps, Wetness Porosity Darkening | [LIGHTING: Deep Opacity Hair Shadows & Portrait Studio GI] Deep Opacity Maps Hair Self-Shadowing, Ear/Nose/Finger Thin-Region Translucency, Soft Contact Neck/Collar AO, Three-Point Key/Fill/Rim Studio Lighting, MegaLights Stochastic Direct Lighting, ReSTIR DI / GI / PT, Radiance Cascades, Lumen Hardware RT + Surface Cache, Virtual Shadow Maps VSM, PCSS Soft Shadows, XeGTAO / Visibility Bitmask AO, EV100 Physical Camera, Luminance Histogram Auto-Exposure, Purkinje Mesopic Night Shift, Karis Average Firefly Suppression, Hillaire Sky & Atmosphere LUTs, Bruneton Transmittance & Multi-Scattering LUT, Rayleigh Molecular + Mie Aerosol + Ozone Chappuis, Dual-Lobe Henyey-Greenstein + Powder Effect, Cloud Shadow Maps | [LIGHTING_RIG: Dynamic Lighting Rig: Rembrandt Chiaroscuro Raking Sculpt] 45-Degree Chiaroscuro Raking Grazing Light, Deep Micro-Indentation POM Soft Self-Shadowing, Screen-Space Contact Shadows & Cavity GTAO, High-Contrast Value Hierarchy Subject Lock, PCSS Variable Penumbra Sculpted Shadows | [VOLUMETRICS: Atmospheric Backlit Hair Halo & Deformable Snow/Mud] Backlit Hair Rim Halo, Deformable Snow/Mud Render-Target Trails, Interactive Foliage Bend Fields, Ray-Traced Reflections RTR, Hi-Z Stochastic SSR Fallback, Volumetric Shadow Maps, Neural Radiance Caching NRC, GPU Compute Curl-Noise Particles, Soft Depth-Faded Particles, Screen-Space Heat Haze Refraction, Ribbon Beam Trails, Frustum-Aligned Froxel Volumetric Fog, Blue-Noise Jittered Ray Marching, Temporal Checkerboard Cloud Reprojection, Crepuscular God Rays, Blackbody Radiation Ramp & 6-Way Smoke Lightmaps | [BG_NOISE_CONTROL: Background Control: Aerial Perspective & Directional Froxel Depth Veil] Hillaire Aerial Perspective Depth-Contrast Compression, Depth-Thresholded Froxel Mist Layering, Background Value Grouping (Dark-on-Light or Light-on-Dark Separation), Subject Micro-Contrast Local Clarity Preservation | [MOTION: Anti-Robotic Motion Matching, Inertialization & XPBD Physics] Learned Motion Matching + Inertialization, Full-Body IK + Foot Locking + Stride Warping, XPBD Hair & Garment Cloth Simulation, Eye Micro-Saccades + Asymmetric Blinks + Breathing, Pivot Painter Multi-Frequency Wind, Dynamic TLAS Refit, Temporal Disocclusion Clamping, McGuire Tile-Max / Neighbor-Max Motion Blur, 180-Degree Cinema Shutter Angle, DLSS 4 / FSR 4 / XeSS 2 Temporal Reconstruction, Shallow Water Equations SWE, Boat Kelvin Wake Field, Windshield Raindrop Trails, Aurora Borealis Ribbon Curtains | [FG_NOISE_CONTROL: Foreground Control: Audio/Beat-Reactive Soft Volumetric Motes & Depth Fade] Soft Depth-Buffer Intersection Particle Fade, Blue-Noise Jittered Dust Mote Light-Cone Catch, Subtle Beat-Reactive Rim & Mote Luminance Pulse, Center-Safe Density Falloff | [POSTFX: Portrait Cinema Optics & Clean Hair Alpha-to-Coverage] Alpha-to-Coverage / Visibility-Buffer Hair AA, Shallow f/1.8 Portrait Bokeh DoF, AgX Filmic Skin-Tone Preservation, NRD ReBLUR / ReLAX, SVGF Atrous Wavelet Filter, DLSS 3.5 Ray Reconstruction, ACES 2.0 Output Transform, Cat's-Eye Anamorphic Scatter-as-Gather Bokeh DoF, FFT / Dual-Kawase Physical Bloom, Red-Fringe Film Halation, Tetrahedral 3D LUT Grading, ACES 2.0 / AgX Tonemapper, Scanned Film Grain, Physical Camera EV100 Auto-Exposure, AgX Filmic Tonemapping, Atmospheric Diffraction Halos & Rainbows, Dual-Kawase Sun Bloom",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams, chaotic noisy background competing with subject silhouette, harsh noisy foreground occluders blocking eyes or focal landmarks, firefly specular shimmer and temporal TAA ghosting, flat unmotivated single-direction ambient lighting",
+      "layer_count": 10
+    },
+    {
+      "variation_id": "LBF-05",
+      "lighting_id": "sakura_pastel_backlit",
+      "lighting_name": "Sakura Spring Pastel Backlit Dream",
+      "bg_control_id": "semantic_hair_alpha_matting",
+      "bg_control_name": "Clean Hair-Strand Alpha Matting & Virtual Studio Plate Isolation",
+      "fg_control_id": "soft_near_bokeh_petals_rain",
+      "fg_control_name": "Soft Near-Field Bokeh Framing (Petals / Sparks / Rain)",
+      "key_kelvin": 4600,
+      "key_elevation_deg": 22.0,
+      "key_azimuth_deg": 134.0,
+      "rim_intensity": 1.68,
+      "fractal_octaves": 8,
+      "domain_warp_strength": 0.628,
+      "tonemapper": "AgX",
+      "fidelity": {
+        "overall_score": 99.69,
+        "raw_overall_score": 99.69,
+        "passed": true,
+        "grade": "PLATINUM_CRAFT",
+        "profile": "unreal_engine_hyperreal",
+        "novelty_bonus": 0.0,
+        "dimension_scores": {
+          "anti_slop_compliance": 100.0,
+          "fractal_complexity": 100.0,
+          "geometric_density": 99.4,
+          "organic_motion_anti_robotic": 98.2,
+          "material_micro_fidelity": 100.0,
+          "lighting_atmosphere_optics": 100.0,
+          "bg_fg_composition_optics": 100.0
+        },
+        "effective_weights": {
+          "anti_slop_compliance": 0.13,
+          "fractal_complexity": 0.16,
+          "geometric_density": 0.18,
+          "organic_motion_anti_robotic": 0.11,
+          "material_micro_fidelity": 0.18,
+          "lighting_atmosphere_optics": 0.15,
+          "bg_fg_composition_optics": 0.09
+        },
+        "applied_allowances": {
+          "fractal_complexity": 4.0,
+          "geometric_density": 3.0,
+          "organic_motion_anti_robotic": 6.0,
+          "material_micro_fidelity": 3.0,
+          "lighting_atmosphere_optics": 4.0,
+          "bg_fg_composition_optics": 8.0
+        },
+        "allowed_variance_notes": [],
+        "hard_rejections": [],
+        "improvement_actions": []
+      },
+      "positive_prompt": "[GEOMETRY: Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh] Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement | [MICRO_DETAIL: Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail] FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching, Blue-Noise Threshold Dithering, Watercolor Paper Granulation & Wet-Edge, 3D Perlin-Worley Shape Noise, High-Frequency Worley Curl Erosion, Capillary Micro-Wave Normal Cascade, Raindrop Ripple Concentric Heightfield | [MATERIAL: Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair] Dual-Lobe Skin Roughness + Random-Walk SSS, Peach-Fuzz Vellus Sheen, Dual-Layer Cornea Refraction Eye Shader, Tear-Line Meniscus & Limbus Darkening, Chiang / Marschner Hair R/TT/TRT Scattering, Two-Sided Backlit Foliage Transmission, Cook-Torrance GGX VNDF, Burley Normalized Diffusion SSS, Random-Walk Subsurface Scattering, LTC Linearly Transformed Cosines Area Lights, IES Photometric Profiles, High-Craft Ramp + Subsurface Rim, Depth-Normal Discontinuity Ink Outlines, MTSDF Sharp Vector Typography, Iridescent Hologram & Dissolve Glow, Fresnel Schlick Water Grazing, Snell Screen-Space Refraction, Beer-Lambert Depth Absorption, Chromatic Dispersion Underwater Caustics, Jacobian Folding Foam & Whitecaps, Wetness Porosity Darkening | [LIGHTING: Deep Opacity Hair Shadows & Portrait Studio GI] Deep Opacity Maps Hair Self-Shadowing, Ear/Nose/Finger Thin-Region Translucency, Soft Contact Neck/Collar AO, Three-Point Key/Fill/Rim Studio Lighting, MegaLights Stochastic Direct Lighting, ReSTIR DI / GI / PT, Radiance Cascades, Lumen Hardware RT + Surface Cache, Virtual Shadow Maps VSM, PCSS Soft Shadows, XeGTAO / Visibility Bitmask AO, EV100 Physical Camera, Luminance Histogram Auto-Exposure, Purkinje Mesopic Night Shift, Karis Average Firefly Suppression, Hillaire Sky & Atmosphere LUTs, Bruneton Transmittance & Multi-Scattering LUT, Rayleigh Molecular + Mie Aerosol + Ozone Chappuis, Dual-Lobe Henyey-Greenstein + Powder Effect, Cloud Shadow Maps | [LIGHTING_RIG: Dynamic Lighting Rig: Sakura Spring Pastel Backlit Dream] AgX Pastel-Safe Highlight Desaturation Roll-Off, Translucent Subsurface Peach-Pink Ear/Cheek/Petal Glow, Dappled Foliage Caustic Gobo Projection, Dreamy Warm Backlit Hair Halo, Soft Lavender-Rose Shadow Fill Harmony | [VOLUMETRICS: Atmospheric Backlit Hair Halo & Deformable Snow/Mud] Backlit Hair Rim Halo, Deformable Snow/Mud Render-Target Trails, Interactive Foliage Bend Fields, Ray-Traced Reflections RTR, Hi-Z Stochastic SSR Fallback, Volumetric Shadow Maps, Neural Radiance Caching NRC, GPU Compute Curl-Noise Particles, Soft Depth-Faded Particles, Screen-Space Heat Haze Refraction, Ribbon Beam Trails, Frustum-Aligned Froxel Volumetric Fog, Blue-Noise Jittered Ray Marching, Temporal Checkerboard Cloud Reprojection, Crepuscular God Rays, Blackbody Radiation Ramp & 6-Way Smoke Lightmaps | [BG_NOISE_CONTROL: Background Control: Clean Hair-Strand Alpha Matting & Virtual Studio Plate Isolation] Strand-Preserving Alpha-to-Coverage & Trimap Hair Matting, Background Spill-Suppression & Edge Color Decontamination, Light-Wrap Boundary Integration (Zero Cutout Sticker Look), Syphon / Spout2 / NDI Premultiplied Alpha Compositing | [MOTION: Anti-Robotic Motion Matching, Inertialization & XPBD Physics] Learned Motion Matching + Inertialization, Full-Body IK + Foot Locking + Stride Warping, XPBD Hair & Garment Cloth Simulation, Eye Micro-Saccades + Asymmetric Blinks + Breathing, Pivot Painter Multi-Frequency Wind, Dynamic TLAS Refit, Temporal Disocclusion Clamping, McGuire Tile-Max / Neighbor-Max Motion Blur, 180-Degree Cinema Shutter Angle, DLSS 4 / FSR 4 / XeSS 2 Temporal Reconstruction, Shallow Water Equations SWE, Boat Kelvin Wake Field, Windshield Raindrop Trails, Aurora Borealis Ribbon Curtains | [FG_NOISE_CONTROL: Foreground Control: Soft Near-Field Bokeh Framing (Petals / Sparks / Rain)] Near-Field Large-CoC Out-of-Focus Foreground Bokeh, Eye/Face Focal Safe-Zone Exclusion Field (Zero Landmark Blocking), Soft Depth-Faded Translucent Particles, Reactive TAA Mask (Zero Foreground Motion Ghosting) | [POSTFX: Portrait Cinema Optics & Clean Hair Alpha-to-Coverage] Alpha-to-Coverage / Visibility-Buffer Hair AA, Shallow f/1.8 Portrait Bokeh DoF, AgX Filmic Skin-Tone Preservation, NRD ReBLUR / ReLAX, SVGF Atrous Wavelet Filter, DLSS 3.5 Ray Reconstruction, ACES 2.0 Output Transform, Cat's-Eye Anamorphic Scatter-as-Gather Bokeh DoF, FFT / Dual-Kawase Physical Bloom, Red-Fringe Film Halation, Tetrahedral 3D LUT Grading, ACES 2.0 / AgX Tonemapper, Scanned Film Grain, Physical Camera EV100 Auto-Exposure, AgX Filmic Tonemapping, Atmospheric Diffraction Halos & Rainbows, Dual-Kawase Sun Bloom",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams, chaotic noisy background competing with subject silhouette, harsh noisy foreground occluders blocking eyes or focal landmarks, firefly specular shimmer and temporal TAA ghosting, flat unmotivated single-direction ambient lighting",
+      "layer_count": 10
+    },
+    {
+      "variation_id": "LBF-06",
+      "lighting_id": "studio_beauty_three_point",
+      "lighting_name": "Studio Beauty Three-Point Portrait",
+      "bg_control_id": "parallax_multi_plane_stage",
+      "bg_control_name": "2.5D Multi-Plane Depth-Parallax Stage Layering",
+      "fg_control_id": "glass_raindrop_refraction",
+      "fg_control_name": "Camera Lens / Window Glass Raindrop Refraction",
+      "key_kelvin": 5200,
+      "key_elevation_deg": 32.0,
+      "key_azimuth_deg": 44.5,
+      "rim_intensity": 1.18,
+      "fractal_octaves": 8,
+      "domain_warp_strength": 0.781,
+      "tonemapper": "AgX",
+      "fidelity": {
+        "overall_score": 99.69,
+        "raw_overall_score": 99.69,
+        "passed": true,
+        "grade": "PLATINUM_CRAFT",
+        "profile": "unreal_engine_hyperreal",
+        "novelty_bonus": 0.0,
+        "dimension_scores": {
+          "anti_slop_compliance": 100.0,
+          "fractal_complexity": 100.0,
+          "geometric_density": 99.4,
+          "organic_motion_anti_robotic": 98.2,
+          "material_micro_fidelity": 100.0,
+          "lighting_atmosphere_optics": 100.0,
+          "bg_fg_composition_optics": 100.0
+        },
+        "effective_weights": {
+          "anti_slop_compliance": 0.13,
+          "fractal_complexity": 0.16,
+          "geometric_density": 0.18,
+          "organic_motion_anti_robotic": 0.11,
+          "material_micro_fidelity": 0.18,
+          "lighting_atmosphere_optics": 0.15,
+          "bg_fg_composition_optics": 0.09
+        },
+        "applied_allowances": {
+          "fractal_complexity": 4.0,
+          "geometric_density": 3.0,
+          "organic_motion_anti_robotic": 6.0,
+          "material_micro_fidelity": 3.0,
+          "lighting_atmosphere_optics": 4.0,
+          "bg_fg_composition_optics": 8.0
+        },
+        "allowed_variance_notes": [],
+        "hard_rejections": [],
+        "improvement_actions": []
+      },
+      "positive_prompt": "[GEOMETRY: Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh] Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement | [MICRO_DETAIL: Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail] FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching, Blue-Noise Threshold Dithering, Watercolor Paper Granulation & Wet-Edge, 3D Perlin-Worley Shape Noise, High-Frequency Worley Curl Erosion, Capillary Micro-Wave Normal Cascade, Raindrop Ripple Concentric Heightfield | [MATERIAL: Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair] Dual-Lobe Skin Roughness + Random-Walk SSS, Peach-Fuzz Vellus Sheen, Dual-Layer Cornea Refraction Eye Shader, Tear-Line Meniscus & Limbus Darkening, Chiang / Marschner Hair R/TT/TRT Scattering, Two-Sided Backlit Foliage Transmission, Cook-Torrance GGX VNDF, Burley Normalized Diffusion SSS, Random-Walk Subsurface Scattering, LTC Linearly Transformed Cosines Area Lights, IES Photometric Profiles, High-Craft Ramp + Subsurface Rim, Depth-Normal Discontinuity Ink Outlines, MTSDF Sharp Vector Typography, Iridescent Hologram & Dissolve Glow, Fresnel Schlick Water Grazing, Snell Screen-Space Refraction, Beer-Lambert Depth Absorption, Chromatic Dispersion Underwater Caustics, Jacobian Folding Foam & Whitecaps, Wetness Porosity Darkening | [LIGHTING: Deep Opacity Hair Shadows & Portrait Studio GI] Deep Opacity Maps Hair Self-Shadowing, Ear/Nose/Finger Thin-Region Translucency, Soft Contact Neck/Collar AO, Three-Point Key/Fill/Rim Studio Lighting, MegaLights Stochastic Direct Lighting, ReSTIR DI / GI / PT, Radiance Cascades, Lumen Hardware RT + Surface Cache, Virtual Shadow Maps VSM, PCSS Soft Shadows, XeGTAO / Visibility Bitmask AO, EV100 Physical Camera, Luminance Histogram Auto-Exposure, Purkinje Mesopic Night Shift, Karis Average Firefly Suppression, Hillaire Sky & Atmosphere LUTs, Bruneton Transmittance & Multi-Scattering LUT, Rayleigh Molecular + Mie Aerosol + Ozone Chappuis, Dual-Lobe Henyey-Greenstein + Powder Effect, Cloud Shadow Maps | [LIGHTING_RIG: Dynamic Lighting Rig: Studio Beauty Three-Point Portrait] Three-Point Key/Fill/Rim Studio Lighting, Shadow-Masked Fresnel Hair & Cheek Rim, Warm-Shifted Subsurface Skin Terminator, Cool-Lavender Colored Ambient Shadow Harmony, Dual-Softbox Cornea Catchlight Reflection | [VOLUMETRICS: Atmospheric Backlit Hair Halo & Deformable Snow/Mud] Backlit Hair Rim Halo, Deformable Snow/Mud Render-Target Trails, Interactive Foliage Bend Fields, Ray-Traced Reflections RTR, Hi-Z Stochastic SSR Fallback, Volumetric Shadow Maps, Neural Radiance Caching NRC, GPU Compute Curl-Noise Particles, Soft Depth-Faded Particles, Screen-Space Heat Haze Refraction, Ribbon Beam Trails, Frustum-Aligned Froxel Volumetric Fog, Blue-Noise Jittered Ray Marching, Temporal Checkerboard Cloud Reprojection, Crepuscular God Rays, Blackbody Radiation Ramp & 6-Way Smoke Lightmaps | [BG_NOISE_CONTROL: Background Control: 2.5D Multi-Plane Depth-Parallax Stage Layering] 4-Band Multi-Plane Depth-Parallax Composition, Per-Plane Progressive Contrast & Detail Falloff, Subtle Inertial Camera Parallax Tracking, Curated Midground Framing Silhouettes | [MOTION: Anti-Robotic Motion Matching, Inertialization & XPBD Physics] Learned Motion Matching + Inertialization, Full-Body IK + Foot Locking + Stride Warping, XPBD Hair & Garment Cloth Simulation, Eye Micro-Saccades + Asymmetric Blinks + Breathing, Pivot Painter Multi-Frequency Wind, Dynamic TLAS Refit, Temporal Disocclusion Clamping, McGuire Tile-Max / Neighbor-Max Motion Blur, 180-Degree Cinema Shutter Angle, DLSS 4 / FSR 4 / XeSS 2 Temporal Reconstruction, Shallow Water Equations SWE, Boat Kelvin Wake Field, Windshield Raindrop Trails, Aurora Borealis Ribbon Curtains | [FG_NOISE_CONTROL: Foreground Control: Camera Lens / Window Glass Raindrop Refraction] Margin-Biased Refractive Raindrop Heightfield, Physical Defocused Wet-Glass Specular Micro-Beads, Center-Cleared Optical Safe Aperture, Animated Gravity Raindrop Trail Advection | [POSTFX: Portrait Cinema Optics & Clean Hair Alpha-to-Coverage] Alpha-to-Coverage / Visibility-Buffer Hair AA, Shallow f/1.8 Portrait Bokeh DoF, AgX Filmic Skin-Tone Preservation, NRD ReBLUR / ReLAX, SVGF Atrous Wavelet Filter, DLSS 3.5 Ray Reconstruction, ACES 2.0 Output Transform, Cat's-Eye Anamorphic Scatter-as-Gather Bokeh DoF, FFT / Dual-Kawase Physical Bloom, Red-Fringe Film Halation, Tetrahedral 3D LUT Grading, ACES 2.0 / AgX Tonemapper, Scanned Film Grain, Physical Camera EV100 Auto-Exposure, AgX Filmic Tonemapping, Atmospheric Diffraction Halos & Rainbows, Dual-Kawase Sun Bloom",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams, chaotic noisy background competing with subject silhouette, harsh noisy foreground occluders blocking eyes or focal landmarks, firefly specular shimmer and temporal TAA ghosting, flat unmotivated single-direction ambient lighting",
+      "layer_count": 10
+    },
+    {
+      "variation_id": "LBF-07",
+      "lighting_id": "cyber_prism_iridescent",
+      "lighting_name": "Cyber Prism Thin-Film Spectral Studio",
+      "bg_control_id": "kuwahara_bilateral_bg_calm",
+      "bg_control_name": "Depth-Gated Anisotropic Kuwahara / Bilateral Background Calming",
+      "fg_control_id": "foreground_vignette_framing",
+      "fg_control_name": "Architectural / Botanical Silhouette Edge Framing",
+      "key_kelvin": 5800,
+      "key_elevation_deg": 28.0,
+      "key_azimuth_deg": 50.8,
+      "rim_intensity": 1.88,
+      "fractal_octaves": 9,
+      "domain_warp_strength": 0.617,
+      "tonemapper": "ACES 2.0",
+      "fidelity": {
+        "overall_score": 99.69,
+        "raw_overall_score": 99.69,
+        "passed": true,
+        "grade": "PLATINUM_CRAFT",
+        "profile": "unreal_engine_hyperreal",
+        "novelty_bonus": 0.0,
+        "dimension_scores": {
+          "anti_slop_compliance": 100.0,
+          "fractal_complexity": 100.0,
+          "geometric_density": 99.4,
+          "organic_motion_anti_robotic": 98.2,
+          "material_micro_fidelity": 100.0,
+          "lighting_atmosphere_optics": 100.0,
+          "bg_fg_composition_optics": 100.0
+        },
+        "effective_weights": {
+          "anti_slop_compliance": 0.13,
+          "fractal_complexity": 0.16,
+          "geometric_density": 0.18,
+          "organic_motion_anti_robotic": 0.11,
+          "material_micro_fidelity": 0.18,
+          "lighting_atmosphere_optics": 0.15,
+          "bg_fg_composition_optics": 0.09
+        },
+        "applied_allowances": {
+          "fractal_complexity": 4.0,
+          "geometric_density": 3.0,
+          "organic_motion_anti_robotic": 6.0,
+          "material_micro_fidelity": 3.0,
+          "lighting_atmosphere_optics": 4.0,
+          "bg_fg_composition_optics": 8.0
+        },
+        "allowed_variance_notes": [],
+        "hard_rejections": [],
+        "improvement_actions": []
+      },
+      "positive_prompt": "[GEOMETRY: Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh] Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement | [MICRO_DETAIL: Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail] FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching, Blue-Noise Threshold Dithering, Watercolor Paper Granulation & Wet-Edge, 3D Perlin-Worley Shape Noise, High-Frequency Worley Curl Erosion, Capillary Micro-Wave Normal Cascade, Raindrop Ripple Concentric Heightfield | [MATERIAL: Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair] Dual-Lobe Skin Roughness + Random-Walk SSS, Peach-Fuzz Vellus Sheen, Dual-Layer Cornea Refraction Eye Shader, Tear-Line Meniscus & Limbus Darkening, Chiang / Marschner Hair R/TT/TRT Scattering, Two-Sided Backlit Foliage Transmission, Cook-Torrance GGX VNDF, Burley Normalized Diffusion SSS, Random-Walk Subsurface Scattering, LTC Linearly Transformed Cosines Area Lights, IES Photometric Profiles, High-Craft Ramp + Subsurface Rim, Depth-Normal Discontinuity Ink Outlines, MTSDF Sharp Vector Typography, Iridescent Hologram & Dissolve Glow, Fresnel Schlick Water Grazing, Snell Screen-Space Refraction, Beer-Lambert Depth Absorption, Chromatic Dispersion Underwater Caustics, Jacobian Folding Foam & Whitecaps, Wetness Porosity Darkening | [LIGHTING: Deep Opacity Hair Shadows & Portrait Studio GI] Deep Opacity Maps Hair Self-Shadowing, Ear/Nose/Finger Thin-Region Translucency, Soft Contact Neck/Collar AO, Three-Point Key/Fill/Rim Studio Lighting, MegaLights Stochastic Direct Lighting, ReSTIR DI / GI / PT, Radiance Cascades, Lumen Hardware RT + Surface Cache, Virtual Shadow Maps VSM, PCSS Soft Shadows, XeGTAO / Visibility Bitmask AO, EV100 Physical Camera, Luminance Histogram Auto-Exposure, Purkinje Mesopic Night Shift, Karis Average Firefly Suppression, Hillaire Sky & Atmosphere LUTs, Bruneton Transmittance & Multi-Scattering LUT, Rayleigh Molecular + Mie Aerosol + Ozone Chappuis, Dual-Lobe Henyey-Greenstein + Powder Effect, Cloud Shadow Maps | [LIGHTING_RIG: Dynamic Lighting Rig: Cyber Prism Thin-Film Spectral Studio] Thin-Film Airy Interference Iridescent Rim, Spectral Chromatic Caustic Accent Projection, Anisotropic Angel-Ring Hair Prism Highlight, Kulla-Conty Energy-Conserved Glossy Clearcoat, Crisp Specular Micro-Glint Sparkle | [VOLUMETRICS: Atmospheric Backlit Hair Halo & Deformable Snow/Mud] Backlit Hair Rim Halo, Deformable Snow/Mud Render-Target Trails, Interactive Foliage Bend Fields, Ray-Traced Reflections RTR, Hi-Z Stochastic SSR Fallback, Volumetric Shadow Maps, Neural Radiance Caching NRC, GPU Compute Curl-Noise Particles, Soft Depth-Faded Particles, Screen-Space Heat Haze Refraction, Ribbon Beam Trails, Frustum-Aligned Froxel Volumetric Fog, Blue-Noise Jittered Ray Marching, Temporal Checkerboard Cloud Reprojection, Crepuscular God Rays, Blackbody Radiation Ramp & 6-Way Smoke Lightmaps | [BG_NOISE_CONTROL: Background Control: Depth-Gated Anisotropic Kuwahara / Bilateral Background Calming] Depth-Gated Anisotropic Kuwahara Background Simplification, Edge-Preserving Joint Bilateral Noise Suppression, Hero-Mask Frequency Protection (100% Eye/Hair/Surface Detail), Cohesive Painterly Background Color Harmonization | [MOTION: Anti-Robotic Motion Matching, Inertialization & XPBD Physics] Learned Motion Matching + Inertialization, Full-Body IK + Foot Locking + Stride Warping, XPBD Hair & Garment Cloth Simulation, Eye Micro-Saccades + Asymmetric Blinks + Breathing, Pivot Painter Multi-Frequency Wind, Dynamic TLAS Refit, Temporal Disocclusion Clamping, McGuire Tile-Max / Neighbor-Max Motion Blur, 180-Degree Cinema Shutter Angle, DLSS 4 / FSR 4 / XeSS 2 Temporal Reconstruction, Shallow Water Equations SWE, Boat Kelvin Wake Field, Windshield Raindrop Trails, Aurora Borealis Ribbon Curtains | [FG_NOISE_CONTROL: Foreground Control: Architectural / Botanical Silhouette Edge Framing] Soft Out-of-Focus Corner Silhouette Framing, Dark-Foreground-to-Lit-Subject Tunnel Depth Cue, Gentle Wind Sway on Botanical Framing Leaves | [POSTFX: Portrait Cinema Optics & Clean Hair Alpha-to-Coverage] Alpha-to-Coverage / Visibility-Buffer Hair AA, Shallow f/1.8 Portrait Bokeh DoF, AgX Filmic Skin-Tone Preservation, NRD ReBLUR / ReLAX, SVGF Atrous Wavelet Filter, DLSS 3.5 Ray Reconstruction, ACES 2.0 Output Transform, Cat's-Eye Anamorphic Scatter-as-Gather Bokeh DoF, FFT / Dual-Kawase Physical Bloom, Red-Fringe Film Halation, Tetrahedral 3D LUT Grading, ACES 2.0 / AgX Tonemapper, Scanned Film Grain, Physical Camera EV100 Auto-Exposure, AgX Filmic Tonemapping, Atmospheric Diffraction Halos & Rainbows, Dual-Kawase Sun Bloom",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams, chaotic noisy background competing with subject silhouette, harsh noisy foreground occluders blocking eyes or focal landmarks, firefly specular shimmer and temporal TAA ghosting, flat unmotivated single-direction ambient lighting",
+      "layer_count": 10
+    },
+    {
+      "variation_id": "LBF-09",
+      "lighting_id": "storm_lightning_flash",
+      "lighting_name": "Storm Front Overcast + Grazing Lightning Flash",
+      "bg_control_id": "atmospheric_depth_veil",
+      "bg_control_name": "Aerial Perspective & Directional Froxel Depth Veil",
+      "fg_control_id": "glass_raindrop_refraction",
+      "fg_control_name": "Camera Lens / Window Glass Raindrop Refraction",
+      "key_kelvin": 8600,
+      "key_elevation_deg": 19.0,
+      "key_azimuth_deg": -81.9,
+      "rim_intensity": 2.39,
+      "fractal_octaves": 8,
+      "domain_warp_strength": 0.799,
+      "tonemapper": "ACES 2.0",
+      "fidelity": {
+        "overall_score": 99.69,
+        "raw_overall_score": 99.69,
+        "passed": true,
+        "grade": "PLATINUM_CRAFT",
+        "profile": "unreal_engine_hyperreal",
+        "novelty_bonus": 0.0,
+        "dimension_scores": {
+          "anti_slop_compliance": 100.0,
+          "fractal_complexity": 100.0,
+          "geometric_density": 99.4,
+          "organic_motion_anti_robotic": 98.2,
+          "material_micro_fidelity": 100.0,
+          "lighting_atmosphere_optics": 100.0,
+          "bg_fg_composition_optics": 100.0
+        },
+        "effective_weights": {
+          "anti_slop_compliance": 0.13,
+          "fractal_complexity": 0.16,
+          "geometric_density": 0.18,
+          "organic_motion_anti_robotic": 0.11,
+          "material_micro_fidelity": 0.18,
+          "lighting_atmosphere_optics": 0.15,
+          "bg_fg_composition_optics": 0.09
+        },
+        "applied_allowances": {
+          "fractal_complexity": 4.0,
+          "geometric_density": 3.0,
+          "organic_motion_anti_robotic": 6.0,
+          "material_micro_fidelity": 3.0,
+          "lighting_atmosphere_optics": 4.0,
+          "bg_fg_composition_optics": 8.0
+        },
+        "allowed_variance_notes": [],
+        "hard_rejections": [],
+        "improvement_actions": []
+      },
+      "positive_prompt": "[GEOMETRY: Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh] Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement | [MICRO_DETAIL: Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail] FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching, Blue-Noise Threshold Dithering, Watercolor Paper Granulation & Wet-Edge, 3D Perlin-Worley Shape Noise, High-Frequency Worley Curl Erosion, Capillary Micro-Wave Normal Cascade, Raindrop Ripple Concentric Heightfield | [MATERIAL: Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair] Dual-Lobe Skin Roughness + Random-Walk SSS, Peach-Fuzz Vellus Sheen, Dual-Layer Cornea Refraction Eye Shader, Tear-Line Meniscus & Limbus Darkening, Chiang / Marschner Hair R/TT/TRT Scattering, Two-Sided Backlit Foliage Transmission, Cook-Torrance GGX VNDF, Burley Normalized Diffusion SSS, Random-Walk Subsurface Scattering, LTC Linearly Transformed Cosines Area Lights, IES Photometric Profiles, High-Craft Ramp + Subsurface Rim, Depth-Normal Discontinuity Ink Outlines, MTSDF Sharp Vector Typography, Iridescent Hologram & Dissolve Glow, Fresnel Schlick Water Grazing, Snell Screen-Space Refraction, Beer-Lambert Depth Absorption, Chromatic Dispersion Underwater Caustics, Jacobian Folding Foam & Whitecaps, Wetness Porosity Darkening | [LIGHTING: Deep Opacity Hair Shadows & Portrait Studio GI] Deep Opacity Maps Hair Self-Shadowing, Ear/Nose/Finger Thin-Region Translucency, Soft Contact Neck/Collar AO, Three-Point Key/Fill/Rim Studio Lighting, MegaLights Stochastic Direct Lighting, ReSTIR DI / GI / PT, Radiance Cascades, Lumen Hardware RT + Surface Cache, Virtual Shadow Maps VSM, PCSS Soft Shadows, XeGTAO / Visibility Bitmask AO, EV100 Physical Camera, Luminance Histogram Auto-Exposure, Purkinje Mesopic Night Shift, Karis Average Firefly Suppression, Hillaire Sky & Atmosphere LUTs, Bruneton Transmittance & Multi-Scattering LUT, Rayleigh Molecular + Mie Aerosol + Ozone Chappuis, Dual-Lobe Henyey-Greenstein + Powder Effect, Cloud Shadow Maps | [LIGHTING_RIG: Dynamic Lighting Rig: Storm Front Overcast + Grazing Lightning Flash] High-Dynamic-Range Grazing Lightning Key Pulse, Dense Volumetric Storm-Cloud Multiple Scattering, Wet Surface Porosity Darkening & Sharp Specular Glints, Wind-Driven Volumetric Rain Sheet In-Scattering, EV100 Physical Auto-Exposure Flash Adaptation | [VOLUMETRICS: Atmospheric Backlit Hair Halo & Deformable Snow/Mud] Backlit Hair Rim Halo, Deformable Snow/Mud Render-Target Trails, Interactive Foliage Bend Fields, Ray-Traced Reflections RTR, Hi-Z Stochastic SSR Fallback, Volumetric Shadow Maps, Neural Radiance Caching NRC, GPU Compute Curl-Noise Particles, Soft Depth-Faded Particles, Screen-Space Heat Haze Refraction, Ribbon Beam Trails, Frustum-Aligned Froxel Volumetric Fog, Blue-Noise Jittered Ray Marching, Temporal Checkerboard Cloud Reprojection, Crepuscular God Rays, Blackbody Radiation Ramp & 6-Way Smoke Lightmaps | [BG_NOISE_CONTROL: Background Control: Aerial Perspective & Directional Froxel Depth Veil] Hillaire Aerial Perspective Depth-Contrast Compression, Depth-Thresholded Froxel Mist Layering, Background Value Grouping (Dark-on-Light or Light-on-Dark Separation), Subject Micro-Contrast Local Clarity Preservation | [MOTION: Anti-Robotic Motion Matching, Inertialization & XPBD Physics] Learned Motion Matching + Inertialization, Full-Body IK + Foot Locking + Stride Warping, XPBD Hair & Garment Cloth Simulation, Eye Micro-Saccades + Asymmetric Blinks + Breathing, Pivot Painter Multi-Frequency Wind, Dynamic TLAS Refit, Temporal Disocclusion Clamping, McGuire Tile-Max / Neighbor-Max Motion Blur, 180-Degree Cinema Shutter Angle, DLSS 4 / FSR 4 / XeSS 2 Temporal Reconstruction, Shallow Water Equations SWE, Boat Kelvin Wake Field, Windshield Raindrop Trails, Aurora Borealis Ribbon Curtains | [FG_NOISE_CONTROL: Foreground Control: Camera Lens / Window Glass Raindrop Refraction] Margin-Biased Refractive Raindrop Heightfield, Physical Defocused Wet-Glass Specular Micro-Beads, Center-Cleared Optical Safe Aperture, Animated Gravity Raindrop Trail Advection | [POSTFX: Portrait Cinema Optics & Clean Hair Alpha-to-Coverage] Alpha-to-Coverage / Visibility-Buffer Hair AA, Shallow f/1.8 Portrait Bokeh DoF, AgX Filmic Skin-Tone Preservation, NRD ReBLUR / ReLAX, SVGF Atrous Wavelet Filter, DLSS 3.5 Ray Reconstruction, ACES 2.0 Output Transform, Cat's-Eye Anamorphic Scatter-as-Gather Bokeh DoF, FFT / Dual-Kawase Physical Bloom, Red-Fringe Film Halation, Tetrahedral 3D LUT Grading, ACES 2.0 / AgX Tonemapper, Scanned Film Grain, Physical Camera EV100 Auto-Exposure, AgX Filmic Tonemapping, Atmospheric Diffraction Halos & Rainbows, Dual-Kawase Sun Bloom",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams, chaotic noisy background competing with subject silhouette, harsh noisy foreground occluders blocking eyes or focal landmarks, firefly specular shimmer and temporal TAA ghosting, flat unmotivated single-direction ambient lighting",
+      "layer_count": 10
+    },
+    {
+      "variation_id": "LBF-10",
+      "lighting_id": "tokyo_neon_rain",
+      "lighting_name": "Tokyo Neon Rain Split-Color Night",
+      "bg_control_id": "semantic_hair_alpha_matting",
+      "bg_control_name": "Clean Hair-Strand Alpha Matting & Virtual Studio Plate Isolation",
+      "fg_control_id": "foreground_vignette_framing",
+      "fg_control_name": "Architectural / Botanical Silhouette Edge Framing",
+      "key_kelvin": 6500,
+      "key_elevation_deg": 24.0,
+      "key_azimuth_deg": -61.7,
+      "rim_intensity": 1.94,
+      "fractal_octaves": 9,
+      "domain_warp_strength": 0.708,
+      "tonemapper": "ACES 2.0",
+      "fidelity": {
+        "overall_score": 99.69,
+        "raw_overall_score": 99.69,
+        "passed": true,
+        "grade": "PLATINUM_CRAFT",
+        "profile": "unreal_engine_hyperreal",
+        "novelty_bonus": 0.0,
+        "dimension_scores": {
+          "anti_slop_compliance": 100.0,
+          "fractal_complexity": 100.0,
+          "geometric_density": 99.4,
+          "organic_motion_anti_robotic": 98.2,
+          "material_micro_fidelity": 100.0,
+          "lighting_atmosphere_optics": 100.0,
+          "bg_fg_composition_optics": 100.0
+        },
+        "effective_weights": {
+          "anti_slop_compliance": 0.13,
+          "fractal_complexity": 0.16,
+          "geometric_density": 0.18,
+          "organic_motion_anti_robotic": 0.11,
+          "material_micro_fidelity": 0.18,
+          "lighting_atmosphere_optics": 0.15,
+          "bg_fg_composition_optics": 0.09
+        },
+        "applied_allowances": {
+          "fractal_complexity": 4.0,
+          "geometric_density": 3.0,
+          "organic_motion_anti_robotic": 6.0,
+          "material_micro_fidelity": 3.0,
+          "lighting_atmosphere_optics": 4.0,
+          "bg_fg_composition_optics": 8.0
+        },
+        "allowed_variance_notes": [],
+        "hard_rejections": [],
+        "improvement_actions": []
+      },
+      "positive_prompt": "[GEOMETRY: Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh] Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement | [MICRO_DETAIL: Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail] FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching, Blue-Noise Threshold Dithering, Watercolor Paper Granulation & Wet-Edge, 3D Perlin-Worley Shape Noise, High-Frequency Worley Curl Erosion, Capillary Micro-Wave Normal Cascade, Raindrop Ripple Concentric Heightfield | [MATERIAL: Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair] Dual-Lobe Skin Roughness + Random-Walk SSS, Peach-Fuzz Vellus Sheen, Dual-Layer Cornea Refraction Eye Shader, Tear-Line Meniscus & Limbus Darkening, Chiang / Marschner Hair R/TT/TRT Scattering, Two-Sided Backlit Foliage Transmission, Cook-Torrance GGX VNDF, Burley Normalized Diffusion SSS, Random-Walk Subsurface Scattering, LTC Linearly Transformed Cosines Area Lights, IES Photometric Profiles, High-Craft Ramp + Subsurface Rim, Depth-Normal Discontinuity Ink Outlines, MTSDF Sharp Vector Typography, Iridescent Hologram & Dissolve Glow, Fresnel Schlick Water Grazing, Snell Screen-Space Refraction, Beer-Lambert Depth Absorption, Chromatic Dispersion Underwater Caustics, Jacobian Folding Foam & Whitecaps, Wetness Porosity Darkening | [LIGHTING: Deep Opacity Hair Shadows & Portrait Studio GI] Deep Opacity Maps Hair Self-Shadowing, Ear/Nose/Finger Thin-Region Translucency, Soft Contact Neck/Collar AO, Three-Point Key/Fill/Rim Studio Lighting, MegaLights Stochastic Direct Lighting, ReSTIR DI / GI / PT, Radiance Cascades, Lumen Hardware RT + Surface Cache, Virtual Shadow Maps VSM, PCSS Soft Shadows, XeGTAO / Visibility Bitmask AO, EV100 Physical Camera, Luminance Histogram Auto-Exposure, Purkinje Mesopic Night Shift, Karis Average Firefly Suppression, Hillaire Sky & Atmosphere LUTs, Bruneton Transmittance & Multi-Scattering LUT, Rayleigh Molecular + Mie Aerosol + Ozone Chappuis, Dual-Lobe Henyey-Greenstein + Powder Effect, Cloud Shadow Maps | [LIGHTING_RIG: Dynamic Lighting Rig: Tokyo Neon Rain Split-Color Night] Split Cyan/Magenta Area-Light Neon Bounce (LTC), Porosity Wet-Asphalt Dual-Lobe Specular Streaks, Purkinje Mesopic Night Adaptation, Shadowed Volumetric Streetlamp Rain Shafts, Chromatic Rim Bloom & Red-Fringe Halation | [VOLUMETRICS: Atmospheric Backlit Hair Halo & Deformable Snow/Mud] Backlit Hair Rim Halo, Deformable Snow/Mud Render-Target Trails, Interactive Foliage Bend Fields, Ray-Traced Reflections RTR, Hi-Z Stochastic SSR Fallback, Volumetric Shadow Maps, Neural Radiance Caching NRC, GPU Compute Curl-Noise Particles, Soft Depth-Faded Particles, Screen-Space Heat Haze Refraction, Ribbon Beam Trails, Frustum-Aligned Froxel Volumetric Fog, Blue-Noise Jittered Ray Marching, Temporal Checkerboard Cloud Reprojection, Crepuscular God Rays, Blackbody Radiation Ramp & 6-Way Smoke Lightmaps | [BG_NOISE_CONTROL: Background Control: Clean Hair-Strand Alpha Matting & Virtual Studio Plate Isolation] Strand-Preserving Alpha-to-Coverage & Trimap Hair Matting, Background Spill-Suppression & Edge Color Decontamination, Light-Wrap Boundary Integration (Zero Cutout Sticker Look), Syphon / Spout2 / NDI Premultiplied Alpha Compositing | [MOTION: Anti-Robotic Motion Matching, Inertialization & XPBD Physics] Learned Motion Matching + Inertialization, Full-Body IK + Foot Locking + Stride Warping, XPBD Hair & Garment Cloth Simulation, Eye Micro-Saccades + Asymmetric Blinks + Breathing, Pivot Painter Multi-Frequency Wind, Dynamic TLAS Refit, Temporal Disocclusion Clamping, McGuire Tile-Max / Neighbor-Max Motion Blur, 180-Degree Cinema Shutter Angle, DLSS 4 / FSR 4 / XeSS 2 Temporal Reconstruction, Shallow Water Equations SWE, Boat Kelvin Wake Field, Windshield Raindrop Trails, Aurora Borealis Ribbon Curtains | [FG_NOISE_CONTROL: Foreground Control: Architectural / Botanical Silhouette Edge Framing] Soft Out-of-Focus Corner Silhouette Framing, Dark-Foreground-to-Lit-Subject Tunnel Depth Cue, Gentle Wind Sway on Botanical Framing Leaves | [POSTFX: Portrait Cinema Optics & Clean Hair Alpha-to-Coverage] Alpha-to-Coverage / Visibility-Buffer Hair AA, Shallow f/1.8 Portrait Bokeh DoF, AgX Filmic Skin-Tone Preservation, NRD ReBLUR / ReLAX, SVGF Atrous Wavelet Filter, DLSS 3.5 Ray Reconstruction, ACES 2.0 Output Transform, Cat's-Eye Anamorphic Scatter-as-Gather Bokeh DoF, FFT / Dual-Kawase Physical Bloom, Red-Fringe Film Halation, Tetrahedral 3D LUT Grading, ACES 2.0 / AgX Tonemapper, Scanned Film Grain, Physical Camera EV100 Auto-Exposure, AgX Filmic Tonemapping, Atmospheric Diffraction Halos & Rainbows, Dual-Kawase Sun Bloom",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams, chaotic noisy background competing with subject silhouette, harsh noisy foreground occluders blocking eyes or focal landmarks, firefly specular shimmer and temporal TAA ghosting, flat unmotivated single-direction ambient lighting",
+      "layer_count": 10
+    },
+    {
+      "variation_id": "LBF-11",
+      "lighting_id": "candlelit_warm_volumetric",
+      "lighting_name": "Intimate Candlelit Amber & Deep Indigo Shadow",
+      "bg_control_id": "parallax_multi_plane_stage",
+      "bg_control_name": "2.5D Multi-Plane Depth-Parallax Stage Layering",
+      "fg_control_id": "clean_unobstructed_lens",
+      "fg_control_name": "Clean Unobstructed Hero Optics",
+      "key_kelvin": 2100,
+      "key_elevation_deg": 8.0,
+      "key_azimuth_deg": 41.0,
+      "rim_intensity": 0.89,
+      "fractal_octaves": 8,
+      "domain_warp_strength": 0.65,
+      "tonemapper": "AgX",
+      "fidelity": {
+        "overall_score": 99.69,
+        "raw_overall_score": 99.69,
+        "passed": true,
+        "grade": "PLATINUM_CRAFT",
+        "profile": "unreal_engine_hyperreal",
+        "novelty_bonus": 0.0,
+        "dimension_scores": {
+          "anti_slop_compliance": 100.0,
+          "fractal_complexity": 100.0,
+          "geometric_density": 99.4,
+          "organic_motion_anti_robotic": 98.2,
+          "material_micro_fidelity": 100.0,
+          "lighting_atmosphere_optics": 100.0,
+          "bg_fg_composition_optics": 100.0
+        },
+        "effective_weights": {
+          "anti_slop_compliance": 0.13,
+          "fractal_complexity": 0.16,
+          "geometric_density": 0.18,
+          "organic_motion_anti_robotic": 0.11,
+          "material_micro_fidelity": 0.18,
+          "lighting_atmosphere_optics": 0.15,
+          "bg_fg_composition_optics": 0.09
+        },
+        "applied_allowances": {
+          "fractal_complexity": 4.0,
+          "geometric_density": 3.0,
+          "organic_motion_anti_robotic": 6.0,
+          "material_micro_fidelity": 3.0,
+          "lighting_atmosphere_optics": 4.0,
+          "bg_fg_composition_optics": 8.0
+        },
+        "allowed_variance_notes": [],
+        "hard_rejections": [],
+        "improvement_actions": []
+      },
+      "positive_prompt": "[GEOMETRY: Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh] Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement | [MICRO_DETAIL: Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail] FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching, Blue-Noise Threshold Dithering, Watercolor Paper Granulation & Wet-Edge, 3D Perlin-Worley Shape Noise, High-Frequency Worley Curl Erosion, Capillary Micro-Wave Normal Cascade, Raindrop Ripple Concentric Heightfield | [MATERIAL: Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair] Dual-Lobe Skin Roughness + Random-Walk SSS, Peach-Fuzz Vellus Sheen, Dual-Layer Cornea Refraction Eye Shader, Tear-Line Meniscus & Limbus Darkening, Chiang / Marschner Hair R/TT/TRT Scattering, Two-Sided Backlit Foliage Transmission, Cook-Torrance GGX VNDF, Burley Normalized Diffusion SSS, Random-Walk Subsurface Scattering, LTC Linearly Transformed Cosines Area Lights, IES Photometric Profiles, High-Craft Ramp + Subsurface Rim, Depth-Normal Discontinuity Ink Outlines, MTSDF Sharp Vector Typography, Iridescent Hologram & Dissolve Glow, Fresnel Schlick Water Grazing, Snell Screen-Space Refraction, Beer-Lambert Depth Absorption, Chromatic Dispersion Underwater Caustics, Jacobian Folding Foam & Whitecaps, Wetness Porosity Darkening | [LIGHTING: Deep Opacity Hair Shadows & Portrait Studio GI] Deep Opacity Maps Hair Self-Shadowing, Ear/Nose/Finger Thin-Region Translucency, Soft Contact Neck/Collar AO, Three-Point Key/Fill/Rim Studio Lighting, MegaLights Stochastic Direct Lighting, ReSTIR DI / GI / PT, Radiance Cascades, Lumen Hardware RT + Surface Cache, Virtual Shadow Maps VSM, PCSS Soft Shadows, XeGTAO / Visibility Bitmask AO, EV100 Physical Camera, Luminance Histogram Auto-Exposure, Purkinje Mesopic Night Shift, Karis Average Firefly Suppression, Hillaire Sky & Atmosphere LUTs, Bruneton Transmittance & Multi-Scattering LUT, Rayleigh Molecular + Mie Aerosol + Ozone Chappuis, Dual-Lobe Henyey-Greenstein + Powder Effect, Cloud Shadow Maps | [LIGHTING_RIG: Dynamic Lighting Rig: Intimate Candlelit Amber & Deep Indigo Shadow] 2100K Blackbody Flickering Point-Light Key, Deep Subsurface Warm Skin & Wax Transmission, Cool Indigo Moonlit Window Rim Counter-Balance, Micro-Dust Volumetric Light Cone Scattering, ReSTIR GI Multi-Bounce Warm Interior Radiance | [VOLUMETRICS: Atmospheric Backlit Hair Halo & Deformable Snow/Mud] Backlit Hair Rim Halo, Deformable Snow/Mud Render-Target Trails, Interactive Foliage Bend Fields, Ray-Traced Reflections RTR, Hi-Z Stochastic SSR Fallback, Volumetric Shadow Maps, Neural Radiance Caching NRC, GPU Compute Curl-Noise Particles, Soft Depth-Faded Particles, Screen-Space Heat Haze Refraction, Ribbon Beam Trails, Frustum-Aligned Froxel Volumetric Fog, Blue-Noise Jittered Ray Marching, Temporal Checkerboard Cloud Reprojection, Crepuscular God Rays, Blackbody Radiation Ramp & 6-Way Smoke Lightmaps | [BG_NOISE_CONTROL: Background Control: 2.5D Multi-Plane Depth-Parallax Stage Layering] 4-Band Multi-Plane Depth-Parallax Composition, Per-Plane Progressive Contrast & Detail Falloff, Subtle Inertial Camera Parallax Tracking, Curated Midground Framing Silhouettes | [MOTION: Anti-Robotic Motion Matching, Inertialization & XPBD Physics] Learned Motion Matching + Inertialization, Full-Body IK + Foot Locking + Stride Warping, XPBD Hair & Garment Cloth Simulation, Eye Micro-Saccades + Asymmetric Blinks + Breathing, Pivot Painter Multi-Frequency Wind, Dynamic TLAS Refit, Temporal Disocclusion Clamping, McGuire Tile-Max / Neighbor-Max Motion Blur, 180-Degree Cinema Shutter Angle, DLSS 4 / FSR 4 / XeSS 2 Temporal Reconstruction, Shallow Water Equations SWE, Boat Kelvin Wake Field, Windshield Raindrop Trails, Aurora Borealis Ribbon Curtains | [FG_NOISE_CONTROL: Foreground Control: Clean Unobstructed Hero Optics] Zero-Clutter Unobstructed Focal Plane, Gentle Physical Cos^4 Optical Lens Vignette, Clean Reactive Transparency Mask | [POSTFX: Portrait Cinema Optics & Clean Hair Alpha-to-Coverage] Alpha-to-Coverage / Visibility-Buffer Hair AA, Shallow f/1.8 Portrait Bokeh DoF, AgX Filmic Skin-Tone Preservation, NRD ReBLUR / ReLAX, SVGF Atrous Wavelet Filter, DLSS 3.5 Ray Reconstruction, ACES 2.0 Output Transform, Cat's-Eye Anamorphic Scatter-as-Gather Bokeh DoF, FFT / Dual-Kawase Physical Bloom, Red-Fringe Film Halation, Tetrahedral 3D LUT Grading, ACES 2.0 / AgX Tonemapper, Scanned Film Grain, Physical Camera EV100 Auto-Exposure, AgX Filmic Tonemapping, Atmospheric Diffraction Halos & Rainbows, Dual-Kawase Sun Bloom",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams, chaotic noisy background competing with subject silhouette, harsh noisy foreground occluders blocking eyes or focal landmarks, firefly specular shimmer and temporal TAA ghosting, flat unmotivated single-direction ambient lighting",
+      "layer_count": 10
+    },
+    {
+      "variation_id": "LBF-12",
+      "lighting_id": "golden_hour_rim",
+      "lighting_name": "Golden Hour Low-Sun Rim & God Rays",
+      "bg_control_id": "kuwahara_bilateral_bg_calm",
+      "bg_control_name": "Depth-Gated Anisotropic Kuwahara / Bilateral Background Calming",
+      "fg_control_id": "atmospheric_mist_wisps",
+      "fg_control_name": "Low-Frequency Atmospheric Foreground Mist Wisps",
+      "key_kelvin": 3100,
+      "key_elevation_deg": 11.0,
+      "key_azimuth_deg": 127.2,
+      "rim_intensity": 1.89,
+      "fractal_octaves": 10,
+      "domain_warp_strength": 0.698,
+      "tonemapper": "AgX",
+      "fidelity": {
+        "overall_score": 99.69,
+        "raw_overall_score": 99.69,
+        "passed": true,
+        "grade": "PLATINUM_CRAFT",
+        "profile": "unreal_engine_hyperreal",
+        "novelty_bonus": 0.0,
+        "dimension_scores": {
+          "anti_slop_compliance": 100.0,
+          "fractal_complexity": 100.0,
+          "geometric_density": 99.4,
+          "organic_motion_anti_robotic": 98.2,
+          "material_micro_fidelity": 100.0,
+          "lighting_atmosphere_optics": 100.0,
+          "bg_fg_composition_optics": 100.0
+        },
+        "effective_weights": {
+          "anti_slop_compliance": 0.13,
+          "fractal_complexity": 0.16,
+          "geometric_density": 0.18,
+          "organic_motion_anti_robotic": 0.11,
+          "material_micro_fidelity": 0.18,
+          "lighting_atmosphere_optics": 0.15,
+          "bg_fg_composition_optics": 0.09
+        },
+        "applied_allowances": {
+          "fractal_complexity": 4.0,
+          "geometric_density": 3.0,
+          "organic_motion_anti_robotic": 6.0,
+          "material_micro_fidelity": 3.0,
+          "lighting_atmosphere_optics": 4.0,
+          "bg_fg_composition_optics": 8.0
+        },
+        "allowed_variance_notes": [],
+        "hard_rejections": [],
+        "improvement_actions": []
+      },
+      "positive_prompt": "[GEOMETRY: Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh] Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement | [MICRO_DETAIL: Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail] FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching, Blue-Noise Threshold Dithering, Watercolor Paper Granulation & Wet-Edge, 3D Perlin-Worley Shape Noise, High-Frequency Worley Curl Erosion, Capillary Micro-Wave Normal Cascade, Raindrop Ripple Concentric Heightfield | [MATERIAL: Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair] Dual-Lobe Skin Roughness + Random-Walk SSS, Peach-Fuzz Vellus Sheen, Dual-Layer Cornea Refraction Eye Shader, Tear-Line Meniscus & Limbus Darkening, Chiang / Marschner Hair R/TT/TRT Scattering, Two-Sided Backlit Foliage Transmission, Cook-Torrance GGX VNDF, Burley Normalized Diffusion SSS, Random-Walk Subsurface Scattering, LTC Linearly Transformed Cosines Area Lights, IES Photometric Profiles, High-Craft Ramp + Subsurface Rim, Depth-Normal Discontinuity Ink Outlines, MTSDF Sharp Vector Typography, Iridescent Hologram & Dissolve Glow, Fresnel Schlick Water Grazing, Snell Screen-Space Refraction, Beer-Lambert Depth Absorption, Chromatic Dispersion Underwater Caustics, Jacobian Folding Foam & Whitecaps, Wetness Porosity Darkening | [LIGHTING: Deep Opacity Hair Shadows & Portrait Studio GI] Deep Opacity Maps Hair Self-Shadowing, Ear/Nose/Finger Thin-Region Translucency, Soft Contact Neck/Collar AO, Three-Point Key/Fill/Rim Studio Lighting, MegaLights Stochastic Direct Lighting, ReSTIR DI / GI / PT, Radiance Cascades, Lumen Hardware RT + Surface Cache, Virtual Shadow Maps VSM, PCSS Soft Shadows, XeGTAO / Visibility Bitmask AO, EV100 Physical Camera, Luminance Histogram Auto-Exposure, Purkinje Mesopic Night Shift, Karis Average Firefly Suppression, Hillaire Sky & Atmosphere LUTs, Bruneton Transmittance & Multi-Scattering LUT, Rayleigh Molecular + Mie Aerosol + Ozone Chappuis, Dual-Lobe Henyey-Greenstein + Powder Effect, Cloud Shadow Maps | [LIGHTING_RIG: Dynamic Lighting Rig: Golden Hour Low-Sun Rim & God Rays] Hillaire Low-Angle Sunset Rayleigh/Mie Sky, Backlit Golden Subsurface Hair & Ear Halo, Crepuscular Froxel God Rays (Dual-Lobe Henyey-Greenstein), Warm Key / Cool Cerulean Shadow Value Separation, Anamorphic Warm Sun Halation | [VOLUMETRICS: Atmospheric Backlit Hair Halo & Deformable Snow/Mud] Backlit Hair Rim Halo, Deformable Snow/Mud Render-Target Trails, Interactive Foliage Bend Fields, Ray-Traced Reflections RTR, Hi-Z Stochastic SSR Fallback, Volumetric Shadow Maps, Neural Radiance Caching NRC, GPU Compute Curl-Noise Particles, Soft Depth-Faded Particles, Screen-Space Heat Haze Refraction, Ribbon Beam Trails, Frustum-Aligned Froxel Volumetric Fog, Blue-Noise Jittered Ray Marching, Temporal Checkerboard Cloud Reprojection, Crepuscular God Rays, Blackbody Radiation Ramp & 6-Way Smoke Lightmaps | [BG_NOISE_CONTROL: Background Control: Depth-Gated Anisotropic Kuwahara / Bilateral Background Calming] Depth-Gated Anisotropic Kuwahara Background Simplification, Edge-Preserving Joint Bilateral Noise Suppression, Hero-Mask Frequency Protection (100% Eye/Hair/Surface Detail), Cohesive Painterly Background Color Harmonization | [MOTION: Anti-Robotic Motion Matching, Inertialization & XPBD Physics] Learned Motion Matching + Inertialization, Full-Body IK + Foot Locking + Stride Warping, XPBD Hair & Garment Cloth Simulation, Eye Micro-Saccades + Asymmetric Blinks + Breathing, Pivot Painter Multi-Frequency Wind, Dynamic TLAS Refit, Temporal Disocclusion Clamping, McGuire Tile-Max / Neighbor-Max Motion Blur, 180-Degree Cinema Shutter Angle, DLSS 4 / FSR 4 / XeSS 2 Temporal Reconstruction, Shallow Water Equations SWE, Boat Kelvin Wake Field, Windshield Raindrop Trails, Aurora Borealis Ribbon Curtains | [FG_NOISE_CONTROL: Foreground Control: Low-Frequency Atmospheric Foreground Mist Wisps] Curl-Advected Soft Foreground Mist Wisps, Lower-Third / Frame-Edge Density Masking, Depth-Fade Soft Intersection Blending, Subject Local Contrast Protection | [POSTFX: Portrait Cinema Optics & Clean Hair Alpha-to-Coverage] Alpha-to-Coverage / Visibility-Buffer Hair AA, Shallow f/1.8 Portrait Bokeh DoF, AgX Filmic Skin-Tone Preservation, NRD ReBLUR / ReLAX, SVGF Atrous Wavelet Filter, DLSS 3.5 Ray Reconstruction, ACES 2.0 Output Transform, Cat's-Eye Anamorphic Scatter-as-Gather Bokeh DoF, FFT / Dual-Kawase Physical Bloom, Red-Fringe Film Halation, Tetrahedral 3D LUT Grading, ACES 2.0 / AgX Tonemapper, Scanned Film Grain, Physical Camera EV100 Auto-Exposure, AgX Filmic Tonemapping, Atmospheric Diffraction Halos & Rainbows, Dual-Kawase Sun Bloom",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams, chaotic noisy background competing with subject silhouette, harsh noisy foreground occluders blocking eyes or focal landmarks, firefly specular shimmer and temporal TAA ghosting, flat unmotivated single-direction ambient lighting",
+      "layer_count": 10
+    },
+    {
+      "variation_id": "LBF-08",
+      "lighting_id": "moonlit_bioluminescent",
+      "lighting_name": "Moonlit Mist & Bioluminescent Caustics",
+      "bg_control_id": "chromatic_value_hierarchy",
+      "bg_control_name": "Chromatic & Value Hierarchy Subject Isolation",
+      "fg_control_id": "soft_near_bokeh_petals_rain",
+      "fg_control_name": "Soft Near-Field Bokeh Framing (Petals / Sparks / Rain)",
+      "key_kelvin": 7200,
+      "key_elevation_deg": 36.0,
+      "key_azimuth_deg": -112.2,
+      "rim_intensity": 1.49,
+      "fractal_octaves": 10,
+      "domain_warp_strength": 0.594,
+      "tonemapper": "AgX",
+      "fidelity": {
+        "overall_score": 99.66,
+        "raw_overall_score": 99.66,
+        "passed": true,
+        "grade": "PLATINUM_CRAFT",
+        "profile": "unreal_engine_hyperreal",
+        "novelty_bonus": 0.0,
+        "dimension_scores": {
+          "anti_slop_compliance": 100.0,
+          "fractal_complexity": 99.8,
+          "geometric_density": 99.4,
+          "organic_motion_anti_robotic": 98.2,
+          "material_micro_fidelity": 100.0,
+          "lighting_atmosphere_optics": 100.0,
+          "bg_fg_composition_optics": 100.0
+        },
+        "effective_weights": {
+          "anti_slop_compliance": 0.13,
+          "fractal_complexity": 0.16,
+          "geometric_density": 0.18,
+          "organic_motion_anti_robotic": 0.11,
+          "material_micro_fidelity": 0.18,
+          "lighting_atmosphere_optics": 0.15,
+          "bg_fg_composition_optics": 0.09
+        },
+        "applied_allowances": {
+          "fractal_complexity": 4.0,
+          "geometric_density": 3.0,
+          "organic_motion_anti_robotic": 6.0,
+          "material_micro_fidelity": 3.0,
+          "lighting_atmosphere_optics": 4.0,
+          "bg_fg_composition_optics": 8.0
+        },
+        "allowed_variance_notes": [],
+        "hard_rejections": [],
+        "improvement_actions": []
+      },
+      "positive_prompt": "[GEOMETRY: Organic High-Subdivision Anatomy, Strand Groom & Foliage Mesh] Dual-Quaternion Skinning DQS, Delta Mush Smoothing, Pose-Space Deformation PSD + RBF Correctives, Strand-Based Hair Groom, GPU Instanced Grass Blades, Visibility Buffer V-Buffer, PLOC BVH Build, Shader Execution Reordering SER, Ray Cones Texture LOD, Per-Object Dynamic Motion Vectors, Closest-Depth Velocity Dilation, Weighted Blended / Moment OIT, Reactive Transparency Mask, Multi-Cascade Projected Water Grid, Tessendorf FFT Butterfly Compute, JONSWAP / TMA Wave Spectra, Gerstner Trochoidal Crest Displacement | [MICRO_DETAIL: Dynamic Pore Micro-Normals, Wrinkle Tension & Bark Detail] FACS Dynamic Wrinkle Maps, Micro-Normal Pore Maps, Blood-Flow Hemoglobin Flushing Maps, Anisotropic Fabric Knit/Weave Normals, Procedural Bark Blending, Receiver-Plane Depth Bias, Normal-Offset Shadow Bias, Screen-Space Contact Shadows, Micro-Geometry Self-Shadowing, Anisotropic Kuwahara Painterly Filter, Tonal Art Maps TAM Cross-Hatching, Blue-Noise Threshold Dithering, Watercolor Paper Granulation & Wet-Edge, 3D Perlin-Worley Shape Noise, High-Frequency Worley Curl Erosion, Capillary Micro-Wave Normal Cascade, Raindrop Ripple Concentric Heightfield | [MATERIAL: Dual-Lobe Skin SSS, Dual-Layer Eyes & Marschner Hair] Dual-Lobe Skin Roughness + Random-Walk SSS, Peach-Fuzz Vellus Sheen, Dual-Layer Cornea Refraction Eye Shader, Tear-Line Meniscus & Limbus Darkening, Chiang / Marschner Hair R/TT/TRT Scattering, Two-Sided Backlit Foliage Transmission, Cook-Torrance GGX VNDF, Burley Normalized Diffusion SSS, Random-Walk Subsurface Scattering, LTC Linearly Transformed Cosines Area Lights, IES Photometric Profiles, High-Craft Ramp + Subsurface Rim, Depth-Normal Discontinuity Ink Outlines, MTSDF Sharp Vector Typography, Iridescent Hologram & Dissolve Glow, Fresnel Schlick Water Grazing, Snell Screen-Space Refraction, Beer-Lambert Depth Absorption, Chromatic Dispersion Underwater Caustics, Jacobian Folding Foam & Whitecaps, Wetness Porosity Darkening | [LIGHTING: Deep Opacity Hair Shadows & Portrait Studio GI] Deep Opacity Maps Hair Self-Shadowing, Ear/Nose/Finger Thin-Region Translucency, Soft Contact Neck/Collar AO, Three-Point Key/Fill/Rim Studio Lighting, MegaLights Stochastic Direct Lighting, ReSTIR DI / GI / PT, Radiance Cascades, Lumen Hardware RT + Surface Cache, Virtual Shadow Maps VSM, PCSS Soft Shadows, XeGTAO / Visibility Bitmask AO, EV100 Physical Camera, Luminance Histogram Auto-Exposure, Purkinje Mesopic Night Shift, Karis Average Firefly Suppression, Hillaire Sky & Atmosphere LUTs, Bruneton Transmittance & Multi-Scattering LUT, Rayleigh Molecular + Mie Aerosol + Ozone Chappuis, Dual-Lobe Henyey-Greenstein + Powder Effect, Cloud Shadow Maps | [LIGHTING_RIG: Dynamic Lighting Rig: Moonlit Mist & Bioluminescent Caustics] Cool Silver Moonlight Directional Rim, Upward Bioluminescent Water & Mist Bounce GI, Chromatic Dispersion Underwater/Wet Caustic Projection, Froxel Night Valley Mist with Blue-Noise Jitter, Delicate Dual-Kawase Emissive Halo | [VOLUMETRICS: Atmospheric Backlit Hair Halo & Deformable Snow/Mud] Backlit Hair Rim Halo, Deformable Snow/Mud Render-Target Trails, Interactive Foliage Bend Fields, Ray-Traced Reflections RTR, Hi-Z Stochastic SSR Fallback, Volumetric Shadow Maps, Neural Radiance Caching NRC, GPU Compute Curl-Noise Particles, Soft Depth-Faded Particles, Screen-Space Heat Haze Refraction, Ribbon Beam Trails, Frustum-Aligned Froxel Volumetric Fog, Blue-Noise Jittered Ray Marching, Temporal Checkerboard Cloud Reprojection, Crepuscular God Rays, Blackbody Radiation Ramp & 6-Way Smoke Lightmaps | [BG_NOISE_CONTROL: Background Control: Chromatic & Value Hierarchy Subject Isolation] Complementary Key-vs-Background Color Script, Depth-Driven Background Saturation & Value Compression, Luminance Silhouette Anchoring (2.5:1 Hero/BG Contrast Ratio), Selective Filmic Color Grading Masks | [MOTION: Anti-Robotic Motion Matching, Inertialization & XPBD Physics] Learned Motion Matching + Inertialization, Full-Body IK + Foot Locking + Stride Warping, XPBD Hair & Garment Cloth Simulation, Eye Micro-Saccades + Asymmetric Blinks + Breathing, Pivot Painter Multi-Frequency Wind, Dynamic TLAS Refit, Temporal Disocclusion Clamping, McGuire Tile-Max / Neighbor-Max Motion Blur, 180-Degree Cinema Shutter Angle, DLSS 4 / FSR 4 / XeSS 2 Temporal Reconstruction, Shallow Water Equations SWE, Boat Kelvin Wake Field, Windshield Raindrop Trails, Aurora Borealis Ribbon Curtains | [FG_NOISE_CONTROL: Foreground Control: Soft Near-Field Bokeh Framing (Petals / Sparks / Rain)] Near-Field Large-CoC Out-of-Focus Foreground Bokeh, Eye/Face Focal Safe-Zone Exclusion Field (Zero Landmark Blocking), Soft Depth-Faded Translucent Particles, Reactive TAA Mask (Zero Foreground Motion Ghosting) | [POSTFX: Portrait Cinema Optics & Clean Hair Alpha-to-Coverage] Alpha-to-Coverage / Visibility-Buffer Hair AA, Shallow f/1.8 Portrait Bokeh DoF, AgX Filmic Skin-Tone Preservation, NRD ReBLUR / ReLAX, SVGF Atrous Wavelet Filter, DLSS 3.5 Ray Reconstruction, ACES 2.0 Output Transform, Cat's-Eye Anamorphic Scatter-as-Gather Bokeh DoF, FFT / Dual-Kawase Physical Bloom, Red-Fringe Film Halation, Tetrahedral 3D LUT Grading, ACES 2.0 / AgX Tonemapper, Scanned Film Grain, Physical Camera EV100 Auto-Exposure, AgX Filmic Tonemapping, Atmospheric Diffraction Halos & Rainbows, Dual-Kawase Sun Bloom",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic surfaces, single-octave smooth noise, low-fractal blobby terrain, uncanny dead stare, uniform roughness without micro-detail, harsh aliased edges, unblended UV seams, chaotic noisy background competing with subject silhouette, harsh noisy foreground occluders blocking eyes or focal landmarks, firefly specular shimmer and temporal TAA ghosting, flat unmotivated single-direction ambient lighting",
+      "layer_count": 10
+    }
+  ]
+}

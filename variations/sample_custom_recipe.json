@@ -1,0 +1,72 @@
+{
+  "name": "Real-Video 35mm Rain Highway & Fernwater Custom Multi-Axis Recipe",
+  "description": "Demonstrates locking worlds & cameras while sweeping lighting rigs, noisy BG/FG controls, custom sample weights, generous real-video fidelity allowances, and a hot-inserted custom intermediate sublayer.",
+  "prefix": "CUSTOM",
+  "count": 8,
+  "seed": 7777,
+  "worlds": [
+    "wet_night_highway_race",
+    "fernwater_mountain_creek",
+    "volcanic_basalt_rain_canyon"
+  ],
+  "cameras": [
+    "arri_alexa35_35mm_anamorphic",
+    "handheld_35mm_documentary_rain",
+    "dashcam_wide_night_telemetry"
+  ],
+  "lightings": [
+    "tokyo_neon_rain",
+    "golden_hour_rim",
+    "overcast_diffused_softbox",
+    "storm_lightning_flash"
+  ],
+  "bg_controls": [
+    "optical_bokeh_separation",
+    "noisy_bg_auto_stabilize",
+    "atmospheric_depth_veil",
+    "kuwahara_bilateral_bg_calm"
+  ],
+  "fg_controls": [
+    "glass_raindrop_refraction",
+    "noisy_fg_auto_clamped",
+    "atmospheric_mist_wisps"
+  ],
+  "profiles": [
+    "real_video_cinema",
+    "unreal_engine_hyperreal",
+    "creative_explorer_flexible"
+  ],
+  "custom_weights": {
+    "lighting_atmosphere_optics": 0.28,
+    "bg_fg_composition_optics": 0.22,
+    "material_micro_fidelity": 0.18,
+    "organic_motion_anti_robotic": 0.14
+  },
+  "custom_allowances": {
+    "fractal_complexity": 9.0,
+    "geometric_density": 7.0,
+    "bg_fg_composition_optics": 6.0
+  },
+  "tolerance_override": 10.0,
+  "custom_sublayers": [
+    {
+      "after_layer_id": "L03",
+      "layer_id": "L03C_WET_MICRO_FILM",
+      "stage": "CUSTOM_SUBLAYER",
+      "title": "Real-Video Wet Asphalt & Rain-Sheen Micro-Film Adapter",
+      "techniques": [
+        "Porosity Darkening Water Film",
+        "Anamorphic Headlight Streak Glare",
+        "Natural Lens Moisture Micro-Bloom"
+      ],
+      "parameters": {
+        "wet_film_thickness_um": 35.0,
+        "streak_intensity": 0.42
+      },
+      "shader_hooks": [
+        "applyWetMicroFilm",
+        "evalAnamorphicStreak"
+      ]
+    }
+  ]
+}
