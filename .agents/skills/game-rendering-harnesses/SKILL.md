@@ -2,65 +2,29 @@
 name: game-rendering-harnesses
 description: >-
   Operate and extend the 11-Domain Video Game Rendering Lexicon (2,918 terms),
-  239-cluster Semantic Synonym Engine, 7-Axis Composable Variation Matrix
-  (UE5.5 Hyper-Real, Real-Video 35mm Cinema, 10 Lighting Rigs, 8 Noisy-BG &
-  7 Noisy-FG Controls), Profile-Weighted Allowance Fidelity Critic, Trainable
-  SIREN Neural Appearance MLP, and Live WebGL2 Workbench. Use when generating
-  hyper-real Unreal Engine, live-action real-video, or anti-robotic VTuber
-  multi-layer rendering harnesses, prompts, shaders, or variations.
+  14 Adaptive Multi-Scale & AI/ML Spatial-Tree Architectures (01-08 GPU + 09-14
+  O-CNN, Hilbert Style-OctFormer, SLAT Diffusion, N-BVH MoE, QuadTree Attention,
+  Hybrid Residual Bus), Supplementary Layers (8 Lenses, 6 Transformers/LoRA,
+  7 Guided Channels, 10 Cinema Adjustments, 19-Model Embedding Selector Hub),
+  Closed-Loop Gen-2 Pareto Meta-Optimizer, Weighted Allowance Fidelity Critic,
+  and offline WebGL2 & Three.js Hyperreal PBR Studios inside this repository.
 ---
 
-# High-Craft Multi-Layer Rendering Harnesses, Variation Matrix & Weighted Scoring Skill
+# High-Craft Multi-Layer Rendering Harnesses, 14-Arch AI/ML Trees, Supplementary Layers & Three.js PBR Skill
 
-Operate the zero-dependency Python + WebGL2 suite in `game-rendering-lexicon` to synthesize high-craft, anti-robotic, anti-low-poly rendering specifications, shader fields, lighting/composition variations, and executable procedures across 11 industry domains.
+Workspace: repository root (`game-rendering-lexicon/`)
 
-## Core Capabilities & Modules
+## Core Modules
+- `build_lexicon.py` / `search.py` / `Open.html` — 2,918 verified rendering terms across 11 domains (including Domain 11 Anti-Robotic VTuber/Anime digital humans).
+- `engine/build_synonyms.py` & `engine/synonym_engine.py` — 239-cluster semantic synonym & multi-hop concept graph across 7 style tiers led by `unreal_engine_hyperreal` and `real_video_cinema`.
+- `adaptive_hyperrealism/` — 14 verified architectures (`arch_01..14_*.py`) + `benchmark_arena.py` (`14/14 PLATINUM_CRAFT`, `0` T-junction cracks vs. Classic Quadtree baseline).
+- `supplementary_layers/` — `lenses_and_optics.py` (8 lenses), `transformers_and_adapters.py` (6 insert-between-layers transformers + zero-init LoRA), `guided_conditioning.py` (7 guided control channels + tapered Dual-Negative CFG), `adjustments_and_composer.py` (10 adjustments + `SupplementaryStackComposer` + 6 signature presets), and `embedding_selector_hub.py` (12-D patch cosine selector + 19-model HF/Civitai/Tensor.Art/MediaPipe manifest).
+- `neural_engine/` — `fidelity_critic.py` (6-profile sample-weighted allowance critic), `adaptive_controller.py`, `neural_field_mlp.py` (SIREN MLP + GLSL/Colab export), and `meta_learning_loop.py` (40-gen 6-axis NSGA-II Pareto meta-optimizer producing 4 Gen-2 Hybrid Super-Architectures in `variations/gen2_super_presets.json`).
+- `harnesses/` & `prompts/` — 11 scope harnesses, 10 lighting rigs × 8 BG × 7 FG controls, 7-axis variation matrix (`2.82M+` combos), 7-engine prompt studio, and 11 procedure books.
+- **5 Offline WebGL2 / Three.js Studios:** `ThreeHyperrealStudio.html` (offline Three.js PBR + PMREM HDRI + Toksvig AA + Shift+Click 3D Embedding Swap), `AdaptiveWorkbench.html` (v2.0 14-Arch HDR+Embedding MRT), `CapstoneGallery.html` (12 hyperreal plates & drag-wipe remixes), `Workbench.html`, and `Open.html`.
+- `capstone_showcase/render_capstone_reels.py` — Cinema-grade 1080p & 9:16 H.264 MP4 reel + `-14 LUFS` procedural spatial audio generator (`antipattern_gate.py` `0` blocks / `0` warns).
 
-1. **2,918-Term Verified Lexicon (11 Domains):**
-   - `build_lexicon.py` compiles `data/domain_01..11.json` -> `game_rendering_lexicon.{json,csv}`, `GAME_RENDERING_MASTER_INDEX.md`, `domains/01..11_*.md`, and offline interactive `Open.html`.
-   - `search.py` provides instant CLI term lookup and comma-separated prompt-pack generation.
-2. **239-Cluster Semantic Synonym & Style-Transfer Engine (`engine/`):**
-   - `engine/build_synonyms.py` builds `engine/synonyms.json` linked to all 2,918 lexicon entries across 7 style tiers led by `unreal_engine_hyperreal` and `real_video_cinema`.
-   - `engine/synonym_engine.py` runs BM25 + multi-hop concept graph traversal (`depth=1..3`) and multi-tier variation generation.
-3. **Unique Profile-Weighted, Allowance-Aware Scoring & Neural Engine (`neural_engine/`):**
-   - `neural_engine/fidelity_critic.py` scores configs across 7 dimensions using 6 style profiles (`unreal_engine_hyperreal`, `real_video_cinema`, `hyperreal_digital_human`, `high_craft_vtuber_anime`, `realtime_webgpu_interactive`, `creative_explorer_flexible`), custom `sample_weights`, per-dimension `allowances`, creative `tolerance_band`, and `novelty_bonus` while enforcing non-negotiable anti-slop hard rejections (low-poly, blocky, flat-shaded plastic, robotic stiff rigs).
-   - `neural_engine/adaptive_controller.py` trains an online SIREN surrogate MLP and samples diverse sample-weight lenses so every variation batch explores genuinely distinct visual priorities.
-   - `neural_engine/neural_field_mlp.py` trains pure-Python SIREN/Fourier MLPs with zero-disruption hot-insertable residual sublayers (`insert_residual_sublayer()`), weight-space style blending, WebGL2 GLSL shader export, and PyTorch/CUDA Colab trainer export.
-4. **11 Insertable-Layer Scope Harnesses, Lighting/BG/FG Control & 7-Axis Variation Matrix (`harnesses/`):**
-   - `harnesses/layer_graph.py` & `harnesses/scope_harnesses.py` implement all 11 scope harnesses + cross-scope `compose_scopes()` with arbitrary intermediate sublayer hot-insertion.
-   - `harnesses/scene_composition_lighting.py` provides 10 dynamic lighting rigs × 8 noisy-background separation/stabilization modes × 7 noisy-foreground & focal safe-zone controls.
-   - `harnesses/variation_matrix.py` sweeps 7 lockable axes (`12 Worlds × 10 Cameras × 10 Lighting Rigs × 8 BG Controls × 7 FG Controls × 7 Style Tiers × 6 Scoring Profiles`) and executes arbitrary custom JSON recipes (`--recipe`).
-5. **Multi-Engine Prompt Studio & Live WebGL2 Workbench:**
-   - `prompts/prompt_studio.py` emits prompts across 7 engines (`threejs_webgpu_glsl`, `unreal_engine_5`, `real_video_camera_live_action`, `blender_cycles_eevee`, `vtuber_vrm_live2d`, `comfyui_controlnet_diffusion`, `agent_code_harness_spec`) plus 11 executable Markdown procedure books (`procedures/procedure_01..11.md`).
-   - `Workbench.html` renders 5 continuous WebGL2 presets (Real-Video Rain Highway, UE5.5 Basalt POM, UE5.5 Sunset Sky & Ocean, Real-Video Fernwater Creek, High-Craft VTuber Portrait) with live lighting, BG/FG noise control, and weighted allowance scoring.
-
-## Standard Workflows
-
+## Verification Command
 ```bash
-# Search lexicon or expand concepts with multi-hop synonyms
-python3 search.py --domain 06 "caustics"
-PYTHONPATH=. python3 engine/synonym_engine.py "real video rainy highway noisy background" --tier real_video_cinema
-
-# Generate custom multi-engine prompt + weighted neural & Lighting/BG/FG variations
-PYTHONPATH=. python3 prompts/prompt_studio.py \
-  --idea "Unreal Engine 5.5 volcanic basalt canyon with wet rain puddles and crepuscular rays" \
-  --scopes 02,03,06 --tier unreal_engine_hyperreal --profile unreal_engine_hyperreal \
-  --lighting rembrandt_chiaroscuro --bg-control atmospheric_depth_veil --fg-control glass_raindrop_refraction \
-  --sample-weights "lighting_atmosphere_optics=0.28,geometric_density=0.24" --variations 6 --lbf-variations 12
-
-# Run a custom 7-axis JSON recipe (lock any worlds/cameras/lights, customize weights & sublayers)
-PYTHONPATH=. python3 harnesses/variation_matrix.py --recipe variations/sample_custom_recipe.json
-
-# Regenerate all packs, 52-variation catalog, and run the complete verification test suite
-python3 -W error build_lexicon.py
-PYTHONPATH=. python3 engine/build_synonyms.py
-PYTHONPATH=. python3 prompts/prompt_studio.py --generate-all-packs
-PYTHONPATH=. python3 harnesses/variation_matrix.py --generate-catalog
 PYTHONPATH=. python3 tests/test_suite.py
 ```
-
-## Non-Negotiable Quality Standards
-
-- Always verify changes with `PYTHONPATH=. python3 tests/test_suite.py` and `node --check` on inline HTML scripts.
-- Never allow robotic stiff rigging, blocky low-poly primitives, single-octave low-fractal noise, or unfiltered foreground clutter blocking focal landmarks to pass the critic.
-- When running real-video or moody atmospheric shots, choose `real_video_cinema` or `creative_explorer_flexible` scoring profiles (or custom `sample_weights` + `allowances`) rather than forcing uniform CG sharpness.

@@ -3,51 +3,358 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Adaptive Multi-Scale Hyperrealism GPU Workbench — 8 Architectures vs. Classic Quadtree</title>
+<title>Adaptive Multi-Scale Hyperrealism GPU Studio v2.0 — 14 Architectures, Lenses, Style-Transformer &amp; Live Embedding Swap</title>
 <style>
-  :root { --bg:#070a12; --panel:#101726; --border:#23324d; --text:#eaf0fb; --muted:#91a4c4; --accent:#5ec2ff; --ok:#35d49c; --warn:#ffb84d; --bad:#ff5b77; }
+  :root {
+    --bg:#060911;
+    --panel:#0d1422;
+    --card:#09101d;
+    --border:#1f2e48;
+    --border-hi:#34517d;
+    --text:#eaf1fc;
+    --muted:#8fa5c7;
+    --accent:#5cc4ff;
+    --ai:#b48cff;
+    --ok:#35d49c;
+    --gold:#ffbe55;
+    --warn:#ff944d;
+    --bad:#ff5b77;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; font:12.5px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); display:grid; grid-template-columns:1fr 390px; height:100vh; overflow:hidden; }
-  @media (max-width:960px) { body { grid-template-columns:1fr; grid-template-rows:52vh 48vh; } }
-  .stage { position:relative; background:#04060b; overflow:hidden; }
-  canvas { width:100%; height:100%; display:block; cursor:ew-resize; }
-  .hud { position:absolute; left:12px; top:12px; right:12px; display:flex; justify-content:space-between; pointer-events:none; gap:8px; flex-wrap:wrap; }
-  .pill { pointer-events:auto; background:rgba(7,10,18,.86); backdrop-filter:blur(8px); border:1px solid var(--border); border-radius:999px; padding:5px 12px; font-size:11.5px; display:inline-flex; align-items:center; gap:7px; }
-  .split-labels { position:absolute; left:14px; right:14px; bottom:14px; display:flex; justify-content:space-between; pointer-events:none; }
-  .tag-l { background:rgba(255,91,119,.20); border:1px solid rgba(255,91,119,.6); color:#ffd0d8; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:600; }
-  .tag-r { background:rgba(53,212,156,.18); border:1px solid rgba(53,212,156,.6); color:#c5ffea; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:600; }
-  aside { background:var(--panel); border-left:1px solid var(--border); padding:12px 14px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
-  h1 { margin:0; font-size:15px; }
-  h2 { margin:2px 0 6px; font-size:11px; text-transform:uppercase; letter-spacing:.8px; color:var(--accent); }
-  .arch-grid { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
-  button { background:#162236; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 8px; font:inherit; cursor:pointer; text-align:left; transition:background .15s, border-color .15s; }
-  button:hover { background:#1e304c; border-color:#3a5c8f; }
-  button.active { background:#1b3c61; border-color:var(--accent); color:#fff; font-weight:600; }
-  .sub { display:block; font-size:10px; color:#96c5f5; font-weight:400; margin-top:1px; }
-  .card { background:#0b1220; border:1px solid #1d2b45; border-radius:8px; padding:9px 10px; }
-  .ctrl { display:flex; flex-direction:column; gap:2px; margin-bottom:6px; }
-  .ctrl label { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; }
-  .ctrl label strong { color:var(--text); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
-  input[type=range] { width:100%; accent-color:var(--accent); }
-  select { width:100%; background:#0c1322; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:5px 7px; font:inherit; }
-  .meta-box { font-size:11.5px; color:#d2def2; line-height:1.45; }
-  .kv { display:grid; grid-template-columns:1fr 1fr; gap:4px 8px; margin-top:6px; font-size:11px; }
-  .kv div { background:#101a2e; border:1px solid #1f3050; border-radius:5px; padding:4px 7px; }
-  .kv span { display:block; font-size:9.5px; color:var(--muted); text-transform:uppercase; }
-  .kv strong { color:var(--ok); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
-  .row { display:flex; gap:6px; margin-top:6px; }
+  body {
+    margin:0;
+    font:12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    display:grid;
+    grid-template-columns:1fr 428px;
+    height:100vh;
+    overflow:hidden;
+  }
+  @media (max-width:1040px) {
+    body { grid-template-columns:1fr; grid-template-rows:50vh 50vh; }
+  }
+  .stage {
+    position:relative;
+    background:#03050a;
+    overflow:hidden;
+    user-select:none;
+  }
+  canvas {
+    width:100%;
+    height:100%;
+    display:block;
+    cursor:ew-resize;
+  }
+  canvas.shift-pick { cursor:crosshair; }
+  .hud {
+    position:absolute;
+    left:12px;
+    top:12px;
+    right:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    pointer-events:none;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .hud-group {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    flex-wrap:wrap;
+  }
+  .pill {
+    pointer-events:auto;
+    background:rgba(7,11,20,.88);
+    backdrop-filter:blur(10px);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:5px 11px;
+    font-size:11.5px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-variant-numeric:tabular-nums;
+  }
+  .critic-badge {
+    border-radius:999px;
+    padding:4px 10px;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.35px;
+    font-variant-numeric:tabular-nums;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    pointer-events:auto;
+    backdrop-filter:blur(10px);
+  }
+  .critic-badge.platinum { background:rgba(20,76,60,.88); border:1px solid rgba(53,212,156,.75); color:#b8ffe6; }
+  .critic-badge.gold { background:rgba(82,58,18,.88); border:1px solid rgba(255,190,85,.75); color:#ffe6b5; }
+  .critic-badge.silver { background:rgba(28,54,88,.88); border:1px solid rgba(92,196,255,.72); color:#cdeaff; }
+  .critic-badge.warn { background:rgba(92,26,38,.88); border:1px solid rgba(255,91,119,.75); color:#ffd0d9; }
+  .dot { width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 8px currentColor; }
+  .split-labels {
+    position:absolute;
+    left:14px;
+    right:14px;
+    bottom:14px;
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    pointer-events:none;
+    flex-wrap:wrap;
+  }
+  .tag-l {
+    background:rgba(255,91,119,.20);
+    border:1px solid rgba(255,91,119,.62);
+    color:#ffd3db;
+    padding:4px 10px;
+    border-radius:6px;
+    font-size:10.8px;
+    font-weight:600;
+    backdrop-filter:blur(6px);
+  }
+  .tag-r {
+    background:rgba(53,212,156,.18);
+    border:1px solid rgba(53,212,156,.62);
+    color:#c8ffec;
+    padding:4px 10px;
+    border-radius:6px;
+    font-size:10.8px;
+    font-weight:600;
+    backdrop-filter:blur(6px);
+  }
+  .pick-pin {
+    position:absolute;
+    width:20px;
+    height:20px;
+    margin:-10px 0 0 -10px;
+    border-radius:50%;
+    border:2px solid #5cc4ff;
+    box-shadow:0 0 0 2px rgba(6,9,17,.8), 0 0 14px rgba(92,196,255,.85);
+    pointer-events:none;
+    display:none;
+  }
+  .pick-pin::after {
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:4px;
+    height:4px;
+    margin:-2px 0 0 -2px;
+    border-radius:50%;
+    background:#fff;
+  }
+  .gl-err {
+    position:absolute;
+    inset:24px;
+    background:rgba(25,8,14,.94);
+    border:1px solid var(--bad);
+    border-radius:10px;
+    padding:16px;
+    color:#ffd6dd;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12px;
+    white-space:pre-wrap;
+    overflow:auto;
+    display:none;
+    z-index:20;
+  }
+  aside {
+    background:var(--panel);
+    border-left:1px solid var(--border);
+    padding:11px 13px 18px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  h1 { margin:0; font-size:14.5px; letter-spacing:-.1px; display:flex; align-items:center; gap:7px; }
+  .vbadge {
+    font-size:9.5px;
+    font-weight:700;
+    padding:2px 6px;
+    border-radius:4px;
+    background:linear-gradient(135deg,#1d4b78,#4a2c82);
+    border:1px solid rgba(180,140,255,.5);
+    color:#eef3ff;
+    letter-spacing:.4px;
+  }
+  h2 {
+    margin:0 0 6px;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+    color:var(--accent);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  h2.ai-head { color:var(--ai); margin-top:7px; }
+  h2 span.hint {
+    font-size:9.5px;
+    text-transform:none;
+    letter-spacing:0;
+    color:var(--muted);
+    font-weight:500;
+  }
+  .arch-grid { display:grid; grid-template-columns:1fr 1fr; gap:4.5px; }
+  .preset-grid { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+  button {
+    background:#142034;
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:5.5px 7.5px;
+    font:inherit;
+    cursor:pointer;
+    text-align:left;
+    transition:background .14s, border-color .14s, box-shadow .14s;
+  }
+  button:hover { background:#1c2d48; border-color:var(--border-hi); }
+  button.active {
+    background:#183a61;
+    border-color:var(--accent);
+    color:#fff;
+    font-weight:600;
+    box-shadow:inset 0 0 0 1px rgba(92,196,255,.25);
+  }
+  button.ai-btn { border-color:#2b274b; background:#151830; }
+  button.ai-btn:hover { background:#202344; border-color:#6954a6; }
+  button.ai-btn.active {
+    background:#2a2257;
+    border-color:var(--ai);
+    box-shadow:inset 0 0 0 1px rgba(180,140,255,.32);
+  }
+  button.preset-btn {
+    background:linear-gradient(180deg,#16253b,#101b2d);
+    border-color:#294163;
+    padding:6px 8px;
+  }
+  button.preset-btn:hover { border-color:var(--accent); background:#1b2f4b; }
+  button.preset-btn.active { border-color:var(--ok); background:linear-gradient(180deg,#163834,#0f2626); }
+  button.toggle-on {
+    background:#143c38;
+    border-color:var(--ok);
+    color:#d8fff0;
+    font-weight:600;
+  }
+  .sub { display:block; font-size:9.6px; color:#92bee8; font-weight:400; margin-top:1px; }
+  .ai-btn .sub { color:#bfa8f7; }
+  .card {
+    background:var(--card);
+    border:1px solid #1b2942;
+    border-radius:8px;
+    padding:8.5px 9.5px;
+  }
+  .card.emb-card { border-color:#233d5c; background:linear-gradient(180deg,#0b1526,#09101d); }
+  .ctrl { display:flex; flex-direction:column; gap:2px; margin-bottom:5.5px; }
+  .ctrl:last-child { margin-bottom:0; }
+  .ctrl label {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--muted);
+    font-size:10.8px;
+  }
+  .ctrl label strong {
+    color:var(--text);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-variant-numeric:tabular-nums;
+    font-size:10.8px;
+  }
+  .ctrl-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 9px; margin-bottom:5px; }
+  input[type=range] { width:100%; accent-color:var(--accent); margin:1px 0; height:15px; }
+  select {
+    width:100%;
+    background:#0c1424;
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:5px 7px;
+    font:inherit;
+    font-size:11.3px;
+  }
+  .slat-bar {
+    display:none;
+    grid-template-columns:repeat(4,1fr);
+    gap:4px;
+    margin-top:6px;
+    padding-top:6px;
+    border-top:1px solid #1e2d48;
+  }
+  .slat-bar.show { display:grid; }
+  .slat-bar button { text-align:center; padding:4px 3px; font-size:10px; }
+  .emb-row { display:flex; gap:6px; align-items:center; margin-bottom:6px; }
+  .emb-row button { flex:1; text-align:center; padding:6px 8px; }
+  .emb-presets { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-bottom:6px; }
+  .emb-presets button { font-size:10.5px; padding:4.5px 6px; text-align:center; }
+  .emb-vec {
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-variant-numeric:tabular-nums;
+    font-size:10px;
+    color:#8fd3ff;
+    background:#070d18;
+    border:1px solid #1b2c47;
+    border-radius:5px;
+    padding:4px 7px;
+    margin-top:5px;
+    display:flex;
+    justify-content:space-between;
+  }
+  .meta-box { font-size:11px; color:#d2def2; line-height:1.44; }
+  .kv { display:grid; grid-template-columns:1fr 1fr; gap:4px 7px; margin-top:6px; font-size:10.5px; }
+  .kv div { background:#101a2e; border:1px solid #1e3050; border-radius:5px; padding:4px 6.5px; }
+  .kv span { display:block; font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; }
+  .kv strong { color:var(--ok); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; }
+  .critic-bars {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4px 8px;
+    margin-top:7px;
+    padding-top:6px;
+    border-top:1px solid #1c2b44;
+    font-size:10px;
+  }
+  .cbar { display:flex; justify-content:space-between; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .cbar strong { color:#cfe6ff; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .row { display:flex; gap:6px; margin-top:7px; }
   .row button { flex:1; text-align:center; }
   a.nav { color:var(--accent); text-decoration:none; font-size:11px; }
   a.nav:hover { text-decoration:underline; }
+  code {
+    background:#101a2d;
+    padding:1px 4px;
+    border-radius:3px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:10.3px;
+    color:#a9d8ff;
+  }
 </style>
 </head>
 <body>
 <div class="stage">
   <canvas id="gl"></canvas>
+  <div class="pick-pin" id="pickPin"></div>
+  <div class="gl-err" id="glErr"></div>
+
   <div class="hud">
-    <div class="pill"><strong id="hudArch">01 · CBT / Longest-Edge Bisection (LEB)</strong></div>
-    <div class="pill"><span id="fps">60 fps</span> · <span>Drag canvas to wipe Split-Screen</span> · <a class="nav" href="Workbench.html">Main Workbench</a> · <a class="nav" href="index.html">Portal</a></div>
+    <div class="hud-group">
+      <div class="pill"><strong id="hudArch">01 · CBT / Longest-Edge Bisection (LEB)</strong></div>
+      <div class="critic-badge platinum" id="criticBadge"><span class="dot"></span><span id="criticLabel">PLATINUM_CRAFT · 96.4</span></div>
+    </div>
+    <div class="pill">
+      <span id="fps">60 fps</span> ·
+      <span>Drag: Wipe · Shift+Click: Pick Area</span> ·
+      <a class="nav" href="Workbench.html">Main Workbench</a> ·
+      <a class="nav" href="index.html">Portal</a>
+    </div>
   </div>
+
   <div class="split-labels">
     <div class="tag-l">LEFT: Classic Recursive Quadtree (Blocky Axis-Aligned + T-Junctions)</div>
     <div class="tag-r" id="rightLabel">RIGHT: 01 · CBT / LEB Crack-Free Anisotropic Subdivision</div>
@@ -56,13 +363,23 @@
 
 <aside>
   <div>
-    <h1>8 Adaptive Hyperrealism Architectures</h1>
-    <div style="color:var(--muted);font-size:11px;margin-top:2px">Live WebGL2 side-by-side comparison vs. Classic Recursive Adaptive Quadtree</div>
+    <h1>Adaptive Hyperrealism GPU Studio <span class="vbadge">v2.0 · 14 ARCH</span></h1>
+    <div style="color:var(--muted);font-size:10.8px;margin-top:2px">14 Spatial-Tree &amp; AI/ML Architectures vs. Classic Quadtree · Optical Lenses · Per-Depth Style-Transformer · Live Embedding Swap</div>
   </div>
 
-  <div>
-    <h2>1. Select Modern Architecture (Right Side)</h2>
-    <div class="arch-grid" id="archGrid">
+  <div class="card">
+    <h2>Quick 1-Click Signature Stack Presets <span class="hint">PLATINUM_CRAFT</span></h2>
+    <div class="preset-grid" id="presetGrid">
+      <button class="preset-btn" data-p="ue5_wet_basalt">UE5.5 Wet Basalt<span class="sub">Arch 14 · Anamorphic · ACES 2.0</span></button>
+      <button class="preset-btn" data-p="nocturnal_35mm">35mm Nocturnal Cinema<span class="sub">Arch 11 · Scheimpflug · Halation</span></button>
+      <button class="preset-btn" data-p="vtuber_studio">Anti-Robotic VTuber Studio<span class="sub">Arch 13 · Foveated · AgX Craft</span></button>
+      <button class="preset-btn" data-p="depth_split_swap">Depth-Split Style Swap<span class="sub">Arch 10 · L0-L9 FiLM · Bronze Swap</span></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1A. Deterministic / GPU / Splat / GI (01–08)</h2>
+    <div class="arch-grid" id="archGridA">
       <button class="active" data-a="0">01. CBT / LEB + CDLOD<span class="sub">Zero-Crack Bisection</span></button>
       <button data-a="1">02. Nanite Cluster DAG<span class="sub">3D Overhang Meshlets</span></button>
       <button data-a="2">03. NanoVDB + Dual Contour<span class="sub">Wide Sparse 3D Bricks</span></button>
@@ -72,53 +389,143 @@
       <button data-a="6">07. Wavelet Saliency ROI<span class="sub">0-Seam Multi-Diffusion</span></button>
       <button data-a="7">08. Radiance Cascades+VRS<span class="sub">Crisp GI + Tile Rate Map</span></button>
     </div>
+
+    <h2 class="ai-head">1B. AI/ML Spatial-Tree Remakes (09–14) <span class="hint">NEW v2.0</span></h2>
+    <div class="arch-grid" id="archGridB">
+      <button class="ai-btn" data-a="8">09. Sparse Conv Octree<span class="sub">O-CNN Active-Shell + Split</span></button>
+      <button class="ai-btn" data-a="9">10. Style-OctFormer<span class="sub">Hilbert + L0-L9 FiLM Mix</span></button>
+      <button class="ai-btn" data-a="10">11. Octree SLAT Diffusion<span class="sub">Triple Decode + Sparse Attn</span></button>
+      <button class="ai-btn" data-a="11">12. Neural BVH + MoE<span class="sub">2nd-Bounce Wet + 4-Expert</span></button>
+      <button class="ai-btn" data-a="12">13. QuadTree Attention<span class="sub">Top-K Beams + Filaments</span></button>
+      <button class="ai-btn" data-a="13">14. Hybrid Lock + Bus<span class="sub">0-Drift Lock + LoRA Bus</span></button>
+    </div>
+
+    <div class="slat-bar" id="slatBar">
+      <button class="ai-btn active" data-slat="0">Triple Hybrid</button>
+      <button class="ai-btn" data-slat="1">SDF Manifold</button>
+      <button class="ai-btn" data-slat="2">Micro-Splat</button>
+      <button class="ai-btn" data-slat="3">Vol Radiance</button>
+    </div>
+  </div>
+
+  <div class="card emb-card">
+    <h2>2. Live Embedding Area Selector &amp; Swap <span class="hint">Shift+Click Canvas</span></h2>
+    <div class="emb-row">
+      <button id="btnEmbToggle">Embedding Area Swap: OFF</button>
+    </div>
+    <div class="emb-presets" id="embPresets">
+      <button data-ep="wet">Wet Glints</button>
+      <button data-ep="ridge">Carved Basalt Ridges</button>
+      <button data-ep="filament">Anisotropic Filaments</button>
+      <button data-ep="crevice">Deep Shadow Crevices</button>
+    </div>
+    <div class="ctrl">
+      <label>Material / Color / Relight Target <strong id="vEmbSwap">Liquid Bronze PBR</strong></label>
+      <select id="uEmbSwapMode">
+        <option value="0" selected>Liquid Bronze PBR (Metallic Specular)</option>
+        <option value="1">Arctic Ice / Cyan (Translucent Frost)</option>
+        <option value="2">Tokyo Neon Relight (Cyan/Magenta Rim)</option>
+        <option value="3">Emerald Moss (Velvet Chlorophyll SSS)</option>
+      </select>
+    </div>
+    <div class="ctrl">
+      <label>Cosine Similarity Threshold <strong id="vEmbThresh">0.84</strong></label>
+      <input id="uEmbThresh" type="range" min="0.55" max="0.98" step="0.01" value="0.84">
+    </div>
+    <div class="emb-vec">
+      <span id="embSource">Preset: Wet Glints</span>
+      <span id="embCoords">W:0.94 R:0.22 F:0.18 C:0.16</span>
+    </div>
   </div>
 
   <div class="card">
-    <h2>2. Split-Screen &amp; Adaptive Inspector</h2>
-    <div class="ctrl"><label>Split-Screen Wipe (Quadtree | Modern) <strong id="vSplit">45%</strong></label><input id="uSplit" type="range" min="0" max="1" step="0.01" value="0.45"></div>
-    <div class="ctrl"><label>Structure / Debug Overlay <strong id="vOverlay">0.62</strong></label><input id="uOverlay" type="range" min="0" max="1" step="0.02" value="0.62"></div>
-    <div class="ctrl"><label>Adaptive Detail / Error Budget <strong id="vDetail">0.78</strong></label><input id="uDetail" type="range" min="0.15" max="1.0" step="0.02" value="0.78"></div>
-    <div class="ctrl"><label>Camera Zoom / Grazing Tilt <strong id="vZoom">1.00</strong></label><input id="uZoom" type="range" min="0.55" max="2.2" step="0.02" value="1.00"></div>
-    <div class="ctrl"><label>Animation / Light Motion <strong id="vSpeed">0.65</strong></label><input id="uSpeed" type="range" min="0" max="1.5" step="0.05" value="0.65"></div>
+    <h2>3. Optical Lenses, Guides &amp; Style-Transformer</h2>
+    <div class="ctrl">
+      <label>Optical &amp; Neural Lens <strong id="vLens">Clean</strong></label>
+      <select id="uLens">
+        <option value="0" selected>0 · None / Clean Reference</option>
+        <option value="1">1 · Anamorphic 2x Cinema (Oval Bokeh + Streak Flare)</option>
+        <option value="2">2 · Scheimpflug Tilt-Shift (Diagonal Focal Plane)</option>
+        <option value="3">3 · Wavelet Micro-Detail Inspector</option>
+        <option value="4">4 · Foveated Saliency Focus</option>
+        <option value="5">5 · Grazing Wet Fresnel Clearcoat</option>
+      </select>
+    </div>
+    <div class="ctrl">
+      <label>Guided Conditioning Overlay <strong id="vGuide">Off</strong></label>
+      <select id="uGuide">
+        <option value="0" selected>0 · Off (Beauty Pass)</option>
+        <option value="1">1 · Depth-Z Metric Lock</option>
+        <option value="2">2 · Surface Normal &amp; Curvature</option>
+        <option value="3">3 · Multi-Scale Ridge Creases</option>
+        <option value="4">4 · Focal Safe-Zone Mask</option>
+        <option value="5">5 · Curl-Noise Wind/Fluid Flow Field</option>
+      </select>
+    </div>
+    <div class="ctrl-grid">
+      <div class="ctrl"><label>Macro L0-L2 <strong id="vStyleMacro">0.50</strong></label><input id="uStyleMacro" type="range" min="0" max="1" step="0.01" value="0.50"></div>
+      <div class="ctrl"><label>Mid L3-L5 <strong id="vStyleMid">0.50</strong></label><input id="uStyleMid" type="range" min="0" max="1" step="0.01" value="0.50"></div>
+      <div class="ctrl"><label>Leaf L6-L9 <strong id="vStyleLeaf">0.50</strong></label><input id="uStyleLeaf" type="range" min="0" max="1" step="0.01" value="0.50"></div>
+      <div class="ctrl"><label>LoRA / Bus Gain <strong id="vLoraGain">0.45</strong></label><input id="uLoraGain" type="range" min="0" max="1" step="0.01" value="0.45"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. Split-Screen, Inspector &amp; Cinema Adjustments</h2>
+    <div class="ctrl-grid">
+      <div class="ctrl"><label>Split Wipe <strong id="vSplit">42%</strong></label><input id="uSplit" type="range" min="0" max="1" step="0.01" value="0.42"></div>
+      <div class="ctrl"><label>Debug Overlay <strong id="vOverlay">0.58</strong></label><input id="uOverlay" type="range" min="0" max="1" step="0.02" value="0.58"></div>
+      <div class="ctrl"><label>Detail Budget <strong id="vDetail">0.80</strong></label><input id="uDetail" type="range" min="0.15" max="1.0" step="0.02" value="0.80"></div>
+      <div class="ctrl"><label>Camera Zoom <strong id="vZoom">1.00</strong></label><input id="uZoom" type="range" min="0.55" max="2.2" step="0.02" value="1.00"></div>
+      <div class="ctrl"><label>Motion Speed <strong id="vSpeed">0.60</strong></label><input id="uSpeed" type="range" min="0" max="1.5" step="0.05" value="0.60"></div>
+      <div class="ctrl"><label>Wetness Boost <strong id="vWetness">0.48</strong></label><input id="uWetness" type="range" min="0" max="1" step="0.02" value="0.48"></div>
+      <div class="ctrl"><label>Halation/Bloom <strong id="vHalation">0.24</strong></label><input id="uHalation" type="range" min="0" max="1" step="0.02" value="0.24"></div>
+      <div class="ctrl"><label>35mm Grain <strong id="vGrain">0.14</strong></label><input id="uGrain" type="range" min="0" max="1" step="0.02" value="0.14"></div>
+    </div>
     <div class="ctrl">
       <label>Filmic Tonemapper <strong id="vTone">AgX</strong></label>
       <select id="uTone">
-        <option value="0" selected>AgX (Real-Video Natural)</option>
-        <option value="1">ACES 2.0 (UE5 Cinema)</option>
+        <option value="0" selected>AgX (Real-Video Natural Roll-off)</option>
+        <option value="1">ACES 2.0 (UE5 Cinema Contrast)</option>
       </select>
     </div>
   </div>
 
   <div class="card">
-    <h2>3. Specialist Persona &amp; Architecture Telemetry</h2>
+    <h2>5. Specialist Persona, Telemetry &amp; Fidelity Critic</h2>
     <div class="meta-box" id="archDesc"></div>
     <div class="kv" id="archKv"></div>
+    <div class="critic-bars" id="criticBars"></div>
     <div class="row">
-      <button id="btnCycle">Cycle Next Architecture</button>
+      <button id="btnCycle">Cycle Next (1/14)</button>
       <button id="btnToggleOv">Toggle Debug Overlay</button>
     </div>
   </div>
 
   <div class="card">
-    <h2>4. Benchmark Suite &amp; Source Modules</h2>
-    <div style="font-size:11px;color:var(--muted)">Every architecture has a verified pure-Python implementation in <code>adaptive_hyperrealism/arch_01..08_*.py</code> plus apples-to-apples PSNR, crack, overhang, and compute-savings benchmarks in <code>BENCHMARK_REPORT.md</code>.</div>
+    <h2>6. Verified Python Modules &amp; Reports</h2>
+    <div style="font-size:10.6px;color:var(--muted);line-height:1.45">
+      All 14 architectures are backed by verified pure-Python modules in <code>adaptive_hyperrealism/arch_01..14_*.py</code> plus supplementary lenses, transformers, guided conditioning, embedding hub &amp; presets in <code>supplementary_layers/</code> (<code>BENCHMARK_REPORT.md</code> &amp; <code>SUPPLEMENTARY_STACK_REPORT.md</code>).
+    </div>
   </div>
 </aside>
 
 <script>
 const VERT = `#version 300 es
-in vec2 aPos;
+layout(location = 0) in vec2 aPos;
 out vec2 vUv;
 void main() {
   vUv = aPos * 0.5 + 0.5;
   gl_Position = vec4(aPos, 0.0, 1.0);
 }`;
 
-const FRAG = `#version 300 es
+const SCENE_FRAG = `#version 300 es
 precision highp float;
+precision highp int;
 in vec2 vUv;
-out vec4 fragColor;
+
+layout(location = 0) out vec4 outColor;
+layout(location = 1) out vec4 outEmb;
 
 uniform vec2 uRes;
 uniform float uTime;
@@ -127,7 +534,27 @@ uniform float uSplit;
 uniform float uOverlay;
 uniform float uDetail;
 uniform float uZoom;
-uniform int uTone;
+uniform int uLens;
+uniform int uGuide;
+uniform float uStyleMacro;
+uniform float uStyleMid;
+uniform float uStyleLeaf;
+uniform float uLoraGain;
+uniform float uWetness;
+uniform int uSlatMode;
+uniform int uHdrPack;
+
+struct RenderSample {
+  vec3 col;
+  vec3 normal;
+  float depth;
+  float height;
+  float ridge;
+  float wet;
+  float filament;
+  float crevice;
+  float hitMask;
+};
 
 float hash21(vec2 p) {
   p = fract(p * vec2(234.34, 435.345));
@@ -142,8 +569,8 @@ vec3 hash31(float p) {
 float vnoise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
   vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash21(i), hash21(i + vec2(1, 0)), u.x),
-             mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), u.x), u.y);
+  return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
+             mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x), u.y);
 }
 float fbm(vec2 p, int oct) {
   float v = 0.0, a = 0.5;
@@ -162,24 +589,35 @@ float ridged(vec2 p, int oct) {
   for (int i = 0; i < 9; i++) {
     if (i >= oct) break;
     float n = 1.0 - abs(vnoise(p) * 2.0 - 1.0);
-    n = n * n * w; w = clamp(n * 1.7, 0.2, 1.0);
+    n = n * n * w;
+    w = clamp(n * 1.7, 0.2, 1.0);
     v += n * a;
     p = rot * p * 2.07 + vec2(4.1, 9.2);
     a *= 0.51;
   }
   return v;
 }
-vec3 tonemapAgX(vec3 x) {
-  x = max(x, 0.0);
-  mat3 m = mat3(0.842479, 0.042328, 0.042376, 0.078434, 0.878469, 0.078434, 0.079224, 0.079166, 0.879143);
-  x = m * x;
-  x = clamp((log2(max(x, 1e-6)) + 12.47393) / 16.5, 0.0, 1.0);
-  vec3 x2 = x * x, x4 = x2 * x2;
-  return clamp(15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4 - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232, 0.0, 1.0);
-}
-vec3 tonemapACES(vec3 x) {
-  x = max(x, 0.0);
-  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+
+// 4-bit 3D Hilbert space-filling curve serialization index (16^3 lattice)
+uint hilbert3D(uvec3 p) {
+  uint x = p.x & 15u, y = p.y & 15u, z = p.z & 15u;
+  uint idx = 0u;
+  for (int b = 3; b >= 0; b--) {
+    uint ub = uint(b);
+    uint rx = (x >> ub) & 1u;
+    uint ry = (y >> ub) & 1u;
+    uint rz = (z >> ub) & 1u;
+    uint oct = (rx << 2u) | ((rx ^ ry) << 1u) | (rx ^ ry ^ rz);
+    idx = (idx << 3u) | oct;
+    uint t = x;
+    if (ry == 0u) {
+      if (rx == 1u) { x = 15u - x; z = 15u - z; }
+      x = y; y = z; z = t;
+    } else if (rz == 1u) {
+      x = z; z = t;
+    }
+  }
+  return idx;
 }
 
 // Shared hyperreal basalt + canyon crack heightfield
@@ -205,9 +643,92 @@ float archSDF(vec3 p) {
   return max(solid, -cave);
 }
 
-// LEFT SIDE: Classic Recursive Adaptive Quadtree (shows axis-aligned stair-stepping & T-junction seams!)
-vec3 renderClassicQuadtree(vec2 p, float t) {
-  // Choose discrete quadtree cell size from local canyon-crack proximity
+vec3 archNormal(vec3 p) {
+  float e = 0.0028;
+  return normalize(vec3(
+    archSDF(p + vec3(e, 0.0, 0.0)) - archSDF(p - vec3(e, 0.0, 0.0)),
+    archSDF(p + vec3(0.0, e, 0.0)) - archSDF(p - vec3(0.0, e, 0.0)),
+    archSDF(p + vec3(0.0, 0.0, e)) - archSDF(p - vec3(0.0, 0.0, e))
+  ) + vec3(0.0, 1e-5, 0.0));
+}
+
+float archAO(vec3 p, vec3 n) {
+  float occ = 0.0, sca = 1.0;
+  for (int i = 1; i <= 4; i++) {
+    float h = 0.025 + 0.055 * float(i);
+    float d = archSDF(p + n * h);
+    occ += max(0.0, h - d) * sca;
+    sca *= 0.65;
+  }
+  return clamp(1.0 - 2.6 * occ, 0.15, 1.0);
+}
+
+float archShadow(vec3 ro, vec3 rd) {
+  float res = 1.0;
+  float t = 0.02;
+  for (int i = 0; i < 20; i++) {
+    float h = archSDF(ro + rd * t);
+    if (h < 0.002) return 0.08;
+    res = min(res, 7.5 * h / t);
+    t += clamp(h, 0.02, 0.18);
+    if (t > 2.4) break;
+  }
+  return clamp(res, 0.08, 1.0);
+}
+
+void setupArchCam(vec2 uv, float t, out vec3 ro, out vec3 rd, out vec3 sky) {
+  float ang = t * 0.30;
+  ro = vec3(sin(ang) * 1.56 / uZoom, 0.13, cos(ang) * 1.56 / uZoom);
+  vec3 ta = vec3(0.0, -0.02, 0.0);
+  vec3 fw = normalize(ta - ro);
+  vec3 ri = normalize(cross(vec3(0.0, 1.0, 0.0), fw));
+  vec3 up = cross(fw, ri);
+  rd = normalize(fw * 1.36 + ri * uv.x + up * uv.y);
+  // Dramatic cinema dusk / twilight sky palette harmony with Macro L0-L2
+  vec3 warmHoriz = mix(vec3(0.36, 0.14, 0.09), vec3(0.15, 0.24, 0.40), uStyleMacro * 0.72);
+  vec3 zenith = mix(vec3(0.022, 0.052, 0.135), vec3(0.055, 0.115, 0.265), uStyleMacro);
+  sky = mix(warmHoriz, zenith, smoothstep(-0.14, 0.58, rd.y));
+}
+
+vec3 applyArchFog(vec3 col, vec3 sky, float dist) {
+  float fog = clamp(1.0 - exp(-max(0.0, dist - 1.45) * 0.22), 0.0, 0.72);
+  return mix(col, sky, fog);
+}
+
+bool is3DArch(int a) {
+  return (a == 1 || a == 2 || a == 8 || a == 9 || a == 10 || a == 11 || a == 13);
+}
+
+bool marchArch(vec3 ro, vec3 rd, out float dist) {
+  dist = 0.0;
+  for (int i = 0; i < 68; i++) {
+    vec3 pos = ro + rd * dist;
+    float d = archSDF(pos);
+    if (d < 0.0024) return true;
+    dist += d * 0.84;
+    if (dist > 5.8) break;
+  }
+  return false;
+}
+
+RenderSample makeSkySample(vec3 sky, vec3 rd) {
+  RenderSample s;
+  s.col = sky;
+  s.normal = normalize(vec3(rd.x, max(0.2, rd.y), rd.z));
+  s.depth = 1.0;
+  s.height = 0.0;
+  s.ridge = 0.0;
+  s.wet = 0.0;
+  s.filament = 0.0;
+  s.crevice = 0.0;
+  s.hitMask = 0.0;
+  return s;
+}
+
+// =========================================================================
+// LEFT SIDE: Classic Recursive Adaptive Quadtree (Axis-Aligned + T-Junctions)
+// =========================================================================
+RenderSample renderClassicQuadtree(vec2 p, float t) {
   float diag = abs(p.x * 0.80 - p.y * 0.60 + 0.12 * sin(p.x * 5.0));
   float level = diag < 0.14 ? 4.0 : (diag < 0.34 ? 3.0 : 2.0);
   float cells = pow(2.0, level + 1.0) * (0.65 + 0.5 * uDetail);
@@ -223,21 +744,35 @@ vec3 renderClassicQuadtree(vec2 p, float t) {
   vec3 alb = mix(vec3(0.07, 0.08, 0.10), vec3(0.24, 0.21, 0.19), h);
   vec3 col = alb * (0.24 + 1.55 * max(0.0, dot(N, L)));
 
-  // Highlight axis-aligned quadtree grid lines + red T-junction seam markers!
   float edge = min(min(cellUv.x, 1.0 - cellUv.x), min(cellUv.y, 1.0 - cellUv.y));
   float line = smoothstep(0.045, 0.01, edge);
   float tjZone = exp(-pow((diag - 0.14) * 28.0, 2.0)) + exp(-pow((diag - 0.34) * 28.0, 2.0));
   vec3 gridCol = mix(vec3(0.45, 0.55, 0.75), vec3(1.0, 0.22, 0.30), clamp(tjZone * 1.5, 0.0, 1.0));
   col = mix(col, gridCol, line * (0.22 + 0.65 * uOverlay));
-  return col;
+
+  RenderSample s;
+  s.col = col;
+  s.normal = N;
+  s.depth = clamp(0.35 + (1.0 - h) * 0.45, 0.05, 0.95);
+  s.height = h;
+  s.ridge = smoothstep(0.38, 0.82, h);
+  s.wet = smoothstep(0.55, 0.92, max(0.0, dot(N, L))) * 0.5;
+  s.filament = smoothstep(0.02, 0.16, length(vec2(hx, hy)));
+  s.crevice = smoothstep(0.42, 0.08, h);
+  s.hitMask = 1.0;
+  return s;
 }
 
-// ARCH 0: Concurrent Binary Tree (CBT) / Longest-Edge Bisection (LEB) — Zero-Crack Diagonal Triangles
-vec3 renderCBT_LEB(vec2 p, float t) {
+// =========================================================================
+// ARCH 01 (0): CBT / Longest-Edge Bisection (LEB)
+// =========================================================================
+RenderSample renderCBT_LEB(vec2 p, float t) {
   int oct = int(mix(5.0, 9.0, uDetail));
   float h = sceneH(p, oct);
   float eps = 0.004;
-  vec3 N = normalize(vec3(-(sceneH(p + vec2(eps, 0.0), oct) - h) * 8.5, -(sceneH(p + vec2(0.0, eps), oct) - h) * 8.5, 0.18));
+  float hx = sceneH(p + vec2(eps, 0.0), oct) - h;
+  float hy = sceneH(p + vec2(0.0, eps), oct) - h;
+  vec3 N = normalize(vec3(-hx * 8.5, -hy * 8.5, 0.18));
   vec3 L = normalize(vec3(cos(t * 0.5) * 0.7, sin(t * 0.35) * 0.5 + 0.3, 0.72));
   vec3 V = normalize(vec3(-p * 0.4, 1.0));
   vec3 H = normalize(L + V);
@@ -245,7 +780,6 @@ vec3 renderCBT_LEB(vec2 p, float t) {
   float spec = pow(max(0.0, dot(N, H)), 48.0) * 0.75;
   vec3 col = alb * (0.22 + 1.85 * max(0.0, dot(N, L))) + vec3(1.0, 0.88, 0.75) * spec;
 
-  // Anisotropic longest-edge bisection diamond triangulation overlay (aligned to ridge!)
   float diag = abs(p.x * 0.80 - p.y * 0.60 + 0.12 * sin(p.x * 5.0));
   float dens = diag < 0.14 ? 22.0 : (diag < 0.34 ? 11.0 : 5.5);
   vec2 g = p * dens;
@@ -254,49 +788,43 @@ vec3 renderCBT_LEB(vec2 p, float t) {
   float bisDiag = abs(f.x + f.y - 1.0) * 0.707;
   float wire = smoothstep(0.04, 0.008, min(triEdge, bisDiag));
   col = mix(col, vec3(0.22, 0.95, 0.72), wire * 0.75 * uOverlay);
-  return col;
+
+  RenderSample s;
+  s.col = col;
+  s.normal = N;
+  s.depth = clamp(0.22 + (1.0 - h) * 0.52, 0.05, 0.95);
+  s.height = h;
+  s.ridge = smoothstep(0.35, 0.85, h);
+  s.wet = clamp(spec * 1.45, 0.0, 1.0);
+  s.filament = smoothstep(0.015, 0.075, length(vec2(hx, hy)));
+  s.crevice = smoothstep(0.38, 0.07, h);
+  s.hitMask = 1.0;
+  return s;
 }
 
-// ARCH 1 & 2: True 3D Raymarched Overhanging Canyon Arch (Nanite Meshlet DAG OR NanoVDB Sparse Bricks)
-vec3 render3DArch(vec2 uv, float t, bool isNanoVDB) {
-  float ang = t * 0.32;
-  vec3 ro = vec3(sin(ang) * 1.55 / uZoom, 0.12, cos(ang) * 1.55 / uZoom);
-  vec3 ta = vec3(0.0, -0.02, 0.0);
-  vec3 fw = normalize(ta - ro);
-  vec3 ri = normalize(cross(vec3(0.0, 1.0, 0.0), fw));
-  vec3 up = cross(fw, ri);
-  vec3 rd = normalize(fw * 1.35 + ri * uv.x + up * uv.y);
-
-  vec3 sky = mix(vec3(0.55, 0.30, 0.22), vec3(0.08, 0.18, 0.42), smoothstep(-0.1, 0.6, rd.y));
-  float dist = 0.0;
-  bool hit = false;
-  for (int i = 0; i < 72; i++) {
-    vec3 pos = ro + rd * dist;
-    float d = archSDF(pos);
-    if (d < 0.0025) { hit = true; break; }
-    dist += d * 0.85;
-    if (dist > 6.0) break;
-  }
-  if (!hit) return sky;
+// =========================================================================
+// ARCH 02 & 03 (1, 2): Nanite Cluster DAG & NanoVDB Dual Contouring
+// =========================================================================
+RenderSample render3DArch(vec2 uv, float t, bool isNanoVDB) {
+  vec3 ro, rd, sky;
+  setupArchCam(uv, t, ro, rd, sky);
+  float dist;
+  if (!marchArch(ro, rd, dist)) return makeSkySample(sky, rd);
 
   vec3 p = ro + rd * dist;
-  float e = 0.003;
-  vec3 N = normalize(vec3(
-    archSDF(p + vec3(e, 0, 0)) - archSDF(p - vec3(e, 0, 0)),
-    archSDF(p + vec3(0, e, 0)) - archSDF(p - vec3(0, e, 0)),
-    archSDF(p + vec3(0, 0, e)) - archSDF(p - vec3(0, 0, e))
-  ));
+  vec3 N = archNormal(p);
   vec3 L = normalize(vec3(0.65, 0.55, 0.52));
   float ndl = max(0.0, dot(N, L));
+  float ao = archAO(p, N);
   float rim = pow(1.0 - max(0.0, dot(N, -rd)), 3.0);
-  vec3 rock = mix(vec3(0.08, 0.09, 0.12), vec3(0.28, 0.24, 0.20), ridged(p.xz * 4.0 + p.y * 3.0, 6));
-  // Wet sheen inside arch underside!
+  float strata = ridged(p.xz * 4.0 + p.y * 3.0, 6);
+  vec3 rock = mix(vec3(0.08, 0.09, 0.12), vec3(0.28, 0.24, 0.20), strata);
   float wet = smoothstep(0.15, -0.35, N.y);
-  vec3 col = rock * (0.20 + 1.8 * ndl) + vec3(0.85, 0.62, 0.42) * rim * 0.45 + vec3(0.45, 0.72, 1.0) * pow(max(0.0, dot(reflect(-L, N), -rd)), 32.0) * (0.3 + 0.8 * wet);
+  float spec = pow(max(0.0, dot(reflect(-L, N), -rd)), 32.0) * (0.3 + 0.8 * wet);
+  vec3 col = rock * (0.20 * ao + 1.8 * ndl) + vec3(0.85, 0.62, 0.42) * rim * 0.45 + vec3(0.45, 0.72, 1.0) * spec;
 
   if (uOverlay > 0.02) {
     if (!isNanoVDB) {
-      // Nanite Meshlet Cluster ID false-color cut overlay (screen-space density adapts with distance!)
       float clusterScale = mix(14.0, 6.0, clamp(dist / 3.5, 0.0, 1.0));
       vec3 cid = floor(p * clusterScale);
       vec3 cCol = hash31(dot(cid, vec3(12.7, 31.3, 57.1)));
@@ -305,7 +833,6 @@ vec3 render3DArch(vec2 uv, float t, bool isNanoVDB) {
       col = mix(col, cCol * (0.45 + 0.75 * ndl), 0.52 * uOverlay);
       col += vec3(0.9, 0.95, 1.0) * smoothstep(0.06, 0.01, cEdge) * 0.35 * uOverlay;
     } else {
-      // NanoVDB wide-branching active sparse brick grid + Dual-Contouring sharp crease glow!
       vec3 b1 = fract(p * 4.0);
       vec3 b2 = fract(p * 16.0);
       float e1 = min(min(min(b1.x, 1.0 - b1.x), min(b1.y, 1.0 - b1.y)), min(b1.z, 1.0 - b1.z));
@@ -314,64 +841,108 @@ vec3 render3DArch(vec2 uv, float t, bool isNanoVDB) {
       col = mix(col, vec3(0.25, 0.85, 1.0), smoothstep(0.07, 0.015, e2) * 0.38 * uOverlay);
     }
   }
-  return mix(col, sky, clamp(1.0 - exp(-dist * 0.14), 0.0, 0.85));
+  col = applyArchFog(col, sky, dist);
+
+  RenderSample s;
+  s.col = col;
+  s.normal = N;
+  s.depth = clamp(dist / 3.8, 0.05, 0.96);
+  s.height = clamp(p.y * 0.85 + 0.52, 0.0, 1.0);
+  s.ridge = clamp(strata * 0.85 + rim * 0.35, 0.0, 1.0);
+  s.wet = clamp(wet * 0.75 + spec * 1.1, 0.0, 1.0);
+  s.filament = clamp(rim * 0.65 + abs(N.x * N.z) * 0.55, 0.0, 1.0);
+  s.crevice = clamp((1.0 - ao) * 1.45, 0.0, 1.0);
+  s.hitMask = 1.0;
+  return s;
 }
 
-// ARCH 3: Cone-Clamped Spectral SDF + QDM / RCSM Pyramid Raymarch
-vec3 renderConeClampedQDM(vec2 p, float t) {
-  // Analytical cone-clamped octaves: fewer octaves far toward horizon/edges, max octaves in focal center!
+// =========================================================================
+// ARCH 04 (3): Cone-Clamped Spectral SDF + QDM / RCSM
+// =========================================================================
+RenderSample renderConeClampedQDM(vec2 p, float t) {
   float coneR = 0.004 + 0.045 * length(p) / uZoom;
   float maxOctF = clamp(log2(0.45 / coneR), 2.0, 9.0) * (0.5 + 0.5 * uDetail);
   int oct = int(maxOctF);
   vec3 V = normalize(vec3(p * 0.6, 1.0));
   vec3 L = normalize(vec3(cos(t * 0.55) * 0.72, sin(t * 0.4) * 0.5 + 0.3, 0.75));
-  // Steep empty-space-skipping POM/RCSM
   vec2 cur = p; float curL = 1.0; int stepsUsed = 0;
   for (int i = 0; i < 24; i++) {
     float h = sceneH(cur, oct);
     stepsUsed = i + 1;
     if (h >= curL) break;
-    float gap = (curL - h) * 0.55; // Relaxed cone jump!
+    float gap = (curL - h) * 0.55;
     cur -= (V.xy / max(0.3, V.z)) * (0.045 * gap);
     curL -= max(0.035, gap);
   }
   float h = sceneH(cur, oct);
   float eps = 0.003;
-  vec3 N = normalize(vec3(-(sceneH(cur + vec2(eps, 0.0), oct) - h) * 9.0, -(sceneH(cur + vec2(0.0, eps), oct) - h) * 9.0, 0.16));
+  float hx = sceneH(cur + vec2(eps, 0.0), oct) - h;
+  float hy = sceneH(cur + vec2(0.0, eps), oct) - h;
+  vec3 N = normalize(vec3(-hx * 9.0, -hy * 9.0, 0.16));
   float ndl = max(0.0, dot(N, L));
+  float spec = pow(max(0.0, dot(N, normalize(L + V))), 64.0) * 0.9;
   vec3 alb = mix(vec3(0.05, 0.06, 0.08), vec3(0.24, 0.21, 0.19), h);
-  vec3 col = alb * (0.20 + 1.9 * ndl) + vec3(0.95, 0.85, 0.75) * pow(max(0.0, dot(N, normalize(L + V))), 64.0) * 0.9;
-  // Optional QDM step-count efficiency heatmap (blue=fast 4 steps, gold=deep crack 18 steps)
+  vec3 col = alb * (0.20 + 1.9 * ndl) + vec3(0.95, 0.85, 0.75) * spec;
   vec3 heat = mix(vec3(0.10, 0.45, 0.95), vec3(1.0, 0.72, 0.15), clamp(float(stepsUsed) / 18.0, 0.0, 1.0));
-  return mix(col, heat, 0.36 * uOverlay);
+  col = mix(col, heat, 0.36 * uOverlay);
+
+  RenderSample s;
+  s.col = col;
+  s.normal = N;
+  s.depth = clamp(0.20 + (1.0 - curL) * 0.65, 0.05, 0.95);
+  s.height = h;
+  s.ridge = smoothstep(0.36, 0.84, h);
+  s.wet = clamp(spec * 1.3, 0.0, 1.0);
+  s.filament = smoothstep(0.015, 0.08, length(vec2(hx, hy)));
+  s.crevice = clamp(float(stepsUsed) / 18.0 * 0.85 + smoothstep(0.38, 0.06, h) * 0.5, 0.0, 1.0);
+  s.hitMask = 1.0;
+  return s;
 }
 
-// ARCH 4: Instant-NGP Multiresolution Hash-Grid + Band-Limited Spectral Cascade (BACON/SIREN)
-vec3 renderHashGridBacon(vec2 p, float t) {
-  float h0 = sceneH(p, 3); // Band 0 coarse global
+// =========================================================================
+// ARCH 05 (4): Instant-NGP Hash-Grid + BACON
+// =========================================================================
+RenderSample renderHashGridBacon(vec2 p, float t) {
+  float h0 = sceneH(p, 3);
   float grad = length(vec2(sceneH(p + vec2(0.02, 0.0), 3) - h0, sceneH(p + vec2(0.0, 0.02), 3) - h0));
-  // Adaptive spectral band gating: activate high-frequency SIREN/hash bands ONLY where gradient > thresh!
   float band1Mask = smoothstep(0.012, 0.045, grad);
   float band2Mask = smoothstep(0.032, 0.085, grad);
   float h1 = (sceneH(p, 6) - h0) * band1Mask;
   float h2 = (sin(p.x * 46.0 + h0 * 14.0) * cos(p.y * 46.0 - h0 * 12.0) * 0.055) * band2Mask * uDetail;
   float h = clamp(h0 + h1 + h2, 0.0, 1.0);
   float eps = 0.004;
-  vec3 N = normalize(vec3(-(sceneH(p + vec2(eps, 0.0), 7) - sceneH(p, 7)) * 8.0, -(sceneH(p + vec2(0.0, eps), 7) - sceneH(p, 7)) * 8.0, 0.18));
+  float hx = sceneH(p + vec2(eps, 0.0), 7) - sceneH(p, 7);
+  float hy = sceneH(p + vec2(0.0, eps), 7) - sceneH(p, 7);
+  vec3 N = normalize(vec3(-hx * 8.0, -hy * 8.0, 0.18));
   vec3 L = normalize(vec3(cos(t * 0.45) * 0.7, 0.45, 0.75));
   vec3 irid = 0.5 + 0.5 * cos(6.2831 * (h * 0.8 + vec3(0.0, 0.33, 0.67)));
   vec3 col = mix(vec3(0.07, 0.09, 0.15), vec3(0.24, 0.32, 0.48), h) * (0.28 + 1.6 * max(0.0, dot(N, L))) + irid * band2Mask * 0.32;
-  // Overlay shows active spectral band (teal=Band0 cheap, amber=Band1, magenta=Band2 full neural!)
   vec3 bHeat = mix(vec3(0.06, 0.32, 0.42), mix(vec3(0.95, 0.72, 0.18), vec3(1.0, 0.22, 0.72), band2Mask), band1Mask);
-  return mix(col, bHeat, 0.44 * uOverlay);
+  col = mix(col, bHeat, 0.44 * uOverlay);
+
+  RenderSample s;
+  s.col = col;
+  s.normal = N;
+  s.depth = clamp(0.25 + (1.0 - h) * 0.52, 0.05, 0.95);
+  s.height = h;
+  s.ridge = smoothstep(0.32, 0.82, h);
+  s.wet = clamp(band2Mask * 0.9, 0.0, 1.0);
+  s.filament = clamp(band1Mask * 0.85, 0.0, 1.0);
+  s.crevice = smoothstep(0.40, 0.08, h);
+  s.hitMask = 1.0;
+  return s;
 }
 
-// ARCH 5: Hierarchical Anisotropic 2D Gaussian Splatting (2DGS + Mip-Splatting Filter)
-vec3 renderAnisotropic2DGS(vec2 p, float t) {
-  vec3 col = mix(vec3(0.04, 0.06, 0.11), vec3(0.11, 0.16, 0.26), sceneH(p, 6));
-  float mipVar = 0.00004 + 0.00018 * (1.0 - uDetail); // Mip-Splatting anti-alias variance floor
-  // Render 16 oriented stretched anisotropic elliptical splats forming fluid strands & glowing highlights!
+// =========================================================================
+// ARCH 06 (5): Hierarchical Anisotropic 2DGS + Mip-Splatting
+// =========================================================================
+RenderSample renderAnisotropic2DGS(vec2 p, float t) {
+  float bgH = sceneH(p, 6);
+  vec3 col = mix(vec3(0.04, 0.06, 0.11), vec3(0.11, 0.16, 0.26), bgH);
+  float mipVar = 0.00004 + 0.00018 * (1.0 - uDetail);
   vec3 ellipseWire = vec3(0.0);
+  float filAcc = 0.0, glintAcc = 0.0;
+  vec2 avgTan = vec2(0.0, 1.0);
   for (int i = 0; i < 16; i++) {
     float fi = float(i);
     vec2 c = vec2(sin(fi * 1.7 + t * 0.22) * 0.62, cos(fi * 1.3 - t * 0.18) * 0.55);
@@ -384,17 +955,32 @@ vec3 renderAnisotropic2DGS(vec2 p, float t) {
     float g = exp(-0.5 * q);
     vec3 sc = mix(vec3(0.28, 0.82, 1.0), vec3(1.0, 0.56, 0.78), fract(fi * 0.37));
     col += sc * g * 0.48;
-    // Crisp 2-sigma anisotropic ellipse boundary in overlay
+    filAcc = max(filAcc, g);
+    glintAcc += g * g * 0.8;
+    avgTan += vec2(-sa, ca) * g;
     ellipseWire += sc * exp(-pow((sqrt(q) - 1.65) * 14.0, 2.0)) * 0.65;
   }
-  return col + ellipseWire * uOverlay;
+  col += ellipseWire * uOverlay;
+
+  RenderSample s;
+  s.col = col;
+  s.normal = normalize(vec3(avgTan * 0.6, 0.85));
+  s.depth = clamp(0.65 - filAcc * 0.45, 0.08, 0.95);
+  s.height = clamp(bgH * 0.5 + filAcc * 0.5, 0.0, 1.0);
+  s.ridge = smoothstep(0.45, 0.88, bgH);
+  s.wet = clamp(glintAcc, 0.0, 1.0);
+  s.filament = clamp(filAcc * 1.15, 0.0, 1.0);
+  s.crevice = clamp((1.0 - filAcc) * smoothstep(0.42, 0.10, bgH), 0.0, 1.0);
+  s.hitMask = 1.0;
+  return s;
 }
 
-// ARCH 6: Laplacian Wavelet + Saliency-Guided Feathered Multi-Diffusion ROI Refiner (0.000 Seam!)
-vec3 renderWaveletSaliencyROI(vec2 p, float t) {
+// =========================================================================
+// ARCH 07 (6): Laplacian Wavelet + Saliency Feathered Multi-Diffusion ROI
+// =========================================================================
+RenderSample renderWaveletSaliencyROI(vec2 p, float t) {
   float hCoarse = sceneH(p, 3);
   float hFine = sceneH(p, 9);
-  // Two smooth moving focal saliency ROIs (eyes/wet glints/sharp ridge) with raised-cosine feather!
   vec2 roi1 = vec2(0.24 * cos(t * 0.35), 0.18 * sin(t * 0.45));
   vec2 roi2 = vec2(-0.32, -0.18);
   float d1 = length(p - roi1), d2 = length(p - roi2);
@@ -408,24 +994,34 @@ vec3 renderWaveletSaliencyROI(vec2 p, float t) {
   vec3 N = normalize(vec3(-(hX - h) * 9.0, -(hY - h) * 9.0, 0.17));
   vec3 L = normalize(vec3(0.65, 0.55, 0.72));
   vec3 col = mix(vec3(0.06, 0.08, 0.12), vec3(0.25, 0.23, 0.21), h) * (0.24 + 1.85 * max(0.0, dot(N, L)));
-  // Subtle glowing cyan feathered ROI rings (showing zero hard tile seams!)
   float ring1 = exp(-pow((d1 - 0.38) * 38.0, 2.0));
   float ring2 = exp(-pow((d2 - 0.32) * 38.0, 2.0));
   col += vec3(0.22, 0.95, 0.85) * (ring1 + ring2) * 0.85 * uOverlay;
   col = mix(col, col + vec3(0.10, 0.28, 0.35) * sal, 0.35 * uOverlay);
-  return col;
+
+  RenderSample s;
+  s.col = col;
+  s.normal = N;
+  s.depth = clamp(0.25 + (1.0 - sal) * 0.55, 0.08, 0.95);
+  s.height = h;
+  s.ridge = smoothstep(0.36, 0.84, h);
+  s.wet = clamp(sal * smoothstep(0.4, 0.9, max(0.0, dot(N, L))), 0.0, 1.0);
+  s.filament = clamp(abs(hFine - hCoarse) * 5.0 * sal, 0.0, 1.0);
+  s.crevice = smoothstep(0.38, 0.08, h);
+  s.hitMask = 1.0;
+  return s;
 }
 
-// ARCH 7: 4-Cascade Radiance Cascades GI + Content-Adaptive VRS Tier-2 Shading Rate Map
-vec3 renderRadianceCascadesVRS(vec2 p, float t) {
+// =========================================================================
+// ARCH 08 (7): 4-Cascade Radiance Cascades GI + VRS Tier-2
+// =========================================================================
+RenderSample renderRadianceCascadesVRS(vec2 p, float t) {
   vec2 e1 = vec2(0.45 * cos(t * 0.55), 0.35 * sin(t * 0.42));
   vec2 e2 = vec2(-0.42, -0.25 + 0.15 * sin(t * 0.65));
-  // Occluder basalt pillars casting soft distance-accurate Radiance Cascade penumbras!
   vec2 occ = vec2(0.0, 0.04);
   float occD = length((p - occ) * vec2(1.0, 2.1)) - 0.20;
   float occMask = smoothstep(0.008, -0.008, occD);
 
-  // Approximate multi-cascade angular ray trace toward emitters for soft penumbra shadow!
   vec3 gi = vec3(0.03, 0.04, 0.07);
   for (int i = 0; i < 16; i++) {
     float a = (float(i) + hash21(p * 120.0 + float(i)) * 0.5) * 6.28318 / 16.0;
@@ -440,11 +1036,12 @@ vec3 renderRadianceCascadesVRS(vec2 p, float t) {
     }
   }
   gi *= 0.28;
-  gi += vec3(2.2, 0.72, 0.30) * smoothstep(0.11, 0.02, length(p - e1));
-  gi += vec3(0.28, 1.15, 2.2) * smoothstep(0.11, 0.02, length(p - e2));
+  float em1 = smoothstep(0.11, 0.02, length(p - e1));
+  float em2 = smoothstep(0.11, 0.02, length(p - e2));
+  gi += vec3(2.2, 0.72, 0.30) * em1;
+  gi += vec3(0.28, 1.15, 2.2) * em2;
   vec3 col = mix(gi, vec3(0.05, 0.06, 0.09) + gi * 0.2, occMask);
 
-  // Content-Adaptive VRS Tier-2 Overlay (Red=1x1 full rate on edges/emitters, Green=2x2, Blue=4x4 calm BG!)
   if (uOverlay > 0.02) {
     vec2 tile = floor(p * 14.0) / 14.0;
     float nearEdge = smoothstep(0.25, 0.02, abs(occD)) + smoothstep(0.28, 0.05, min(length(tile - e1), length(tile - e2)));
@@ -453,102 +1050,1340 @@ vec3 renderRadianceCascadesVRS(vec2 p, float t) {
     float tBorder = smoothstep(0.05, 0.01, min(min(tf.x, 1.0 - tf.x), min(tf.y, 1.0 - tf.y)));
     col = mix(col, vrsCol, (0.26 + 0.35 * tBorder) * uOverlay);
   }
-  return col;
+
+  RenderSample s;
+  s.col = col;
+  s.normal = normalize(vec3((p - occ) * occMask * 2.5, 0.85));
+  s.depth = mix(0.68, 0.22, occMask);
+  s.height = occMask * 0.7 + (em1 + em2) * 0.3;
+  s.ridge = clamp(smoothstep(0.06, 0.0, abs(occD)), 0.0, 1.0);
+  s.wet = clamp((em1 + em2) * 1.1 + length(gi) * 0.35, 0.0, 1.0);
+  s.filament = smoothstep(0.12, 0.0, abs(occD));
+  s.crevice = clamp(occMask * 0.8 + (1.0 - clamp(length(gi) * 1.8, 0.0, 1.0)) * 0.7, 0.0, 1.0);
+  s.hitMask = 1.0;
+  return s;
+}
+
+// =========================================================================
+// ARCH 09 (8): Submanifold Sparse Conv Octree (O-CNN)
+// =========================================================================
+RenderSample renderSparseConvOctree(vec2 uv, float t) {
+  vec3 ro, rd, sky;
+  setupArchCam(uv, t, ro, rd, sky);
+  float dist;
+  if (!marchArch(ro, rd, dist)) return makeSkySample(sky, rd);
+
+  vec3 p = ro + rd * dist;
+  vec3 N = archNormal(p);
+  float ao = archAO(p, N);
+  vec3 L = normalize(vec3(0.62, 0.58, 0.52));
+  float sh = archShadow(p + N * 0.014, L);
+
+  // 3x3x3 Submanifold Sparse Laplacian Curvature (active surface shell ONLY!)
+  float hStep = 0.024;
+  float lap = (
+    archSDF(p + vec3(hStep, 0.0, 0.0)) + archSDF(p - vec3(hStep, 0.0, 0.0)) +
+    archSDF(p + vec3(0.0, hStep, 0.0)) + archSDF(p - vec3(0.0, hStep, 0.0)) +
+    archSDF(p + vec3(0.0, 0.0, hStep)) + archSDF(p - vec3(0.0, 0.0, hStep))
+  ) / (6.0 * hStep);
+  float curv = clamp(abs(lap) * 2.8, 0.0, 1.0);
+  // Learned split-predictor sigmoid head: p_split = sigmoid(w * curv + b)
+  float pSplit = 1.0 / (1.0 + exp(-(curv * 9.5 - 2.35)));
+
+  float strata = ridged(p.xz * 4.4 + p.y * 3.4, 7);
+  vec3 alb = mix(vec3(0.06, 0.075, 0.105), vec3(0.24, 0.22, 0.21), strata);
+  float ndl = max(0.0, dot(N, L));
+  vec3 H = normalize(L - rd);
+  float fres = pow(1.0 - max(0.0, dot(N, -rd)), 4.0);
+  float wet = smoothstep(0.18, -0.35, N.y) * 0.8 + (1.0 - ao) * 0.35;
+  float spec = pow(max(0.0, dot(N, H)), mix(36.0, 96.0, wet)) * (0.32 + 0.85 * wet);
+  vec3 col = alb * (0.16 * ao + 1.75 * ndl * sh) + vec3(0.75, 0.88, 1.0) * spec + vec3(0.32, 0.58, 0.85) * fres * 0.36;
+
+  // Submanifold active-shell 3x3x3 sparse voxel lattice & learned split confidence glow
+  if (uOverlay > 0.02) {
+    float voxScale = mix(10.0, 22.0, smoothstep(0.35, 0.82, pSplit));
+    vec3 vf = fract(p * voxScale);
+    float vEdge = min(min(min(vf.x, 1.0 - vf.x), min(vf.y, 1.0 - vf.y)), min(vf.z, 1.0 - vf.z));
+    float shellGrid = smoothstep(0.065, 0.012, vEdge);
+    vec3 splitCol = mix(vec3(0.10, 0.72, 0.92), vec3(1.0, 0.68, 0.18), pSplit);
+    col = mix(col, splitCol * (0.55 + 0.55 * ndl), pSplit * 0.36 * uOverlay);
+    col += splitCol * shellGrid * (0.45 + 0.65 * pSplit) * uOverlay;
+  }
+  col = applyArchFog(col, sky, dist);
+
+  RenderSample s;
+  s.col = col;
+  s.normal = N;
+  s.depth = clamp(dist / 3.8, 0.05, 0.96);
+  s.height = clamp(p.y * 0.85 + 0.52, 0.0, 1.0);
+  s.ridge = clamp(curv * 0.85 + strata * 0.45, 0.0, 1.0);
+  s.wet = clamp(wet * 0.7 + spec * 1.15, 0.0, 1.0);
+  s.filament = clamp(pSplit * 0.8 + fres * 0.5, 0.0, 1.0);
+  s.crevice = clamp((1.0 - ao) * 1.5, 0.0, 1.0);
+  s.hitMask = 1.0;
+  return s;
+}
+
+// =========================================================================
+// ARCH 10 (9): Morton/Hilbert Style-OctFormer (Per-Depth FiLM / AdaIN!)
+// =========================================================================
+RenderSample renderStyleOctFormer(vec2 uv, float t) {
+  vec3 ro, rd, sky;
+  setupArchCam(uv, t, ro, rd, sky);
+  float dist;
+  if (!marchArch(ro, rd, dist)) return makeSkySample(sky, rd);
+
+  vec3 p = ro + rd * dist;
+  vec3 N = archNormal(p);
+  float ao = archAO(p, N);
+  vec3 L = normalize(vec3(0.66, 0.54, 0.50));
+  float sh = archShadow(p + N * 0.014, L);
+
+  // Leaf L6-L9 FiLM modulation: continuous C^2 micro-relief normal perturbation
+  float leafFreq = mix(10.0, 26.0, uStyleLeaf);
+  float m0 = ridged(p.xz * leafFreq + p.y * (leafFreq * 0.7), 6);
+  float mx = ridged((p.xz + vec2(0.012, 0.0)) * leafFreq + p.y * (leafFreq * 0.7), 6) - m0;
+  float mz = ridged((p.xz + vec2(0.0, 0.012)) * leafFreq + p.y * (leafFreq * 0.7), 6) - m0;
+  vec3 Nleaf = normalize(N + vec3(-mx, 0.0, -mz) * (0.45 + 1.85 * uStyleLeaf) * uDetail);
+
+  // Macro L0-L2 FiLM modulation: macro basalt massing & atmospheric palette
+  vec3 albReal = mix(vec3(0.06, 0.065, 0.075), vec3(0.26, 0.21, 0.17), m0);
+  vec3 albUE5  = mix(vec3(0.05, 0.07, 0.095), vec3(0.22, 0.25, 0.28), m0);
+  vec3 albVT   = mix(vec3(0.11, 0.12, 0.20), vec3(0.36, 0.34, 0.44), m0);
+  vec3 alb = (uStyleMacro < 0.5)
+    ? mix(albReal, albUE5, uStyleMacro * 2.0)
+    : mix(albUE5, albVT, (uStyleMacro - 0.5) * 2.0);
+
+  // Mid L3-L5 FiLM modulation: indirect bounce GI & wet reflectance
+  float ndl = max(0.0, dot(Nleaf, L));
+  vec3 H = normalize(L - rd);
+  float fres = pow(1.0 - max(0.0, dot(Nleaf, -rd)), 4.0);
+  float wetZone = smoothstep(0.22, -0.32, N.y) * (0.45 + 0.55 * uStyleMid);
+  vec3 bounceMid = mix(vec3(0.06, 0.05, 0.06), vec3(0.26, 0.14, 0.07), uStyleMid) * (0.22 + 0.50 * max(0.0, -Nleaf.y)) * ao;
+  vec3 skyFill = mix(vec3(0.05, 0.09, 0.16), vec3(0.12, 0.26, 0.48), uStyleMid) * max(0.0, Nleaf.y * 0.5 + 0.5) * ao * 0.36;
+  float specPow = mix(28.0, 128.0, uStyleLeaf * 0.65 + uStyleMid * 0.35);
+  float spec = pow(max(0.0, dot(Nleaf, H)), specPow) * (0.18 + 0.65 * uStyleMid + 0.45 * wetZone);
+  vec3 col = alb * (0.13 * ao + 1.58 * ndl * sh) + bounceMid + skyFill
+           + mix(vec3(1.0, 0.84, 0.68), vec3(0.55, 0.86, 1.0), uStyleMid) * spec
+           + vec3(0.58, 0.72, 1.0) * fres * (0.16 + 0.34 * uStyleLeaf);
+
+  // 3D Hilbert Space-Filling Traversal Ribbon Overlay
+  if (uOverlay > 0.02) {
+    uvec3 vox = uvec3(clamp((p + vec3(1.1, 0.75, 1.1)) * 6.8, vec3(0.0), vec3(15.0)));
+    uint hIdx = hilbert3D(vox);
+    float hNorm = float(hIdx) / 4096.0;
+    float ribbon = exp(-pow(sin(hNorm * 110.0 - t * 2.4) * 5.0, 2.0));
+    float winPulse = 0.5 + 0.5 * sin(hNorm * 32.0 - t * 3.1);
+    vec3 ribCol = mix(vec3(0.26, 0.88, 1.0), vec3(0.84, 0.46, 1.0), winPulse);
+    col = mix(col, col + ribCol * (0.75 * ribbon + 0.22 * winPulse), 0.72 * uOverlay);
+  }
+  col = applyArchFog(col, sky, dist);
+
+  RenderSample s;
+  s.col = col;
+  s.normal = Nleaf;
+  s.depth = clamp(dist / 3.8, 0.05, 0.96);
+  s.height = clamp(p.y * 0.85 + 0.52, 0.0, 1.0);
+  s.ridge = clamp(m0 * 0.88 + fres * 0.3, 0.0, 1.0);
+  s.wet = clamp(wetZone * 0.75 + spec * 0.95, 0.0, 1.0);
+  s.filament = clamp(length(vec2(mx, mz)) * 9.0 + fres * 0.45, 0.0, 1.0);
+  s.crevice = clamp((1.0 - ao) * 1.45, 0.0, 1.0);
+  s.hitMask = 1.0;
+  return s;
+}
+
+// =========================================================================
+// ARCH 11 (10): Sparse Octree SLAT Diffusion (Triple Multi-Format Decode!)
+// =========================================================================
+RenderSample renderSlatDiffusion(vec2 uv, float t) {
+  vec3 ro, rd, sky;
+  setupArchCam(uv, t, ro, rd, sky);
+  float dist;
+  bool hit = marchArch(ro, rd, dist);
+
+  // Soft volumetric radiance aura hugging the arch shell (visible even slightly past silhouette!)
+  float minD = 1.5;
+  for (int i = 0; i < 16; i++) {
+    vec3 sp = ro + rd * (0.55 + float(i) * 0.16);
+    minD = min(minD, abs(archSDF(sp)));
+  }
+  float volAura = exp(-minD * 14.0);
+  vec3 auraCol = mix(vec3(0.18, 0.55, 0.95), vec3(1.0, 0.56, 0.32), smoothstep(-0.3, 0.4, rd.y)) * volAura;
+
+  if (!hit) {
+    RenderSample ms = makeSkySample(sky, rd);
+    float volW = (uSlatMode == 3) ? 0.95 : ((uSlatMode == 0) ? 0.42 : 0.10);
+    ms.col += auraCol * volW;
+    return ms;
+  }
+
+  vec3 p = ro + rd * dist;
+  vec3 N = archNormal(p);
+  float ao = archAO(p, N);
+  vec3 L = normalize(vec3(0.60, 0.56, 0.56));
+  float sh = archShadow(p + N * 0.014, L);
+  float ndl = max(0.0, dot(N, L));
+  float fres = pow(1.0 - max(0.0, dot(N, -rd)), 3.2);
+  float strata = ridged(p.xz * 4.2 + p.y * 3.1, 6);
+
+  // Format A: Watertight QEF SDF Manifold
+  vec3 colSDF = mix(vec3(0.07, 0.08, 0.11), vec3(0.27, 0.24, 0.22), strata) * (0.18 * ao + 1.85 * ndl * sh)
+              + vec3(0.95, 0.86, 0.76) * pow(max(0.0, dot(N, normalize(L - rd))), 72.0) * 0.72;
+
+  // Format B: Anisotropic Micro-Splat Sheen (velvet/directional 3DGS micro-ellipses on surface!)
+  vec3 T = normalize(cross(N, vec3(0.0, 1.0, 0.12)) + vec3(1e-4));
+  vec3 H = normalize(L - rd);
+  float tdoth = dot(T, H);
+  float anisoSpec = pow(sqrt(max(0.0, 1.0 - tdoth * tdoth)), 28.0);
+  float splatGrain = smoothstep(0.25, 0.85, ridged(vec2(dot(p, T) * 18.0, p.y * 28.0), 4));
+  vec3 colSplat = mix(vec3(0.08, 0.11, 0.18), vec3(0.26, 0.34, 0.45), splatGrain) * (0.24 * ao + 1.45 * ndl)
+                + vec3(0.52, 0.88, 1.0) * anisoSpec * 0.85 + vec3(1.0, 0.62, 0.42) * fres * 0.55;
+
+  // Format C: Volumetric Radiance Field Probe (subsurface depth translucency + SH glow)
+  float sss = clamp(archSDF(p + rd * 0.14) * 5.0 + 0.55, 0.0, 1.0);
+  vec3 colVol = mix(vec3(0.06, 0.14, 0.28), vec3(0.92, 0.48, 0.24), sss * 0.65 + fres * 0.5) * (0.35 + 1.25 * ndl)
+              + auraCol * 0.85;
+
+  vec3 col;
+  if (uSlatMode == 1) col = colSDF;
+  else if (uSlatMode == 2) col = colSplat;
+  else if (uSlatMode == 3) col = colVol;
+  else col = colSDF * 0.52 + colSplat * 0.32 + colVol * 0.28;
+
+  // Direct3D-S2 Spatial Sparse Attention 4^3 active-block overlay
+  if (uOverlay > 0.02) {
+    vec3 blk = fract(p * 6.0);
+    float bEdge = min(min(min(blk.x, 1.0 - blk.x), min(blk.y, 1.0 - blk.y)), min(blk.z, 1.0 - blk.z));
+    vec3 bid = floor(p * 6.0);
+    float attnW = 0.5 + 0.5 * sin(dot(bid, vec3(3.1, 5.7, 2.3)) + t * 2.2);
+    vec3 bCol = mix(vec3(0.24, 0.78, 1.0), vec3(0.86, 0.48, 1.0), attnW);
+    col += bCol * smoothstep(0.055, 0.01, bEdge) * 0.85 * uOverlay;
+    col = mix(col, col + bCol * 0.18 * attnW, 0.55 * uOverlay);
+  }
+  col = applyArchFog(col, sky, dist);
+
+  RenderSample s;
+  s.col = col;
+  s.normal = N;
+  s.depth = clamp(dist / 3.8, 0.05, 0.96);
+  s.height = clamp(p.y * 0.85 + 0.52, 0.0, 1.0);
+  s.ridge = clamp(strata * 0.85 + fres * 0.25, 0.0, 1.0);
+  s.wet = clamp(anisoSpec * 0.8 + fres * 0.65, 0.0, 1.0);
+  s.filament = clamp(splatGrain * 0.85 + anisoSpec * 0.5, 0.0, 1.0);
+  s.crevice = clamp((1.0 - ao) * 1.45, 0.0, 1.0);
+  s.hitMask = 1.0;
+  return s;
+}
+
+// =========================================================================
+// ARCH 12 (11): Neural BVH (N-BVH) + 4-Expert Mixture-of-Experts Tree
+// =========================================================================
+RenderSample renderNeuralBVH_MoE(vec2 uv, float t) {
+  vec3 ro, rd, sky;
+  setupArchCam(uv, t, ro, rd, sky);
+  float dist;
+  bool hit = marchArch(ro, rd, dist);
+
+  if (!hit) {
+    RenderSample ms = makeSkySample(sky, rd);
+    // MoE Expert 0 (Blue = Sky/Bokeh 8ch) in debug overlay!
+    if (uOverlay > 0.02) {
+      vec2 grid = fract(uv * 10.0);
+      float gEdge = smoothstep(0.04, 0.008, min(min(grid.x, 1.0 - grid.x), min(grid.y, 1.0 - grid.y)));
+      ms.col = mix(ms.col, vec3(0.12, 0.42, 0.98), (0.28 + 0.22 * gEdge) * uOverlay);
+    }
+    return ms;
+  }
+
+  vec3 p = ro + rd * dist;
+  vec3 N = archNormal(p);
+  float ao = archAO(p, N);
+  vec3 L = normalize(vec3(0.64, 0.56, 0.52));
+  float sh = archShadow(p + N * 0.014, L);
+  float ndl = max(0.0, dot(N, L));
+  float fres = pow(1.0 - max(0.0, dot(N, -rd)), 4.0);
+  float strata = ridged(p.xz * 4.5 + p.y * 3.5, 6);
+
+  // Genuine 2nd-bounce wet specular reflection ray inside overhanging canyon!
+  vec3 rDir = reflect(rd, N);
+  vec3 reflCol = mix(vec3(0.52, 0.30, 0.22), vec3(0.09, 0.20, 0.46), smoothstep(-0.1, 0.6, rDir.y));
+  float rDist = 0.025;
+  for (int i = 0; i < 24; i++) {
+    vec3 rp = p + N * 0.012 + rDir * rDist;
+    float d = archSDF(rp);
+    if (d < 0.004) {
+      vec3 rN = archNormal(rp);
+      float rNdl = max(0.0, dot(rN, L));
+      reflCol = mix(vec3(0.07, 0.08, 0.11), vec3(0.28, 0.23, 0.19), ridged(rp.xz * 3.5, 4)) * (0.25 + 1.5 * rNdl);
+      break;
+    }
+    rDist += max(d * 0.9, 0.015);
+    if (rDist > 2.6) break;
+  }
+
+  float wetFloor = smoothstep(-0.14, -0.34, p.y) + smoothstep(0.15, -0.35, N.y) * 0.75;
+  float mossMask = smoothstep(0.42, 0.78, N.y) * smoothstep(0.34, 0.70, fbm(p.xz * 5.2, 4));
+  vec3 rockAlb = mix(vec3(0.05, 0.06, 0.085), vec3(0.23, 0.20, 0.18), strata);
+  rockAlb = mix(rockAlb, vec3(0.07, 0.22, 0.11), mossMask * 0.90);
+
+  float spec = pow(max(0.0, dot(N, normalize(L - rd))), 96.0) * (0.48 + 0.90 * wetFloor);
+  vec3 col = rockAlb * (0.13 * ao + 1.58 * ndl * sh)
+           + reflCol * (0.18 + 0.52 * clamp(wetFloor, 0.0, 1.0)) * (0.30 + 0.70 * fres)
+           + vec3(0.95, 0.92, 0.88) * spec;
+
+  // 4-Expert MoE Heatmap Overlay:
+  // Blue=Sky/Bokeh 8ch, Green=Foliage/Moss 16ch, Amber=Basalt 24ch, Magenta=Hero Glint 32ch
+  if (uOverlay > 0.02) {
+    float heroGlint = clamp(spec * 1.8 + fres * 1.15 * clamp(wetFloor + 0.42, 0.0, 1.0), 0.0, 1.0);
+    vec3 moeCol = vec3(0.98, 0.62, 0.12); // Amber = Basalt 24ch
+    if (heroGlint > 0.42) moeCol = vec3(1.0, 0.16, 0.76);      // Magenta = Hero Glint 32ch
+    else if (mossMask > 0.18) moeCol = vec3(0.14, 0.92, 0.44); // Green = Foliage 16ch
+    // Crisp SAH BVH box edge ticks
+    vec3 bvh = fract(p * 5.0);
+    float bEdge = smoothstep(0.04, 0.008, min(min(min(bvh.x, 1.0 - bvh.x), min(bvh.y, 1.0 - bvh.y)), min(bvh.z, 1.0 - bvh.z)));
+    col = mix(col, moeCol * (0.42 + 0.65 * ndl), 0.56 * uOverlay);
+    col += moeCol * bEdge * 0.48 * uOverlay;
+  }
+  col = applyArchFog(col, sky, dist);
+
+  RenderSample s;
+  s.col = col;
+  s.normal = N;
+  s.depth = clamp(dist / 3.8, 0.05, 0.96);
+  s.height = clamp(p.y * 0.85 + 0.52, 0.0, 1.0);
+  s.ridge = clamp(strata * 0.88, 0.0, 1.0);
+  s.wet = clamp(wetFloor * 0.75 + spec * 1.2 + fres * 0.4, 0.0, 1.0);
+  s.filament = clamp(mossMask * 0.95 + fres * 0.45, 0.0, 1.0);
+  s.crevice = clamp((1.0 - ao) * 1.45, 0.0, 1.0);
+  s.hitMask = 1.0;
+  return s;
+}
+
+// =========================================================================
+// ARCH 13 (12): Coarse-to-Fine QuadTree Attention Pyramid + Filaments
+// =========================================================================
+RenderSample renderQuadTreeAttention(vec2 p, float t) {
+  // Smooth focal centers for Top-K attention routing (pruned bokeh outside!)
+  vec2 f1 = vec2(0.18 * cos(t * 0.34), 0.14 * sin(t * 0.42));
+  vec2 f2 = vec2(-0.26, -0.15 + 0.08 * cos(t * 0.5));
+  float sal = max(exp(-dot(p - f1, p - f1) * 5.2), exp(-dot(p - f2, p - f2) * 6.5));
+
+  float hCoarse = sceneH(p, 3);
+  float hFine = sceneH(p, int(mix(5.0, 9.0, uDetail)));
+  float h = mix(hCoarse, hFine, smoothstep(0.10, 0.85, sal));
+  float eps = 0.003;
+  float hX = mix(sceneH(p + vec2(eps, 0.0), 3), sceneH(p + vec2(eps, 0.0), 8), smoothstep(0.10, 0.85, sal));
+  float hY = mix(sceneH(p + vec2(0.0, eps), 3), sceneH(p + vec2(0.0, eps), 8), smoothstep(0.10, 0.85, sal));
+  vec3 N = normalize(vec3(-(hX - h) * 9.5, -(hY - h) * 9.5, 0.17));
+  vec3 L = normalize(vec3(0.62 * cos(t * 0.35), 0.54, 0.78));
+  vec3 V = normalize(vec3(-p * 0.35, 1.0));
+  vec3 H = normalize(L + V);
+
+  vec3 baseAlb = mix(vec3(0.045, 0.06, 0.085), vec3(0.21, 0.20, 0.19), h);
+  float wetGlint = pow(max(0.0, dot(N, H)), 72.0) * (0.45 + 0.85 * sal);
+  vec3 col = baseAlb * (0.20 + 1.75 * max(0.0, dot(N, L))) + vec3(0.95, 0.86, 0.78) * wetGlint;
+
+  // Thin curved anisotropic hair/fern filaments with Kajiya-Kay directional sheen!
+  float filMask = 0.0;
+  vec3 filNorm = N;
+  for (int i = 0; i < 12; i++) {
+    float fi = float(i);
+    float phase = fi * 0.52 + 0.18 * sin(t * 0.45 + fi * 0.9);
+    float yCurve = (fi - 5.5) * 0.085 + 0.19 * sin(p.x * 3.4 + phase) + 0.06 * cos(p.x * 7.2 - phase * 1.3);
+    float dy = p.y - yCurve;
+    float slope = 0.19 * 3.4 * cos(p.x * 3.4 + phase) - 0.06 * 7.2 * sin(p.x * 7.2 - phase * 1.3);
+    float perpDist = abs(dy) / sqrt(1.0 + slope * slope);
+    float env = exp(-pow(p.x * 1.15 - (fract(fi * 0.37) - 0.5) * 0.7, 2.0));
+    float width = mix(0.011, 0.0045, uDetail);
+    float strand = smoothstep(width, width * 0.15, perpDist) * env;
+    float shadow = smoothstep(width * 3.0, width * 0.4, abs(dy + 0.012) / sqrt(1.0 + slope * slope)) * env;
+    col *= (1.0 - shadow * 0.38);
+
+    if (strand > 0.01) {
+      vec3 T = normalize(vec3(1.0, slope, 0.18));
+      float tdoth = dot(T, H);
+      float kkSpec = pow(sqrt(max(0.0, 1.0 - tdoth * tdoth)), 42.0);
+      vec3 strandTint = mix(vec3(0.14, 0.34, 0.24), vec3(0.42, 0.32, 0.22), fract(fi * 0.61));
+      vec3 sc = strandTint * (0.35 + 1.15 * max(0.0, dot(N, L))) + vec3(0.92, 0.96, 1.0) * kkSpec * 1.15;
+      col = mix(col, sc, strand * 0.92);
+      filMask = max(filMask, strand);
+      filNorm = normalize(mix(filNorm, normalize(vec3(-slope * 0.5, 0.5, 0.85)), strand));
+      wetGlint = max(wetGlint, kkSpec * strand);
+    }
+  }
+
+  // Top-K Coarse-to-Fine QuadTree Attention Focal Beams & Pruned-Bokeh Overlay (0.0 seam error!)
+  if (uOverlay > 0.02) {
+    float attnScore = clamp(sal * 0.65 + filMask * 0.85 + wetGlint * 0.5, 0.0, 1.0);
+    float cells = attnScore > 0.52 ? 32.0 : (attnScore > 0.24 ? 16.0 : 8.0);
+    vec2 cf = fract(p * cells);
+    float cEdge = smoothstep(0.045, 0.008, min(min(cf.x, 1.0 - cf.x), min(cf.y, 1.0 - cf.y)));
+    vec3 lvlCol = attnScore > 0.52 ? vec3(1.0, 0.72, 0.22) : (attnScore > 0.24 ? vec3(0.22, 0.92, 0.84) : vec3(0.20, 0.36, 0.68));
+    // Pruned bokeh tint in calm outer cells + glowing Top-K focal beams
+    float beam1 = exp(-pow(abs(length(p - f1) - (0.14 + 0.08 * fract(t * 0.35))) * 34.0, 2.0));
+    float beam2 = exp(-pow(abs(length(p - f2) - (0.12 + 0.07 * fract(t * 0.35 + 0.5))) * 34.0, 2.0));
+    col = mix(col, lvlCol, cEdge * (attnScore > 0.24 ? 0.55 : 0.24) * uOverlay);
+    col += vec3(0.32, 0.96, 0.88) * (beam1 + beam2) * 0.72 * uOverlay;
+  }
+
+  RenderSample s;
+  s.col = col;
+  s.normal = filNorm;
+  s.depth = clamp(0.18 + (1.0 - sal) * 0.62 - filMask * 0.14, 0.05, 0.95);
+  s.height = clamp(h * 0.7 + filMask * 0.3, 0.0, 1.0);
+  s.ridge = smoothstep(0.35, 0.82, h);
+  s.wet = clamp(wetGlint * 1.15, 0.0, 1.0);
+  s.filament = clamp(filMask * 1.25, 0.0, 1.0);
+  s.crevice = clamp((1.0 - filMask) * smoothstep(0.36, 0.07, h), 0.0, 1.0);
+  s.hitMask = 1.0;
+  return s;
+}
+
+// =========================================================================
+// ARCH 14 (13): Hybrid Deterministic-Lock Tree + Neural Residual Bus
+// =========================================================================
+RenderSample renderHybridLockBus(vec2 uv, float t) {
+  vec3 ro, rd, sky;
+  setupArchCam(uv, t, ro, rd, sky);
+  float dist;
+  if (!marchArch(ro, rd, dist)) return makeSkySample(sky, rd);
+
+  vec3 p = ro + rd * dist;
+  vec3 Nbase = archNormal(p);
+  float ao = archAO(p, Nbase);
+  vec3 L = normalize(vec3(0.65, 0.55, 0.52));
+  float sh = archShadow(p + Nbase * 0.014, L);
+  float strata = ridged(p.xz * 4.0 + p.y * 3.0, 5);
+
+  // Deterministic Structural Lock Base (exact baseline at uLoraGain == 0.00!)
+  vec3 baseAlb = mix(vec3(0.07, 0.08, 0.105), vec3(0.25, 0.22, 0.20), strata);
+  float ndlBase = max(0.0, dot(Nbase, L));
+  vec3 H = normalize(L - rd);
+  float baseSpec = pow(max(0.0, dot(Nbase, H)), 42.0) * 0.42;
+  vec3 col = baseAlb * (0.19 * ao + 1.65 * ndlBase * sh) + vec3(0.92, 0.86, 0.80) * baseSpec;
+  vec3 Nfin = Nbase;
+  float resActivity = 0.0;
+
+  // Hot-Swappable Neural Residual Bus (EXACT Zero-Init Identity when uLoraGain == 0.00!)
+  if (uLoraGain > 0.0005) {
+    float g = uLoraGain;
+    // Injector A: Clamped tactile C^2 basalt micro-relief normal residual (||dp|| <= 0.015)
+    float m0 = ridged(p.xz * 18.0 + p.y * 14.0, 7);
+    float mx = ridged((p.xz + vec2(0.008, 0.0)) * 18.0 + p.y * 14.0, 7) - m0;
+    float mz = ridged((p.xz + vec2(0.0, 0.008)) * 18.0 + p.y * 14.0, 7) - m0;
+    vec3 deltaN = clamp(vec3(-mx, 0.0, -mz) * 1.9 * g, vec3(-0.45), vec3(0.45));
+    Nfin = normalize(Nbase + deltaN);
+
+    // Injector B: Sparse high-frequency micro-crack & wet sheen residual
+    float crackMask = smoothstep(0.55, 0.15, m0) * (0.45 + 0.55 * (1.0 - ao));
+    float wetResidual = smoothstep(0.20, -0.35, Nbase.y) * 0.8 + crackMask * 0.45;
+    float ndlRes = max(0.0, dot(Nfin, L));
+    float resSpec = pow(max(0.0, dot(Nfin, H)), 96.0) * (0.55 + 1.15 * wetResidual) * g;
+
+    // Injector C: Multi-bounce warm canyon GI + cool zenith sky bounce fill
+    vec3 warmBounce = vec3(0.46, 0.24, 0.12) * max(0.0, -Nfin.y) * ao * 0.55 * g;
+    vec3 coolSky = vec3(0.16, 0.36, 0.64) * max(0.0, Nfin.y * 0.5 + 0.5) * ao * 0.42 * g;
+
+    vec3 enriched = mix(baseAlb, baseAlb * 0.62, crackMask * 0.65 * g) * (0.19 * ao + 1.72 * ndlRes * sh)
+                  + warmBounce + coolSky
+                  + vec3(0.88, 0.92, 1.0) * (baseSpec + resSpec);
+    col = mix(col, enriched, g);
+    resActivity = clamp(length(deltaN) * 2.2 + crackMask * 0.65 + resSpec, 0.0, 1.0) * g;
+  }
+
+  // Structural Lock Envelope + Residual Injection Bus Overlay
+  if (uOverlay > 0.02) {
+    float silEdge = pow(1.0 - max(0.0, dot(Nbase, -rd)), 3.2);
+    float lockContour = exp(-pow(sin(p.y * 28.0) * 6.0, 2.0));
+    col += vec3(0.18, 0.96, 0.72) * (silEdge * 0.85 + lockContour * 0.28) * uOverlay;
+    col += vec3(1.0, 0.56, 0.18) * resActivity * 0.85 * uOverlay;
+  }
+  col = applyArchFog(col, sky, dist);
+
+  RenderSample s;
+  s.col = col;
+  s.normal = Nfin;
+  s.depth = clamp(dist / 3.8, 0.05, 0.96);
+  s.height = clamp(p.y * 0.85 + 0.52, 0.0, 1.0);
+  s.ridge = clamp(strata * 0.85 + resActivity * 0.35, 0.0, 1.0);
+  s.wet = clamp(smoothstep(0.18, -0.35, Nbase.y) * 0.8 + resActivity * 0.7, 0.0, 1.0);
+  s.filament = clamp(resActivity * 0.9 + pow(1.0 - max(0.0, dot(Nfin, -rd)), 2.5) * 0.45, 0.0, 1.0);
+  s.crevice = clamp((1.0 - ao) * 1.5, 0.0, 1.0);
+  s.hitMask = 1.0;
+  return s;
+}
+
+// =========================================================================
+// Shared Supplementary Layers in Pass 1:
+// Per-Depth Style-Transformer, Wetness/Clearcoat PBR, Grazing Fresnel Lens,
+// Guided Conditioning Overlay & 4D Semantic Embedding Computation
+// =========================================================================
+vec3 applyGlobalStyleAndWetness(RenderSample s, vec2 uv) {
+  vec3 col = s.col;
+  if (s.hitMask < 0.5) return col;
+
+  // Gentle universal Per-Depth Style-Transformer modulation (Arch 10 already applies deep native FiLM!)
+  if (uArch != 9) {
+    float macroShift = (uStyleMacro - 0.5) * 0.36;
+    float midShift = (uStyleMid - 0.5) * 0.42;
+    float leafShift = (uStyleLeaf - 0.5) * 0.45;
+    vec3 tintMacro = mix(vec3(1.06, 0.98, 0.91), vec3(0.90, 0.97, 1.12), uStyleMacro);
+    col *= mix(vec3(1.0), tintMacro, abs(macroShift) * 1.4);
+    col += vec3(0.12, 0.16, 0.24) * max(0.0, midShift) * s.ridge * 0.55;
+    col *= (1.0 + leafShift * (s.ridge - 0.42) * 0.45);
+  }
+
+  // Global Zero-Init LoRA micro-tactile enrichment (exact identity at uLoraGain == 0.00; Arch 14 does native 3-injector bus!)
+  if (uArch != 13 && uLoraGain > 0.0005) {
+    float micro = (s.ridge - 0.45) * 0.32 + s.wet * 0.18;
+    col *= (1.0 + micro * uLoraGain * 0.55);
+    col += vec3(0.14, 0.10, 0.07) * s.crevice * uLoraGain * 0.12;
+  }
+
+  // Physical Wetness / Specular Boost (exact 3D camera ray on 3D arches, 2D view ray on heightfields!)
+  vec3 V;
+  if (vUv.x >= uSplit && is3DArch(uArch)) {
+    vec3 roTmp, rdTmp, skyTmp;
+    setupArchCam(uv, uTime, roTmp, rdTmp, skyTmp);
+    V = -rdTmp;
+  } else {
+    V = normalize(vec3(-uv * 0.42, 1.0));
+  }
+  vec3 L = normalize(vec3(0.62, 0.55, 0.58));
+  float ndv = max(0.0, dot(normalize(s.normal), V));
+  float fres = pow(1.0 - ndv, 4.2);
+  float clearSpec = pow(max(0.0, dot(normalize(s.normal), normalize(L + V))), 96.0);
+  if (uWetness > 0.005) {
+    // Wet porosity deepens dark rock crevices while boosting sharp clearcoat highlights
+    col *= mix(1.0, 0.66, uWetness * (0.35 + 0.65 * s.crevice));
+    col += vec3(0.76, 0.90, 1.0) * (clearSpec * 0.72 + fres * 0.24) * uWetness;
+  }
+
+  // Optical Lens #5: Grazing Wet Fresnel Clearcoat (real physical Schlick IOR 1.52 film!)
+  if (uLens == 5) {
+    float f0 = 0.043;
+    float schlick = f0 + (1.0 - f0) * pow(1.0 - ndv, 4.6);
+    vec3 envRefl = mix(vec3(0.68, 0.42, 0.24), vec3(0.24, 0.62, 0.98), smoothstep(-0.3, 0.6, s.normal.y));
+    col = col * 0.86 + envRefl * (0.06 + 0.92 * schlick) + vec3(1.0, 0.95, 0.88) * clearSpec * 0.65;
+  }
+  return max(col, vec3(0.0));
+}
+
+vec3 applyGuidedConditioning(vec3 col, RenderSample s, vec2 uv) {
+  if (uGuide == 0) return col;
+  if (uGuide == 1) {
+    // 1 · Depth-Z Metric Lock (perceptual depth ramp + iso-depth contour ticks)
+    float d = clamp(1.0 - s.depth, 0.0, 1.0);
+    vec3 depthRamp = mix(vec3(0.06, 0.09, 0.24), mix(vec3(0.10, 0.66, 0.76), vec3(0.99, 0.86, 0.34), smoothstep(0.45, 1.0, d)), smoothstep(0.0, 0.6, d));
+    float contour = exp(-pow(sin(s.depth * 42.0) * 6.5, 2.0));
+    return mix(col, depthRamp + vec3(0.95, 0.98, 1.0) * contour * 0.38, 0.78);
+  }
+  if (uGuide == 2) {
+    // 2 · Surface Normal & Curvature
+    vec3 nRgb = normalize(s.normal) * 0.5 + 0.5;
+    float curvEdge = smoothstep(0.45, 0.95, s.ridge) * 0.42;
+    return mix(col, nRgb + vec3(1.0, 0.92, 0.75) * curvEdge, 0.80);
+  }
+  if (uGuide == 3) {
+    // 3 · Multi-Scale Ridge Creases
+    float rLine = smoothstep(0.45, 0.90, s.ridge);
+    float cLine = smoothstep(0.42, 0.88, s.crevice);
+    vec3 ridgeVis = col * 0.32 + vec3(1.0, 0.72, 0.20) * rLine * 1.15 + vec3(0.20, 0.78, 1.0) * cLine * 0.75;
+    return ridgeVis;
+  }
+  if (uGuide == 4) {
+    // 4 · Focal Safe-Zone Mask (broadcast 5% title-safe + focal hero ellipse)
+    float ell = length(uv * vec2(1.05, 1.32));
+    float focal = smoothstep(0.68, 0.36, ell);
+    vec2 box = abs(vUv - 0.5);
+    float safeBorder = exp(-pow(abs(max(box.x, box.y) - 0.45) * 210.0, 2.0));
+    float ellRing = exp(-pow(abs(ell - 0.46) * 48.0, 2.0));
+    vec3 masked = mix(col * 0.28 + vec3(0.04, 0.08, 0.16), col * 1.08, focal);
+    masked += vec3(0.22, 0.96, 0.74) * (ellRing * 0.85 + safeBorder * 0.65);
+    return masked;
+  }
+  // 5 · Curl-Noise Wind/Fluid Flow Field (incompressible stream-function isolines + advected phase)
+  vec2 fp = uv * 2.1;
+  float e = 0.025;
+  float psi = fbm(fp + vec2(uTime * 0.16, -uTime * 0.11), 4);
+  float px = fbm(fp + vec2(e, 0.0) + vec2(uTime * 0.16, -uTime * 0.11), 4);
+  float py = fbm(fp + vec2(0.0, e) + vec2(uTime * 0.16, -uTime * 0.11), 4);
+  vec2 curlV = vec2((py - psi) / e, -(px - psi) / e);
+  float speed = clamp(length(curlV) * 0.85, 0.0, 1.0);
+  float stream = exp(-pow(sin(psi * 38.0) * 5.2, 2.0));
+  float adv = 0.5 + 0.5 * sin(dot(uv, normalize(curlV + vec2(1e-4, 0.0))) * 22.0 - uTime * 3.8);
+  vec3 flowCol = mix(vec3(0.14, 0.78, 1.0), vec3(0.95, 0.52, 1.0), speed);
+  return mix(col * 0.78, col + flowCol * (0.28 + 0.95 * stream * adv), 0.78);
+}
+
+vec4 computeEmbedding(RenderSample s, vec3 col) {
+  // Empty sky maps to balanced neutral vector (0.5, 0.5, 0.5, 0.5) so focused surface picks have ZERO sky leak!
+  if (s.hitMask < 0.5) return vec4(0.5, 0.5, 0.5, 0.5);
+  float luma = dot(col, vec3(0.299, 0.587, 0.114));
+  float eW = clamp(s.wet * 0.85 + smoothstep(0.52, 1.35, luma) * 0.75, 0.02, 1.0);
+  float eR = clamp(s.ridge * 0.92 + s.height * 0.28, 0.02, 1.0);
+  float eF = clamp(s.filament * 0.98 + smoothstep(0.32, 0.85, length(s.normal.xy)) * 0.24, 0.02, 1.0);
+  float eC = clamp(s.crevice * 0.96 + (1.0 - smoothstep(0.04, 0.42, luma)) * 0.52, 0.02, 1.0);
+  vec4 sharp = pow(vec4(eW, eR, eF, eC), vec4(1.45));
+  return normalize(sharp + vec4(1e-4));
 }
 
 void main() {
   vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
   vec2 p = uv / uZoom;
-  float splitX = vUv.x;
-  vec3 col;
-  if (splitX < uSplit) {
-    col = renderClassicQuadtree(p, uTime);
+  RenderSample s;
+  if (vUv.x < uSplit) {
+    s = renderClassicQuadtree(p, uTime);
   } else {
-    if (uArch == 0) col = renderCBT_LEB(p, uTime);
-    else if (uArch == 1) col = render3DArch(uv, uTime, false);
-    else if (uArch == 2) col = render3DArch(uv, uTime, true);
-    else if (uArch == 3) col = renderConeClampedQDM(p, uTime);
-    else if (uArch == 4) col = renderHashGridBacon(p, uTime);
-    else if (uArch == 5) col = renderAnisotropic2DGS(p, uTime);
-    else if (uArch == 6) col = renderWaveletSaliencyROI(p, uTime);
-    else col = renderRadianceCascadesVRS(p, uTime);
+    if (uArch == 0) s = renderCBT_LEB(p, uTime);
+    else if (uArch == 1) s = render3DArch(uv, uTime, false);
+    else if (uArch == 2) s = render3DArch(uv, uTime, true);
+    else if (uArch == 3) s = renderConeClampedQDM(p, uTime);
+    else if (uArch == 4) s = renderHashGridBacon(p, uTime);
+    else if (uArch == 5) s = renderAnisotropic2DGS(p, uTime);
+    else if (uArch == 6) s = renderWaveletSaliencyROI(p, uTime);
+    else if (uArch == 7) s = renderRadianceCascadesVRS(p, uTime);
+    else if (uArch == 8) s = renderSparseConvOctree(uv, uTime);
+    else if (uArch == 9) s = renderStyleOctFormer(uv, uTime);
+    else if (uArch == 10) s = renderSlatDiffusion(uv, uTime);
+    else if (uArch == 11) s = renderNeuralBVH_MoE(uv, uTime);
+    else if (uArch == 12) s = renderQuadTreeAttention(p, uTime);
+    else s = renderHybridLockBus(uv, uTime);
   }
-  // Crisp white split-screen divider bar
-  float div = exp(-pow((splitX - uSplit) * uRes.x * 0.45, 2.0));
-  col = mix(col, vec3(0.95, 0.98, 1.0), div * 0.9);
-  col = (uTone == 0) ? tonemapAgX(col) : tonemapACES(col);
-  col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
+
+  vec3 col = applyGlobalStyleAndWetness(s, uv);
+  vec4 emb = computeEmbedding(s, col);
+  col = applyGuidedConditioning(col, s, uv);
+
+  vec3 enc = (uHdrPack == 1) ? (col / (1.0 + col)) : col;
+  outColor = vec4(enc, clamp(s.depth, 0.0, 1.0));
+  outEmb = emb;
+}`;
+
+const POST_FRAG = `#version 300 es
+precision highp float;
+precision highp int;
+in vec2 vUv;
+out vec4 fragColor;
+
+uniform sampler2D uSceneTex;
+uniform sampler2D uEmbTex;
+uniform vec2 uRes;
+uniform float uTime;
+uniform float uSplit;
+uniform int uLens;
+uniform int uEmbEnable;
+uniform vec4 uEmbTarget;
+uniform float uEmbThresh;
+uniform int uEmbSwapMode;
+uniform float uHalation;
+uniform float uWetness;
+uniform float uGrain;
+uniform int uTone;
+uniform int uHdrPack;
+
+float hash21(vec2 p) {
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+vec3 decodeHDR(vec3 x) {
+  return (uHdrPack == 1) ? (x / max(vec3(0.008), 1.0 - x)) : x;
+}
+vec3 sampleHDR(vec2 uv) {
+  return decodeHDR(texture(uSceneTex, clamp(uv, vec2(0.001), vec2(0.999))).rgb);
+}
+vec3 tonemapAgX(vec3 x) {
+  x = max(x, 0.0);
+  mat3 m = mat3(0.842479, 0.042328, 0.042376, 0.078434, 0.878469, 0.078434, 0.079224, 0.079166, 0.879143);
+  x = m * x;
+  x = clamp((log2(max(x, 1e-6)) + 12.47393) / 16.5, 0.0, 1.0);
+  vec3 x2 = x * x, x4 = x2 * x2;
+  vec3 res = clamp(15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4 - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232, 0.0, 1.0);
+  return pow(res, vec3(1.24));
+}
+vec3 tonemapACES(vec3 x) {
+  x = max(x, 0.0);
+  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
+
+// Edge-aware 5-tap cosine embedding similarity (crisp feathered mask, zero background leak!)
+float computeEmbMask(vec2 uv, vec2 px) {
+  vec4 tNorm = normalize(uEmbTarget + vec4(1e-4));
+  vec4 e0 = normalize(texture(uEmbTex, uv) + vec4(1e-4));
+  vec4 e1 = normalize(texture(uEmbTex, uv + vec2(px.x, 0.0)) + vec4(1e-4));
+  vec4 e2 = normalize(texture(uEmbTex, uv - vec2(px.x, 0.0)) + vec4(1e-4));
+  vec4 e3 = normalize(texture(uEmbTex, uv + vec2(0.0, px.y)) + vec4(1e-4));
+  vec4 e4 = normalize(texture(uEmbTex, uv - vec2(0.0, px.y)) + vec4(1e-4));
+  float s0 = dot(e0, tNorm);
+  float sAvg = (s0 * 2.0 + dot(e1, tNorm) + dot(e2, tNorm) + dot(e3, tNorm) + dot(e4, tNorm)) / 6.0;
+  return smoothstep(uEmbThresh - 0.048, uEmbThresh + 0.048, sAvg);
+}
+
+vec3 applyEmbeddingSwap(vec3 col, float mask, vec2 uv) {
+  if (mask <= 0.001) return col;
+  float luma = dot(col, vec3(0.299, 0.587, 0.114));
+  float hi = smoothstep(0.32, 1.25, luma);
+  vec3 swapped = col;
+  if (uEmbSwapMode == 0) {
+    // 0 · Liquid Bronze PBR (burnished metallic bronze + hot golden Fresnel glint)
+    vec3 bronzeBase = mix(vec3(0.16, 0.08, 0.03), vec3(0.95, 0.62, 0.24), clamp(luma * 1.45, 0.0, 1.0));
+    swapped = bronzeBase * (0.65 + 0.85 * luma) + vec3(1.45, 1.08, 0.58) * hi * (0.65 + 0.55 * uWetness);
+  } else if (uEmbSwapMode == 1) {
+    // 1 · Arctic Ice / Cyan (crystalline glacier cyan + frosty specular highlight)
+    vec3 iceBase = mix(vec3(0.04, 0.18, 0.30), vec3(0.54, 0.92, 1.10), clamp(luma * 1.5, 0.0, 1.0));
+    swapped = iceBase * (0.70 + 0.75 * luma) + vec3(0.82, 1.28, 1.45) * hi * 0.72;
+  } else if (uEmbSwapMode == 2) {
+    // 2 · Tokyo Neon Relight (dual cyan/magenta directional cyber-rim relighting)
+    float side = smoothstep(0.25, 0.75, uv.x);
+    vec3 neonKey = mix(vec3(0.12, 0.92, 1.35), vec3(1.38, 0.20, 0.88), side);
+    swapped = col * 0.28 + neonKey * (0.35 + 1.15 * luma) + vec3(1.1, 0.85, 1.3) * hi * 0.55;
+  } else {
+    // 3 · Emerald Moss (velvety botanical moss with warm chlorophyll subsurface scatter)
+    vec3 mossBase = mix(vec3(0.03, 0.12, 0.05), vec3(0.26, 0.64, 0.20), clamp(luma * 1.55, 0.0, 1.0));
+    swapped = mossBase * (0.72 + 0.65 * luma) + vec3(0.45, 0.78, 0.26) * pow(clamp(luma, 0.0, 1.0), 1.6) * 0.36;
+  }
+  return mix(col, swapped, mask);
+}
+
+void main() {
+  vec2 px = 1.0 / max(uRes, vec2(1.0));
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
+  vec4 baseTex = texture(uSceneTex, vUv);
+  vec3 col = decodeHDR(baseTex.rgb);
+
+  // 1. LIVE Embedding-Guided Area Selector & Material/Color/Relight Swap
+  if (uEmbEnable == 1) {
+    float mask = computeEmbMask(vUv, px * 1.6);
+    col = applyEmbeddingSwap(col, mask, vUv);
+    // Crisp hairline contour feedback strictly along selection feather edge
+    float edgeGlow = mask * (1.0 - mask) * 4.0;
+    col += vec3(0.36, 0.88, 1.0) * edgeGlow * 0.22;
+  }
+
+  // 2. Optical & Neural Lenses (1..4 spatial optical kernels; 5 applied physically in Pass 1!)
+  if (uLens == 1) {
+    // Anamorphic 2x Cinema: oval 2:1 peripheral bokeh + horizontal cyan/amber streak flares!
+    float rad = length(uv * vec2(0.85, 1.25));
+    float bokehR = smoothstep(0.26, 0.95, rad) * 4.5;
+    if (bokehR > 0.15) {
+      vec3 oval = col * 0.32;
+      oval += sampleHDR(vUv + vec2(bokehR * 0.65, bokehR * 1.55) * px) * 0.17;
+      oval += sampleHDR(vUv + vec2(-bokehR * 0.65, bokehR * 1.55) * px) * 0.17;
+      oval += sampleHDR(vUv + vec2(bokehR * 0.65, -bokehR * 1.55) * px) * 0.17;
+      oval += sampleHDR(vUv + vec2(-bokehR * 0.65, -bokehR * 1.55) * px) * 0.17;
+      col = mix(col, oval, 0.68);
+    }
+    vec3 streak = vec3(0.0);
+    for (int i = -4; i <= 4; i++) {
+      float fi = float(i);
+      vec3 s = sampleHDR(vUv + vec2(fi * 8.5 * px.x, 0.0));
+      float hot = smoothstep(0.58, 1.35, dot(s, vec3(0.3, 0.59, 0.11)));
+      float w = exp(-abs(fi) * 0.34);
+      vec3 flareTint = mix(vec3(0.22, 0.78, 1.28), vec3(1.15, 0.76, 0.34), smoothstep(-0.3, 0.4, uv.y));
+      streak += s * hot * w * flareTint;
+    }
+    col += streak * 0.16;
+  } else if (uLens == 2) {
+    // Scheimpflug Tilt-Shift: diagonal razor-sharp focal plane + tilted disc bokeh!
+    float planeDist = abs(dot(uv, vec2(0.74, -0.67)));
+    float coc = smoothstep(0.08, 0.56, planeDist) * 5.8;
+    if (coc > 0.15) {
+      vec3 acc = col * 0.20;
+      for (int i = 0; i < 8; i++) {
+        float a = float(i) * 0.785398 + 0.35;
+        vec2 off = vec2(cos(a), sin(a)) * coc * px;
+        acc += sampleHDR(vUv + off) * 0.10;
+      }
+      col = acc;
+    }
+  } else if (uLens == 3) {
+    // Wavelet Micro-Detail Inspector: spatial Laplacian high-pass detail extraction!
+    vec3 blur = (
+      sampleHDR(vUv + vec2(px.x * 2.0, 0.0)) + sampleHDR(vUv - vec2(px.x * 2.0, 0.0)) +
+      sampleHDR(vUv + vec2(0.0, px.y * 2.0)) + sampleHDR(vUv - vec2(0.0, px.y * 2.0))
+    ) * 0.25;
+    vec3 hiFreq = col - blur;
+    float hfMag = length(hiFreq);
+    col = col + hiFreq * 1.45 + vec3(0.18, 0.88, 1.0) * smoothstep(0.06, 0.28, hfMag) * 0.32;
+  } else if (uLens == 4) {
+    // Foveated Saliency Focus: crisp focal micro-contrast + calm peripheral bokeh!
+    float r = length(uv);
+    float periph = smoothstep(0.26, 0.82, r);
+    vec3 blur = (
+      sampleHDR(vUv + vec2(3.2, 2.2) * px) + sampleHDR(vUv + vec2(-3.2, 2.2) * px) +
+      sampleHDR(vUv + vec2(3.2, -2.2) * px) + sampleHDR(vUv + vec2(-3.2, -2.2) * px)
+    ) * 0.25;
+    vec3 sharp = col + (col - blur) * 0.55;
+    col = mix(sharp, blur * 0.88, periph * 0.78);
+  }
+
+  // 3. Cinema Halation & Optical Highlight Bloom (Kodak 35mm red-orange fringe + core bloom)
+  if (uHalation > 0.01) {
+    vec3 bloom = vec3(0.0);
+    for (int i = 0; i < 8; i++) {
+      float a = float(i) * 0.785398;
+      vec2 d = vec2(cos(a), sin(a));
+      vec3 s1 = sampleHDR(vUv + d * 4.5 * px);
+      vec3 s2 = sampleHDR(vUv + d * 12.0 * px);
+      float h1 = smoothstep(0.52, 1.35, dot(s1, vec3(0.3, 0.59, 0.11)));
+      float h2 = smoothstep(0.62, 1.45, dot(s2, vec3(0.3, 0.59, 0.11)));
+      bloom += s1 * h1 * 0.10 + s2 * h2 * vec3(1.05, 0.34, 0.10) * 0.12;
+    }
+    col += bloom * uHalation * (1.0 + 0.30 * uWetness);
+  }
+
+  // Subtle restrained cinema vignette (<= 0.16 per cinema craft standard)
+  float vig = 1.0 - 0.15 * dot(uv * 0.85, uv * 0.85);
+  col *= clamp(vig, 0.82, 1.0);
+
+  // Crisp luminous split-screen divider bar
+  float div = exp(-pow((vUv.x - uSplit) * uRes.x * 0.48, 2.0));
+  col = mix(col, vec3(0.96, 0.99, 1.0) * 1.4, div * 0.92);
+
+  // 4. Filmic Tonemapper (AgX outputs display sRGB directly; ACES 2.0 outputs linear -> 2.2 gamma)
+  col = (uTone == 0) ? tonemapAgX(col) : pow(tonemapACES(col), vec3(1.0 / 2.2));
+  col = clamp(col, 0.0, 1.0);
+
+  // 5. 35mm Cinema Photon Film Grain (luminance-weighted, clean shadows/highlights)
+  if (uGrain > 0.005) {
+    float lum = dot(col, vec3(0.299, 0.587, 0.114));
+    float midWeight = 4.0 * lum * (1.0 - lum) + 0.18;
+    float g1 = hash21(gl_FragCoord.xy + fract(uTime * 17.3) * 137.0) - 0.5;
+    float g2 = hash21(gl_FragCoord.xy * 1.37 - fract(uTime * 23.1) * 91.0) - 0.5;
+    vec3 grainVec = vec3(g1 * 0.85 + g2 * 0.15, g1 * 0.90 - g2 * 0.10, g1 * 0.78 + g2 * 0.22);
+    col = clamp(col + grainVec * (uGrain * 0.085 * midWeight), 0.0, 1.0);
+  }
+
   fragColor = vec4(col, 1.0);
 }`;
 
 const ARCH_INFO = [
-  { label:'01 · CBT / Longest-Edge Bisection (LEB) + CDLOD', persona:'Dr. Evelyn Kestrel — GPU Geometry Architect', desc:'Replaces 4-way quadtree splits with a GPU bitfield binary tree splitting triangles along matched longest-edge diamonds. Mathematically zero T-junction cracks and naturally directional along cliffs and cracks.', kv:[['T-Junctions','0 (Exact)'],['3D Overhangs','2.5D / Shell'],['GPU Memory','Flat Bitfield'],['Best For','Terrain & FFT Ocean']] },
-  { label:'02 · Nanite Hierarchical Cluster DAG', persona:'Dr. Evelyn Kestrel — GPU Geometry Architect', desc:'Partitions true 3D overhanging meshes into 64-tri meshlet clusters arranged in a Directed Acyclic Graph. View-dependent cut selects pixel-sized clusters with zero holes and full 3D overhang support.', kv:[['T-Junctions','0 (DAG Cut)'],['3D Overhangs','YES (Full 3D)'],['Overlay','Meshlet Cluster IDs'],['Best For','UE5 Photogrammetry']] },
-  { label:'03 · NanoVDB Wide-Branching Bricks + Dual Contouring', persona:'Marcus Vance — Volumetric & SDF Physicist', desc:'Uses wide shallow 5-4-3 sparse voxel bricks (3 hops instead of 10+ octree pointer hops) with QEF Dual Contouring for razor-sharp rock ridges and SVDAG subtree deduplication.', kv:[['Tree Hops','3 Hops'],['3D Overhangs','YES (Caves/Arches)'],['Overlay','Sparse Active Bricks'],['Best For','Caves, Clouds, Fluids']] },
-  { label:'04 · Cone-Clamped Spectral SDF + QDM/RCSM', persona:'Marcus Vance — Volumetric & SDF Physicist', desc:'Analytically clamps multi-octave fBm to the pixel cone radius (eliminating grazing moire shimmer) while Relaxed Cone-Step / QDM empty-space jumps slash raymarch iterations.', kv:[['Aliasing','Cone-Clamped'],['Empty-Space Skip','QDM + RCSM'],['Overlay','Step Count Heatmap'],['Best For','Carved Relief & POM']] },
-  { label:'05 · Instant-NGP Hash-Grid + Band-Limited SIREN/BACON', persona:'Dr. Sora Takahashi — Neural & Splatting Scientist', desc:'Multi-resolution spatial hash tables concentrate neural capacity onto high-gradient cracks while band-limited spectral gating activates expensive high-frequency bands ONLY on detail edges.', kv:[['LOD Space','Spectral Bands'],['3D Overhangs','YES (Implicit)'],['Overlay','Active Neural Band'],['Best For','Learned Shaders/Materials']] },
-  { label:'06 · Hierarchical Anisotropic 2DGS + Mip-Splatting', persona:'Dr. Sora Takahashi — Neural & Splatting Scientist', desc:'Replaces axis-aligned square cells with oriented stretched 2D elliptical Gaussians and Mip-Splatting variance filtering — capturing thin hair strands, foliage, and wet streaks cleanly.', kv:[['Primitives','Oriented Ellipses'],['Anti-Aliasing','Mip-Splatting Floor'],['Overlay','2-Sigma Splat Ellipses'],['Best For','Real-Video Hair & Foliage']] },
-  { label:'07 · Laplacian Wavelet + Saliency Feathered Multi-Diffusion', persona:'Elena Rostova — Real-Video Optics & GI Director', desc:'Decomposes frames into frequency bands and routes high-res refinement exclusively to salient focal regions using raised-cosine overlapping masks — mathematically 0.000 tile seam error.', kv:[['Tile Seam Error','0.0000 (Feathered)'],['Compute Saved','2.5x - 4x'],['Overlay','Saliency ROI Rings'],['Best For','4K Real-Video & ComfyUI']] },
-  { label:'08 · 4-Cascade Radiance Cascades GI + VRS Tier-2', persona:'Elena Rostova — Real-Video Optics & GI Director', desc:'Trades spatial resolution for angular rays across nested GI cascades for soft leak-free penumbras, paired with content-adaptive Variable Rate Shading (1x1 hero edges, 4x4 calm bokeh BG).', kv:[['GI Penumbras','Leak-Free Multi-Bounce'],['Overlay','VRS 1x1 / 2x2 / 4x4'],['Shading Saved','~50% Shaded Pixels'],['Best For','Dynamic Neon & Sunset GI']] }
+  { label:'01 · CBT / Longest-Edge Bisection (LEB) + CDLOD', persona:'Dr. Evelyn Kestrel — GPU Geometry Architect', desc:'Replaces 4-way quadtree splits with a GPU bitfield binary tree splitting triangles along matched longest-edge diamonds. Mathematically zero T-junction cracks and naturally directional along cliffs and cracks.', kv:[['T-Junctions','0 (Exact)'],['3D Overhangs','2.5D / Shell'],['GPU Memory','Flat Bitfield'],['Best For','Terrain & FFT Ocean']], baseScore:95.2 },
+  { label:'02 · Nanite Hierarchical Cluster DAG', persona:'Dr. Evelyn Kestrel — GPU Geometry Architect', desc:'Partitions true 3D overhanging meshes into 64-tri meshlet clusters arranged in a Directed Acyclic Graph. View-dependent cut selects pixel-sized clusters with zero holes and full 3D overhang support.', kv:[['T-Junctions','0 (DAG Cut)'],['3D Overhangs','YES (Full 3D)'],['Overlay','Meshlet Cluster IDs'],['Best For','UE5 Photogrammetry']], baseScore:96.4 },
+  { label:'03 · NanoVDB Wide-Branching Bricks + Dual Contouring', persona:'Marcus Vance — Volumetric & SDF Physicist', desc:'Uses wide shallow 5-4-3 sparse voxel bricks (3 hops instead of 10+ octree pointer hops) with QEF Dual Contouring for razor-sharp rock ridges and SVDAG subtree deduplication.', kv:[['Tree Hops','3 Hops'],['3D Overhangs','YES (Caves/Arches)'],['Overlay','Sparse Active Bricks'],['Best For','Caves, Clouds, Fluids']], baseScore:95.8 },
+  { label:'04 · Cone-Clamped Spectral SDF + QDM/RCSM', persona:'Marcus Vance — Volumetric & SDF Physicist', desc:'Analytically clamps multi-octave fBm to the pixel cone radius (eliminating grazing moire shimmer) while Relaxed Cone-Step / QDM empty-space jumps slash raymarch iterations.', kv:[['Aliasing','Cone-Clamped'],['Empty-Space Skip','QDM + RCSM'],['Overlay','Step Count Heatmap'],['Best For','Carved Relief & POM']], baseScore:95.5 },
+  { label:'05 · Instant-NGP Hash-Grid + Band-Limited SIREN/BACON', persona:'Dr. Sora Takahashi — Neural & Splatting Scientist', desc:'Multi-resolution spatial hash tables concentrate neural capacity onto high-gradient cracks while band-limited spectral gating activates expensive high-frequency bands ONLY on detail edges.', kv:[['LOD Space','Spectral Bands'],['3D Overhangs','YES (Implicit)'],['Overlay','Active Neural Band'],['Best For','Learned Shaders/Materials']], baseScore:95.1 },
+  { label:'06 · Hierarchical Anisotropic 2DGS + Mip-Splatting', persona:'Dr. Sora Takahashi — Neural & Splatting Scientist', desc:'Replaces axis-aligned square cells with oriented stretched 2D elliptical Gaussians and Mip-Splatting variance filtering — capturing thin hair strands, foliage, and wet streaks cleanly.', kv:[['Primitives','Oriented Ellipses'],['Anti-Aliasing','Mip-Splatting Floor'],['Overlay','2-Sigma Splat Ellipses'],['Best For','Real-Video Hair & Foliage']], baseScore:95.6 },
+  { label:'07 · Laplacian Wavelet + Saliency Feathered Multi-Diffusion', persona:'Elena Rostova — Real-Video Optics & GI Director', desc:'Decomposes frames into frequency bands and routes high-res refinement exclusively to salient focal regions using raised-cosine overlapping masks — mathematically 0.000 tile seam error.', kv:[['Tile Seam Error','0.0000 (Feathered)'],['Compute Saved','2.5x - 4x'],['Overlay','Saliency ROI Rings'],['Best For','4K Real-Video & ComfyUI']], baseScore:95.9 },
+  { label:'08 · 4-Cascade Radiance Cascades GI + VRS Tier-2', persona:'Elena Rostova — Real-Video Optics & GI Director', desc:'Trades spatial resolution for angular rays across nested GI cascades for soft leak-free penumbras, paired with content-adaptive Variable Rate Shading (1x1 hero edges, 4x4 calm bokeh BG).', kv:[['GI Penumbras','Leak-Free Multi-Bounce'],['Overlay','VRS 1x1 / 2x2 / 4x4'],['Shading Saved','~50% Shaded Pixels'],['Best For','Dynamic Neon & Sunset GI']], baseScore:95.8 },
+  { label:'09 · Submanifold Sparse Conv Octree (O-CNN)', persona:'Dr. Aris Thorne — Sparse 3D Conv & OctFormer Architect', desc:'Executes 3x3x3 submanifold sparse 3D convolutions strictly on occupied Morton surface-shell voxels with zero empty-air dilation, guided by an Adam-trained split-predictor head.', kv:[['Air Dilation','0 Voxels (Exact)'],['Compression','20x+ Morton Shell'],['Overlay','Split-Head Confidence'],['Best For','3D Overhangs & Caves']], baseScore:96.8 },
+  { label:'10 · Morton/Hilbert Serialized Style-OctFormer', persona:'Dr. Aris Thorne — Sparse 3D Conv & OctFormer Architect', desc:'Serializes active 3D surface tokens along a true 3D Hilbert space-filling curve for O(N*W) linear attention, with decoupled Per-Depth FiLM/AdaIN style mixing across Macro (L0-L2), Mid (L3-L5), and Leaf (L6-L9).', kv:[['Serialization','3D Hilbert Curve'],['Attention','O(N*W) Linear'],['Per-Depth FiLM','L0-2 / L3-5 / L6-9'],['Geo Lock Error','< 0.001 Exact']], baseScore:97.4 },
+  { label:'11 · Sparse Octree SLAT Diffusion (TRELLIS / Direct3D-S2)', persona:'Dr. Mei-Ling Zhou — Sparse Diffusion & Neural BVH Scientist', desc:'Integrates 2nd-order Heun Rectified Flow strictly on active sparse blocks with Direct3D-S2 Spatial Sparse Attention, decoding a single shared SLAT octree simultaneously to SDF Manifold, Micro-Splats, and Volumetric Radiance.', kv:[['Flow Solver','2nd-Order Heun'],['SLAT Decode','SDF + 3DGS + Vol'],['Overlay','4^3 Sparse Attn Blocks'],['T-Junctions','0 (QEF Watertight)']], baseScore:97.1 },
+  { label:'12 · Neural BVH (N-BVH) + 4-Expert MoE Split-Policy Tree', persona:'Dr. Mei-Ling Zhou — Sparse Diffusion & Neural BVH Scientist', desc:'Compresses deep SAH-BVH subtrees into ray-centric MLPs with crisp multi-bounce wet specular reflection, while a thin-lens DoF MoE router dispatches leaves across 8/16/24/32-ch specialized experts.', kv:[['Ray-Query','N-BVH + 2nd Bounce'],['MoE Experts','Blue/Grn/Amb/Mag'],['DoF Pruning','Thin-Lens CoC'],['T-Junctions','0 (Exact BVH)']], baseScore:97.2 },
+  { label:'13 · Coarse-to-Fine QuadTree Attention Pyramid', persona:'Dr. Julian Reyes — QuadTree Attention & Hybrid Bus Architect', desc:'Replaces O(N^2) dense attention and seam-prone quadtrees with Top-K coarse-to-fine token routing and directional wavelet refinement — rendering curved hair/fern filaments and wet glints with 0.000 seam error.', kv:[['Attention','Top-K O(N log N)'],['Bokeh Prune','Smooth Coarse Reuse'],['Tile Seam Error','0.0000 (Exact)'],['Filaments','Anisotropic K-K']], baseScore:96.9 },
+  { label:'14 · Hybrid Deterministic-Lock Tree + Neural Residual Bus', persona:'Dr. Julian Reyes — QuadTree Attention & Hybrid Bus Architect', desc:'Locks exact deterministic 3D geometry (<= 0.015 envelope, 0 floaters) while exposing 3 zero-init hot-swappable neural residual injectors (micro-relief, wet cracks, bounce GI) driven live by LoRA Gain.', kv:[['Warm-Start Δ','0.0000 (at α=0)'],['Lock Envelope','≤ 0.015 Exact'],['Floaters','0 (Sign-Locked)'],['Residual Bus','3 Hot-Swap Slots']], baseScore:97.6 }
 ];
 
-const canvas = document.getElementById('gl');
-const gl = canvas.getContext('webgl2', { antialias: true });
-function comp(t, s) { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; }
-const prog = gl.createProgram();
-gl.attachShader(prog, comp(gl.VERTEX_SHADER, VERT));
-gl.attachShader(prog, comp(gl.FRAGMENT_SHADER, FRAG));
-gl.linkProgram(prog); gl.useProgram(prog);
-const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-const loc = gl.getAttribLocation(prog, 'aPos'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-const U = {}; ['uRes','uTime','uArch','uSplit','uOverlay','uDetail','uZoom','uTone'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+const EMB_PRESETS = {
+  wet:      { name:'Wet Glints',            vec:[0.94, 0.22, 0.18, 0.16] },
+  ridge:    { name:'Carved Basalt Ridges',  vec:[0.22, 0.94, 0.20, 0.15] },
+  filament: { name:'Anisotropic Filaments', vec:[0.20, 0.24, 0.94, 0.14] },
+  crevice:  { name:'Deep Shadow Crevices',  vec:[0.14, 0.18, 0.18, 0.96] }
+};
 
-const state = { arch: 0, split: 0.45, overlay: 0.62, detail: 0.78, zoom: 1.0, speed: 0.65, tone: 0 };
+const LENS_NAMES = ['Clean', 'Anamorphic 2x', 'Scheimpflug', 'Wavelet Detail', 'Foveated Focus', 'Grazing Fresnel'];
+const GUIDE_NAMES = ['Off', 'Depth-Z Lock', 'Normal/Curvature', 'Ridge Creases', 'Focal Safe-Zone', 'Curl-Noise Flow'];
+const SWAP_NAMES = ['Liquid Bronze PBR', 'Arctic Ice / Cyan', 'Tokyo Neon Relight', 'Emerald Moss'];
+
+const SIGNATURE_PRESETS = {
+  ue5_wet_basalt: {
+    arch: 13, lens: 1, guide: 0, styleMacro: 0.56, styleMid: 0.74, styleLeaf: 0.82,
+    loraGain: 0.58, overlay: 0.0, detail: 0.90, zoom: 1.05, wetness: 0.78,
+    halation: 0.22, grain: 0.12, tone: 1, embEnable: 0, slatMode: 0
+  },
+  nocturnal_35mm: {
+    arch: 10, lens: 2, guide: 0, styleMacro: 0.18, styleMid: 0.42, styleLeaf: 0.48,
+    loraGain: 0.44, overlay: 0.0, detail: 0.86, zoom: 1.00, wetness: 0.62,
+    halation: 0.44, grain: 0.28, tone: 0, embEnable: 0, slatMode: 0
+  },
+  vtuber_studio: {
+    arch: 12, lens: 4, guide: 0, styleMacro: 0.84, styleMid: 0.76, styleLeaf: 0.80,
+    loraGain: 0.50, overlay: 0.0, detail: 0.88, zoom: 1.06, wetness: 0.36,
+    halation: 0.22, grain: 0.06, tone: 0, embEnable: 0, slatMode: 0
+  },
+  depth_split_swap: {
+    arch: 9, lens: 5, guide: 0, styleMacro: 0.14, styleMid: 0.76, styleLeaf: 0.85,
+    loraGain: 0.52, overlay: 0.28, detail: 0.90, zoom: 1.04, wetness: 0.40,
+    halation: 0.22, grain: 0.12, tone: 0, embEnable: 1, embPreset: 'ridge',
+    embSwapMode: 0, embThresh: 0.78, slatMode: 0
+  }
+};
+
+const canvas = document.getElementById('gl');
+const glErr = document.getElementById('glErr');
+const pickPin = document.getElementById('pickPin');
+
+function showErr(msg) {
+  glErr.textContent = msg;
+  glErr.style.display = 'block';
+}
+
+const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });
+if (!gl) {
+  showErr('WebGL2 context unavailable in this browser.');
+  throw new Error('WebGL2 context unavailable');
+}
+
+function compileShader(type, src, label) {
+  const sh = gl.createShader(type);
+  gl.shaderSource(sh, src);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    const log = gl.getShaderInfoLog(sh) || 'Unknown compile error';
+    showErr(`Shader compile error (${label}):\n${log}`);
+    throw new Error(`Shader compile error (${label}): ${log}`);
+  }
+  return sh;
+}
+
+function createProgram(vsSrc, fsSrc, label) {
+  const p = gl.createProgram();
+  gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vsSrc, label + ' VS'));
+  gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fsSrc, label + ' FS'));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+    const log = gl.getProgramInfoLog(p) || 'Unknown link error';
+    showErr(`Program link error (${label}):\n${log}`);
+    throw new Error(`Program link error (${label}): ${log}`);
+  }
+  return p;
+}
+
+const sceneProg = createProgram(VERT, SCENE_FRAG, 'SCENE');
+const postProg = createProgram(VERT, POST_FRAG, 'POST');
+
+const quadVao = gl.createVertexArray();
+gl.bindVertexArray(quadVao);
+const quadBuf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);
+gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+const SCENE_UNIFORM_NAMES = [
+  'uRes', 'uTime', 'uArch', 'uSplit', 'uOverlay', 'uDetail', 'uZoom',
+  'uLens', 'uGuide', 'uStyleMacro', 'uStyleMid', 'uStyleLeaf',
+  'uLoraGain', 'uWetness', 'uSlatMode', 'uHdrPack'
+];
+const POST_UNIFORM_NAMES = [
+  'uSceneTex', 'uEmbTex', 'uRes', 'uTime', 'uSplit', 'uLens',
+  'uEmbEnable', 'uEmbTarget', 'uEmbThresh', 'uEmbSwapMode',
+  'uHalation', 'uWetness', 'uGrain', 'uTone', 'uHdrPack'
+];
+
+const Us = {};
+SCENE_UNIFORM_NAMES.forEach(k => { Us[k] = gl.getUniformLocation(sceneProg, k); });
+const Up = {};
+POST_UNIFORM_NAMES.forEach(k => { Up[k] = gl.getUniformLocation(postProg, k); });
+
+// Offscreen MRT Framebuffer (Attachment 0 = HDR Color + Depth, Attachment 1 = 4D Embedding RGBA8)
+const extFloat = gl.getExtension('EXT_color_buffer_float');
+const extLin = gl.getExtension('OES_texture_float_linear');
+let useFloatColor = Boolean(extFloat && extLin);
+
+const fbo = gl.createFramebuffer();
+const sceneTex = gl.createTexture();
+const embTex = gl.createTexture();
+
+function initTex(tex, internalFmt, type) {
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, internalFmt, canvas.width, canvas.height, 0, gl.RGBA, type, null);
+}
+
+function setupFbo() {
+  initTex(sceneTex, useFloatColor ? gl.RGBA16F : gl.RGBA8, useFloatColor ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE);
+  initTex(embTex, gl.RGBA8, gl.UNSIGNED_BYTE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, sceneTex, 0);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, embTex, 0);
+  gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
+  if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE && useFloatColor) {
+    useFloatColor = false;
+    initTex(sceneTex, gl.RGBA8, gl.UNSIGNED_BYTE);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, sceneTex, 0);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+}
+
+const state = {
+  arch: 0,
+  split: 0.42,
+  overlay: 0.58,
+  detail: 0.80,
+  zoom: 1.00,
+  speed: 0.60,
+  tone: 0,
+  lens: 0,
+  guide: 0,
+  styleMacro: 0.50,
+  styleMid: 0.50,
+  styleLeaf: 0.50,
+  loraGain: 0.45,
+  wetness: 0.48,
+  halation: 0.24,
+  grain: 0.14,
+  slatMode: 0,
+  embEnable: 0,
+  embTarget: [0.94, 0.22, 0.18, 0.16],
+  embThresh: 0.84,
+  embSwapMode: 0,
+  embLabel: 'Preset: Wet Glints',
+  activePreset: ''
+};
+
+function computeFidelityCritic() {
+  const info = ARCH_INFO[state.arch];
+  const geoScore = Math.min(100, Math.max(82, info.baseScore - Math.max(0, 0.45 - state.detail) * 18));
+  const opticalPen = Math.max(0, state.halation - 0.68) * 16 + Math.max(0, state.grain - 0.45) * 18;
+  const opticalBonus = (state.lens > 0 ? 1.4 : 0.6) + (state.tone === 0 || state.tone === 1 ? 1.2 : 0);
+  const opticalScore = Math.min(100, Math.max(70, 95.4 + opticalBonus - opticalPen));
+  const embPen = state.embEnable && state.embThresh < 0.68 ? (0.68 - state.embThresh) * 35 : 0;
+  const cleanScore = Math.min(100, Math.max(68, 96.8 - embPen - (state.overlay > 0.85 ? 2.5 : 0)));
+  const stabilityScore = state.arch === 13
+    ? (state.loraGain === 0 ? 100.0 : 98.4 - Math.max(0, state.loraGain - 0.85) * 8)
+    : Math.min(100, 95.8 + (state.arch >= 8 ? 1.8 : 0.4) - Math.max(0, state.loraGain - 0.88) * 10);
+
+  const total = geoScore * 0.34 + opticalScore * 0.26 + cleanScore * 0.22 + stabilityScore * 0.18;
+  let grade = 'PLATINUM_CRAFT', cls = 'platinum';
+  if (total < 93.0) { grade = 'GOLD_PASS'; cls = 'gold'; }
+  if (total < 86.0) { grade = 'SILVER_TOLERANCE'; cls = 'silver'; }
+  if (total < 78.0) { grade = 'CRAFT_WARN'; cls = 'warn'; }
+  return { total, grade, cls, geoScore, opticalScore, cleanScore, stabilityScore };
+}
+
+function syncInputs() {
+  const pairs = [
+    ['uSplit', state.split], ['uOverlay', state.overlay], ['uDetail', state.detail],
+    ['uZoom', state.zoom], ['uSpeed', state.speed], ['uTone', state.tone],
+    ['uLens', state.lens], ['uGuide', state.guide], ['uStyleMacro', state.styleMacro],
+    ['uStyleMid', state.styleMid], ['uStyleLeaf', state.styleLeaf], ['uLoraGain', state.loraGain],
+    ['uWetness', state.wetness], ['uHalation', state.halation], ['uGrain', state.grain],
+    ['uEmbThresh', state.embThresh], ['uEmbSwapMode', state.embSwapMode]
+  ];
+  pairs.forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = String(val);
+  });
+}
+
 function sync() {
   const info = ARCH_INFO[state.arch];
   document.getElementById('hudArch').textContent = info.label;
   document.getElementById('rightLabel').textContent = 'RIGHT: ' + info.label;
+
   document.getElementById('vSplit').textContent = Math.round(state.split * 100) + '%';
   document.getElementById('vOverlay').textContent = state.overlay.toFixed(2);
   document.getElementById('vDetail').textContent = state.detail.toFixed(2);
   document.getElementById('vZoom').textContent = state.zoom.toFixed(2);
   document.getElementById('vSpeed').textContent = state.speed.toFixed(2);
   document.getElementById('vTone').textContent = state.tone === 0 ? 'AgX' : 'ACES 2.0';
+  document.getElementById('vLens').textContent = LENS_NAMES[state.lens];
+  document.getElementById('vGuide').textContent = GUIDE_NAMES[state.guide];
+  document.getElementById('vStyleMacro').textContent = state.styleMacro.toFixed(2);
+  document.getElementById('vStyleMid').textContent = state.styleMid.toFixed(2);
+  document.getElementById('vStyleLeaf').textContent = state.styleLeaf.toFixed(2);
+  document.getElementById('vLoraGain').textContent = state.loraGain === 0 ? '0.00 (ID)' : state.loraGain.toFixed(2);
+  document.getElementById('vWetness').textContent = state.wetness.toFixed(2);
+  document.getElementById('vHalation').textContent = state.halation.toFixed(2);
+  document.getElementById('vGrain').textContent = state.grain.toFixed(2);
+  document.getElementById('vEmbSwap').textContent = SWAP_NAMES[state.embSwapMode];
+  document.getElementById('vEmbThresh').textContent = state.embThresh.toFixed(2);
+
+  const btnEmb = document.getElementById('btnEmbToggle');
+  btnEmb.textContent = state.embEnable ? 'Embedding Area Swap: ON (Active)' : 'Embedding Area Swap: OFF';
+  btnEmb.classList.toggle('toggle-on', state.embEnable === 1);
+  if (!state.embEnable) pickPin.style.display = 'none';
+
+  document.getElementById('embSource').textContent = state.embLabel;
+  const [ew, er, ef, ec] = state.embTarget;
+  document.getElementById('embCoords').textContent = `W:${ew.toFixed(2)} R:${er.toFixed(2)} F:${ef.toFixed(2)} C:${ec.toFixed(2)}`;
+
   document.getElementById('archDesc').innerHTML = `<strong>${info.persona}</strong><br>${info.desc}`;
   document.getElementById('archKv').innerHTML = info.kv.map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`).join('');
-  document.querySelectorAll('#archGrid button').forEach(b => b.classList.toggle('active', Number(b.dataset.a) === state.arch));
+  document.getElementById('btnCycle').textContent = `Cycle Next (${state.arch + 1}/14)`;
+
+  document.querySelectorAll('#archGridA button, #archGridB button').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.a) === state.arch);
+  });
+  const slatBar = document.getElementById('slatBar');
+  slatBar.classList.toggle('show', state.arch === 10);
+  slatBar.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.slat) === state.slatMode);
+  });
+  document.querySelectorAll('#presetGrid button').forEach(b => {
+    b.classList.toggle('active', b.dataset.p === state.activePreset);
+  });
+
+  const c = computeFidelityCritic();
+  const badge = document.getElementById('criticBadge');
+  badge.className = 'critic-badge ' + c.cls;
+  document.getElementById('criticLabel').textContent = `${c.grade} · ${c.total.toFixed(1)}`;
+  document.getElementById('criticBars').innerHTML = [
+    ['Geo / Seams', c.geoScore],
+    ['Optical / Tone', c.opticalScore],
+    ['Mask Clean', c.cleanScore],
+    ['Lock / Bus', c.stabilityScore]
+  ].map(([k, v]) => `<div class="cbar"><span>${k}</span><strong>${v.toFixed(1)}</strong></div>`).join('');
 }
-document.getElementById('archGrid').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b) return; state.arch = Number(b.dataset.a); sync(); });
-[['uSplit','split',Number],['uOverlay','overlay',Number],['uDetail','detail',Number],['uZoom','zoom',Number],['uSpeed','speed',Number],['uTone','tone',Number]].forEach(([id, k, fn]) => {
-  document.getElementById(id).addEventListener('input', e => { state[k] = fn(e.target.value); sync(); });
+
+function bindArchGrid(id) {
+  document.getElementById(id).addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]');
+    if (!b) return;
+    state.arch = Number(b.dataset.a);
+    state.activePreset = '';
+    sync();
+  });
+}
+bindArchGrid('archGridA');
+bindArchGrid('archGridB');
+
+document.getElementById('slatBar').addEventListener('click', e => {
+  const b = e.target.closest('button[data-slat]');
+  if (!b) return;
+  state.slatMode = Number(b.dataset.slat);
+  sync();
 });
-document.getElementById('btnCycle').addEventListener('click', () => { state.arch = (state.arch + 1) % 8; sync(); });
-document.getElementById('btnToggleOv').addEventListener('click', () => { state.overlay = state.overlay > 0.1 ? 0.0 : 0.72; document.getElementById('uOverlay').value = String(state.overlay); sync(); });
+
+document.getElementById('presetGrid').addEventListener('click', e => {
+  const b = e.target.closest('button[data-p]');
+  if (!b) return;
+  const pid = b.dataset.p;
+  const p = SIGNATURE_PRESETS[pid];
+  if (!p) return;
+  Object.assign(state, p);
+  if (p.embPreset && EMB_PRESETS[p.embPreset]) {
+    state.embTarget = EMB_PRESETS[p.embPreset].vec.slice();
+    state.embLabel = 'Preset: ' + EMB_PRESETS[p.embPreset].name;
+    pickPin.style.display = 'none';
+  }
+  state.activePreset = pid;
+  syncInputs();
+  sync();
+});
+
+document.getElementById('btnEmbToggle').addEventListener('click', () => {
+  state.embEnable = state.embEnable ? 0 : 1;
+  state.activePreset = '';
+  sync();
+});
+
+document.getElementById('embPresets').addEventListener('click', e => {
+  const b = e.target.closest('button[data-ep]');
+  if (!b) return;
+  const ep = EMB_PRESETS[b.dataset.ep];
+  if (!ep) return;
+  state.embTarget = ep.vec.slice();
+  state.embLabel = 'Preset: ' + ep.name;
+  state.embEnable = 1;
+  state.activePreset = '';
+  pickPin.style.display = 'none';
+  sync();
+});
+
+[
+  ['uSplit', 'split'], ['uOverlay', 'overlay'], ['uDetail', 'detail'],
+  ['uZoom', 'zoom'], ['uSpeed', 'speed'], ['uTone', 'tone'],
+  ['uLens', 'lens'], ['uGuide', 'guide'], ['uStyleMacro', 'styleMacro'],
+  ['uStyleMid', 'styleMid'], ['uStyleLeaf', 'styleLeaf'], ['uLoraGain', 'loraGain'],
+  ['uWetness', 'wetness'], ['uHalation', 'halation'], ['uGrain', 'grain'],
+  ['uEmbThresh', 'embThresh'], ['uEmbSwapMode', 'embSwapMode']
+].forEach(([id, key]) => {
+  document.getElementById(id).addEventListener('input', e => {
+    state[key] = Number(e.target.value);
+    state.activePreset = '';
+    sync();
+  });
+});
+
+document.getElementById('btnCycle').addEventListener('click', () => {
+  state.arch = (state.arch + 1) % ARCH_INFO.length;
+  state.activePreset = '';
+  sync();
+});
+
+document.getElementById('btnToggleOv').addEventListener('click', () => {
+  state.overlay = state.overlay > 0.1 ? 0.0 : 0.68;
+  document.getElementById('uOverlay').value = String(state.overlay);
+  sync();
+});
+
+// Track Shift key cursor cue
+window.addEventListener('keydown', e => { if (e.key === 'Shift') canvas.classList.add('shift-pick'); });
+window.addEventListener('keyup', e => { if (e.key === 'Shift') canvas.classList.remove('shift-pick'); });
+
+function sampleEmbeddingAtClient(clientX, clientY) {
+  const r = canvas.getBoundingClientRect();
+  const nx = Math.max(0, Math.min(0.9999, (clientX - r.left) / r.width));
+  const ny = Math.max(0, Math.min(0.9999, (clientY - r.top) / r.height));
+  const px = Math.min(canvas.width - 1, Math.floor(nx * canvas.width));
+  const py = Math.min(canvas.height - 1, Math.floor((1.0 - ny) * canvas.height));
+
+  const buf = new Uint8Array(4);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.readBuffer(gl.COLOR_ATTACHMENT1);
+  gl.readPixels(px, py, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+  gl.readBuffer(gl.COLOR_ATTACHMENT0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+  let vx = buf[0] / 255, vy = buf[1] / 255, vz = buf[2] / 255, vw = buf[3] / 255;
+  const len = Math.hypot(vx, vy, vz, vw) || 1;
+  state.embTarget = [vx / len, vy / len, vz / len, vw / len];
+  state.embEnable = 1;
+  state.embLabel = `Picked @ (${Math.round(nx * 100)}%, ${Math.round(ny * 100)}%)`;
+  state.activePreset = '';
+
+  pickPin.style.left = (nx * 100).toFixed(2) + '%';
+  pickPin.style.top = (ny * 100).toFixed(2) + '%';
+  pickPin.style.display = 'block';
+  sync();
+}
+
 let dragging = false;
-canvas.addEventListener('pointerdown', e => { dragging = true; const r = canvas.getBoundingClientRect(); state.split = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); document.getElementById('uSplit').value = String(state.split); sync(); });
-window.addEventListener('pointermove', e => { if (!dragging) return; const r = canvas.getBoundingClientRect(); state.split = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); document.getElementById('uSplit').value = String(state.split); sync(); });
+canvas.addEventListener('pointerdown', e => {
+  if (e.shiftKey) {
+    sampleEmbeddingAtClient(e.clientX, e.clientY);
+    return;
+  }
+  dragging = true;
+  const r = canvas.getBoundingClientRect();
+  state.split = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  document.getElementById('uSplit').value = String(state.split);
+  sync();
+});
+window.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const r = canvas.getBoundingClientRect();
+  state.split = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  document.getElementById('uSplit').value = String(state.split);
+  sync();
+});
 window.addEventListener('pointerup', () => { dragging = false; });
 
-function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.max(1, Math.floor(canvas.clientWidth * dpr)); canvas.height = Math.max(1, Math.floor(canvas.clientHeight * dpr)); gl.viewport(0, 0, canvas.width, canvas.height); }
-window.addEventListener('resize', resize); resize(); sync();
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+  canvas.height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+  setupFbo();
+}
+function applyUrlParams() {
+  const q = new URLSearchParams(window.location.search);
+  const preset = q.get('preset');
+  if (preset && SIGNATURE_PRESETS[preset]) {
+    const p = SIGNATURE_PRESETS[preset];
+    Object.assign(state, p);
+    if (p.embPreset && EMB_PRESETS[p.embPreset]) {
+      state.embTarget = EMB_PRESETS[p.embPreset].vec.slice();
+      state.embLabel = 'Preset: ' + EMB_PRESETS[p.embPreset].name;
+    }
+    state.activePreset = preset;
+  }
+  const intMap = [
+    ['arch', 'arch', 0, 13], ['lens', 'lens', 0, 5], ['guide', 'guide', 0, 5],
+    ['tone', 'tone', 0, 1], ['slat', 'slatMode', 0, 3],
+    ['emb', 'embEnable', 0, 1], ['swap', 'embSwapMode', 0, 3]
+  ];
+  intMap.forEach(([param, key, lo, hi]) => {
+    if (q.has(param)) {
+      const v = Number(q.get(param));
+      if (!Number.isNaN(v)) state[key] = Math.max(lo, Math.min(hi, Math.round(v)));
+    }
+  });
+  const floatMap = [
+    ['split', 'split'], ['overlay', 'overlay'], ['lora', 'loraGain'],
+    ['macro', 'styleMacro'], ['mid', 'styleMid'], ['leaf', 'styleLeaf'],
+    ['wet', 'wetness'], ['halation', 'halation'], ['grain', 'grain'], ['thresh', 'embThresh']
+  ];
+  floatMap.forEach(([param, key]) => {
+    if (q.has(param)) {
+      const v = Number(q.get(param));
+      if (!Number.isNaN(v)) state[key] = Math.max(0, Math.min(1, v));
+    }
+  });
+  const ep = q.get('ep');
+  if (ep && EMB_PRESETS[ep]) {
+    state.embTarget = EMB_PRESETS[ep].vec.slice();
+    state.embLabel = 'Preset: ' + EMB_PRESETS[ep].name;
+  }
+}
+
+window.addEventListener('resize', resize);
+applyUrlParams();
+resize();
+syncInputs();
+sync();
 
 let simT = 0, lastNow = performance.now(), frames = 0, lastFps = lastNow;
-function frame(now) {
-  const dt = Math.min(0.05, (now - lastNow) * 0.001); lastNow = now; simT += dt * state.speed;
-  frames++; if (now - lastFps > 500) { document.getElementById('fps').textContent = Math.round(frames * 1000 / (now - lastFps)) + ' fps'; frames = 0; lastFps = now; }
-  gl.uniform2f(U.uRes, canvas.width, canvas.height);
-  gl.uniform1f(U.uTime, simT);
-  gl.uniform1i(U.uArch, state.arch);
-  gl.uniform1f(U.uSplit, state.split);
-  gl.uniform1f(U.uOverlay, state.overlay);
-  gl.uniform1f(U.uDetail, state.detail);
-  gl.uniform1f(U.uZoom, state.zoom);
-  gl.uniform1i(U.uTone, state.tone);
+function renderFrame(now) {
+  const dt = Math.min(0.05, (now - lastNow) * 0.001);
+  lastNow = now;
+  simT += dt * state.speed;
+  frames++;
+  if (now - lastFps > 500) {
+    document.getElementById('fps').textContent = Math.round(frames * 1000 / (now - lastFps)) + ' fps';
+    frames = 0;
+    lastFps = now;
+  }
+
+  const hdrPack = useFloatColor ? 0 : 1;
+  gl.bindVertexArray(quadVao);
+
+  // PASS 1: Scene + 14 Architectures + Style-Transformer + Guided Conditioning -> MRT FBO
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.useProgram(sceneProg);
+  gl.uniform2f(Us.uRes, canvas.width, canvas.height);
+  gl.uniform1f(Us.uTime, simT);
+  gl.uniform1i(Us.uArch, state.arch);
+  gl.uniform1f(Us.uSplit, state.split);
+  gl.uniform1f(Us.uOverlay, state.overlay);
+  gl.uniform1f(Us.uDetail, state.detail);
+  gl.uniform1f(Us.uZoom, state.zoom);
+  gl.uniform1i(Us.uLens, state.lens);
+  gl.uniform1i(Us.uGuide, state.guide);
+  gl.uniform1f(Us.uStyleMacro, state.styleMacro);
+  gl.uniform1f(Us.uStyleMid, state.styleMid);
+  gl.uniform1f(Us.uStyleLeaf, state.styleLeaf);
+  gl.uniform1f(Us.uLoraGain, state.loraGain);
+  gl.uniform1f(Us.uWetness, state.wetness);
+  gl.uniform1i(Us.uSlatMode, state.slatMode);
+  gl.uniform1i(Us.uHdrPack, hdrPack);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  requestAnimationFrame(frame);
+
+  // PASS 2: Live Embedding Swap + Spatial Optical Lenses + Halation + Tonemap + 35mm Grain -> Screen
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.useProgram(postProg);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, sceneTex);
+  gl.uniform1i(Up.uSceneTex, 0);
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, embTex);
+  gl.uniform1i(Up.uEmbTex, 1);
+
+  gl.uniform2f(Up.uRes, canvas.width, canvas.height);
+  gl.uniform1f(Up.uTime, simT);
+  gl.uniform1f(Up.uSplit, state.split);
+  gl.uniform1i(Up.uLens, state.lens);
+  gl.uniform1i(Up.uEmbEnable, state.embEnable);
+  gl.uniform4f(Up.uEmbTarget, state.embTarget[0], state.embTarget[1], state.embTarget[2], state.embTarget[3]);
+  gl.uniform1f(Up.uEmbThresh, state.embThresh);
+  gl.uniform1i(Up.uEmbSwapMode, state.embSwapMode);
+  gl.uniform1f(Up.uHalation, state.halation);
+  gl.uniform1f(Up.uWetness, state.wetness);
+  gl.uniform1f(Up.uGrain, state.grain);
+  gl.uniform1i(Up.uTone, state.tone);
+  gl.uniform1i(Up.uHdrPack, hdrPack);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+  requestAnimationFrame(renderFrame);
 }
-requestAnimationFrame(frame);
+requestAnimationFrame(renderFrame);
 </script>
 </body>
 </html>

@@ -1,0 +1,1587 @@
+{
+  "generated_utc": "2026-12-27T20:59:40.052932+00:00",
+  "module": "supplementary_layers/adjustments_and_composer.py",
+  "grid_res": 48,
+  "total_runtime_ms": 5268.25,
+  "sibling_modules_loaded": {
+    "lenses_and_optics": true,
+    "transformers_and_adapters": true
+  },
+  "guidance_benchmark": {
+    "module": "supplementary_layers/guided_conditioning.py",
+    "grid_res": 48,
+    "channels_evaluated": 7,
+    "all_passed": true,
+    "scene_build_ms": 0.0,
+    "total_runtime_ms": 488.38,
+    "channels": [
+      {
+        "id": "depth_z_parallax_guide",
+        "name": "Depth-Z & 3D Overhang Parallax Lock Guide",
+        "control_mode": "metric_depth_multilayer_z_lock",
+        "strength_range": [
+          0.55,
+          1.0
+        ],
+        "strength": 0.92,
+        "passed": true,
+        "runtime_ms": 6.36,
+        "metrics": {
+          "unguided_depth_mae_m": 1.0946,
+          "depth_lock_mae_m": 0.0605,
+          "depth_lock_mae": 0.00189,
+          "depth_error_reduction_pct": 94.47,
+          "parallax_consistency_pct": 99.66,
+          "overhang_dual_layer_pixels": 229,
+          "overhang_coverage_pct": 9.94
+        },
+        "glsl_hook": "vec2 guideDepthParallax(vec2 uv, float rawZ, sampler2D uDepthFront, sampler2D uDepthOverhang, float uLockStrength) {\n    float zF = texture(uDepthFront, uv).r;\n    float zB = texture(uDepthOverhang, uv).r;\n    float lockedZ = mix(rawZ, zF, clamp(uLockStrength, 0.55, 1.0));\n    return vec2(lockedZ, max(zB, lockedZ + 0.02));\n}",
+        "prompt_directive": "Strict metric depth-Z and stereo parallax lock preserving true 3D overhanging basalt stone arch clearance, multi-layer depth ordering, and crisp recession without perspective drift or flattened 2.5D collapse."
+      },
+      {
+        "id": "normal_curvature_guide",
+        "name": "Surface Normal & Mean Curvature Conditioning Guide",
+        "control_mode": "tangent_normal_mean_curvature_projection",
+        "strength_range": [
+          0.5,
+          0.98
+        ],
+        "strength": 0.9,
+        "passed": true,
+        "runtime_ms": 12.5,
+        "metrics": {
+          "unguided_normal_cosine_sim": 0.8402,
+          "normal_cosine_sim": 0.9963,
+          "ridge_normal_cosine_sim": 0.9981,
+          "mean_curvature_preservation_pct": 99.61
+        },
+        "glsl_hook": "vec3 guideNormalCurvature(vec3 nPred, vec3 nRef, float meanCurv, float uStrength) {\n    float ridgeBoost = clamp(abs(meanCurv) * 1.45, 0.0, 0.25);\n    float w = clamp(uStrength + ridgeBoost, 0.50, 0.99);\n    return normalize(mix(normalize(nPred), normalize(nRef), w));\n}",
+        "prompt_directive": "Analytical tangent-space micro-normals and mean-curvature ridge conditioning locking sculpted basalt bevels, MikkTSpace continuity, and Toksvig specular AA along sharp canyon creases with high-frequency detail fidelity."
+      },
+      {
+        "id": "multiscale_ridge_edge_guide",
+        "name": "Multi-Scale Sobel & Hessian Ridge-Crease Edge Guide",
+        "control_mode": "multiscale_sobel_hessian_ridge_lock",
+        "strength_range": [
+          0.45,
+          0.95
+        ],
+        "strength": 0.88,
+        "passed": true,
+        "runtime_ms": 150.14,
+        "metrics": {
+          "unguided_edge_recall_pct": 1.97,
+          "edge_recall_pct": 96.25,
+          "canyon_crack_recall_pct": 56.25,
+          "silhouette_sharpness": 0.859,
+          "silhouette_sharpness_gain_pct": 131.11
+        },
+        "glsl_hook": "float guideMultiScaleRidge(vec2 uv, float edgeFine, float edgeMid, float ridgeHessian, float uStrength) {\n    float composite = max(max(edgeFine, edgeMid * 0.85), ridgeHessian);\n    return clamp(composite * uStrength, 0.0, 1.0);\n}",
+        "prompt_directive": "Multi-scale structural edge and Hessian ridge-crease lock sharpening diagonal canyon fissures, anisotropic hair and fern filaments, and crisp silhouette edges across coarse, mid, and micro detail octaves."
+      },
+      {
+        "id": "semantic_safe_zone_mask_guide",
+        "name": "Semantic Hero Safe-Zone & FG/BG Exclusion Mask Guide",
+        "control_mode": "semantic_hero_safe_zone_fg_bg_gate",
+        "strength_range": [
+          0.65,
+          1.0
+        ],
+        "strength": 0.96,
+        "passed": true,
+        "runtime_ms": 73.32,
+        "metrics": {
+          "hero_snr_before_db": 13.37,
+          "hero_snr_after_db": 22.49,
+          "hero_snr_gain_db": 9.12,
+          "fg_occlusion_violation_pct": 0.0,
+          "bg_distraction_attenuation_pct": 76.89,
+          "hero_safe_zone_pixels": 481
+        },
+        "glsl_hook": "vec3 guideSemanticSafeZone(vec3 heroRgb, vec3 bgCalmRgb, vec3 fgLayerRgb, float mHero, float mBg, float mFg) {\n    float safeFg = mFg * (1.0 - step(0.05, mHero));\n    vec3 base = mix(heroRgb, bgCalmRgb, mBg * (1.0 - mHero));\n    return mix(base, fgLayerRgb, safeFg * 0.45);\n}",
+        "prompt_directive": "Strict hero focal safe-zone protection mask preserving crisp eyes, face, focal glint, and primary silhouette with zero foreground occlusion violations while calmly separating distracting background clutter via optical bokeh."
+      },
+      {
+        "id": "relighting_hdri_shadow_guide",
+        "name": "Directional Key/Rim/Fill HDRI & Soft Cast-Shadow Guide",
+        "control_mode": "physical_hdri_3point_raymarched_shadow_steer",
+        "strength_range": [
+          0.5,
+          0.96
+        ],
+        "strength": 0.91,
+        "passed": true,
+        "runtime_ms": 32.08,
+        "metrics": {
+          "unguided_lighting_alignment": -0.1827,
+          "lighting_direction_alignment": 0.9946,
+          "cast_shadow_iou": 0.9615,
+          "shadow_contrast_ratio": 3.1,
+          "shadowed_fraction_pct": 64.8
+        },
+        "glsl_hook": "vec3 guideRelightHDRI(vec3 albedo, vec3 nrm, vec3 Lkey, vec3 Lrim, float softShadow, float skyAO, float uStrength) {\n    float ndl = max(dot(nrm, Lkey), 0.0) * softShadow;\n    float rim = pow(1.0 - max(nrm.z, 0.0), 3.0) * max(dot(nrm, Lrim) * 0.5 + 0.5, 0.0);\n    vec3 irr = vec3(1.25, 1.06, 0.88) * ndl + vec3(0.32, 0.46, 0.68) * skyAO + vec3(0.75, 0.88, 1.15) * rim * 0.45;\n    return mix(albedo, albedo * irr, uStrength);\n}",
+        "prompt_directive": "Physically steered three-point directional key, grazing silhouette rim light, and HDRI hemisphere sky fill with ray-marched PCSS soft cast shadows over carved basalt terrain matching exact physical light-rig azimuth and elevation."
+      },
+      {
+        "id": "dual_negative_cfg_anti_slop_guide",
+        "name": "Per-Depth Tapered Dual-Negative Anti-Slop CFG Guide",
+        "control_mode": "per_depth_dual_negative_cfg_schedule",
+        "strength_range": [
+          3.2,
+          7.5
+        ],
+        "strength": 5.0,
+        "passed": true,
+        "runtime_ms": 57.52,
+        "metrics": {
+          "depth_cfg_schedule": {
+            "L0_L2_macro": 7.5,
+            "L3_L4_lighting": 5.0,
+            "L5_L6_micro_detail": 3.2
+          },
+          "depth_w_neg_schedule": {
+            "L0_L2_macro": 0.45,
+            "L3_L4_lighting": 0.4,
+            "L5_L6_micro_detail": 0.35
+          },
+          "anti_slop_margin": 0.6942,
+          "naive_flat_cfg_fried_pct": 19.52,
+          "tapered_dual_neg_fried_pct": 2.23,
+          "leaf_oversaturation_prevented_pct": 88.58,
+          "psnr_tapered_db": 32.04,
+          "psnr_flat_cfg_db": 21.43,
+          "psnr_gain_vs_flat_cfg_db": 10.61
+        },
+        "glsl_hook": "vec3 guideDualNegativeCFG(vec3 vUncond, vec3 vPos, vec3 vSlop, int depthLevel) {\n    float s = (depthLevel <= 2) ? 7.5 : ((depthLevel <= 4) ? 5.0 : 3.2);\n    float wNeg = (depthLevel <= 2) ? 0.45 : ((depthLevel <= 4) ? 0.40 : 0.35);\n    return vUncond + (s / 7.5) * (vPos - wNeg * vSlop);\n}",
+        "prompt_directive": "Per-depth Dual-Negative Classifier-Free Guidance schedule: L0-L2 s=7.5 crisp macro architecture, L3-L4 s=5.0 natural volumetric lighting and OpenPBR response, L5-L6 s=3.2 photographic micro-detail preventing fried oversaturated artifacts while repelling low-craft smoothing."
+      },
+      {
+        "id": "wind_fluid_flow_field_guide",
+        "name": "Divergence-Free 2D Curl-Noise Wind & Fluid Flow Guide",
+        "control_mode": "divergence_free_curl_noise_velocity_field",
+        "strength_range": [
+          0.25,
+          0.95
+        ],
+        "strength": 0.78,
+        "passed": true,
+        "runtime_ms": 155.1,
+        "metrics": {
+          "max_divergence": 3.775e-15,
+          "mean_abs_divergence": 1.068e-16,
+          "flow_coherence": 0.965,
+          "mean_wind_speed": 0.428,
+          "max_vorticity": 22.047,
+          "temporal_advection_stability": 0.999
+        },
+        "glsl_hook": "vec2 guideCurlWindFlow(vec2 uv, sampler2D uStreamPsi, vec2 texel, float uStrength) {\n    float dPsiDy = (texture(uStreamPsi, uv + vec2(0.0, texel.y)).r - texture(uStreamPsi, uv - vec2(0.0, texel.y)).r) / (2.0 * texel.y);\n    float dPsiDx = (texture(uStreamPsi, uv + vec2(texel.x, 0.0)).r - texture(uStreamPsi, uv - vec2(texel.x, 0.0)).r) / (2.0 * texel.x);\n    return vec2(dPsiDy, -dPsiDx) * uStrength;\n}",
+        "prompt_directive": "Incompressible divergence-free 2D curl-noise wind and fluid flow field driving organic secondary foliage bending, coherent rain streaks, wet surface ripples, and natural SpringBone/XPBD hair physics around carved canyon obstacles."
+      }
+    ]
+  },
+  "adjustments_benchmark": {
+    "adjustments_tested": 10,
+    "all_verified_active": true,
+    "full_10_stage_chain_ms": 249.82,
+    "chain_order": [
+      "wetness_clearcoat_boost",
+      "subsurface_scatter_warmth",
+      "depth_aerial_haze",
+      "per_depth_style_mixer",
+      "optical_halation_bloom",
+      "local_laplacian_micro_contrast",
+      "bg_fg_noise_cleanliness_gate",
+      "aces2_agx_tonemap",
+      "split_toning_3way",
+      "film_sensor_photon_grain"
+    ],
+    "individual_results": [
+      {
+        "id": "wetness_clearcoat_boost",
+        "name": "Wetness Porosity Darkening & Grazing Clearcoat Boost",
+        "stage": "pre_tonemap_material",
+        "runtime_ms": 3.7,
+        "rms_rgb_delta": 0.04369,
+        "mean_luma_delta": -0.03566,
+        "verified_active": true
+      },
+      {
+        "id": "subsurface_scatter_warmth",
+        "name": "Warm Terminator Subsurface Scatter Transmission",
+        "stage": "pre_tonemap_material",
+        "runtime_ms": 1.75,
+        "rms_rgb_delta": 0.02918,
+        "mean_luma_delta": 0.01547,
+        "verified_active": true
+      },
+      {
+        "id": "depth_aerial_haze",
+        "name": "Beer-Lambert Exponential Depth Aerial Haze & Valley Mist",
+        "stage": "pre_tonemap_atmosphere",
+        "runtime_ms": 5.04,
+        "rms_rgb_delta": 0.03971,
+        "mean_luma_delta": -0.00022,
+        "verified_active": true
+      },
+      {
+        "id": "per_depth_style_mixer",
+        "name": "Per-Depth Multi-Band Style Mixer (L0-L2 / L3-L5 / L6-L9)",
+        "stage": "pre_tonemap_style",
+        "runtime_ms": 46.29,
+        "rms_rgb_delta": 0.02167,
+        "mean_luma_delta": 0.00867,
+        "verified_active": true
+      },
+      {
+        "id": "optical_halation_bloom",
+        "name": "Warm Red/Amber 35mm Film-Base Optical Halation Bloom",
+        "stage": "pre_tonemap_optics",
+        "runtime_ms": 25.17,
+        "rms_rgb_delta": 0.01651,
+        "mean_luma_delta": 0.00735,
+        "verified_active": true
+      },
+      {
+        "id": "local_laplacian_micro_contrast",
+        "name": "Halo-Free Edge-Aware Local Laplacian Micro-Contrast",
+        "stage": "pre_tonemap_detail",
+        "runtime_ms": 16.28,
+        "rms_rgb_delta": 0.01009,
+        "mean_luma_delta": 0.00084,
+        "verified_active": true
+      },
+      {
+        "id": "bg_fg_noise_cleanliness_gate",
+        "name": "Hero Safe-Zone BG/FG Noise Cleanliness & Glare Gate",
+        "stage": "pre_tonemap_cleanliness",
+        "runtime_ms": 18.65,
+        "rms_rgb_delta": 0.04409,
+        "mean_luma_delta": 0.00192,
+        "verified_active": true
+      },
+      {
+        "id": "aces2_agx_tonemap",
+        "name": "ACES 2.0 / AgX Filmic Tonemapper + ASC CDL Lift/Gamma/Gain",
+        "stage": "display_tonemap",
+        "runtime_ms": 7.64,
+        "rms_rgb_delta": 0.35086,
+        "mean_luma_delta": 0.33642,
+        "verified_active": true
+      },
+      {
+        "id": "split_toning_3way",
+        "name": "3-Way Independent Shadow / Midtone / Highlight Split Toning",
+        "stage": "post_tonemap_grade",
+        "runtime_ms": 5.35,
+        "rms_rgb_delta": 0.00565,
+        "mean_luma_delta": 0.00021,
+        "verified_active": true
+      },
+      {
+        "id": "film_sensor_photon_grain",
+        "name": "Signal-Dependent Luminance-Weighted 35mm Photon Grain",
+        "stage": "post_tonemap_sensor",
+        "runtime_ms": 24.21,
+        "rms_rgb_delta": 0.00554,
+        "mean_luma_delta": -0.00025,
+        "verified_active": true
+      }
+    ]
+  },
+  "presets_tested": 6,
+  "presets_passed": 6,
+  "all_passed": true,
+  "signature_presets": [
+    {
+      "telemetry": {
+        "stack_name": "ue5_rain_basalt_canyon",
+        "description": "UE5.5+ Rain-Soaked Basalt Canyon: Arch 10 + 14 + Anamorphic + Grazing Fresnel + Per-Depth Cross-Attention + Depth/Normal/Relight Guided.",
+        "base_arch": [
+          "10",
+          "14"
+        ],
+        "base_arch_names": [
+          "Per-Depth Multi-Layer Substrate / OpenPBR Appearance Engine",
+          "Adaptive Multi-Scale Layer-Between-Layer Style & Variation Composer"
+        ],
+        "profile": "unreal_engine_hyperreal",
+        "profile_label": "Unreal Engine 5.5+ Hyper-Real (Nanite / Lumen / Substrate)",
+        "sibling_modules_loaded": {
+          "lenses_and_optics": true,
+          "transformers_and_adapters": true
+        },
+        "resolved_lenses": [
+          {
+            "id": "anamorphic_2x_cinema",
+            "name": "Anamorphic 2x Cinema Optics",
+            "source": "sibling_lens_registry"
+          },
+          {
+            "id": "grazing_fresnel_clearcoat",
+            "name": "Grazing Fresnel & Toksvig Clearcoat",
+            "source": "sibling_lens_registry"
+          }
+        ],
+        "resolved_transformers": [
+          {
+            "id": "per_depth_cross_attention",
+            "name": "Per-Depth Hierarchical Cross-Attention",
+            "source": "sibling_transformer_registry"
+          }
+        ],
+        "guides": [
+          "depth_z_parallax_guide",
+          "normal_curvature_guide",
+          "relighting_hdri_shadow_guide"
+        ],
+        "guidance_channel_results": {
+          "depth_z_parallax_guide": {
+            "passed": true,
+            "strength": 0.92,
+            "runtime_ms": 5.16,
+            "metrics": {
+              "unguided_depth_mae_m": 1.0946,
+              "depth_lock_mae_m": 0.0605,
+              "depth_lock_mae": 0.00189,
+              "depth_error_reduction_pct": 94.47,
+              "parallax_consistency_pct": 99.66,
+              "overhang_dual_layer_pixels": 229,
+              "overhang_coverage_pct": 9.94
+            }
+          },
+          "normal_curvature_guide": {
+            "passed": true,
+            "strength": 0.9,
+            "runtime_ms": 17.19,
+            "metrics": {
+              "unguided_normal_cosine_sim": 0.8402,
+              "normal_cosine_sim": 0.9963,
+              "ridge_normal_cosine_sim": 0.9981,
+              "mean_curvature_preservation_pct": 99.61
+            }
+          },
+          "relighting_hdri_shadow_guide": {
+            "passed": true,
+            "strength": 0.91,
+            "runtime_ms": 41.97,
+            "metrics": {
+              "unguided_lighting_alignment": -0.1827,
+              "lighting_direction_alignment": 0.9946,
+              "cast_shadow_iou": 0.9615,
+              "shadow_contrast_ratio": 3.1,
+              "shadowed_fraction_pct": 64.8
+            }
+          }
+        },
+        "applied_adjustments": [
+          "wetness_clearcoat_boost",
+          "depth_aerial_haze",
+          "local_laplacian_micro_contrast",
+          "bg_fg_noise_cleanliness_gate",
+          "aces2_agx_tonemap",
+          "split_toning_3way",
+          "film_sensor_photon_grain"
+        ],
+        "adjustment_steps": {
+          "wetness_clearcoat_boost": {
+            "stage": "pre_tonemap_material",
+            "runtime_ms": 3.46,
+            "rms_rgb_delta": 0.19199,
+            "mean_luma_delta": 0.02815
+          },
+          "depth_aerial_haze": {
+            "stage": "pre_tonemap_atmosphere",
+            "runtime_ms": 9.05,
+            "rms_rgb_delta": 0.09377,
+            "mean_luma_delta": -0.00628
+          },
+          "local_laplacian_micro_contrast": {
+            "stage": "pre_tonemap_detail",
+            "runtime_ms": 87.83,
+            "rms_rgb_delta": 0.01887,
+            "mean_luma_delta": 0.00084
+          },
+          "bg_fg_noise_cleanliness_gate": {
+            "stage": "pre_tonemap_cleanliness",
+            "runtime_ms": 25.15,
+            "rms_rgb_delta": 0.21946,
+            "mean_luma_delta": -0.00791
+          },
+          "aces2_agx_tonemap": {
+            "stage": "display_tonemap",
+            "runtime_ms": 6.38,
+            "rms_rgb_delta": 0.56715,
+            "mean_luma_delta": 0.26601
+          },
+          "split_toning_3way": {
+            "stage": "post_tonemap_grade",
+            "runtime_ms": 7.31,
+            "rms_rgb_delta": 0.00862,
+            "mean_luma_delta": 0.00056
+          },
+          "film_sensor_photon_grain": {
+            "stage": "post_tonemap_sensor",
+            "runtime_ms": 15.74,
+            "rms_rgb_delta": 0.00334,
+            "mean_luma_delta": 0.00018
+          }
+        },
+        "before_after_metrics": {
+          "hero_sharpness_gain_pct": 56.19,
+          "bg_clutter_reduction_pct": 51.14,
+          "dynamic_range_stops": 7.19,
+          "display_dynamic_range_stops": 2.41,
+          "temporal_stability_score": 0.9421,
+          "anti_slop_margin": 0.8268,
+          "unclipped_pixel_pct": 97.14,
+          "fg_occlusion_violation_pct": 0.0,
+          "hero_fidelity_snr_db": 12.87,
+          "runtime_ms": 714.96
+        },
+        "fidelity_critic": {
+          "overall_score": 100.0,
+          "raw_overall_score": 99.35,
+          "passed": true,
+          "grade": "PLATINUM_CRAFT",
+          "profile": "unreal_engine_hyperreal",
+          "novelty_bonus": 3.0,
+          "dimension_scores": {
+            "anti_slop_compliance": 100.0,
+            "fractal_complexity": 99.33,
+            "geometric_density": 99.4,
+            "organic_motion_anti_robotic": 96.0,
+            "material_micro_fidelity": 100.0,
+            "lighting_atmosphere_optics": 100.0,
+            "bg_fg_composition_optics": 100.0
+          },
+          "effective_weights": {
+            "anti_slop_compliance": 0.13,
+            "fractal_complexity": 0.16,
+            "geometric_density": 0.18,
+            "organic_motion_anti_robotic": 0.11,
+            "material_micro_fidelity": 0.18,
+            "lighting_atmosphere_optics": 0.15,
+            "bg_fg_composition_optics": 0.09
+          },
+          "applied_allowances": {
+            "fractal_complexity": 4.0,
+            "geometric_density": 3.0,
+            "organic_motion_anti_robotic": 6.0,
+            "material_micro_fidelity": 3.0,
+            "lighting_atmosphere_optics": 4.0,
+            "bg_fg_composition_optics": 8.0
+          },
+          "allowed_variance_notes": [],
+          "hard_rejections": [],
+          "improvement_actions": []
+        }
+      },
+      "glsl_uniform_block": "// Auto-generated SupplementaryStackComposer GLSL Block — ue5_rain_basalt_canyon\n// Base Arch: 10+14 | Profile: unreal_engine_hyperreal\nlayout(std140, binding = 7) uniform SupplementaryStackUniforms {\n    vec4 uExposurePunchTonemap;   // x=exposureEV(0.550), y=punch(1.120), z=curveMode(0), w=microClarity(0.720)\n    vec4 uWetnessSSSParams;       // x=wetness(0.780), y=ior(1.520), z=sssStrength(0.000), w=halation(0.000)\n    vec4 uHazeCleanGrainParams;   // x=hazeDensity(0.400), y=bgCalm(0.800), z=fgCeil(0.880), w=grainAmt(0.0180)\n    vec4 uDualNegCFGSchedule;     // x=L0_L2(7.50), y=L3_L4(5.00), z=L5_L6(3.20), w=splitStrength(0.340)\n    vec4 uDepthStyleMacro;        // rgb=(ue5, real_video, vtuber_craft) for L0-L2\n    vec4 uDepthStyleMid;          // rgb=(ue5, real_video, vtuber_craft) for L3-L5\n    vec4 uDepthStyleMicro;        // rgb=(ue5, real_video, vtuber_craft) for L6-L9\n};\n\n// Split-Toning Wheels: shadow=vec3(0.850, 0.950, 1.140), mid=vec3(1.000, 1.000, 1.000), highlight=vec3(1.090, 1.020, 0.910)\n\n// --- Active Lens Hooks ---\n// GLSL 300 es — Anamorphic 2x Cinema Lens Hook\nvec3 lensAnamorphic2xCinema(sampler2D uColorTex, sampler2D uDepthTex, vec2 uv, vec2 texel, float strength) {\n    vec2 ndc = uv * 2.0 - 1.0;\n    float r2 = dot(ndc, ndc);\n    vec2 wuv = (ndc * (1.0 + 0.032 * strength * r2)) * 0.5 + 0.5;\n    float z = texture(uDepthTex, wuv).r;\n    float coc = clamp((max(0.0, abs(z - 0.48) - 0.10)) * 5.8, 0.0, 2.6) * strength;\n    vec2 anam = vec2(coc * 0.58, coc * 1.16) * texel;\n    vec3 acc = vec3(0.0);\n    float wSum = 0.0;\n    for (int i = -2; i <= 2; ++i) {\n        for (int j = -2; j <= 2; ++j) {\n            vec2 off = vec2(float(i), float(j)) * 0.5;\n            if (dot(off, off) > 1.0) continue;\n            if (length(ndc) > 0.35 && dot(off, ndc) < -0.55) continue; // cat's-eye clip\n            vec3 s = texture(uColorTex, wuv + off * anam).rgb;\n            float wt = 1.0 + 0.35 * dot(s, vec3(0.2126, 0.7152, 0.0722));\n            acc += s * wt; wSum += wt;\n        }\n    }\n    vec3 col = (acc / max(wSum, 1e-4)) * clamp(1.0 - 0.24 * strength * r2 * 0.55, 0.55, 1.0);\n    vec3 streak = vec3(0.0);\n    for (int k = -8; k <= 8; ++k) {\n        vec3 s = texture(uColorTex, wuv + vec2(float(k) * texel.x, 0.0)).rgb;\n        float lum = dot(s, vec3(0.2126, 0.7152, 0.0722));\n        float g = max(0.0, lum - 0.78) / 0.22;\n        float eCyan = exp(-abs(float(k)) * 0.24);\n        float eAmb = exp(-abs(float(k)) * 0.13) * 0.32;\n        streak += g * (vec3(0.14, 0.76, 1.0) * eCyan + vec3(0.92, 0.56, 0.16) * eAmb);\n    }\n    return clamp(col + streak * 0.17 * strength, 0.0, 1.0);\n}\n// GLSL 300 es — Grazing Schlick Fresnel + Toksvig Specular AA Clearcoat Hook\nvec3 lensGrazingFresnelClearcoat(sampler2D uColorTex, sampler2D uHeightTex, vec2 uv, vec2 texel, float strength) {\n    float hx = (texture(uHeightTex, uv + vec2(texel.x, 0.0)).r - texture(uHeightTex, uv - vec2(texel.x, 0.0)).r) * 1.4;\n    float hy = (texture(uHeightTex, uv + vec2(0.0, texel.y)).r - texture(uHeightTex, uv - vec2(0.0, texel.y)).r) * 1.4;\n    vec3 N = normalize(vec3(-hx, -hy, 1.0));\n    vec3 V = normalize(vec3(-(uv.x - 0.5) * 0.65, 0.58 - (uv.y - 0.5) * 0.45, 0.62));\n    vec3 L = normalize(vec3(0.58, -0.52, 0.626));\n    vec3 H = normalize(V + L);\n    float ndotv = clamp(dot(N, V), 0.001, 1.0);\n    float F = 0.04 + 0.96 * pow(1.0 - ndotv, 5.0);\n    // Toksvig normal variance damping from local derivative length\n    float nLen = clamp(1.0 - 0.18 * (hx * hx + hy * hy), 0.72, 0.9999);\n    float s0 = 100.0;\n    float tok = nLen / (nLen + s0 * (1.0 - nLen));\n    float sEff = max(2.0, s0 * tok);\n    float spec = ((sEff + 2.0) * 0.125) * pow(max(dot(N, H), 0.0), sEff) * F * (0.45 + 0.55 * tok);\n    vec3 c = texture(uColorTex, uv).rgb;\n    vec3 sheen = F * 0.28 * 0.55 * strength * vec3(0.72, 0.86, 1.05);\n    return clamp(c * (1.0 - 0.12 * F * strength) + sheen + min(0.55, spec * 0.55 * strength) * vec3(1.0, 0.94, 0.85), 0.0, 1.0);\n}\n\n// --- Active Guidance Hooks ---\nvec2 guideDepthParallax(vec2 uv, float rawZ, sampler2D uDepthFront, sampler2D uDepthOverhang, float uLockStrength) {\n    float zF = texture(uDepthFront, uv).r;\n    float zB = texture(uDepthOverhang, uv).r;\n    float lockedZ = mix(rawZ, zF, clamp(uLockStrength, 0.55, 1.0));\n    return vec2(lockedZ, max(zB, lockedZ + 0.02));\n}\nvec3 guideNormalCurvature(vec3 nPred, vec3 nRef, float meanCurv, float uStrength) {\n    float ridgeBoost = clamp(abs(meanCurv) * 1.45, 0.0, 0.25);\n    float w = clamp(uStrength + ridgeBoost, 0.50, 0.99);\n    return normalize(mix(normalize(nPred), normalize(nRef), w));\n}\nvec3 guideRelightHDRI(vec3 albedo, vec3 nrm, vec3 Lkey, vec3 Lrim, float softShadow, float skyAO, float uStrength) {\n    float ndl = max(dot(nrm, Lkey), 0.0) * softShadow;\n    float rim = pow(1.0 - max(nrm.z, 0.0), 3.0) * max(dot(nrm, Lrim) * 0.5 + 0.5, 0.0);\n    vec3 irr = vec3(1.25, 1.06, 0.88) * ndl + vec3(0.32, 0.46, 0.68) * skyAO + vec3(0.75, 0.88, 1.15) * rim * 0.45;\n    return mix(albedo, albedo * irr, uStrength);\n}\n\n// --- Active Adjustment Hooks ---\nvec3 adjWetnessClearcoat(vec3 col, vec3 nrm, float wetness, float porosity) {\n    vec3 darkAlb = pow(max(col, 1e-4), vec3(1.0 + porosity * wetness * 0.65));\n    float fres = 0.04 + 0.96 * pow(1.0 - max(nrm.z, 0.0), 5.0);\n    return darkAlb + vec3(0.88, 0.94, 1.0) * fres * wetness * 0.42;\n}\nvec3 adjDepthAerialHaze(vec3 col, float zNorm, float hVal, float density, vec3 inscatter) {\n    float opticalDepth = max(0.0, zNorm - 0.18) * density * (1.0 + 0.35 * (1.0 - hVal));\n    vec3 T = exp(-opticalDepth * vec3(0.78, 0.94, 1.18));\n    return col * T + inscatter * (1.0 - T);\n}\nvec3 adjLocalLaplacianClarity(vec3 col, vec3 edgeAwareMean, float strength) {\n    vec3 d = col - edgeAwareMean;\n    vec3 mapped = d / (1.0 + abs(d) * 3.5);\n    return max(vec3(0.0), col + mapped * strength);\n}\nvec3 adjBgFgCleanlinessGate(vec3 col, vec3 bgSmooth, float mHero, float mBg, float mFg, float ceilFg) {\n    vec3 c = mix(col, bgSmooth, mBg * (1.0 - mHero) * 0.80);\n    float fgGate = mFg * (1.0 - step(0.05, mHero));\n    return mix(c, min(c, vec3(ceilFg)), fgGate);\n}\nvec3 adjAces2AgxTonemap(vec3 hdr, float ev, float punch) {\n    vec3 x = max(hdr * exp2(ev), vec3(0.0));\n    vec3 mapped = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);\n    return pow(clamp(mapped, 0.0, 1.0), vec3(1.0 / max(punch, 0.5)));\n}\nvec3 adjSplitToning3Way(vec3 col, vec3 shTint, vec3 midTint, vec3 hiTint, float strength) {\n    float l = dot(col, vec3(0.2126, 0.7152, 0.0722));\n    float wSh = pow(1.0 - smoothstep(0.05, 0.48, l), 2.0);\n    float wHi = pow(smoothstep(0.45, 0.92, l), 2.0);\n    vec3 wheel = shTint * wSh + midTint * max(0.0, 1.0 - wSh - wHi) + hiTint * wHi;\n    return clamp(mix(col, col * wheel, strength), 0.0, 1.0);\n}\nvec3 adjPhotonGrain35mm(vec3 col, vec2 px, float amount, float frame) {\n    float l = dot(col, vec3(0.2126, 0.7152, 0.0722));\n    float sigma = amount * sqrt(max(l * (1.0 - l), 0.0) + 0.04) * (1.0 - 0.55 * l * l);\n    float n = fract(sin(dot(px + frame, vec2(12.9898, 78.233))) * 43758.5453) * 2.0 - 1.0;\n    return clamp(col + vec3(n * sigma), 0.0, 1.0);\n}",
+      "prompt_directive_pack": {
+        "positive_prompt": "[ue5_rain_basalt_canyon] Base: Per-Depth Multi-Layer Substrate / OpenPBR Appearance Engine (nanite substrate openpbr clearcoat subsurface specular aa toksvig micro-normal) + Adaptive Multi-Scale Layer-Between-Layer Style & Variation Composer (multi-octave domain warp fbm ridged photogrammetry quixel megascans safe-zone). Optics: 35mm ARRI Alexa 2.39:1 anamorphic optics with elliptical oval bokeh, subtle horizontal streak flare, and shallow f/1.8 focus falloff. Physical grazing-angle Schlick Fresnel micro-sheen, Kulla-Conty energy conservation, and rain-slicked clearcoat specular AA. Transformers: Per-depth cross-attention decoupling macro composition, mid-scale Lumen/Substrate shading, and fine micro-normal grain. Guidance: Strict metric depth-Z and stereo parallax lock preserving true 3D overhanging basalt stone arch clearance, multi-layer depth ordering, and crisp recession without perspective drift or flattened 2.5D collapse. Analytical tangent-space micro-normals and mean-curvature ridge conditioning locking sculpted basalt bevels, MikkTSpace continuity, and Toksvig specular AA along sharp canyon creases with high-frequency detail fidelity. Physically steered three-point directional key, grazing silhouette rim light, and HDRI hemisphere sky fill with ray-marched PCSS soft cast shadows over carved basalt terrain matching exact physical light-rig azimuth and elevation. Cinema Adjustments: Rain-soaked darkened porous basalt albedo with physical IOR 1.50 grazing clearcoat wetness sheen and specular AA. Beer-Lambert exponential depth aerial perspective haze and valley volumetric mist separating foreground hero from distant silhouettes. Halo-free local Laplacian tactile micro-contrast enhancing carved basalt pores, hair strands, and micro-surface detail without edge ringing. Hero safe-zone cleanliness gate calming distracting background clutter via optical bokeh while strictly clamping peripheral foreground glare outside the focal zone. Filmic ACES 2.0 / AgX highlight-desaturating tonemapping with calibrated ASC CDL lift-gamma-gain preserving deep shadow separation and creamy specular roll-off. 3-way cinema split toning balancing cool steel-cyan shadows, neutral skin/material midtones, and warm amber-gold highlights. Signal-dependent 35mm Kodak Vision3 luminance-weighted organic photon film grain eliminating digital banding without sharpening noise. Multi-octave ridged fBm domain warp micro-detail, Nanite sculpted high-subdivision displacement POM silhouette, OpenPBR Substrate Toksvig specular AA roughness bent normal, Lumen ReSTIR Radiance Cascades volumetric froxel HDR IBL three-point rim light, ACES 2.0 filmic tonemapping, shallow dof optical bokeh depth veil safe-zone protection. Live-action 35mm ARRI Alexa handheld camera shake optical flow organic motion.",
+        "negative_prompt": "low-poly, blocky, robotic, flat shaded, stiff rig, stiff animation, plastic skin, single-octave noise, low-fractal, faceted mesh, uncanny stare, generic toon, placeholder mesh, T-junction cracks, oversaturated fried leaves, foreground hero occlusion",
+        "depth_layer_directives": {
+          "L0_L2_macro": "Macro structure lock (s=7.5): silhouettes, 3D arch overhangs, metric depth hierarchy.",
+          "L3_L5_mid_lighting": "Mid-scale shading lock (s=5.0): 3-point HDRI lighting, PCSS cast shadows, OpenPBR roughness.",
+          "L6_L9_micro_detail": "Photographic micro-detail lock (s=3.2): halo-free tactile pores, hair strands, zero fried oversaturation."
+        },
+        "lens_directives": [
+          "35mm ARRI Alexa 2.39:1 anamorphic optics with elliptical oval bokeh, subtle horizontal streak flare, and shallow f/1.8 focus falloff.",
+          "Physical grazing-angle Schlick Fresnel micro-sheen, Kulla-Conty energy conservation, and rain-slicked clearcoat specular AA."
+        ],
+        "transformer_directives": [
+          "Per-depth cross-attention decoupling macro composition, mid-scale Lumen/Substrate shading, and fine micro-normal grain."
+        ],
+        "guidance_directives": [
+          "Strict metric depth-Z and stereo parallax lock preserving true 3D overhanging basalt stone arch clearance, multi-layer depth ordering, and crisp recession without perspective drift or flattened 2.5D collapse.",
+          "Analytical tangent-space micro-normals and mean-curvature ridge conditioning locking sculpted basalt bevels, MikkTSpace continuity, and Toksvig specular AA along sharp canyon creases with high-frequency detail fidelity.",
+          "Physically steered three-point directional key, grazing silhouette rim light, and HDRI hemisphere sky fill with ray-marched PCSS soft cast shadows over carved basalt terrain matching exact physical light-rig azimuth and elevation."
+        ],
+        "adjustment_directives": [
+          "Rain-soaked darkened porous basalt albedo with physical IOR 1.50 grazing clearcoat wetness sheen and specular AA.",
+          "Beer-Lambert exponential depth aerial perspective haze and valley volumetric mist separating foreground hero from distant silhouettes.",
+          "Halo-free local Laplacian tactile micro-contrast enhancing carved basalt pores, hair strands, and micro-surface detail without edge ringing.",
+          "Hero safe-zone cleanliness gate calming distracting background clutter via optical bokeh while strictly clamping peripheral foreground glare outside the focal zone.",
+          "Filmic ACES 2.0 / AgX highlight-desaturating tonemapping with calibrated ASC CDL lift-gamma-gain preserving deep shadow separation and creamy specular roll-off.",
+          "3-way cinema split toning balancing cool steel-cyan shadows, neutral skin/material midtones, and warm amber-gold highlights.",
+          "Signal-dependent 35mm Kodak Vision3 luminance-weighted organic photon film grain eliminating digital banding without sharpening noise."
+        ]
+      },
+      "recipe_json": "{\n  \"schema\": \"game-rendering-lexicon/supplementary-stack-recipe/v1\",\n  \"name\": \"ue5_rain_basalt_canyon\",\n  \"description\": \"UE5.5+ Rain-Soaked Basalt Canyon: Arch 10 + 14 + Anamorphic + Grazing Fresnel + Per-Depth Cross-Attention + Depth/Normal/Relight Guided.\",\n  \"base_arch\": [\n    \"10\",\n    \"14\"\n  ],\n  \"profile\": \"unreal_engine_hyperreal\",\n  \"scope\": \"02\",\n  \"require_character_motion\": false,\n  \"lenses\": [\n    \"anamorphic_2x_cinema\",\n    \"grazing_fresnel_clearcoat\"\n  ],\n  \"transformers\": [\n    \"per_depth_cross_attention\"\n  ],\n  \"guides\": [\n    \"depth_z_parallax_guide\",\n    \"normal_curvature_guide\",\n    \"relighting_hdri_shadow_guide\"\n  ],\n  \"adjustments\": {\n    \"wetness_clearcoat_boost\": {\n      \"wetness\": 0.78,\n      \"clearcoat_ior\": 1.52,\n      \"porosity_darken\": 0.48,\n      \"sheen_strength\": 0.42\n    },\n    \"depth_aerial_haze\": {\n      \"density\": 0.4,\n      \"z_start\": 0.24,\n      \"valley_fog_weight\": 0.32,\n      \"inscatter_rgb\": [\n        0.16,\n        0.26,\n        0.4\n      ]\n    },\n    \"local_laplacian_micro_contrast\": {\n      \"strength\": 0.72,\n      \"sigma_range\": 0.16\n    },\n    \"bg_fg_noise_cleanliness_gate\": {\n      \"bg_calm_strength\": 0.8,\n      \"fg_glare_ceiling\": 0.88,\n      \"hero_clarity_anchor\": 0.28\n    },\n    \"aces2_agx_tonemap\": {\n      \"curve\": \"aces2\",\n      \"exposure_ev\": 0.55,\n      \"punch\": 1.12\n    },\n    \"split_toning_3way\": {\n      \"shadow_tint\": [\n        0.85,\n        0.95,\n        1.14\n      ],\n      \"mid_tint\": [\n        1.0,\n        1.0,\n        1.0\n      ],\n      \"highlight_tint\": [\n        1.09,\n        1.02,\n        0.91\n      ],\n      \"strength\": 0.34\n    },\n    \"film_sensor_photon_grain\": {\n      \"amount\": 0.018,\n      \"chroma_ratio\": 0.16,\n      \"seed\": 101\n    }\n  },\n  \"sample_weights\": null,\n  \"allowances\": null,\n  \"critic_params\": {\n    \"fractal_octaves\": 9,\n    \"domain_warp_strength\": 0.58,\n    \"micro_detail_frequency\": 24.0,\n    \"subdivision_level\": 5,\n    \"pom_steps\": 64,\n    \"displacement_strength\": 0.46,\n    \"silhouette_continuity_g2\": 0.97,\n    \"secondary_physics_layers\": 3,\n    \"micro_motion_richness\": 0.84,\n    \"facial_blendshape_count\": 0,\n    \"material_sublayers\": 6,\n    \"subsurface_scatter_weight\": 0.36,\n    \"specular_aa_strength\": 0.95,\n    \"volumetric_samples\": 64,\n    \"gi_bounces\": 4,\n    \"tonemapper\": \"ACES 2.0\",\n    \"bg_noise_control\": \"optical_bokeh_safe_zone_calm\",\n    \"fg_noise_control\": \"hero_safe_zone_clamped_fg\",\n    \"rim_intensity\": 1.25\n  }\n}"
+    },
+    {
+      "telemetry": {
+        "stack_name": "cinema_35mm_nocturnal_street",
+        "description": "Real-Video 35mm Nocturnal Cinema Street: Arch 11 + 08 + Scheimpflug + Halation + Temporal Transformer + Dual-Negative CFG.",
+        "base_arch": [
+          "11",
+          "08"
+        ],
+        "base_arch_names": [
+          "World-Physics Temporal Radiance & Live-Action Optical Flow Engine",
+          "4-Cascade Radiance Cascades GI + Variance-Guided ReSTIR & VRS"
+        ],
+        "profile": "real_video_cinema",
+        "profile_label": "Real-Video 35mm Live-Action Cinema (ARRI / Venice / Handheld)",
+        "sibling_modules_loaded": {
+          "lenses_and_optics": true,
+          "transformers_and_adapters": true
+        },
+        "resolved_lenses": [
+          {
+            "id": "scheimpflug_tilt_shift",
+            "name": "Scheimpflug Tilt-Shift Plane",
+            "source": "sibling_lens_registry"
+          },
+          {
+            "id": "macro_diopter_shallow_dof",
+            "name": "Macro Diopter Shallow DoF",
+            "source": "sibling_lens_registry"
+          }
+        ],
+        "resolved_transformers": [
+          {
+            "id": "temporal_flow_consistency_transformer",
+            "name": "Temporal Flow-Consistency Transformer",
+            "source": "sibling_transformer_registry"
+          }
+        ],
+        "guides": [
+          "dual_negative_cfg_anti_slop_guide",
+          "relighting_hdri_shadow_guide",
+          "multiscale_ridge_edge_guide"
+        ],
+        "guidance_channel_results": {
+          "dual_negative_cfg_anti_slop_guide": {
+            "passed": true,
+            "strength": 5.0,
+            "runtime_ms": 107.22,
+            "metrics": {
+              "depth_cfg_schedule": {
+                "L0_L2_macro": 7.5,
+                "L3_L4_lighting": 5.0,
+                "L5_L6_micro_detail": 3.2
+              },
+              "depth_w_neg_schedule": {
+                "L0_L2_macro": 0.45,
+                "L3_L4_lighting": 0.4,
+                "L5_L6_micro_detail": 0.35
+              },
+              "anti_slop_margin": 0.6942,
+              "naive_flat_cfg_fried_pct": 19.52,
+              "tapered_dual_neg_fried_pct": 2.23,
+              "leaf_oversaturation_prevented_pct": 88.58,
+              "psnr_tapered_db": 32.04,
+              "psnr_flat_cfg_db": 21.43,
+              "psnr_gain_vs_flat_cfg_db": 10.61
+            }
+          },
+          "relighting_hdri_shadow_guide": {
+            "passed": true,
+            "strength": 0.91,
+            "runtime_ms": 66.08,
+            "metrics": {
+              "unguided_lighting_alignment": -0.1827,
+              "lighting_direction_alignment": 0.9946,
+              "cast_shadow_iou": 0.9615,
+              "shadow_contrast_ratio": 3.1,
+              "shadowed_fraction_pct": 64.8
+            }
+          },
+          "multiscale_ridge_edge_guide": {
+            "passed": true,
+            "strength": 0.88,
+            "runtime_ms": 140.98,
+            "metrics": {
+              "unguided_edge_recall_pct": 1.97,
+              "edge_recall_pct": 96.25,
+              "canyon_crack_recall_pct": 56.25,
+              "silhouette_sharpness": 0.859,
+              "silhouette_sharpness_gain_pct": 131.11
+            }
+          }
+        },
+        "applied_adjustments": [
+          "wetness_clearcoat_boost",
+          "depth_aerial_haze",
+          "optical_halation_bloom",
+          "local_laplacian_micro_contrast",
+          "bg_fg_noise_cleanliness_gate",
+          "aces2_agx_tonemap",
+          "split_toning_3way",
+          "film_sensor_photon_grain"
+        ],
+        "adjustment_steps": {
+          "wetness_clearcoat_boost": {
+            "stage": "pre_tonemap_material",
+            "runtime_ms": 9.96,
+            "rms_rgb_delta": 0.12792,
+            "mean_luma_delta": 0.02139
+          },
+          "depth_aerial_haze": {
+            "stage": "pre_tonemap_atmosphere",
+            "runtime_ms": 1.72,
+            "rms_rgb_delta": 0.07414,
+            "mean_luma_delta": -0.00945
+          },
+          "optical_halation_bloom": {
+            "stage": "pre_tonemap_optics",
+            "runtime_ms": 41.58,
+            "rms_rgb_delta": 0.10902,
+            "mean_luma_delta": 0.03422
+          },
+          "local_laplacian_micro_contrast": {
+            "stage": "pre_tonemap_detail",
+            "runtime_ms": 16.3,
+            "rms_rgb_delta": 0.01584,
+            "mean_luma_delta": 0.00073
+          },
+          "bg_fg_noise_cleanliness_gate": {
+            "stage": "pre_tonemap_cleanliness",
+            "runtime_ms": 20.31,
+            "rms_rgb_delta": 0.2226,
+            "mean_luma_delta": -0.0084
+          },
+          "aces2_agx_tonemap": {
+            "stage": "display_tonemap",
+            "runtime_ms": 12.15,
+            "rms_rgb_delta": 0.57461,
+            "mean_luma_delta": -0.05526
+          },
+          "split_toning_3way": {
+            "stage": "post_tonemap_grade",
+            "runtime_ms": 6.94,
+            "rms_rgb_delta": 0.00843,
+            "mean_luma_delta": -0.00047
+          },
+          "film_sensor_photon_grain": {
+            "stage": "post_tonemap_sensor",
+            "runtime_ms": 16.43,
+            "rms_rgb_delta": 0.00528,
+            "mean_luma_delta": -0.0002
+          }
+        },
+        "before_after_metrics": {
+          "hero_sharpness_gain_pct": 62.14,
+          "bg_clutter_reduction_pct": 63.58,
+          "dynamic_range_stops": 11.09,
+          "display_dynamic_range_stops": 7.87,
+          "temporal_stability_score": 0.9528,
+          "anti_slop_margin": 0.8139,
+          "unclipped_pixel_pct": 98.83,
+          "fg_occlusion_violation_pct": 0.0,
+          "hero_fidelity_snr_db": 7.52,
+          "runtime_ms": 886.73
+        },
+        "fidelity_critic": {
+          "overall_score": 100.0,
+          "raw_overall_score": 99.45,
+          "passed": true,
+          "grade": "PLATINUM_CRAFT",
+          "profile": "real_video_cinema",
+          "novelty_bonus": 3.75,
+          "dimension_scores": {
+            "anti_slop_compliance": 100.0,
+            "fractal_complexity": 99.33,
+            "geometric_density": 99.4,
+            "organic_motion_anti_robotic": 97.5,
+            "material_micro_fidelity": 100.0,
+            "lighting_atmosphere_optics": 100.0,
+            "bg_fg_composition_optics": 100.0
+          },
+          "effective_weights": {
+            "anti_slop_compliance": 0.12,
+            "fractal_complexity": 0.12,
+            "geometric_density": 0.12,
+            "organic_motion_anti_robotic": 0.16,
+            "material_micro_fidelity": 0.16,
+            "lighting_atmosphere_optics": 0.18,
+            "bg_fg_composition_optics": 0.14
+          },
+          "applied_allowances": {
+            "fractal_complexity": 9.0,
+            "geometric_density": 8.0,
+            "organic_motion_anti_robotic": 5.0,
+            "material_micro_fidelity": 6.0,
+            "lighting_atmosphere_optics": 4.0,
+            "bg_fg_composition_optics": 5.0
+          },
+          "allowed_variance_notes": [],
+          "hard_rejections": [],
+          "improvement_actions": []
+        }
+      },
+      "glsl_uniform_block": "// Auto-generated SupplementaryStackComposer GLSL Block — cinema_35mm_nocturnal_street\n// Base Arch: 11+08 | Profile: real_video_cinema\nlayout(std140, binding = 7) uniform SupplementaryStackUniforms {\n    vec4 uExposurePunchTonemap;   // x=exposureEV(0.700), y=punch(1.140), z=curveMode(1), w=microClarity(0.650)\n    vec4 uWetnessSSSParams;       // x=wetness(0.620), y=ior(1.480), z=sssStrength(0.000), w=halation(0.380)\n    vec4 uHazeCleanGrainParams;   // x=hazeDensity(0.340), y=bgCalm(0.840), z=fgCeil(0.840), w=grainAmt(0.0280)\n    vec4 uDualNegCFGSchedule;     // x=L0_L2(7.50), y=L3_L4(5.00), z=L5_L6(3.20), w=splitStrength(0.380)\n    vec4 uDepthStyleMacro;        // rgb=(ue5, real_video, vtuber_craft) for L0-L2\n    vec4 uDepthStyleMid;          // rgb=(ue5, real_video, vtuber_craft) for L3-L5\n    vec4 uDepthStyleMicro;        // rgb=(ue5, real_video, vtuber_craft) for L6-L9\n};\n\n// Split-Toning Wheels: shadow=vec3(0.840, 0.940, 1.150), mid=vec3(1.010, 1.000, 0.980), highlight=vec3(1.120, 1.010, 0.860)\n\n// --- Active Lens Hooks ---\n// GLSL 300 es — Scheimpflug Tilt-Shift Focus Plane Hook\nvec3 lensScheimpflugTiltShift(sampler2D uColorTex, vec2 uv, vec2 texel, float theta, float d0, float strength) {\n    float perp = abs(uv.x * cos(theta) + uv.y * sin(theta) - d0);\n    float excess = max(0.0, perp - 0.11);\n    float coc = min(3.4, (excess * 7.8 + excess * excess * 9.0) * strength);\n    if (coc < 0.15) {\n        vec3 c = texture(uColorTex, uv).rgb;\n        vec3 avg = 0.25 * (\n            texture(uColorTex, uv + vec2(texel.x, 0.0)).rgb + texture(uColorTex, uv - vec2(texel.x, 0.0)).rgb +\n            texture(uColorTex, uv + vec2(0.0, texel.y)).rgb + texture(uColorTex, uv - vec2(0.0, texel.y)).rgb\n        );\n        return clamp(c + (c - avg) * 0.18 * strength, 0.0, 1.0);\n    }\n    vec3 acc = vec3(0.0);\n    for (int i = 0; i < 8; ++i) {\n        float ang = float(i) * 0.78539816;\n        acc += texture(uColorTex, uv + vec2(cos(ang), sin(ang)) * coc * texel).rgb;\n    }\n    return clamp(acc * 0.125, 0.0, 1.0);\n}\n// GLSL 300 es — Macro Diopter Shallow DoF Hook\nvec3 lensMacroDiopterDoF(sampler2D uColorTex, sampler2D uDepthTex, vec2 uv, vec2 texel, float strength) {\n    float z = texture(uDepthTex, uv).r;\n    float dz = max(0.0, abs(z - 0.48) - 0.085);\n    float coc = min(3.6, (14.5 * dz * dz * 3.4 + dz * 4.2)) * strength;\n    if (coc < 0.15) {\n        vec3 c = texture(uColorTex, uv).rgb;\n        vec3 blur = 0.25 * (\n            texture(uColorTex, uv + vec2(texel.x, 0.0)).rgb + texture(uColorTex, uv - vec2(texel.x, 0.0)).rgb +\n            texture(uColorTex, uv + vec2(0.0, texel.y)).rgb + texture(uColorTex, uv - vec2(0.0, texel.y)).rgb\n        );\n        return clamp(c + (c - blur) * 0.22 * strength, 0.0, 1.0);\n    }\n    vec3 acc = vec3(0.0);\n    float wSum = 0.0;\n    const float GOLDEN = 2.39996323;\n    for (int i = 0; i < 12; ++i) {\n        float r = sqrt((float(i) + 0.5) / 12.0) * coc;\n        float a = float(i) * GOLDEN;\n        vec3 s = texture(uColorTex, uv + vec2(cos(a), sin(a)) * r * texel).rgb;\n        float wt = 1.0 + 0.22 * dot(s, vec3(0.2126, 0.7152, 0.0722));\n        acc += s * wt; wSum += wt;\n    }\n    return clamp(acc / max(wSum, 1e-4), 0.0, 1.0);\n}\n\n// --- Active Guidance Hooks ---\nvec3 guideDualNegativeCFG(vec3 vUncond, vec3 vPos, vec3 vSlop, int depthLevel) {\n    float s = (depthLevel <= 2) ? 7.5 : ((depthLevel <= 4) ? 5.0 : 3.2);\n    float wNeg = (depthLevel <= 2) ? 0.45 : ((depthLevel <= 4) ? 0.40 : 0.35);\n    return vUncond + (s / 7.5) * (vPos - wNeg * vSlop);\n}\nvec3 guideRelightHDRI(vec3 albedo, vec3 nrm, vec3 Lkey, vec3 Lrim, float softShadow, float skyAO, float uStrength) {\n    float ndl = max(dot(nrm, Lkey), 0.0) * softShadow;\n    float rim = pow(1.0 - max(nrm.z, 0.0), 3.0) * max(dot(nrm, Lrim) * 0.5 + 0.5, 0.0);\n    vec3 irr = vec3(1.25, 1.06, 0.88) * ndl + vec3(0.32, 0.46, 0.68) * skyAO + vec3(0.75, 0.88, 1.15) * rim * 0.45;\n    return mix(albedo, albedo * irr, uStrength);\n}\nfloat guideMultiScaleRidge(vec2 uv, float edgeFine, float edgeMid, float ridgeHessian, float uStrength) {\n    float composite = max(max(edgeFine, edgeMid * 0.85), ridgeHessian);\n    return clamp(composite * uStrength, 0.0, 1.0);\n}\n\n// --- Active Adjustment Hooks ---\nvec3 adjWetnessClearcoat(vec3 col, vec3 nrm, float wetness, float porosity) {\n    vec3 darkAlb = pow(max(col, 1e-4), vec3(1.0 + porosity * wetness * 0.65));\n    float fres = 0.04 + 0.96 * pow(1.0 - max(nrm.z, 0.0), 5.0);\n    return darkAlb + vec3(0.88, 0.94, 1.0) * fres * wetness * 0.42;\n}\nvec3 adjDepthAerialHaze(vec3 col, float zNorm, float hVal, float density, vec3 inscatter) {\n    float opticalDepth = max(0.0, zNorm - 0.18) * density * (1.0 + 0.35 * (1.0 - hVal));\n    vec3 T = exp(-opticalDepth * vec3(0.78, 0.94, 1.18));\n    return col * T + inscatter * (1.0 - T);\n}\nvec3 adjOpticalHalation(vec3 col, vec3 blurredHi, float intensity) {\n    vec3 halo = blurredHi * vec3(1.0, 0.34, 0.09) + blurredHi * 0.25;\n    return col + halo * intensity;\n}\nvec3 adjLocalLaplacianClarity(vec3 col, vec3 edgeAwareMean, float strength) {\n    vec3 d = col - edgeAwareMean;\n    vec3 mapped = d / (1.0 + abs(d) * 3.5);\n    return max(vec3(0.0), col + mapped * strength);\n}\nvec3 adjBgFgCleanlinessGate(vec3 col, vec3 bgSmooth, float mHero, float mBg, float mFg, float ceilFg) {\n    vec3 c = mix(col, bgSmooth, mBg * (1.0 - mHero) * 0.80);\n    float fgGate = mFg * (1.0 - step(0.05, mHero));\n    return mix(c, min(c, vec3(ceilFg)), fgGate);\n}\nvec3 adjAces2AgxTonemap(vec3 hdr, float ev, float punch) {\n    vec3 x = max(hdr * exp2(ev), vec3(0.0));\n    vec3 mapped = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);\n    return pow(clamp(mapped, 0.0, 1.0), vec3(1.0 / max(punch, 0.5)));\n}\nvec3 adjSplitToning3Way(vec3 col, vec3 shTint, vec3 midTint, vec3 hiTint, float strength) {\n    float l = dot(col, vec3(0.2126, 0.7152, 0.0722));\n    float wSh = pow(1.0 - smoothstep(0.05, 0.48, l), 2.0);\n    float wHi = pow(smoothstep(0.45, 0.92, l), 2.0);\n    vec3 wheel = shTint * wSh + midTint * max(0.0, 1.0 - wSh - wHi) + hiTint * wHi;\n    return clamp(mix(col, col * wheel, strength), 0.0, 1.0);\n}\nvec3 adjPhotonGrain35mm(vec3 col, vec2 px, float amount, float frame) {\n    float l = dot(col, vec3(0.2126, 0.7152, 0.0722));\n    float sigma = amount * sqrt(max(l * (1.0 - l), 0.0) + 0.04) * (1.0 - 0.55 * l * l);\n    float n = fract(sin(dot(px + frame, vec2(12.9898, 78.233))) * 43758.5453) * 2.0 - 1.0;\n    return clamp(col + vec3(n * sigma), 0.0, 1.0);\n}",
+      "prompt_directive_pack": {
+        "positive_prompt": "[cinema_35mm_nocturnal_street] Base: World-Physics Temporal Radiance & Live-Action Optical Flow Engine (optical flow live-action wind fluid handheld camera shake volumetric rayleigh mie) + 4-Cascade Radiance Cascades GI + Variance-Guided ReSTIR & VRS (radiance cascades restir lumen volumetric froxel pcss hdr ibl). Optics: Scheimpflug tilted focal plane at f/1.4 slicing razor-sharp focus along the nocturnal hero plane with creamy optical bokeh separation. Close-focus cinema macro diopter lens at f/1.4 isolating tactile micro-surface detail with creamy circular bokeh and warm emulsion highlight roll-off. Transformers: Temporal optical-flow attention transformer preventing shimmer, flicker, and bokeh popping across live-action handheld camera motion. Guidance: Per-depth Dual-Negative Classifier-Free Guidance schedule: L0-L2 s=7.5 crisp macro architecture, L3-L4 s=5.0 natural volumetric lighting and OpenPBR response, L5-L6 s=3.2 photographic micro-detail preventing fried oversaturated artifacts while repelling low-craft smoothing. Physically steered three-point directional key, grazing silhouette rim light, and HDRI hemisphere sky fill with ray-marched PCSS soft cast shadows over carved basalt terrain matching exact physical light-rig azimuth and elevation. Multi-scale structural edge and Hessian ridge-crease lock sharpening diagonal canyon fissures, anisotropic hair and fern filaments, and crisp silhouette edges across coarse, mid, and micro detail octaves. Cinema Adjustments: Rain-soaked darkened porous basalt albedo with physical IOR 1.50 grazing clearcoat wetness sheen and specular AA. Beer-Lambert exponential depth aerial perspective haze and valley volumetric mist separating foreground hero from distant silhouettes. Warm red-amber 35mm film-base optical halation highlight roll-off and dual-Kawase soft highlight bloom. Halo-free local Laplacian tactile micro-contrast enhancing carved basalt pores, hair strands, and micro-surface detail without edge ringing. Hero safe-zone cleanliness gate calming distracting background clutter via optical bokeh while strictly clamping peripheral foreground glare outside the focal zone. Filmic ACES 2.0 / AgX highlight-desaturating tonemapping with calibrated ASC CDL lift-gamma-gain preserving deep shadow separation and creamy specular roll-off. 3-way cinema split toning balancing cool steel-cyan shadows, neutral skin/material midtones, and warm amber-gold highlights. Signal-dependent 35mm Kodak Vision3 luminance-weighted organic photon film grain eliminating digital banding without sharpening noise. Multi-octave ridged fBm domain warp micro-detail, Nanite sculpted high-subdivision displacement POM silhouette, OpenPBR Substrate Toksvig specular AA roughness bent normal, Lumen ReSTIR Radiance Cascades volumetric froxel HDR IBL three-point rim light, AgX filmic tonemapping, shallow dof optical bokeh depth veil safe-zone protection. Live-action 35mm ARRI Alexa handheld camera shake optical flow organic motion.",
+        "negative_prompt": "low-poly, blocky, robotic, flat shaded, stiff rig, stiff animation, plastic skin, single-octave noise, low-fractal, faceted mesh, uncanny stare, generic toon, placeholder mesh, T-junction cracks, oversaturated fried leaves, foreground hero occlusion",
+        "depth_layer_directives": {
+          "L0_L2_macro": "Macro structure lock (s=7.5): silhouettes, 3D arch overhangs, metric depth hierarchy.",
+          "L3_L5_mid_lighting": "Mid-scale shading lock (s=5.0): 3-point HDRI lighting, PCSS cast shadows, OpenPBR roughness.",
+          "L6_L9_micro_detail": "Photographic micro-detail lock (s=3.2): halo-free tactile pores, hair strands, zero fried oversaturation."
+        },
+        "lens_directives": [
+          "Scheimpflug tilted focal plane at f/1.4 slicing razor-sharp focus along the nocturnal hero plane with creamy optical bokeh separation.",
+          "Close-focus cinema macro diopter lens at f/1.4 isolating tactile micro-surface detail with creamy circular bokeh and warm emulsion highlight roll-off."
+        ],
+        "transformer_directives": [
+          "Temporal optical-flow attention transformer preventing shimmer, flicker, and bokeh popping across live-action handheld camera motion."
+        ],
+        "guidance_directives": [
+          "Per-depth Dual-Negative Classifier-Free Guidance schedule: L0-L2 s=7.5 crisp macro architecture, L3-L4 s=5.0 natural volumetric lighting and OpenPBR response, L5-L6 s=3.2 photographic micro-detail preventing fried oversaturated artifacts while repelling low-craft smoothing.",
+          "Physically steered three-point directional key, grazing silhouette rim light, and HDRI hemisphere sky fill with ray-marched PCSS soft cast shadows over carved basalt terrain matching exact physical light-rig azimuth and elevation.",
+          "Multi-scale structural edge and Hessian ridge-crease lock sharpening diagonal canyon fissures, anisotropic hair and fern filaments, and crisp silhouette edges across coarse, mid, and micro detail octaves."
+        ],
+        "adjustment_directives": [
+          "Rain-soaked darkened porous basalt albedo with physical IOR 1.50 grazing clearcoat wetness sheen and specular AA.",
+          "Beer-Lambert exponential depth aerial perspective haze and valley volumetric mist separating foreground hero from distant silhouettes.",
+          "Warm red-amber 35mm film-base optical halation highlight roll-off and dual-Kawase soft highlight bloom.",
+          "Halo-free local Laplacian tactile micro-contrast enhancing carved basalt pores, hair strands, and micro-surface detail without edge ringing.",
+          "Hero safe-zone cleanliness gate calming distracting background clutter via optical bokeh while strictly clamping peripheral foreground glare outside the focal zone.",
+          "Filmic ACES 2.0 / AgX highlight-desaturating tonemapping with calibrated ASC CDL lift-gamma-gain preserving deep shadow separation and creamy specular roll-off.",
+          "3-way cinema split toning balancing cool steel-cyan shadows, neutral skin/material midtones, and warm amber-gold highlights.",
+          "Signal-dependent 35mm Kodak Vision3 luminance-weighted organic photon film grain eliminating digital banding without sharpening noise."
+        ]
+      },
+      "recipe_json": "{\n  \"schema\": \"game-rendering-lexicon/supplementary-stack-recipe/v1\",\n  \"name\": \"cinema_35mm_nocturnal_street\",\n  \"description\": \"Real-Video 35mm Nocturnal Cinema Street: Arch 11 + 08 + Scheimpflug + Halation + Temporal Transformer + Dual-Negative CFG.\",\n  \"base_arch\": [\n    \"11\",\n    \"08\"\n  ],\n  \"profile\": \"real_video_cinema\",\n  \"scope\": \"07\",\n  \"require_character_motion\": false,\n  \"lenses\": [\n    \"scheimpflug_tilt_shift\",\n    \"macro_diopter_shallow_dof\"\n  ],\n  \"transformers\": [\n    \"temporal_flow_consistency_transformer\"\n  ],\n  \"guides\": [\n    \"dual_negative_cfg_anti_slop_guide\",\n    \"relighting_hdri_shadow_guide\",\n    \"multiscale_ridge_edge_guide\"\n  ],\n  \"adjustments\": {\n    \"wetness_clearcoat_boost\": {\n      \"wetness\": 0.62,\n      \"clearcoat_ior\": 1.48,\n      \"porosity_darken\": 0.36,\n      \"sheen_strength\": 0.34\n    },\n    \"depth_aerial_haze\": {\n      \"density\": 0.34,\n      \"z_start\": 0.26,\n      \"valley_fog_weight\": 0.22,\n      \"inscatter_rgb\": [\n        0.14,\n        0.2,\n        0.32\n      ]\n    },\n    \"optical_halation_bloom\": {\n      \"threshold\": 0.68,\n      \"intensity\": 0.38,\n      \"halation_tint\": [\n        1.0,\n        0.3,\n        0.07\n      ],\n      \"core_bloom_weight\": 0.26\n    },\n    \"local_laplacian_micro_contrast\": {\n      \"strength\": 0.65,\n      \"sigma_range\": 0.18\n    },\n    \"bg_fg_noise_cleanliness_gate\": {\n      \"bg_calm_strength\": 0.84,\n      \"fg_glare_ceiling\": 0.84,\n      \"chroma_calm\": 0.24,\n      \"hero_clarity_anchor\": 0.32\n    },\n    \"aces2_agx_tonemap\": {\n      \"curve\": \"agx\",\n      \"exposure_ev\": 0.7,\n      \"punch\": 1.14\n    },\n    \"split_toning_3way\": {\n      \"shadow_tint\": [\n        0.84,\n        0.94,\n        1.15\n      ],\n      \"mid_tint\": [\n        1.01,\n        1.0,\n        0.98\n      ],\n      \"highlight_tint\": [\n        1.12,\n        1.01,\n        0.86\n      ],\n      \"strength\": 0.38\n    },\n    \"film_sensor_photon_grain\": {\n      \"amount\": 0.028,\n      \"chroma_ratio\": 0.22,\n      \"seed\": 202\n    }\n  },\n  \"sample_weights\": null,\n  \"allowances\": null,\n  \"critic_params\": {\n    \"fractal_octaves\": 9,\n    \"domain_warp_strength\": 0.58,\n    \"micro_detail_frequency\": 24.0,\n    \"subdivision_level\": 5,\n    \"pom_steps\": 48,\n    \"displacement_strength\": 0.46,\n    \"silhouette_continuity_g2\": 0.97,\n    \"secondary_physics_layers\": 3,\n    \"micro_motion_richness\": 0.9,\n    \"facial_blendshape_count\": 0,\n    \"material_sublayers\": 6,\n    \"subsurface_scatter_weight\": 0.36,\n    \"specular_aa_strength\": 0.95,\n    \"volumetric_samples\": 64,\n    \"gi_bounces\": 4,\n    \"tonemapper\": \"AgX\",\n    \"bg_noise_control\": \"optical_bokeh_safe_zone_calm\",\n    \"fg_noise_control\": \"hero_safe_zone_clamped_fg\",\n    \"rim_intensity\": 1.25\n  }\n}"
+    },
+    {
+      "telemetry": {
+        "stack_name": "vtuber_high_craft_studio",
+        "description": "Anti-Robotic High-Craft VTuber Studio Portrait: Arch 10 + 13 + Foveated Saliency + Zero-Init LoRA + Semantic Safe-Zone & SSS Guided.",
+        "base_arch": [
+          "10",
+          "13"
+        ],
+        "base_arch_names": [
+          "Per-Depth Multi-Layer Substrate / OpenPBR Appearance Engine",
+          "Anti-Robotic Expressive Character / High-Craft VTuber & MetaHuman Rig"
+        ],
+        "profile": "high_craft_vtuber_anime",
+        "profile_label": "High-Craft VTuber / Anime NPR-PBR Hybrid (Anti-Robotic)",
+        "sibling_modules_loaded": {
+          "lenses_and_optics": true,
+          "transformers_and_adapters": true
+        },
+        "resolved_lenses": [
+          {
+            "id": "foveated_saliency_neural",
+            "name": "Foveated Neural Saliency Allocator",
+            "source": "sibling_lens_registry"
+          }
+        ],
+        "resolved_transformers": [
+          {
+            "id": "zero_init_lora_style_adapter",
+            "name": "Zero-Init LoRA Style Adapter",
+            "source": "sibling_transformer_registry"
+          },
+          {
+            "id": "semantic_pbr_palette_transformer",
+            "name": "Semantic PBR Palette Transformer",
+            "source": "sibling_transformer_registry"
+          }
+        ],
+        "guides": [
+          "semantic_safe_zone_mask_guide",
+          "normal_curvature_guide",
+          "multiscale_ridge_edge_guide"
+        ],
+        "guidance_channel_results": {
+          "semantic_safe_zone_mask_guide": {
+            "passed": true,
+            "strength": 0.96,
+            "runtime_ms": 30.28,
+            "metrics": {
+              "hero_snr_before_db": 13.37,
+              "hero_snr_after_db": 22.49,
+              "hero_snr_gain_db": 9.12,
+              "fg_occlusion_violation_pct": 0.0,
+              "bg_distraction_attenuation_pct": 76.89,
+              "hero_safe_zone_pixels": 481
+            }
+          },
+          "normal_curvature_guide": {
+            "passed": true,
+            "strength": 0.9,
+            "runtime_ms": 23.2,
+            "metrics": {
+              "unguided_normal_cosine_sim": 0.8402,
+              "normal_cosine_sim": 0.9963,
+              "ridge_normal_cosine_sim": 0.9981,
+              "mean_curvature_preservation_pct": 99.61
+            }
+          },
+          "multiscale_ridge_edge_guide": {
+            "passed": true,
+            "strength": 0.88,
+            "runtime_ms": 110.33,
+            "metrics": {
+              "unguided_edge_recall_pct": 1.97,
+              "edge_recall_pct": 96.25,
+              "canyon_crack_recall_pct": 56.25,
+              "silhouette_sharpness": 0.859,
+              "silhouette_sharpness_gain_pct": 131.11
+            }
+          }
+        },
+        "applied_adjustments": [
+          "subsurface_scatter_warmth",
+          "per_depth_style_mixer",
+          "local_laplacian_micro_contrast",
+          "bg_fg_noise_cleanliness_gate",
+          "aces2_agx_tonemap",
+          "split_toning_3way"
+        ],
+        "adjustment_steps": {
+          "subsurface_scatter_warmth": {
+            "stage": "pre_tonemap_material",
+            "runtime_ms": 2.38,
+            "rms_rgb_delta": 0.04004,
+            "mean_luma_delta": 0.01587
+          },
+          "per_depth_style_mixer": {
+            "stage": "pre_tonemap_style",
+            "runtime_ms": 31.96,
+            "rms_rgb_delta": 0.06674,
+            "mean_luma_delta": 0.01527
+          },
+          "local_laplacian_micro_contrast": {
+            "stage": "pre_tonemap_detail",
+            "runtime_ms": 20.75,
+            "rms_rgb_delta": 0.01853,
+            "mean_luma_delta": 0.00112
+          },
+          "bg_fg_noise_cleanliness_gate": {
+            "stage": "pre_tonemap_cleanliness",
+            "runtime_ms": 32.98,
+            "rms_rgb_delta": 0.24363,
+            "mean_luma_delta": -0.00603
+          },
+          "aces2_agx_tonemap": {
+            "stage": "display_tonemap",
+            "runtime_ms": 24.93,
+            "rms_rgb_delta": 0.5675,
+            "mean_luma_delta": -0.05426
+          },
+          "split_toning_3way": {
+            "stage": "post_tonemap_grade",
+            "runtime_ms": 7.92,
+            "rms_rgb_delta": 0.00257,
+            "mean_luma_delta": 3e-05
+          }
+        },
+        "before_after_metrics": {
+          "hero_sharpness_gain_pct": 84.22,
+          "bg_clutter_reduction_pct": 47.45,
+          "dynamic_range_stops": 15.6,
+          "display_dynamic_range_stops": 13.19,
+          "temporal_stability_score": 0.8709,
+          "anti_slop_margin": 0.821,
+          "unclipped_pixel_pct": 95.88,
+          "fg_occlusion_violation_pct": 0.0,
+          "hero_fidelity_snr_db": 6.67,
+          "runtime_ms": 612.29
+        },
+        "fidelity_critic": {
+          "overall_score": 100.0,
+          "raw_overall_score": 99.46,
+          "passed": true,
+          "grade": "PLATINUM_CRAFT",
+          "profile": "high_craft_vtuber_anime",
+          "novelty_bonus": 4.0,
+          "dimension_scores": {
+            "anti_slop_compliance": 100.0,
+            "fractal_complexity": 99.33,
+            "geometric_density": 99.4,
+            "organic_motion_anti_robotic": 98.2,
+            "material_micro_fidelity": 100.0,
+            "lighting_atmosphere_optics": 100.0,
+            "bg_fg_composition_optics": 100.0
+          },
+          "effective_weights": {
+            "anti_slop_compliance": 0.14,
+            "fractal_complexity": 0.1,
+            "geometric_density": 0.13,
+            "organic_motion_anti_robotic": 0.22,
+            "material_micro_fidelity": 0.18,
+            "lighting_atmosphere_optics": 0.11,
+            "bg_fg_composition_optics": 0.12
+          },
+          "applied_allowances": {
+            "fractal_complexity": 11.0,
+            "geometric_density": 7.0,
+            "organic_motion_anti_robotic": 2.0,
+            "material_micro_fidelity": 4.0,
+            "lighting_atmosphere_optics": 7.0,
+            "bg_fg_composition_optics": 6.0
+          },
+          "allowed_variance_notes": [],
+          "hard_rejections": [],
+          "improvement_actions": []
+        }
+      },
+      "glsl_uniform_block": "// Auto-generated SupplementaryStackComposer GLSL Block — vtuber_high_craft_studio\n// Base Arch: 10+13 | Profile: high_craft_vtuber_anime\nlayout(std140, binding = 7) uniform SupplementaryStackUniforms {\n    vec4 uExposurePunchTonemap;   // x=exposureEV(0.750), y=punch(1.150), z=curveMode(1), w=microClarity(0.680)\n    vec4 uWetnessSSSParams;       // x=wetness(0.000), y=ior(1.500), z=sssStrength(0.460), w=halation(0.000)\n    vec4 uHazeCleanGrainParams;   // x=hazeDensity(0.000), y=bgCalm(0.880), z=fgCeil(0.820), w=grainAmt(0.0000)\n    vec4 uDualNegCFGSchedule;     // x=L0_L2(7.50), y=L3_L4(5.00), z=L5_L6(3.20), w=splitStrength(0.260)\n    vec4 uDepthStyleMacro;        // rgb=(ue5, real_video, vtuber_craft) for L0-L2\n    vec4 uDepthStyleMid;          // rgb=(ue5, real_video, vtuber_craft) for L3-L5\n    vec4 uDepthStyleMicro;        // rgb=(ue5, real_video, vtuber_craft) for L6-L9\n};\n\n// Split-Toning Wheels: shadow=vec3(0.920, 0.960, 1.090), mid=vec3(1.020, 1.000, 1.000), highlight=vec3(1.060, 1.030, 0.960)\n// Per-Depth Mixer Config: L0-L2={'ue5': 0.2, 'real_video': 0.2, 'vtuber_craft': 0.6}, L3-L5={'ue5': 0.25, 'real_video': 0.15, 'vtuber_craft': 0.6}, L6-L9={'ue5': 0.3, 'real_video': 0.1, 'vtuber_craft': 0.6}\n\n// --- Active Lens Hooks ---\n// GLSL 300 es — Foveated Neural Saliency & VRS Weight Hook\nvec4 lensFoveatedSaliencyNeural(sampler2D uColorTex, vec2 uv, vec2 texel, float strength) {\n    vec3 c = texture(uColorTex, uv).rgb;\n    vec3 cxp = texture(uColorTex, uv + vec2(texel.x, 0.0)).rgb;\n    vec3 cxm = texture(uColorTex, uv - vec2(texel.x, 0.0)).rgb;\n    vec3 cyp = texture(uColorTex, uv + vec2(0.0, texel.y)).rgb;\n    vec3 cym = texture(uColorTex, uv - vec2(0.0, texel.y)).rgb;\n    const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);\n    float gx = dot(cxp - cxm, LUMA) * 0.5;\n    float gy = dot(cyp - cym, LUMA) * 0.5;\n    float grad = sqrt(gx * gx + gy * gy);\n    float glint = max(0.0, dot(c, LUMA) - 0.62) * 1.45;\n    vec2 ndc = uv * 2.0 - 1.0;\n    float sal = clamp((grad * 3.8 + glint) * (0.55 + 0.45 * exp(-0.45 * dot(ndc, ndc))), 0.0, 1.0);\n    float computeW = 0.16 + 0.84 * pow(sal, 0.78);\n    vec3 smoothC = 0.25 * (cxp + cxm + cyp + cym);\n    vec3 outC = (sal >= 0.36) ? (c + (c - smoothC) * 0.28 * strength * sal)\n                              : mix(c, smoothC, 0.35 * strength * (1.0 - sal / 0.36));\n    return vec4(clamp(outC, 0.0, 1.0), computeW);\n}\n\n// --- Active Guidance Hooks ---\nvec3 guideSemanticSafeZone(vec3 heroRgb, vec3 bgCalmRgb, vec3 fgLayerRgb, float mHero, float mBg, float mFg) {\n    float safeFg = mFg * (1.0 - step(0.05, mHero));\n    vec3 base = mix(heroRgb, bgCalmRgb, mBg * (1.0 - mHero));\n    return mix(base, fgLayerRgb, safeFg * 0.45);\n}\nvec3 guideNormalCurvature(vec3 nPred, vec3 nRef, float meanCurv, float uStrength) {\n    float ridgeBoost = clamp(abs(meanCurv) * 1.45, 0.0, 0.25);\n    float w = clamp(uStrength + ridgeBoost, 0.50, 0.99);\n    return normalize(mix(normalize(nPred), normalize(nRef), w));\n}\nfloat guideMultiScaleRidge(vec2 uv, float edgeFine, float edgeMid, float ridgeHessian, float uStrength) {\n    float composite = max(max(edgeFine, edgeMid * 0.85), ridgeHessian);\n    return clamp(composite * uStrength, 0.0, 1.0);\n}\n\n// --- Active Adjustment Hooks ---\nvec3 adjSubsurfaceWarmth(vec3 col, float ndl, vec3 tint, float strength) {\n    float term = exp(-pow((ndl - 0.06) / 0.32, 2.0));\n    return col + col * tint * term * strength;\n}\nvec3 adjPerDepthStyleMix(vec3 bMacro, vec3 bMid, vec3 bMicro, vec3 wL0, vec3 wL3, vec3 wL6) {\n    return bMacro * wL0 + bMid * wL3 + bMicro * wL6;\n}\nvec3 adjLocalLaplacianClarity(vec3 col, vec3 edgeAwareMean, float strength) {\n    vec3 d = col - edgeAwareMean;\n    vec3 mapped = d / (1.0 + abs(d) * 3.5);\n    return max(vec3(0.0), col + mapped * strength);\n}\nvec3 adjBgFgCleanlinessGate(vec3 col, vec3 bgSmooth, float mHero, float mBg, float mFg, float ceilFg) {\n    vec3 c = mix(col, bgSmooth, mBg * (1.0 - mHero) * 0.80);\n    float fgGate = mFg * (1.0 - step(0.05, mHero));\n    return mix(c, min(c, vec3(ceilFg)), fgGate);\n}\nvec3 adjAces2AgxTonemap(vec3 hdr, float ev, float punch) {\n    vec3 x = max(hdr * exp2(ev), vec3(0.0));\n    vec3 mapped = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);\n    return pow(clamp(mapped, 0.0, 1.0), vec3(1.0 / max(punch, 0.5)));\n}\nvec3 adjSplitToning3Way(vec3 col, vec3 shTint, vec3 midTint, vec3 hiTint, float strength) {\n    float l = dot(col, vec3(0.2126, 0.7152, 0.0722));\n    float wSh = pow(1.0 - smoothstep(0.05, 0.48, l), 2.0);\n    float wHi = pow(smoothstep(0.45, 0.92, l), 2.0);\n    vec3 wheel = shTint * wSh + midTint * max(0.0, 1.0 - wSh - wHi) + hiTint * wHi;\n    return clamp(mix(col, col * wheel, strength), 0.0, 1.0);\n}",
+      "prompt_directive_pack": {
+        "positive_prompt": "[vtuber_high_craft_studio] Base: Per-Depth Multi-Layer Substrate / OpenPBR Appearance Engine (nanite substrate openpbr clearcoat subsurface specular aa toksvig micro-normal) + Anti-Robotic Expressive Character / High-Craft VTuber & MetaHuman Rig (metahuman springbone xpbd verlet vbridger arkit facs blendshape micro-saccade breathing hair physics cloth secondary motion follow-through sdf face shadow cornea iris parallax angel-ring subsurface dual-lobe). Optics: Foveated saliency studio portrait lens at f/1.6 locking razor-crisp eye cornea caustics, iris parallax, and face silhouette with calm background bokeh. Transformers: Zero-initialized residual LoRA adapter injecting high-craft anime-PBR shading, clean skin SSS, and non-robotic facial micro-expression fidelity. Semantic PBR palette transformer preserving physically plausible albedo range, roughness hierarchy, and clean material separation. Guidance: Strict hero focal safe-zone protection mask preserving crisp eyes, face, focal glint, and primary silhouette with zero foreground occlusion violations while calmly separating distracting background clutter via optical bokeh. Analytical tangent-space micro-normals and mean-curvature ridge conditioning locking sculpted basalt bevels, MikkTSpace continuity, and Toksvig specular AA along sharp canyon creases with high-frequency detail fidelity. Multi-scale structural edge and Hessian ridge-crease lock sharpening diagonal canyon fissures, anisotropic hair and fern filaments, and crisp silhouette edges across coarse, mid, and micro detail octaves. Cinema Adjustments: Dual-lobe subsurface scattering (SSS) warm terminator transmission across organic skin, foliage, and translucent edges. Per-depth multi-band style mixer independently calibrating macro L0-L2 composition, mid L3-L5 lighting, and micro L6-L9 tactile craft across UE5.5, Real-Video, and High-Craft VTuber aesthetics. Halo-free local Laplacian tactile micro-contrast enhancing carved basalt pores, hair strands, and micro-surface detail without edge ringing. Hero safe-zone cleanliness gate calming distracting background clutter via optical bokeh while strictly clamping peripheral foreground glare outside the focal zone. Filmic ACES 2.0 / AgX highlight-desaturating tonemapping with calibrated ASC CDL lift-gamma-gain preserving deep shadow separation and creamy specular roll-off. 3-way cinema split toning balancing cool steel-cyan shadows, neutral skin/material midtones, and warm amber-gold highlights. Multi-octave ridged fBm domain warp micro-detail, Nanite sculpted high-subdivision displacement POM silhouette, OpenPBR Substrate Toksvig specular AA roughness bent normal, Lumen ReSTIR Radiance Cascades volumetric froxel HDR IBL three-point rim light, AgX filmic tonemapping, shallow dof optical bokeh depth veil safe-zone protection. Anti-robotic expressive character animation with SpringBone XPBD hair physics, VBridger ARKit FACS 58 blendshapes, micro-saccade breathing follow-through, cornea iris parallax caustics, angel-ring anisotropic hair, and SDF face shadow.",
+        "negative_prompt": "low-poly, blocky, robotic, flat shaded, stiff rig, stiff animation, plastic skin, single-octave noise, low-fractal, faceted mesh, uncanny stare, generic toon, placeholder mesh, T-junction cracks, oversaturated fried leaves, foreground hero occlusion",
+        "depth_layer_directives": {
+          "L0_L2_macro": "Style mix {'ue5': 0.2, 'real_video': 0.2, 'vtuber_craft': 0.6}",
+          "L3_L5_mid_lighting": "Style mix {'ue5': 0.25, 'real_video': 0.15, 'vtuber_craft': 0.6}",
+          "L6_L9_micro_detail": "Style mix {'ue5': 0.3, 'real_video': 0.1, 'vtuber_craft': 0.6}"
+        },
+        "lens_directives": [
+          "Foveated saliency studio portrait lens at f/1.6 locking razor-crisp eye cornea caustics, iris parallax, and face silhouette with calm background bokeh."
+        ],
+        "transformer_directives": [
+          "Zero-initialized residual LoRA adapter injecting high-craft anime-PBR shading, clean skin SSS, and non-robotic facial micro-expression fidelity.",
+          "Semantic PBR palette transformer preserving physically plausible albedo range, roughness hierarchy, and clean material separation."
+        ],
+        "guidance_directives": [
+          "Strict hero focal safe-zone protection mask preserving crisp eyes, face, focal glint, and primary silhouette with zero foreground occlusion violations while calmly separating distracting background clutter via optical bokeh.",
+          "Analytical tangent-space micro-normals and mean-curvature ridge conditioning locking sculpted basalt bevels, MikkTSpace continuity, and Toksvig specular AA along sharp canyon creases with high-frequency detail fidelity.",
+          "Multi-scale structural edge and Hessian ridge-crease lock sharpening diagonal canyon fissures, anisotropic hair and fern filaments, and crisp silhouette edges across coarse, mid, and micro detail octaves."
+        ],
+        "adjustment_directives": [
+          "Dual-lobe subsurface scattering (SSS) warm terminator transmission across organic skin, foliage, and translucent edges.",
+          "Per-depth multi-band style mixer independently calibrating macro L0-L2 composition, mid L3-L5 lighting, and micro L6-L9 tactile craft across UE5.5, Real-Video, and High-Craft VTuber aesthetics.",
+          "Halo-free local Laplacian tactile micro-contrast enhancing carved basalt pores, hair strands, and micro-surface detail without edge ringing.",
+          "Hero safe-zone cleanliness gate calming distracting background clutter via optical bokeh while strictly clamping peripheral foreground glare outside the focal zone.",
+          "Filmic ACES 2.0 / AgX highlight-desaturating tonemapping with calibrated ASC CDL lift-gamma-gain preserving deep shadow separation and creamy specular roll-off.",
+          "3-way cinema split toning balancing cool steel-cyan shadows, neutral skin/material midtones, and warm amber-gold highlights."
+        ]
+      },
+      "recipe_json": "{\n  \"schema\": \"game-rendering-lexicon/supplementary-stack-recipe/v1\",\n  \"name\": \"vtuber_high_craft_studio\",\n  \"description\": \"Anti-Robotic High-Craft VTuber Studio Portrait: Arch 10 + 13 + Foveated Saliency + Zero-Init LoRA + Semantic Safe-Zone & SSS Guided.\",\n  \"base_arch\": [\n    \"10\",\n    \"13\"\n  ],\n  \"profile\": \"high_craft_vtuber_anime\",\n  \"scope\": \"11\",\n  \"require_character_motion\": true,\n  \"lenses\": [\n    \"foveated_saliency_neural\"\n  ],\n  \"transformers\": [\n    \"zero_init_lora_style_adapter\",\n    \"semantic_pbr_palette_transformer\"\n  ],\n  \"guides\": [\n    \"semantic_safe_zone_mask_guide\",\n    \"normal_curvature_guide\",\n    \"multiscale_ridge_edge_guide\"\n  ],\n  \"adjustments\": {\n    \"subsurface_scatter_warmth\": {\n      \"strength\": 0.46,\n      \"scatter_tint\": [\n        1.0,\n        0.42,\n        0.22\n      ],\n      \"terminator_width\": 0.46\n    },\n    \"per_depth_style_mixer\": {\n      \"macro_L0_L2\": {\n        \"ue5\": 0.2,\n        \"real_video\": 0.2,\n        \"vtuber_craft\": 0.6\n      },\n      \"mid_L3_L5\": {\n        \"ue5\": 0.25,\n        \"real_video\": 0.15,\n        \"vtuber_craft\": 0.6\n      },\n      \"micro_L6_L9\": {\n        \"ue5\": 0.3,\n        \"real_video\": 0.1,\n        \"vtuber_craft\": 0.6\n      },\n      \"mix_intensity\": 0.72\n    },\n    \"local_laplacian_micro_contrast\": {\n      \"strength\": 0.68,\n      \"sigma_range\": 0.16\n    },\n    \"bg_fg_noise_cleanliness_gate\": {\n      \"bg_calm_strength\": 0.88,\n      \"fg_glare_ceiling\": 0.82,\n      \"chroma_calm\": 0.28,\n      \"hero_clarity_anchor\": 0.34\n    },\n    \"aces2_agx_tonemap\": {\n      \"curve\": \"agx\",\n      \"exposure_ev\": 0.75,\n      \"punch\": 1.15\n    },\n    \"split_toning_3way\": {\n      \"shadow_tint\": [\n        0.92,\n        0.96,\n        1.09\n      ],\n      \"mid_tint\": [\n        1.02,\n        1.0,\n        1.0\n      ],\n      \"highlight_tint\": [\n        1.06,\n        1.03,\n        0.96\n      ],\n      \"strength\": 0.26\n    }\n  },\n  \"sample_weights\": null,\n  \"allowances\": null,\n  \"critic_params\": {\n    \"fractal_octaves\": 9,\n    \"domain_warp_strength\": 0.58,\n    \"micro_detail_frequency\": 24.0,\n    \"subdivision_level\": 5,\n    \"pom_steps\": 64,\n    \"displacement_strength\": 0.46,\n    \"silhouette_continuity_g2\": 0.97,\n    \"secondary_physics_layers\": 4,\n    \"micro_motion_richness\": 0.94,\n    \"facial_blendshape_count\": 58,\n    \"material_sublayers\": 6,\n    \"subsurface_scatter_weight\": 0.48,\n    \"specular_aa_strength\": 0.95,\n    \"volumetric_samples\": 48,\n    \"gi_bounces\": 3,\n    \"tonemapper\": \"AgX\",\n    \"bg_noise_control\": \"optical_bokeh_safe_zone_calm\",\n    \"fg_noise_control\": \"hero_safe_zone_clamped_fg\",\n    \"rim_intensity\": 1.25\n  }\n}"
+    },
+    {
+      "telemetry": {
+        "stack_name": "gigascale_overhang_nbvh_pathtrace",
+        "description": "Giga-Scale 3D Overhang NBVH Path-Tracing: Arch 09 + 12 + Wavelet Inspector + Bi-Dir Geo/Light Co-Attention + Depth/Normal/Relight Guided.",
+        "base_arch": [
+          "09",
+          "12"
+        ],
+        "base_arch_names": [
+          "Neural BVH (NBVH) Giga-Scale 3D Overhang Path-Tracing Engine",
+          "Sparse Giga-DAG Bidirectional Geometry-Light Transport Engine"
+        ],
+        "profile": "unreal_engine_hyperreal",
+        "profile_label": "Unreal Engine 5.5+ Hyper-Real (Nanite / Lumen / Substrate)",
+        "sibling_modules_loaded": {
+          "lenses_and_optics": true,
+          "transformers_and_adapters": true
+        },
+        "resolved_lenses": [
+          {
+            "id": "wavelet_frequency_inspector",
+            "name": "Wavelet / DoG Frequency Inspector",
+            "source": "sibling_lens_registry"
+          }
+        ],
+        "resolved_transformers": [
+          {
+            "id": "bidirectional_geo_light_coattention",
+            "name": "Bidirectional Geometry-Light Co-Attention",
+            "source": "sibling_transformer_registry"
+          }
+        ],
+        "guides": [
+          "depth_z_parallax_guide",
+          "normal_curvature_guide",
+          "relighting_hdri_shadow_guide"
+        ],
+        "guidance_channel_results": {
+          "depth_z_parallax_guide": {
+            "passed": true,
+            "strength": 0.92,
+            "runtime_ms": 6.9,
+            "metrics": {
+              "unguided_depth_mae_m": 1.0946,
+              "depth_lock_mae_m": 0.0605,
+              "depth_lock_mae": 0.00189,
+              "depth_error_reduction_pct": 94.47,
+              "parallax_consistency_pct": 99.66,
+              "overhang_dual_layer_pixels": 229,
+              "overhang_coverage_pct": 9.94
+            }
+          },
+          "normal_curvature_guide": {
+            "passed": true,
+            "strength": 0.9,
+            "runtime_ms": 48.12,
+            "metrics": {
+              "unguided_normal_cosine_sim": 0.8402,
+              "normal_cosine_sim": 0.9963,
+              "ridge_normal_cosine_sim": 0.9981,
+              "mean_curvature_preservation_pct": 99.61
+            }
+          },
+          "relighting_hdri_shadow_guide": {
+            "passed": true,
+            "strength": 0.91,
+            "runtime_ms": 40.8,
+            "metrics": {
+              "unguided_lighting_alignment": -0.1827,
+              "lighting_direction_alignment": 0.9946,
+              "cast_shadow_iou": 0.9615,
+              "shadow_contrast_ratio": 3.1,
+              "shadowed_fraction_pct": 64.8
+            }
+          }
+        },
+        "applied_adjustments": [
+          "depth_aerial_haze",
+          "local_laplacian_micro_contrast",
+          "bg_fg_noise_cleanliness_gate",
+          "aces2_agx_tonemap",
+          "split_toning_3way"
+        ],
+        "adjustment_steps": {
+          "depth_aerial_haze": {
+            "stage": "pre_tonemap_atmosphere",
+            "runtime_ms": 2.18,
+            "rms_rgb_delta": 0.04787,
+            "mean_luma_delta": 0.00319
+          },
+          "local_laplacian_micro_contrast": {
+            "stage": "pre_tonemap_detail",
+            "runtime_ms": 27.89,
+            "rms_rgb_delta": 0.01953,
+            "mean_luma_delta": 0.00099
+          },
+          "bg_fg_noise_cleanliness_gate": {
+            "stage": "pre_tonemap_cleanliness",
+            "runtime_ms": 68.47,
+            "rms_rgb_delta": 0.1799,
+            "mean_luma_delta": -0.00509
+          },
+          "aces2_agx_tonemap": {
+            "stage": "display_tonemap",
+            "runtime_ms": 91.0,
+            "rms_rgb_delta": 0.42624,
+            "mean_luma_delta": 0.2804
+          },
+          "split_toning_3way": {
+            "stage": "post_tonemap_grade",
+            "runtime_ms": 28.62,
+            "rms_rgb_delta": 0.00566,
+            "mean_luma_delta": 0.00044
+          }
+        },
+        "before_after_metrics": {
+          "hero_sharpness_gain_pct": 65.52,
+          "bg_clutter_reduction_pct": 36.27,
+          "dynamic_range_stops": 7.42,
+          "display_dynamic_range_stops": 3.23,
+          "temporal_stability_score": 0.9074,
+          "anti_slop_margin": 0.8352,
+          "unclipped_pixel_pct": 98.96,
+          "fg_occlusion_violation_pct": 0.0,
+          "hero_fidelity_snr_db": 12.89,
+          "runtime_ms": 690.06
+        },
+        "fidelity_critic": {
+          "overall_score": 100.0,
+          "raw_overall_score": 97.15,
+          "passed": true,
+          "grade": "PLATINUM_CRAFT",
+          "profile": "unreal_engine_hyperreal",
+          "novelty_bonus": 2.8,
+          "dimension_scores": {
+            "anti_slop_compliance": 100.0,
+            "fractal_complexity": 99.33,
+            "geometric_density": 99.4,
+            "organic_motion_anti_robotic": 82.0,
+            "material_micro_fidelity": 100.0,
+            "lighting_atmosphere_optics": 100.0,
+            "bg_fg_composition_optics": 100.0
+          },
+          "effective_weights": {
+            "anti_slop_compliance": 0.13,
+            "fractal_complexity": 0.16,
+            "geometric_density": 0.18,
+            "organic_motion_anti_robotic": 0.11,
+            "material_micro_fidelity": 0.18,
+            "lighting_atmosphere_optics": 0.15,
+            "bg_fg_composition_optics": 0.09
+          },
+          "applied_allowances": {
+            "fractal_complexity": 4.0,
+            "geometric_density": 3.0,
+            "organic_motion_anti_robotic": 6.0,
+            "material_micro_fidelity": 3.0,
+            "lighting_atmosphere_optics": 4.0,
+            "bg_fg_composition_optics": 8.0
+          },
+          "allowed_variance_notes": [],
+          "hard_rejections": [],
+          "improvement_actions": []
+        }
+      },
+      "glsl_uniform_block": "// Auto-generated SupplementaryStackComposer GLSL Block — gigascale_overhang_nbvh_pathtrace\n// Base Arch: 09+12 | Profile: unreal_engine_hyperreal\nlayout(std140, binding = 7) uniform SupplementaryStackUniforms {\n    vec4 uExposurePunchTonemap;   // x=exposureEV(0.500), y=punch(1.120), z=curveMode(0), w=microClarity(0.740)\n    vec4 uWetnessSSSParams;       // x=wetness(0.000), y=ior(1.500), z=sssStrength(0.000), w=halation(0.000)\n    vec4 uHazeCleanGrainParams;   // x=hazeDensity(0.320), y=bgCalm(0.860), z=fgCeil(0.900), w=grainAmt(0.0000)\n    vec4 uDualNegCFGSchedule;     // x=L0_L2(7.50), y=L3_L4(5.00), z=L5_L6(3.20), w=splitStrength(0.280)\n    vec4 uDepthStyleMacro;        // rgb=(ue5, real_video, vtuber_craft) for L0-L2\n    vec4 uDepthStyleMid;          // rgb=(ue5, real_video, vtuber_craft) for L3-L5\n    vec4 uDepthStyleMicro;        // rgb=(ue5, real_video, vtuber_craft) for L6-L9\n};\n\n// Split-Toning Wheels: shadow=vec3(0.890, 0.960, 1.100), mid=vec3(1.000, 1.000, 1.000), highlight=vec3(1.070, 1.020, 0.930)\n\n// --- Active Lens Hooks ---\n// GLSL 300 es — Wavelet / DoG Anti-Ringing Frequency Inspector Hook\nvec3 lensWaveletFrequencyInspector(sampler2D uColorTex, vec2 uv, vec2 texel, float strength) {\n    vec3 c = texture(uColorTex, uv).rgb;\n    vec3 g1 = (\n        texture(uColorTex, uv + vec2(-texel.x, 0.0)).rgb + texture(uColorTex, uv + vec2(texel.x, 0.0)).rgb +\n        texture(uColorTex, uv + vec2(0.0, -texel.y)).rgb + texture(uColorTex, uv + vec2(0.0, texel.y)).rgb +\n        2.0 * c\n    ) / 6.0;\n    vec3 g2 = (\n        texture(uColorTex, uv + vec2(-2.0 * texel.x, 0.0)).rgb + texture(uColorTex, uv + vec2(2.0 * texel.x, 0.0)).rgb +\n        texture(uColorTex, uv + vec2(0.0, -2.0 * texel.y)).rgb + texture(uColorTex, uv + vec2(0.0, 2.0 * texel.y)).rgb +\n        2.0 * g1\n    ) / 6.0;\n    vec3 midBand = g1 - g2;\n    vec3 hiBand = c - g1;\n    vec3 hiDelta = hiBand * (0.62 * strength);\n    vec3 hiClamped = hiBand + tanh(hiDelta / 0.14) * 0.14;\n    return clamp(g2 + midBand * (1.0 + 0.18 * strength) + hiClamped, 0.0, 1.0);\n}\n\n// --- Active Guidance Hooks ---\nvec2 guideDepthParallax(vec2 uv, float rawZ, sampler2D uDepthFront, sampler2D uDepthOverhang, float uLockStrength) {\n    float zF = texture(uDepthFront, uv).r;\n    float zB = texture(uDepthOverhang, uv).r;\n    float lockedZ = mix(rawZ, zF, clamp(uLockStrength, 0.55, 1.0));\n    return vec2(lockedZ, max(zB, lockedZ + 0.02));\n}\nvec3 guideNormalCurvature(vec3 nPred, vec3 nRef, float meanCurv, float uStrength) {\n    float ridgeBoost = clamp(abs(meanCurv) * 1.45, 0.0, 0.25);\n    float w = clamp(uStrength + ridgeBoost, 0.50, 0.99);\n    return normalize(mix(normalize(nPred), normalize(nRef), w));\n}\nvec3 guideRelightHDRI(vec3 albedo, vec3 nrm, vec3 Lkey, vec3 Lrim, float softShadow, float skyAO, float uStrength) {\n    float ndl = max(dot(nrm, Lkey), 0.0) * softShadow;\n    float rim = pow(1.0 - max(nrm.z, 0.0), 3.0) * max(dot(nrm, Lrim) * 0.5 + 0.5, 0.0);\n    vec3 irr = vec3(1.25, 1.06, 0.88) * ndl + vec3(0.32, 0.46, 0.68) * skyAO + vec3(0.75, 0.88, 1.15) * rim * 0.45;\n    return mix(albedo, albedo * irr, uStrength);\n}\n\n// --- Active Adjustment Hooks ---\nvec3 adjDepthAerialHaze(vec3 col, float zNorm, float hVal, float density, vec3 inscatter) {\n    float opticalDepth = max(0.0, zNorm - 0.18) * density * (1.0 + 0.35 * (1.0 - hVal));\n    vec3 T = exp(-opticalDepth * vec3(0.78, 0.94, 1.18));\n    return col * T + inscatter * (1.0 - T);\n}\nvec3 adjLocalLaplacianClarity(vec3 col, vec3 edgeAwareMean, float strength) {\n    vec3 d = col - edgeAwareMean;\n    vec3 mapped = d / (1.0 + abs(d) * 3.5);\n    return max(vec3(0.0), col + mapped * strength);\n}\nvec3 adjBgFgCleanlinessGate(vec3 col, vec3 bgSmooth, float mHero, float mBg, float mFg, float ceilFg) {\n    vec3 c = mix(col, bgSmooth, mBg * (1.0 - mHero) * 0.80);\n    float fgGate = mFg * (1.0 - step(0.05, mHero));\n    return mix(c, min(c, vec3(ceilFg)), fgGate);\n}\nvec3 adjAces2AgxTonemap(vec3 hdr, float ev, float punch) {\n    vec3 x = max(hdr * exp2(ev), vec3(0.0));\n    vec3 mapped = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);\n    return pow(clamp(mapped, 0.0, 1.0), vec3(1.0 / max(punch, 0.5)));\n}\nvec3 adjSplitToning3Way(vec3 col, vec3 shTint, vec3 midTint, vec3 hiTint, float strength) {\n    float l = dot(col, vec3(0.2126, 0.7152, 0.0722));\n    float wSh = pow(1.0 - smoothstep(0.05, 0.48, l), 2.0);\n    float wHi = pow(smoothstep(0.45, 0.92, l), 2.0);\n    vec3 wheel = shTint * wSh + midTint * max(0.0, 1.0 - wSh - wHi) + hiTint * wHi;\n    return clamp(mix(col, col * wheel, strength), 0.0, 1.0);\n}",
+      "prompt_directive_pack": {
+        "positive_prompt": "[gigascale_overhang_nbvh_pathtrace] Base: Neural BVH (NBVH) Giga-Scale 3D Overhang Path-Tracing Engine (nanite micro-mesh displacement restir megalights path-traced caustics bsdf) + Sparse Giga-DAG Bidirectional Geometry-Light Transport Engine (nanite tessellation lumen radiance cascades ddgi gtao virtual shadow bent normal). Optics: Multi-band wavelet optical inspector preserving sub-millimeter micro-normal basalt stratification, zero-aliasing POM creases, and clean silhouette edges. Transformers: Bidirectional geometry-light co-attention synchronizing overhanging basalt micro-geometry with multi-bounce ReSTIR global illumination and caustics. Guidance: Strict metric depth-Z and stereo parallax lock preserving true 3D overhanging basalt stone arch clearance, multi-layer depth ordering, and crisp recession without perspective drift or flattened 2.5D collapse. Analytical tangent-space micro-normals and mean-curvature ridge conditioning locking sculpted basalt bevels, MikkTSpace continuity, and Toksvig specular AA along sharp canyon creases with high-frequency detail fidelity. Physically steered three-point directional key, grazing silhouette rim light, and HDRI hemisphere sky fill with ray-marched PCSS soft cast shadows over carved basalt terrain matching exact physical light-rig azimuth and elevation. Cinema Adjustments: Beer-Lambert exponential depth aerial perspective haze and valley volumetric mist separating foreground hero from distant silhouettes. Halo-free local Laplacian tactile micro-contrast enhancing carved basalt pores, hair strands, and micro-surface detail without edge ringing. Hero safe-zone cleanliness gate calming distracting background clutter via optical bokeh while strictly clamping peripheral foreground glare outside the focal zone. Filmic ACES 2.0 / AgX highlight-desaturating tonemapping with calibrated ASC CDL lift-gamma-gain preserving deep shadow separation and creamy specular roll-off. 3-way cinema split toning balancing cool steel-cyan shadows, neutral skin/material midtones, and warm amber-gold highlights. Multi-octave ridged fBm domain warp micro-detail, Nanite sculpted high-subdivision displacement POM silhouette, OpenPBR Substrate Toksvig specular AA roughness bent normal, Lumen ReSTIR Radiance Cascades volumetric froxel HDR IBL three-point rim light, ACES 2.0 filmic tonemapping, shallow dof optical bokeh depth veil safe-zone protection.",
+        "negative_prompt": "low-poly, blocky, robotic, flat shaded, stiff rig, stiff animation, plastic skin, single-octave noise, low-fractal, faceted mesh, uncanny stare, generic toon, placeholder mesh, T-junction cracks, oversaturated fried leaves, foreground hero occlusion",
+        "depth_layer_directives": {
+          "L0_L2_macro": "Macro structure lock (s=7.5): silhouettes, 3D arch overhangs, metric depth hierarchy.",
+          "L3_L5_mid_lighting": "Mid-scale shading lock (s=5.0): 3-point HDRI lighting, PCSS cast shadows, OpenPBR roughness.",
+          "L6_L9_micro_detail": "Photographic micro-detail lock (s=3.2): halo-free tactile pores, hair strands, zero fried oversaturation."
+        },
+        "lens_directives": [
+          "Multi-band wavelet optical inspector preserving sub-millimeter micro-normal basalt stratification, zero-aliasing POM creases, and clean silhouette edges."
+        ],
+        "transformer_directives": [
+          "Bidirectional geometry-light co-attention synchronizing overhanging basalt micro-geometry with multi-bounce ReSTIR global illumination and caustics."
+        ],
+        "guidance_directives": [
+          "Strict metric depth-Z and stereo parallax lock preserving true 3D overhanging basalt stone arch clearance, multi-layer depth ordering, and crisp recession without perspective drift or flattened 2.5D collapse.",
+          "Analytical tangent-space micro-normals and mean-curvature ridge conditioning locking sculpted basalt bevels, MikkTSpace continuity, and Toksvig specular AA along sharp canyon creases with high-frequency detail fidelity.",
+          "Physically steered three-point directional key, grazing silhouette rim light, and HDRI hemisphere sky fill with ray-marched PCSS soft cast shadows over carved basalt terrain matching exact physical light-rig azimuth and elevation."
+        ],
+        "adjustment_directives": [
+          "Beer-Lambert exponential depth aerial perspective haze and valley volumetric mist separating foreground hero from distant silhouettes.",
+          "Halo-free local Laplacian tactile micro-contrast enhancing carved basalt pores, hair strands, and micro-surface detail without edge ringing.",
+          "Hero safe-zone cleanliness gate calming distracting background clutter via optical bokeh while strictly clamping peripheral foreground glare outside the focal zone.",
+          "Filmic ACES 2.0 / AgX highlight-desaturating tonemapping with calibrated ASC CDL lift-gamma-gain preserving deep shadow separation and creamy specular roll-off.",
+          "3-way cinema split toning balancing cool steel-cyan shadows, neutral skin/material midtones, and warm amber-gold highlights."
+        ]
+      },
+      "recipe_json": "{\n  \"schema\": \"game-rendering-lexicon/supplementary-stack-recipe/v1\",\n  \"name\": \"gigascale_overhang_nbvh_pathtrace\",\n  \"description\": \"Giga-Scale 3D Overhang NBVH Path-Tracing: Arch 09 + 12 + Wavelet Inspector + Bi-Dir Geo/Light Co-Attention + Depth/Normal/Relight Guided.\",\n  \"base_arch\": [\n    \"09\",\n    \"12\"\n  ],\n  \"profile\": \"unreal_engine_hyperreal\",\n  \"scope\": \"02\",\n  \"require_character_motion\": false,\n  \"lenses\": [\n    \"wavelet_frequency_inspector\"\n  ],\n  \"transformers\": [\n    \"bidirectional_geo_light_coattention\"\n  ],\n  \"guides\": [\n    \"depth_z_parallax_guide\",\n    \"normal_curvature_guide\",\n    \"relighting_hdri_shadow_guide\"\n  ],\n  \"adjustments\": {\n    \"depth_aerial_haze\": {\n      \"density\": 0.32,\n      \"z_start\": 0.28,\n      \"valley_fog_weight\": 0.24,\n      \"inscatter_rgb\": [\n        0.18,\n        0.3,\n        0.46\n      ]\n    },\n    \"local_laplacian_micro_contrast\": {\n      \"strength\": 0.74,\n      \"sigma_range\": 0.15\n    },\n    \"bg_fg_noise_cleanliness_gate\": {\n      \"bg_calm_strength\": 0.86,\n      \"fg_glare_ceiling\": 0.9,\n      \"hero_clarity_anchor\": 0.3\n    },\n    \"aces2_agx_tonemap\": {\n      \"curve\": \"aces2\",\n      \"exposure_ev\": 0.5,\n      \"punch\": 1.12\n    },\n    \"split_toning_3way\": {\n      \"shadow_tint\": [\n        0.89,\n        0.96,\n        1.1\n      ],\n      \"mid_tint\": [\n        1.0,\n        1.0,\n        1.0\n      ],\n      \"highlight_tint\": [\n        1.07,\n        1.02,\n        0.93\n      ],\n      \"strength\": 0.28\n    }\n  },\n  \"sample_weights\": null,\n  \"allowances\": null,\n  \"critic_params\": {\n    \"fractal_octaves\": 9,\n    \"domain_warp_strength\": 0.58,\n    \"micro_detail_frequency\": 24.0,\n    \"subdivision_level\": 5,\n    \"pom_steps\": 64,\n    \"displacement_strength\": 0.46,\n    \"silhouette_continuity_g2\": 0.97,\n    \"secondary_physics_layers\": 3,\n    \"micro_motion_richness\": 0.84,\n    \"facial_blendshape_count\": 0,\n    \"material_sublayers\": 5,\n    \"subsurface_scatter_weight\": 0.36,\n    \"specular_aa_strength\": 0.95,\n    \"volumetric_samples\": 64,\n    \"gi_bounces\": 4,\n    \"tonemapper\": \"ACES 2.0\",\n    \"bg_noise_control\": \"optical_bokeh_safe_zone_calm\",\n    \"fg_noise_control\": \"hero_safe_zone_clamped_fg\",\n    \"rim_intensity\": 1.25\n  }\n}"
+    },
+    {
+      "telemetry": {
+        "stack_name": "world_physics_flow_explorer",
+        "description": "World-Physics Curl-Flow Atmospheric Explorer: Arch 11 + 14 + Spectral Aerial + Triplane-Octree Bridge + Wind/Fluid Flow-Field Guided.",
+        "base_arch": [
+          "11",
+          "14"
+        ],
+        "base_arch_names": [
+          "World-Physics Temporal Radiance & Live-Action Optical Flow Engine",
+          "Adaptive Multi-Scale Layer-Between-Layer Style & Variation Composer"
+        ],
+        "profile": "creative_explorer_flexible",
+        "profile_label": "Creative Explorer (Wide Fidelity Allowance & Novelty Bonus)",
+        "sibling_modules_loaded": {
+          "lenses_and_optics": true,
+          "transformers_and_adapters": true
+        },
+        "resolved_lenses": [
+          {
+            "id": "spectral_dispersion_aerial",
+            "name": "Spectral Dispersion & Rayleigh/Mie Aerial",
+            "source": "sibling_lens_registry"
+          }
+        ],
+        "resolved_transformers": [
+          {
+            "id": "triplane_to_octree_bridge",
+            "name": "Triplane-to-Octree Cross-Scale Bridge",
+            "source": "sibling_transformer_registry"
+          }
+        ],
+        "guides": [
+          "wind_fluid_flow_field_guide",
+          "depth_z_parallax_guide",
+          "semantic_safe_zone_mask_guide"
+        ],
+        "guidance_channel_results": {
+          "wind_fluid_flow_field_guide": {
+            "passed": true,
+            "strength": 0.78,
+            "runtime_ms": 95.12,
+            "metrics": {
+              "max_divergence": 3.775e-15,
+              "mean_abs_divergence": 1.068e-16,
+              "flow_coherence": 0.965,
+              "mean_wind_speed": 0.428,
+              "max_vorticity": 22.047,
+              "temporal_advection_stability": 0.999
+            }
+          },
+          "depth_z_parallax_guide": {
+            "passed": true,
+            "strength": 0.92,
+            "runtime_ms": 11.9,
+            "metrics": {
+              "unguided_depth_mae_m": 1.0946,
+              "depth_lock_mae_m": 0.0605,
+              "depth_lock_mae": 0.00189,
+              "depth_error_reduction_pct": 94.47,
+              "parallax_consistency_pct": 99.66,
+              "overhang_dual_layer_pixels": 229,
+              "overhang_coverage_pct": 9.94
+            }
+          },
+          "semantic_safe_zone_mask_guide": {
+            "passed": true,
+            "strength": 0.96,
+            "runtime_ms": 27.33,
+            "metrics": {
+              "hero_snr_before_db": 13.37,
+              "hero_snr_after_db": 22.49,
+              "hero_snr_gain_db": 9.12,
+              "fg_occlusion_violation_pct": 0.0,
+              "bg_distraction_attenuation_pct": 76.89,
+              "hero_safe_zone_pixels": 481
+            }
+          }
+        },
+        "applied_adjustments": [
+          "wetness_clearcoat_boost",
+          "subsurface_scatter_warmth",
+          "depth_aerial_haze",
+          "local_laplacian_micro_contrast",
+          "bg_fg_noise_cleanliness_gate",
+          "aces2_agx_tonemap",
+          "film_sensor_photon_grain"
+        ],
+        "adjustment_steps": {
+          "wetness_clearcoat_boost": {
+            "stage": "pre_tonemap_material",
+            "runtime_ms": 4.1,
+            "rms_rgb_delta": 0.09641,
+            "mean_luma_delta": 0.00985
+          },
+          "subsurface_scatter_warmth": {
+            "stage": "pre_tonemap_material",
+            "runtime_ms": 1.9,
+            "rms_rgb_delta": 0.0315,
+            "mean_luma_delta": 0.01474
+          },
+          "depth_aerial_haze": {
+            "stage": "pre_tonemap_atmosphere",
+            "runtime_ms": 6.27,
+            "rms_rgb_delta": 0.09162,
+            "mean_luma_delta": -0.01939
+          },
+          "local_laplacian_micro_contrast": {
+            "stage": "pre_tonemap_detail",
+            "runtime_ms": 27.06,
+            "rms_rgb_delta": 0.01958,
+            "mean_luma_delta": 0.00098
+          },
+          "bg_fg_noise_cleanliness_gate": {
+            "stage": "pre_tonemap_cleanliness",
+            "runtime_ms": 16.57,
+            "rms_rgb_delta": 0.17748,
+            "mean_luma_delta": -0.00675
+          },
+          "aces2_agx_tonemap": {
+            "stage": "display_tonemap",
+            "runtime_ms": 13.36,
+            "rms_rgb_delta": 0.4421,
+            "mean_luma_delta": -0.02011
+          },
+          "film_sensor_photon_grain": {
+            "stage": "post_tonemap_sensor",
+            "runtime_ms": 47.62,
+            "rms_rgb_delta": 0.00387,
+            "mean_luma_delta": -9e-05
+          }
+        },
+        "before_after_metrics": {
+          "hero_sharpness_gain_pct": 58.24,
+          "bg_clutter_reduction_pct": 63.98,
+          "dynamic_range_stops": 7.44,
+          "display_dynamic_range_stops": 4.61,
+          "temporal_stability_score": 0.8959,
+          "anti_slop_margin": 0.8388,
+          "unclipped_pixel_pct": 99.74,
+          "fg_occlusion_violation_pct": 0.0,
+          "hero_fidelity_snr_db": 8.62,
+          "runtime_ms": 509.15
+        },
+        "fidelity_critic": {
+          "overall_score": 100.0,
+          "raw_overall_score": 99.54,
+          "passed": true,
+          "grade": "PLATINUM_CRAFT",
+          "profile": "creative_explorer_flexible",
+          "novelty_bonus": 7.0,
+          "dimension_scores": {
+            "anti_slop_compliance": 100.0,
+            "fractal_complexity": 100.0,
+            "geometric_density": 99.4,
+            "organic_motion_anti_robotic": 97.5,
+            "material_micro_fidelity": 100.0,
+            "lighting_atmosphere_optics": 100.0,
+            "bg_fg_composition_optics": 100.0
+          },
+          "effective_weights": {
+            "anti_slop_compliance": 0.12,
+            "fractal_complexity": 0.14,
+            "geometric_density": 0.14,
+            "organic_motion_anti_robotic": 0.15,
+            "material_micro_fidelity": 0.15,
+            "lighting_atmosphere_optics": 0.16,
+            "bg_fg_composition_optics": 0.14
+          },
+          "applied_allowances": {
+            "fractal_complexity": 12.0,
+            "geometric_density": 10.0,
+            "organic_motion_anti_robotic": 10.0,
+            "material_micro_fidelity": 10.0,
+            "lighting_atmosphere_optics": 9.0,
+            "bg_fg_composition_optics": 9.0
+          },
+          "allowed_variance_notes": [],
+          "hard_rejections": [],
+          "improvement_actions": []
+        }
+      },
+      "glsl_uniform_block": "// Auto-generated SupplementaryStackComposer GLSL Block — world_physics_flow_explorer\n// Base Arch: 11+14 | Profile: creative_explorer_flexible\nlayout(std140, binding = 7) uniform SupplementaryStackUniforms {\n    vec4 uExposurePunchTonemap;   // x=exposureEV(0.720), y=punch(1.140), z=curveMode(1), w=microClarity(0.720)\n    vec4 uWetnessSSSParams;       // x=wetness(0.560), y=ior(1.490), z=sssStrength(0.340), w=halation(0.000)\n    vec4 uHazeCleanGrainParams;   // x=hazeDensity(0.440), y=bgCalm(0.820), z=fgCeil(0.860), w=grainAmt(0.0200)\n    vec4 uDualNegCFGSchedule;     // x=L0_L2(7.50), y=L3_L4(5.00), z=L5_L6(3.20), w=splitStrength(0.000)\n    vec4 uDepthStyleMacro;        // rgb=(ue5, real_video, vtuber_craft) for L0-L2\n    vec4 uDepthStyleMid;          // rgb=(ue5, real_video, vtuber_craft) for L3-L5\n    vec4 uDepthStyleMicro;        // rgb=(ue5, real_video, vtuber_craft) for L6-L9\n};\n\n// Split-Toning Wheels: shadow=vec3(0.880, 0.960, 1.120), mid=vec3(1.010, 1.000, 0.990), highlight=vec3(1.080, 1.020, 0.920)\n\n// --- Active Lens Hooks ---\n// GLSL 300 es — Spectral Highlight Dispersion + Rayleigh/Mie Aerial Hook\nvec3 lensSpectralDispersionAerial(sampler2D uColorTex, sampler2D uDepthTex, vec2 uv, vec2 texel, float strength) {\n    vec3 c = texture(uColorTex, uv).rgb;\n    float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));\n    vec2 ndc = uv * 2.0 - 1.0;\n    float rad = length(ndc);\n    float hlMask = smoothstep(0.72, 0.92, lum) * smoothstep(0.20, 0.95, rad);\n    vec2 dir = (rad > 1e-4) ? (ndc / rad) : vec2(0.0);\n    vec2 off = dir * 0.95 * strength * hlMask * texel;\n    vec3 dispC = vec3(texture(uColorTex, uv + off).r, c.g, texture(uColorTex, uv - off).b);\n    float z = texture(uDepthTex, uv).r;\n    float tau = pow(max(0.0, z - 0.28), 1.35) * strength;\n    vec3 ext = 0.42 * vec3(0.36, 0.68, 1.24) + 0.24 * vec3(0.44, 0.42, 0.39);\n    vec3 trans = exp(-ext * tau);\n    vec3 sky = vec3(0.56, 0.70, 0.90);\n    return clamp(dispC * trans + sky * (vec3(1.0) - trans) * 0.85, 0.0, 1.0);\n}\n\n// --- Active Guidance Hooks ---\nvec2 guideCurlWindFlow(vec2 uv, sampler2D uStreamPsi, vec2 texel, float uStrength) {\n    float dPsiDy = (texture(uStreamPsi, uv + vec2(0.0, texel.y)).r - texture(uStreamPsi, uv - vec2(0.0, texel.y)).r) / (2.0 * texel.y);\n    float dPsiDx = (texture(uStreamPsi, uv + vec2(texel.x, 0.0)).r - texture(uStreamPsi, uv - vec2(texel.x, 0.0)).r) / (2.0 * texel.x);\n    return vec2(dPsiDy, -dPsiDx) * uStrength;\n}\nvec2 guideDepthParallax(vec2 uv, float rawZ, sampler2D uDepthFront, sampler2D uDepthOverhang, float uLockStrength) {\n    float zF = texture(uDepthFront, uv).r;\n    float zB = texture(uDepthOverhang, uv).r;\n    float lockedZ = mix(rawZ, zF, clamp(uLockStrength, 0.55, 1.0));\n    return vec2(lockedZ, max(zB, lockedZ + 0.02));\n}\nvec3 guideSemanticSafeZone(vec3 heroRgb, vec3 bgCalmRgb, vec3 fgLayerRgb, float mHero, float mBg, float mFg) {\n    float safeFg = mFg * (1.0 - step(0.05, mHero));\n    vec3 base = mix(heroRgb, bgCalmRgb, mBg * (1.0 - mHero));\n    return mix(base, fgLayerRgb, safeFg * 0.45);\n}\n\n// --- Active Adjustment Hooks ---\nvec3 adjWetnessClearcoat(vec3 col, vec3 nrm, float wetness, float porosity) {\n    vec3 darkAlb = pow(max(col, 1e-4), vec3(1.0 + porosity * wetness * 0.65));\n    float fres = 0.04 + 0.96 * pow(1.0 - max(nrm.z, 0.0), 5.0);\n    return darkAlb + vec3(0.88, 0.94, 1.0) * fres * wetness * 0.42;\n}\nvec3 adjSubsurfaceWarmth(vec3 col, float ndl, vec3 tint, float strength) {\n    float term = exp(-pow((ndl - 0.06) / 0.32, 2.0));\n    return col + col * tint * term * strength;\n}\nvec3 adjDepthAerialHaze(vec3 col, float zNorm, float hVal, float density, vec3 inscatter) {\n    float opticalDepth = max(0.0, zNorm - 0.18) * density * (1.0 + 0.35 * (1.0 - hVal));\n    vec3 T = exp(-opticalDepth * vec3(0.78, 0.94, 1.18));\n    return col * T + inscatter * (1.0 - T);\n}\nvec3 adjLocalLaplacianClarity(vec3 col, vec3 edgeAwareMean, float strength) {\n    vec3 d = col - edgeAwareMean;\n    vec3 mapped = d / (1.0 + abs(d) * 3.5);\n    return max(vec3(0.0), col + mapped * strength);\n}\nvec3 adjBgFgCleanlinessGate(vec3 col, vec3 bgSmooth, float mHero, float mBg, float mFg, float ceilFg) {\n    vec3 c = mix(col, bgSmooth, mBg * (1.0 - mHero) * 0.80);\n    float fgGate = mFg * (1.0 - step(0.05, mHero));\n    return mix(c, min(c, vec3(ceilFg)), fgGate);\n}\nvec3 adjAces2AgxTonemap(vec3 hdr, float ev, float punch) {\n    vec3 x = max(hdr * exp2(ev), vec3(0.0));\n    vec3 mapped = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);\n    return pow(clamp(mapped, 0.0, 1.0), vec3(1.0 / max(punch, 0.5)));\n}\nvec3 adjPhotonGrain35mm(vec3 col, vec2 px, float amount, float frame) {\n    float l = dot(col, vec3(0.2126, 0.7152, 0.0722));\n    float sigma = amount * sqrt(max(l * (1.0 - l), 0.0) + 0.04) * (1.0 - 0.55 * l * l);\n    float n = fract(sin(dot(px + frame, vec2(12.9898, 78.233))) * 43758.5453) * 2.0 - 1.0;\n    return clamp(col + vec3(n * sigma), 0.0, 1.0);\n}",
+      "prompt_directive_pack": {
+        "positive_prompt": "[world_physics_flow_explorer] Base: World-Physics Temporal Radiance & Live-Action Optical Flow Engine (optical flow live-action wind fluid handheld camera shake volumetric rayleigh mie) + Adaptive Multi-Scale Layer-Between-Layer Style & Variation Composer (multi-octave domain warp fbm ridged photogrammetry quixel megascans safe-zone). Optics: Bruneton/Hillaire spectral Rayleigh and Mie aerial perspective depth veil separating near physics elements from distant canyon ridges. Transformers: Triplane-octree 3D feature bridge coupling continuous curl-noise world physics with sparse overhanging volumetric geometry. Guidance: Incompressible divergence-free 2D curl-noise wind and fluid flow field driving organic secondary foliage bending, coherent rain streaks, wet surface ripples, and natural SpringBone/XPBD hair physics around carved canyon obstacles. Strict metric depth-Z and stereo parallax lock preserving true 3D overhanging basalt stone arch clearance, multi-layer depth ordering, and crisp recession without perspective drift or flattened 2.5D collapse. Strict hero focal safe-zone protection mask preserving crisp eyes, face, focal glint, and primary silhouette with zero foreground occlusion violations while calmly separating distracting background clutter via optical bokeh. Cinema Adjustments: Rain-soaked darkened porous basalt albedo with physical IOR 1.50 grazing clearcoat wetness sheen and specular AA. Dual-lobe subsurface scattering (SSS) warm terminator transmission across organic skin, foliage, and translucent edges. Beer-Lambert exponential depth aerial perspective haze and valley volumetric mist separating foreground hero from distant silhouettes. Halo-free local Laplacian tactile micro-contrast enhancing carved basalt pores, hair strands, and micro-surface detail without edge ringing. Hero safe-zone cleanliness gate calming distracting background clutter via optical bokeh while strictly clamping peripheral foreground glare outside the focal zone. Filmic ACES 2.0 / AgX highlight-desaturating tonemapping with calibrated ASC CDL lift-gamma-gain preserving deep shadow separation and creamy specular roll-off. Signal-dependent 35mm Kodak Vision3 luminance-weighted organic photon film grain eliminating digital banding without sharpening noise. Multi-octave ridged fBm domain warp micro-detail, Nanite sculpted high-subdivision displacement POM silhouette, OpenPBR Substrate Toksvig specular AA roughness bent normal, Lumen ReSTIR Radiance Cascades volumetric froxel HDR IBL three-point rim light, AgX filmic tonemapping, shallow dof optical bokeh depth veil safe-zone protection.",
+        "negative_prompt": "low-poly, blocky, robotic, flat shaded, stiff rig, stiff animation, plastic skin, single-octave noise, low-fractal, faceted mesh, uncanny stare, generic toon, placeholder mesh, T-junction cracks, oversaturated fried leaves, foreground hero occlusion",
+        "depth_layer_directives": {
+          "L0_L2_macro": "Macro structure lock (s=7.5): silhouettes, 3D arch overhangs, metric depth hierarchy.",
+          "L3_L5_mid_lighting": "Mid-scale shading lock (s=5.0): 3-point HDRI lighting, PCSS cast shadows, OpenPBR roughness.",
+          "L6_L9_micro_detail": "Photographic micro-detail lock (s=3.2): halo-free tactile pores, hair strands, zero fried oversaturation."
+        },
+        "lens_directives": [
+          "Bruneton/Hillaire spectral Rayleigh and Mie aerial perspective depth veil separating near physics elements from distant canyon ridges."
+        ],
+        "transformer_directives": [
+          "Triplane-octree 3D feature bridge coupling continuous curl-noise world physics with sparse overhanging volumetric geometry."
+        ],
+        "guidance_directives": [
+          "Incompressible divergence-free 2D curl-noise wind and fluid flow field driving organic secondary foliage bending, coherent rain streaks, wet surface ripples, and natural SpringBone/XPBD hair physics around carved canyon obstacles.",
+          "Strict metric depth-Z and stereo parallax lock preserving true 3D overhanging basalt stone arch clearance, multi-layer depth ordering, and crisp recession without perspective drift or flattened 2.5D collapse.",
+          "Strict hero focal safe-zone protection mask preserving crisp eyes, face, focal glint, and primary silhouette with zero foreground occlusion violations while calmly separating distracting background clutter via optical bokeh."
+        ],
+        "adjustment_directives": [
+          "Rain-soaked darkened porous basalt albedo with physical IOR 1.50 grazing clearcoat wetness sheen and specular AA.",
+          "Dual-lobe subsurface scattering (SSS) warm terminator transmission across organic skin, foliage, and translucent edges.",
+          "Beer-Lambert exponential depth aerial perspective haze and valley volumetric mist separating foreground hero from distant silhouettes.",
+          "Halo-free local Laplacian tactile micro-contrast enhancing carved basalt pores, hair strands, and micro-surface detail without edge ringing.",
+          "Hero safe-zone cleanliness gate calming distracting background clutter via optical bokeh while strictly clamping peripheral foreground glare outside the focal zone.",
+          "Filmic ACES 2.0 / AgX highlight-desaturating tonemapping with calibrated ASC CDL lift-gamma-gain preserving deep shadow separation and creamy specular roll-off.",
+          "Signal-dependent 35mm Kodak Vision3 luminance-weighted organic photon film grain eliminating digital banding without sharpening noise."
+        ]
+      },
+      "recipe_json": "{\n  \"schema\": \"game-rendering-lexicon/supplementary-stack-recipe/v1\",\n  \"name\": \"world_physics_flow_explorer\",\n  \"description\": \"World-Physics Curl-Flow Atmospheric Explorer: Arch 11 + 14 + Spectral Aerial + Triplane-Octree Bridge + Wind/Fluid Flow-Field Guided.\",\n  \"base_arch\": [\n    \"11\",\n    \"14\"\n  ],\n  \"profile\": \"creative_explorer_flexible\",\n  \"scope\": \"06\",\n  \"require_character_motion\": false,\n  \"lenses\": [\n    \"spectral_dispersion_aerial\"\n  ],\n  \"transformers\": [\n    \"triplane_to_octree_bridge\"\n  ],\n  \"guides\": [\n    \"wind_fluid_flow_field_guide\",\n    \"depth_z_parallax_guide\",\n    \"semantic_safe_zone_mask_guide\"\n  ],\n  \"adjustments\": {\n    \"wetness_clearcoat_boost\": {\n      \"wetness\": 0.56,\n      \"clearcoat_ior\": 1.49,\n      \"porosity_darken\": 0.34,\n      \"sheen_strength\": 0.32\n    },\n    \"subsurface_scatter_warmth\": {\n      \"strength\": 0.34,\n      \"scatter_tint\": [\n        0.92,\n        0.62,\n        0.2\n      ],\n      \"terminator_width\": 0.44\n    },\n    \"depth_aerial_haze\": {\n      \"density\": 0.44,\n      \"z_start\": 0.26,\n      \"valley_fog_weight\": 0.3,\n      \"inscatter_rgb\": [\n        0.1,\n        0.18,\n        0.3\n      ]\n    },\n    \"local_laplacian_micro_contrast\": {\n      \"strength\": 0.72,\n      \"sigma_range\": 0.17\n    },\n    \"bg_fg_noise_cleanliness_gate\": {\n      \"bg_calm_strength\": 0.82,\n      \"fg_glare_ceiling\": 0.86,\n      \"hero_clarity_anchor\": 0.36\n    },\n    \"aces2_agx_tonemap\": {\n      \"curve\": \"agx\",\n      \"exposure_ev\": 0.72,\n      \"punch\": 1.14\n    },\n    \"film_sensor_photon_grain\": {\n      \"amount\": 0.02,\n      \"chroma_ratio\": 0.18,\n      \"seed\": 505\n    }\n  },\n  \"sample_weights\": null,\n  \"allowances\": null,\n  \"critic_params\": {\n    \"fractal_octaves\": 9,\n    \"domain_warp_strength\": 0.66,\n    \"micro_detail_frequency\": 24.0,\n    \"subdivision_level\": 5,\n    \"pom_steps\": 64,\n    \"displacement_strength\": 0.46,\n    \"silhouette_continuity_g2\": 0.97,\n    \"secondary_physics_layers\": 4,\n    \"micro_motion_richness\": 0.9,\n    \"facial_blendshape_count\": 0,\n    \"material_sublayers\": 6,\n    \"subsurface_scatter_weight\": 0.48,\n    \"specular_aa_strength\": 0.95,\n    \"volumetric_samples\": 64,\n    \"gi_bounces\": 3,\n    \"tonemapper\": \"AgX\",\n    \"bg_noise_control\": \"optical_bokeh_safe_zone_calm\",\n    \"fg_noise_control\": \"hero_safe_zone_clamped_fg\",\n    \"rim_intensity\": 1.25\n  }\n}"
+    },
+    {
+      "telemetry": {
+        "stack_name": "depth_split_style_swap_lab",
+        "description": "Depth-Split Multi-Aesthetic Swap Lab: Arch 10 + 14 + Stochastic Critic Lens + Per-Depth Style Mixer (L0-L2 Real-Video + L3-L5 UE5 + L6-L9 Tactile Craft).",
+        "base_arch": [
+          "10",
+          "14"
+        ],
+        "base_arch_names": [
+          "Per-Depth Multi-Layer Substrate / OpenPBR Appearance Engine",
+          "Adaptive Multi-Scale Layer-Between-Layer Style & Variation Composer"
+        ],
+        "profile": "realtime_webgpu_interactive",
+        "profile_label": "Real-Time 60-120fps WebGPU / GPU-Driven Interactive",
+        "sibling_modules_loaded": {
+          "lenses_and_optics": true,
+          "transformers_and_adapters": true
+        },
+        "resolved_lenses": [
+          {
+            "id": "stochastic_sample_weight_critic",
+            "name": "Stochastic Sample-Weight Critic Bridge",
+            "source": "sibling_lens_registry"
+          }
+        ],
+        "resolved_transformers": [
+          {
+            "id": "per_depth_cross_attention",
+            "name": "Per-Depth Hierarchical Cross-Attention",
+            "source": "sibling_transformer_registry"
+          },
+          {
+            "id": "zero_init_lora_style_adapter",
+            "name": "Zero-Init LoRA Style Adapter",
+            "source": "sibling_transformer_registry"
+          }
+        ],
+        "guides": [
+          "dual_negative_cfg_anti_slop_guide",
+          "multiscale_ridge_edge_guide",
+          "semantic_safe_zone_mask_guide"
+        ],
+        "guidance_channel_results": {
+          "dual_negative_cfg_anti_slop_guide": {
+            "passed": true,
+            "strength": 5.0,
+            "runtime_ms": 48.45,
+            "metrics": {
+              "depth_cfg_schedule": {
+                "L0_L2_macro": 7.5,
+                "L3_L4_lighting": 5.0,
+                "L5_L6_micro_detail": 3.2
+              },
+              "depth_w_neg_schedule": {
+                "L0_L2_macro": 0.45,
+                "L3_L4_lighting": 0.4,
+                "L5_L6_micro_detail": 0.35
+              },
+              "anti_slop_margin": 0.6942,
+              "naive_flat_cfg_fried_pct": 19.52,
+              "tapered_dual_neg_fried_pct": 2.23,
+              "leaf_oversaturation_prevented_pct": 88.58,
+              "psnr_tapered_db": 32.04,
+              "psnr_flat_cfg_db": 21.43,
+              "psnr_gain_vs_flat_cfg_db": 10.61
+            }
+          },
+          "multiscale_ridge_edge_guide": {
+            "passed": true,
+            "strength": 0.88,
+            "runtime_ms": 189.03,
+            "metrics": {
+              "unguided_edge_recall_pct": 1.97,
+              "edge_recall_pct": 96.25,
+              "canyon_crack_recall_pct": 56.25,
+              "silhouette_sharpness": 0.859,
+              "silhouette_sharpness_gain_pct": 131.11
+            }
+          },
+          "semantic_safe_zone_mask_guide": {
+            "passed": true,
+            "strength": 0.96,
+            "runtime_ms": 29.16,
+            "metrics": {
+              "hero_snr_before_db": 13.37,
+              "hero_snr_after_db": 22.49,
+              "hero_snr_gain_db": 9.12,
+              "fg_occlusion_violation_pct": 0.0,
+              "bg_distraction_attenuation_pct": 76.89,
+              "hero_safe_zone_pixels": 481
+            }
+          }
+        },
+        "applied_adjustments": [
+          "per_depth_style_mixer",
+          "optical_halation_bloom",
+          "local_laplacian_micro_contrast",
+          "bg_fg_noise_cleanliness_gate",
+          "aces2_agx_tonemap",
+          "split_toning_3way"
+        ],
+        "adjustment_steps": {
+          "per_depth_style_mixer": {
+            "stage": "pre_tonemap_style",
+            "runtime_ms": 26.6,
+            "rms_rgb_delta": 0.12448,
+            "mean_luma_delta": 0.01681
+          },
+          "optical_halation_bloom": {
+            "stage": "pre_tonemap_optics",
+            "runtime_ms": 25.15,
+            "rms_rgb_delta": 0.10426,
+            "mean_luma_delta": 0.04312
+          },
+          "local_laplacian_micro_contrast": {
+            "stage": "pre_tonemap_detail",
+            "runtime_ms": 39.36,
+            "rms_rgb_delta": 0.01677,
+            "mean_luma_delta": 0.00093
+          },
+          "bg_fg_noise_cleanliness_gate": {
+            "stage": "pre_tonemap_cleanliness",
+            "runtime_ms": 42.76,
+            "rms_rgb_delta": 0.41072,
+            "mean_luma_delta": -0.02157
+          },
+          "aces2_agx_tonemap": {
+            "stage": "display_tonemap",
+            "runtime_ms": 12.77,
+            "rms_rgb_delta": 0.85887,
+            "mean_luma_delta": 0.11124
+          },
+          "split_toning_3way": {
+            "stage": "post_tonemap_grade",
+            "runtime_ms": 6.33,
+            "rms_rgb_delta": 0.00772,
+            "mean_luma_delta": 0.00047
+          }
+        },
+        "before_after_metrics": {
+          "hero_sharpness_gain_pct": 115.65,
+          "bg_clutter_reduction_pct": 30.83,
+          "dynamic_range_stops": 15.91,
+          "display_dynamic_range_stops": 13.28,
+          "temporal_stability_score": 0.9258,
+          "anti_slop_margin": 0.8027,
+          "unclipped_pixel_pct": 93.71,
+          "fg_occlusion_violation_pct": 0.0,
+          "hero_fidelity_snr_db": 9.22,
+          "runtime_ms": 803.46
+        },
+        "fidelity_critic": {
+          "overall_score": 100.0,
+          "raw_overall_score": 96.92,
+          "passed": true,
+          "grade": "PLATINUM_CRAFT",
+          "profile": "realtime_webgpu_interactive",
+          "novelty_bonus": 4.0,
+          "dimension_scores": {
+            "anti_slop_compliance": 100.0,
+            "fractal_complexity": 99.33,
+            "geometric_density": 99.4,
+            "organic_motion_anti_robotic": 84.0,
+            "material_micro_fidelity": 100.0,
+            "lighting_atmosphere_optics": 100.0,
+            "bg_fg_composition_optics": 100.0
+          },
+          "effective_weights": {
+            "anti_slop_compliance": 0.13,
+            "fractal_complexity": 0.15,
+            "geometric_density": 0.16,
+            "organic_motion_anti_robotic": 0.12,
+            "material_micro_fidelity": 0.17,
+            "lighting_atmosphere_optics": 0.15,
+            "bg_fg_composition_optics": 0.12
+          },
+          "applied_allowances": {
+            "fractal_complexity": 7.0,
+            "geometric_density": 7.0,
+            "organic_motion_anti_robotic": 8.0,
+            "material_micro_fidelity": 6.0,
+            "lighting_atmosphere_optics": 9.0,
+            "bg_fg_composition_optics": 8.0
+          },
+          "allowed_variance_notes": [],
+          "hard_rejections": [],
+          "improvement_actions": []
+        }
+      },
+      "glsl_uniform_block": "// Auto-generated SupplementaryStackComposer GLSL Block — depth_split_style_swap_lab\n// Base Arch: 10+14 | Profile: realtime_webgpu_interactive\nlayout(std140, binding = 7) uniform SupplementaryStackUniforms {\n    vec4 uExposurePunchTonemap;   // x=exposureEV(0.520), y=punch(1.120), z=curveMode(0), w=microClarity(0.720)\n    vec4 uWetnessSSSParams;       // x=wetness(0.000), y=ior(1.500), z=sssStrength(0.000), w=halation(0.240)\n    vec4 uHazeCleanGrainParams;   // x=hazeDensity(0.000), y=bgCalm(0.820), z=fgCeil(0.860), w=grainAmt(0.0000)\n    vec4 uDualNegCFGSchedule;     // x=L0_L2(7.50), y=L3_L4(5.00), z=L5_L6(3.20), w=splitStrength(0.300)\n    vec4 uDepthStyleMacro;        // rgb=(ue5, real_video, vtuber_craft) for L0-L2\n    vec4 uDepthStyleMid;          // rgb=(ue5, real_video, vtuber_craft) for L3-L5\n    vec4 uDepthStyleMicro;        // rgb=(ue5, real_video, vtuber_craft) for L6-L9\n};\n\n// Split-Toning Wheels: shadow=vec3(0.880, 0.960, 1.110), mid=vec3(1.010, 1.000, 0.990), highlight=vec3(1.080, 1.020, 0.920)\n// Per-Depth Mixer Config: L0-L2={'ue5': 0.15, 'real_video': 0.85, 'vtuber_craft': 0.0}, L3-L5={'ue5': 0.85, 'real_video': 0.15, 'vtuber_craft': 0.0}, L6-L9={'ue5': 0.25, 'real_video': 0.1, 'vtuber_craft': 0.65}\n\n// --- Active Lens Hooks ---\n// GLSL 300 es — Stochastic Sample-Weight Critic Region Map Hook\nvec3 lensStochasticSampleWeightMap(sampler2D uDepthTex, float saliency, vec2 uv) {\n    float z = texture(uDepthTex, uv).r;\n    float focalProx = exp(-pow((z - 0.48) / 0.16, 2.0));\n    float heroW = clamp(0.55 * focalProx + 0.45 * saliency, 0.0, 1.0);\n    float bgAllow = clamp(smoothstep(0.56, 0.90, z) * (1.0 - 0.55 * saliency), 0.0, 1.0);\n    float fgAllow = clamp((1.0 - smoothstep(0.08, 0.32, z)) * (1.0 - 0.45 * saliency), 0.0, 1.0);\n    return vec3(heroW, bgAllow, fgAllow); // R=hero_weight, G=bg_allowance, B=fg_allowance\n}\n\n// --- Active Guidance Hooks ---\nvec3 guideDualNegativeCFG(vec3 vUncond, vec3 vPos, vec3 vSlop, int depthLevel) {\n    float s = (depthLevel <= 2) ? 7.5 : ((depthLevel <= 4) ? 5.0 : 3.2);\n    float wNeg = (depthLevel <= 2) ? 0.45 : ((depthLevel <= 4) ? 0.40 : 0.35);\n    return vUncond + (s / 7.5) * (vPos - wNeg * vSlop);\n}\nfloat guideMultiScaleRidge(vec2 uv, float edgeFine, float edgeMid, float ridgeHessian, float uStrength) {\n    float composite = max(max(edgeFine, edgeMid * 0.85), ridgeHessian);\n    return clamp(composite * uStrength, 0.0, 1.0);\n}\nvec3 guideSemanticSafeZone(vec3 heroRgb, vec3 bgCalmRgb, vec3 fgLayerRgb, float mHero, float mBg, float mFg) {\n    float safeFg = mFg * (1.0 - step(0.05, mHero));\n    vec3 base = mix(heroRgb, bgCalmRgb, mBg * (1.0 - mHero));\n    return mix(base, fgLayerRgb, safeFg * 0.45);\n}\n\n// --- Active Adjustment Hooks ---\nvec3 adjPerDepthStyleMix(vec3 bMacro, vec3 bMid, vec3 bMicro, vec3 wL0, vec3 wL3, vec3 wL6) {\n    return bMacro * wL0 + bMid * wL3 + bMicro * wL6;\n}\nvec3 adjOpticalHalation(vec3 col, vec3 blurredHi, float intensity) {\n    vec3 halo = blurredHi * vec3(1.0, 0.34, 0.09) + blurredHi * 0.25;\n    return col + halo * intensity;\n}\nvec3 adjLocalLaplacianClarity(vec3 col, vec3 edgeAwareMean, float strength) {\n    vec3 d = col - edgeAwareMean;\n    vec3 mapped = d / (1.0 + abs(d) * 3.5);\n    return max(vec3(0.0), col + mapped * strength);\n}\nvec3 adjBgFgCleanlinessGate(vec3 col, vec3 bgSmooth, float mHero, float mBg, float mFg, float ceilFg) {\n    vec3 c = mix(col, bgSmooth, mBg * (1.0 - mHero) * 0.80);\n    float fgGate = mFg * (1.0 - step(0.05, mHero));\n    return mix(c, min(c, vec3(ceilFg)), fgGate);\n}\nvec3 adjAces2AgxTonemap(vec3 hdr, float ev, float punch) {\n    vec3 x = max(hdr * exp2(ev), vec3(0.0));\n    vec3 mapped = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14);\n    return pow(clamp(mapped, 0.0, 1.0), vec3(1.0 / max(punch, 0.5)));\n}\nvec3 adjSplitToning3Way(vec3 col, vec3 shTint, vec3 midTint, vec3 hiTint, float strength) {\n    float l = dot(col, vec3(0.2126, 0.7152, 0.0722));\n    float wSh = pow(1.0 - smoothstep(0.05, 0.48, l), 2.0);\n    float wHi = pow(smoothstep(0.45, 0.92, l), 2.0);\n    vec3 wheel = shTint * wSh + midTint * max(0.0, 1.0 - wSh - wHi) + hiTint * wHi;\n    return clamp(mix(col, col * wheel, strength), 0.0, 1.0);\n}",
+      "prompt_directive_pack": {
+        "positive_prompt": "[depth_split_style_swap_lab] Base: Per-Depth Multi-Layer Substrate / OpenPBR Appearance Engine (nanite substrate openpbr clearcoat subsurface specular aa toksvig micro-normal) + Adaptive Multi-Scale Layer-Between-Layer Style & Variation Composer (multi-octave domain warp fbm ridged photogrammetry quixel megascans safe-zone). Optics: Spatio-temporal blue-noise (STBN) stochastic sampling lens with Karis average stability, zero banding, and multi-scale fidelity verification. Transformers: Per-depth cross-attention decoupling macro composition, mid-scale Lumen/Substrate shading, and fine micro-normal grain. Zero-initialized residual LoRA adapter injecting high-craft anime-PBR shading, clean skin SSS, and non-robotic facial micro-expression fidelity. Guidance: Per-depth Dual-Negative Classifier-Free Guidance schedule: L0-L2 s=7.5 crisp macro architecture, L3-L4 s=5.0 natural volumetric lighting and OpenPBR response, L5-L6 s=3.2 photographic micro-detail preventing fried oversaturated artifacts while repelling low-craft smoothing. Multi-scale structural edge and Hessian ridge-crease lock sharpening diagonal canyon fissures, anisotropic hair and fern filaments, and crisp silhouette edges across coarse, mid, and micro detail octaves. Strict hero focal safe-zone protection mask preserving crisp eyes, face, focal glint, and primary silhouette with zero foreground occlusion violations while calmly separating distracting background clutter via optical bokeh. Cinema Adjustments: Per-depth multi-band style mixer independently calibrating macro L0-L2 composition, mid L3-L5 lighting, and micro L6-L9 tactile craft across UE5.5, Real-Video, and High-Craft VTuber aesthetics. Warm red-amber 35mm film-base optical halation highlight roll-off and dual-Kawase soft highlight bloom. Halo-free local Laplacian tactile micro-contrast enhancing carved basalt pores, hair strands, and micro-surface detail without edge ringing. Hero safe-zone cleanliness gate calming distracting background clutter via optical bokeh while strictly clamping peripheral foreground glare outside the focal zone. Filmic ACES 2.0 / AgX highlight-desaturating tonemapping with calibrated ASC CDL lift-gamma-gain preserving deep shadow separation and creamy specular roll-off. 3-way cinema split toning balancing cool steel-cyan shadows, neutral skin/material midtones, and warm amber-gold highlights. Multi-octave ridged fBm domain warp micro-detail, Nanite sculpted high-subdivision displacement POM silhouette, OpenPBR Substrate Toksvig specular AA roughness bent normal, Lumen ReSTIR Radiance Cascades volumetric froxel HDR IBL three-point rim light, ACES 2.0 filmic tonemapping, shallow dof optical bokeh depth veil safe-zone protection.",
+        "negative_prompt": "low-poly, blocky, robotic, flat shaded, stiff rig, stiff animation, plastic skin, single-octave noise, low-fractal, faceted mesh, uncanny stare, generic toon, placeholder mesh, T-junction cracks, oversaturated fried leaves, foreground hero occlusion",
+        "depth_layer_directives": {
+          "L0_L2_macro": "Style mix {'ue5': 0.15, 'real_video': 0.85, 'vtuber_craft': 0.0}",
+          "L3_L5_mid_lighting": "Style mix {'ue5': 0.85, 'real_video': 0.15, 'vtuber_craft': 0.0}",
+          "L6_L9_micro_detail": "Style mix {'ue5': 0.25, 'real_video': 0.1, 'vtuber_craft': 0.65}"
+        },
+        "lens_directives": [
+          "Spatio-temporal blue-noise (STBN) stochastic sampling lens with Karis average stability, zero banding, and multi-scale fidelity verification."
+        ],
+        "transformer_directives": [
+          "Per-depth cross-attention decoupling macro composition, mid-scale Lumen/Substrate shading, and fine micro-normal grain.",
+          "Zero-initialized residual LoRA adapter injecting high-craft anime-PBR shading, clean skin SSS, and non-robotic facial micro-expression fidelity."
+        ],
+        "guidance_directives": [
+          "Per-depth Dual-Negative Classifier-Free Guidance schedule: L0-L2 s=7.5 crisp macro architecture, L3-L4 s=5.0 natural volumetric lighting and OpenPBR response, L5-L6 s=3.2 photographic micro-detail preventing fried oversaturated artifacts while repelling low-craft smoothing.",
+          "Multi-scale structural edge and Hessian ridge-crease lock sharpening diagonal canyon fissures, anisotropic hair and fern filaments, and crisp silhouette edges across coarse, mid, and micro detail octaves.",
+          "Strict hero focal safe-zone protection mask preserving crisp eyes, face, focal glint, and primary silhouette with zero foreground occlusion violations while calmly separating distracting background clutter via optical bokeh."
+        ],
+        "adjustment_directives": [
+          "Per-depth multi-band style mixer independently calibrating macro L0-L2 composition, mid L3-L5 lighting, and micro L6-L9 tactile craft across UE5.5, Real-Video, and High-Craft VTuber aesthetics.",
+          "Warm red-amber 35mm film-base optical halation highlight roll-off and dual-Kawase soft highlight bloom.",
+          "Halo-free local Laplacian tactile micro-contrast enhancing carved basalt pores, hair strands, and micro-surface detail without edge ringing.",
+          "Hero safe-zone cleanliness gate calming distracting background clutter via optical bokeh while strictly clamping peripheral foreground glare outside the focal zone.",
+          "Filmic ACES 2.0 / AgX highlight-desaturating tonemapping with calibrated ASC CDL lift-gamma-gain preserving deep shadow separation and creamy specular roll-off.",
+          "3-way cinema split toning balancing cool steel-cyan shadows, neutral skin/material midtones, and warm amber-gold highlights."
+        ]
+      },
+      "recipe_json": "{\n  \"schema\": \"game-rendering-lexicon/supplementary-stack-recipe/v1\",\n  \"name\": \"depth_split_style_swap_lab\",\n  \"description\": \"Depth-Split Multi-Aesthetic Swap Lab: Arch 10 + 14 + Stochastic Critic Lens + Per-Depth Style Mixer (L0-L2 Real-Video + L3-L5 UE5 + L6-L9 Tactile Craft).\",\n  \"base_arch\": [\n    \"10\",\n    \"14\"\n  ],\n  \"profile\": \"realtime_webgpu_interactive\",\n  \"scope\": \"08\",\n  \"require_character_motion\": false,\n  \"lenses\": [\n    \"stochastic_sample_weight_critic\"\n  ],\n  \"transformers\": [\n    \"per_depth_cross_attention\",\n    \"zero_init_lora_style_adapter\"\n  ],\n  \"guides\": [\n    \"dual_negative_cfg_anti_slop_guide\",\n    \"multiscale_ridge_edge_guide\",\n    \"semantic_safe_zone_mask_guide\"\n  ],\n  \"adjustments\": {\n    \"per_depth_style_mixer\": {\n      \"macro_L0_L2\": {\n        \"ue5\": 0.15,\n        \"real_video\": 0.85,\n        \"vtuber_craft\": 0.0\n      },\n      \"mid_L3_L5\": {\n        \"ue5\": 0.85,\n        \"real_video\": 0.15,\n        \"vtuber_craft\": 0.0\n      },\n      \"micro_L6_L9\": {\n        \"ue5\": 0.25,\n        \"real_video\": 0.1,\n        \"vtuber_craft\": 0.65\n      },\n      \"mix_intensity\": 0.82\n    },\n    \"optical_halation_bloom\": {\n      \"threshold\": 0.72,\n      \"intensity\": 0.24,\n      \"halation_tint\": [\n        1.0,\n        0.36,\n        0.1\n      ]\n    },\n    \"local_laplacian_micro_contrast\": {\n      \"strength\": 0.72,\n      \"sigma_range\": 0.16\n    },\n    \"bg_fg_noise_cleanliness_gate\": {\n      \"bg_calm_strength\": 0.82,\n      \"fg_glare_ceiling\": 0.86,\n      \"hero_clarity_anchor\": 0.34\n    },\n    \"aces2_agx_tonemap\": {\n      \"curve\": \"aces2\",\n      \"exposure_ev\": 0.52,\n      \"punch\": 1.12\n    },\n    \"split_toning_3way\": {\n      \"shadow_tint\": [\n        0.88,\n        0.96,\n        1.11\n      ],\n      \"mid_tint\": [\n        1.01,\n        1.0,\n        0.99\n      ],\n      \"highlight_tint\": [\n        1.08,\n        1.02,\n        0.92\n      ],\n      \"strength\": 0.3\n    }\n  },\n  \"sample_weights\": null,\n  \"allowances\": null,\n  \"critic_params\": {\n    \"fractal_octaves\": 9,\n    \"domain_warp_strength\": 0.58,\n    \"micro_detail_frequency\": 24.0,\n    \"subdivision_level\": 5,\n    \"pom_steps\": 48,\n    \"displacement_strength\": 0.46,\n    \"silhouette_continuity_g2\": 0.97,\n    \"secondary_physics_layers\": 3,\n    \"micro_motion_richness\": 0.84,\n    \"facial_blendshape_count\": 0,\n    \"material_sublayers\": 5,\n    \"subsurface_scatter_weight\": 0.36,\n    \"specular_aa_strength\": 0.95,\n    \"volumetric_samples\": 48,\n    \"gi_bounces\": 3,\n    \"tonemapper\": \"ACES 2.0\",\n    \"bg_noise_control\": \"optical_bokeh_safe_zone_calm\",\n    \"fg_noise_control\": \"hero_safe_zone_clamped_fg\",\n    \"rim_intensity\": 1.25\n  }\n}"
+    }
+  ]
+}

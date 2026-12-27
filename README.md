@@ -1,66 +1,60 @@
-# Video Game Rendering Industry Lexicon & Dynamic Multi-Layer Harness Suite (2,918 Unique Terms)
+# Video Game Rendering Lexicon, 14-Arch AI/ML Tree Suite, Supplementary Layers & Three.js Hyperreal Studio
 
-A strictly deduplicated, zero-filler technical reference and executable AI/ML multi-layer harness engine covering **texture maps, PBR channels, surface indentations & microgeometry, procedural noise & erosion, real-time GPU compression, direct/global lighting & ray tracing, volumetric light/sky/clouds/water, post-processing/AA/upscaling/stylized VFX, GPU pipeline & culling, characters/foliage/physics, graphics APIs/tools/math/neural rendering, and high-craft VTuber / anime NPR-PBR hybrid digital humans** (with strict anti-robotic, anti-low-poly, high-fractal quality gates).
+A strictly zero-dependency, end-to-end graphics & AI/ML rendering laboratory uniting **2,918 verified industry rendering techniques across 11 domains**, **14 adaptive multi-scale architectures (01–08 GPU + 09–14 AI/ML Spatial-Tree Remakes)**, a **Closed-Loop Gen-2 Pareto Meta-Learning Optimizer**, **composable Optical Lenses, Hot-Pluggable Transformers/LoRA, Multi-Modal Guidance, Cinema Adjustments, and a 19-Model Embedding-Selection Swap Hub**, plus **5 offline WebGL2 & Three.js interactive studios** and **12 capstone hyperreal plates & 1:1 pixel-locked remixes**.
 
-## Live Interactive Apps (GitHub Pages & Local Offline)
-- **Live Portal:** [https://thataitechguy.github.io/game-rendering-lexicon/](https://thataitechguy.github.io/game-rendering-lexicon/) ([`index.html`](index.html))
-- **Live WebGL2 Shader, Lighting, BG/FG Noise & Weighted Scoring Workbench:** [https://thataitechguy.github.io/game-rendering-lexicon/Workbench.html](https://thataitechguy.github.io/game-rendering-lexicon/Workbench.html) ([`Workbench.html`](Workbench.html)) — 5 continuous GLSL scenes (Real-Video 35mm Rain Highway, UE5.5 Basalt Canyon POM, UE5.5 Sunset Sky & FFT Ocean, Real-Video Fernwater Creek, High-Craft VTuber Portrait), 10 lighting rigs, RAW vs. stabilized BG/FG noise controls, and live 6-profile weighted allowance scoring
-- **Live 8-Architecture Adaptive Multi-Scale Hyperrealism Split-Screen GPU Lab:** [https://thataitechguy.github.io/game-rendering-lexicon/AdaptiveWorkbench.html](https://thataitechguy.github.io/game-rendering-lexicon/AdaptiveWorkbench.html) ([`AdaptiveWorkbench.html`](AdaptiveWorkbench.html)) — live drag-wipe comparison of Classic Recursive Quadtree vs. CBT/LEB, Nanite Cluster DAG, NanoVDB + Dual Contouring, Cone-Clamped SDF/QDM, Hash-Grid + BACON, Anisotropic 2DGS, Wavelet Saliency Multi-Diffusion & Radiance Cascades + VRS, backed by [`adaptive_hyperrealism/BENCHMARK_REPORT.md`](adaptive_hyperrealism/BENCHMARK_REPORT.md)
-- **2,918-Term Offline Lexicon Explorer:** [https://thataitechguy.github.io/game-rendering-lexicon/Open.html](https://thataitechguy.github.io/game-rendering-lexicon/Open.html) ([`Open.html`](Open.html)) — instant multi-word search across all 11 domains & click-to-build prompt packs
+## Live Interactive WebGL2 & Three.js Studios (GitHub Pages & Local Offline)
+- **Portal:** [https://thataitechguy.github.io/game-rendering-lexicon/](https://thataitechguy.github.io/game-rendering-lexicon/) ([`index.html`](index.html))
+- **Three.js Hyperreal 3D PBR & Neural Shader Studio:** [https://thataitechguy.github.io/game-rendering-lexicon/ThreeHyperrealStudio.html](https://thataitechguy.github.io/game-rendering-lexicon/ThreeHyperrealStudio.html) ([`ThreeHyperrealStudio.html`](ThreeHyperrealStudio.html)) — 100% offline vendored Three.js PBR studio across 4 high-subdivision 3D scenes with live procedural PMREM HDRI rigs, `onBeforeCompile` Toksvig Specular AA, Grazing Wet Fresnel, Per-Depth Style-Transformer + Zero-Init LoRA, live Shift+Click 3D Raycast Embedding Swaps, and full-screen Anamorphic / Scheimpflug / AgX cinema post-processing
+- **14-Architecture Adaptive GPU & Embedding Swap Lab (v2.0):** [https://thataitechguy.github.io/game-rendering-lexicon/AdaptiveWorkbench.html](https://thataitechguy.github.io/game-rendering-lexicon/AdaptiveWorkbench.html) ([`AdaptiveWorkbench.html`](AdaptiveWorkbench.html)) — dual-pass HDR+Embedding MRT split-screen drag-wipe vs. Classic Quadtree across all 14 architectures (`01–08` GPU + `09–14` AI/ML Tree Remakes) with live Shift+Click 1-pixel embedding swaps, lenses, style sliders, and guided overlays
+- **Interactive Capstone Photo & Pixel-Locked Remix Gallery:** [https://thataitechguy.github.io/game-rendering-lexicon/CapstoneGallery.html](https://thataitechguy.github.io/game-rendering-lexicon/CapstoneGallery.html) ([`CapstoneGallery.html`](CapstoneGallery.html)) — interactive before/after drag-wipe showcase across our 12 hyperreal plates & 1:1 remixes, 14-architecture scorecard, and 19-model cross-platform hub
+- **WebGL2 Lighting, BG/FG Noise & Weighted Scoring Workbench:** [https://thataitechguy.github.io/game-rendering-lexicon/Workbench.html](https://thataitechguy.github.io/game-rendering-lexicon/Workbench.html) ([`Workbench.html`](Workbench.html))
+- **2,918-Term Offline Lexicon Explorer:** [https://thataitechguy.github.io/game-rendering-lexicon/Open.html](https://thataitechguy.github.io/game-rendering-lexicon/Open.html) ([`Open.html`](Open.html))
 
-## Core Systems, Variations & Reusable Agent Skills
-- **[`variations/SHOWCASE_VARIATIONS_CATALOG.md`](variations/SHOWCASE_VARIATIONS_CATALOG.md)** & **[`harnesses/variation_matrix.py`](harnesses/variation_matrix.py)** — 7-Axis Composable Variation Matrix (`12 Worlds × 10 Real-World Cameras × 10 Lighting Rigs × 8 Noisy-BG Controls × 7 Noisy-FG Controls × 7 Style Tiers × 6 Scoring Profiles` = `2.82M+` combinations), 52 pre-verified showcase variations (`variations/showcase_variations_52.csv`), and custom JSON recipe support ([`variations/sample_custom_recipe.json`](variations/sample_custom_recipe.json))
-- **[`neural_engine/fidelity_critic.py`](neural_engine/fidelity_critic.py)** — Unique 6-profile sample-weighted, allowance-aware 7-dimension critic (`unreal_engine_hyperreal`, `real_video_cinema`, `hyperreal_digital_human`, `high_craft_vtuber_anime`, `realtime_webgpu_interactive`, `creative_explorer_flexible`) with `PLATINUM_CRAFT` / `GOLD_PASS` / `SILVER_ALLOWED_WITHIN_TOLERANCE` grades + non-negotiable anti-slop hard rejections
-- **[`neural_engine/adaptive_controller.py`](neural_engine/adaptive_controller.py)** & **[`neural_engine/neural_field_mlp.py`](neural_engine/neural_field_mlp.py)** — Pure-stdlib online SIREN surrogate MLP with stochastic sample-weight lenses, hot-insertable residual sublayers, weight-space blending, GLSL exports, and PyTorch/CUDA Colab trainer
-- **[`engine/synonym_engine.py`](engine/synonym_engine.py)** & **[`engine/synonyms.json`](engine/synonyms.json)** — 239-cluster BM25 + multi-hop semantic synonym & style-transfer graph grounded in all 2,918 lexicon entries
-- **[`harnesses/scene_composition_lighting.py`](harnesses/scene_composition_lighting.py)**, **[`harnesses/scope_harnesses.py`](harnesses/scope_harnesses.py)** & **[`harnesses/layer_graph.py`](harnesses/layer_graph.py)** — 11 insertable-layer harnesses, cross-scope `compose_scopes()`, 10 lighting rigs, 8 noisy-background controls, and 7 noisy-foreground controls
-- **[`procedures/`](procedures/)** — 11 executable end-to-end production procedure books (`procedure_01.md` .. `procedure_11.md`)
-- **[`prompts/prompt_studio.py`](prompts/prompt_studio.py)** — Dynamic multi-layer prompt & variation studio across 7 target engines (including dedicated `unreal_engine_5` and `real_video_camera_live_action` adapters)
-- **[`.agents/skills/game-rendering-harnesses/SKILL.md`](.agents/skills/game-rendering-harnesses/SKILL.md)** & **[`docs/ARCHITECTURE_AND_SKILLS.md`](docs/ARCHITECTURE_AND_SKILLS.md)** — Auto-discoverable Antigravity / AI Agent skill & complete system architecture
-- **[`GAME_RENDERING_MASTER_INDEX.md`](GAME_RENDERING_MASTER_INDEX.md)**, **[`game_rendering_lexicon.json`](game_rendering_lexicon.json)** & **[`game_rendering_lexicon.csv`](game_rendering_lexicon.csv)** — Complete machine- and human-readable datasets
-- **[`tests/test_suite.py`](tests/test_suite.py)** — Automated 7-suite end-to-end verification
+## New AI/ML Tree Remakes (09–14), Supplementary Layers & Gen-2 Meta-Learning
+- **[`adaptive_hyperrealism/BENCHMARK_REPORT.md`](adaptive_hyperrealism/BENCHMARK_REPORT.md)** (`14/14 PLATINUM_CRAFT`, `0` T-junction cracks vs. `8` on Classic Quadtree):
+  - `01–08`: CBT/LEB + CDLOD, Nanite Cluster DAG, NanoVDB + QEF Dual Contouring + SVDAG, Cone-Clamped SDF/QDM, Instant-NGP Hash-Grid + BACON, Anisotropic 2DGS + Mip-Splatting, Wavelet Saliency Feathered Multi-Diffusion (`0.0000` seam), 4-Cascade Radiance Cascades + ReSTIR + VRS Tier-2.
+  - `09`: **Submanifold Sparse Conv Octree (`O-CNN` / `Minkowski`)** — `97.36%` FLOP savings, `14.57×` compression, `0` dilated air voxels, zero-shot split predictor `F1=0.9345`, `55.23 dB` 3D overhang SDF PSNR.
+  - `10`: **Morton & 3D Hilbert Style-OctFormer (`OctFormer` + `PTv3` + Per-Depth FiLM)** — `+20.04%` Hilbert locality gain, `74.37×` $O(N)$ attention speedup, `0.000018` coarse lock error during cross-depth style swaps (`11,629` disentanglement ratio).
+  - `11`: **2-Stage Sparse Octree Diffusion / SLAT (`XCube` + `TRELLIS` + `Direct3D-S2`)** — `11.86×` sparse tokens, `74.85×` SSA speedup, single SLAT decoded simultaneously into 3DGS + SDF Mesh + Radiance Field.
+  - `12`: **Neural BVH (`N-BVH` SIGGRAPH 2024) + 4-Expert MoE Split-Policy Tree** — `26.03×` FP16 BVH compression, `60.11%` MoE + DoF FLOP savings (`31.99%` bokeh nodes pruned).
+  - `13`: **Coarse-to-Fine Top-K QuadTree Attention (ICLR 2022) + Wavelet Pyramid** — `218.36×` attention FLOP reduction, `55.96%` bokeh pruned, `0.0` seam error.
+  - `14`: **Hybrid Deterministic-Lock Tree + Clamped Neural Residual Bus** — `0.0` zero-init warm-start delta, `0` hallucinated floaters (vs. `1,557` unclamped), `0.000004` 12-frame orbit parallax error, `45.18 dB` shaded PSNR.
+- **[`supplementary_layers/SUPPLEMENTARY_STACK_REPORT.md`](supplementary_layers/SUPPLEMENTARY_STACK_REPORT.md)** (`6/6` Signature Stacks `100.0 PLATINUM_CRAFT`):
+  - **`lenses_and_optics.py`** — 8 composable physical/spectral/neural lenses (Anamorphic 2×, Macro Diopter, Scheimpflug Tilt-Shift, Halo-Free Wavelet `0.0%` ringing, Foveated Saliency, Spectral Aerial, Grazing Fresnel + Toksvig AA, Stochastic Critic Lens).
+  - **`transformers_and_adapters.py`** — 6 insert-between-layers transformers & adapters (Per-Depth Cross-Attn, Zero-Init LoRA verified `0.0` warm-start, Temporal Optical-Flow `-92.21%` flicker, Triplane-to-Octree `+8.03 dB`, Bi-Directional Geo↔Light Co-Attn, Semantic PBR Palette).
+  - **`guided_conditioning.py`** — 7 guided channels (`99.66%` parallax lock, `0.9963` normal sim, `96.25%` edge recall, `0.0%` safe-zone occlusion, tapered Dual-Negative CFG `+10.61 dB`, divergence-free curl flow `3.78e-15`).
+  - **`adjustments_and_composer.py`** — 10 filmic/neural adjustments + `SupplementaryStackComposer` + 6 end-to-end recipes.
+  - **`embedding_selector_hub.py`** — 12-D dense patch cosine selector + SAM-style edge refinement (`0.000115`–`0.001` outside leak) + verified manifest of 19 Hugging Face, Civitai, Tensor.Art, and TensorFlow/MediaPipe swap models.
+- **[`docs/META_LEARNING_IMPROVEMENT_REPORT.md`](docs/META_LEARNING_IMPROVEMENT_REPORT.md)** & **[`neural_engine/meta_learning_loop.py`](neural_engine/meta_learning_loop.py)** — 40-generation 6-axis NSGA-II Pareto meta-optimizer (`365 ms`, **`+91.01%`** 6D hypervolume gain, **`14/14` Gen-1 architectures strictly Pareto-dominated**, **`16/16` multi-profile `PLATINUM_CRAFT 100.0`**) outputting [`variations/gen2_super_presets.json`](variations/gen2_super_presets.json).
+- **[`capstone_showcase/`](capstone_showcase/)** — 6 hyperreal master plates + 6 pixel-locked remixes (`capstone_contact_sheet.jpg`) + reproducible cinema MP4 & `-14 LUFS` procedural spatial audio renderer [`render_capstone_reels.py`](capstone_showcase/render_capstone_reels.py) (`antipattern_gate.py` `0` blocks / `0` warns).
 
-## Corpus Statistics
-- **Unique Verified Techniques & Terms:** **2,918** (from 2,918 raw entries; 0 cross-domain duplicates merged cleanly)
-- **Domains:** 11 · **Subcategories:** 56 · **Distinct Tags:** 3409
-
-## All 11 Domain Reference Books (`domains/`)
-
-| Domain | Name | Unique Terms | Reference Book |
-|---|---|---:|---|
-| `01` | **Texture Maps, PBR Channels, UV Parameterization & Material Authoring** | **278** | [`domains/01_texture_maps_pbr_channels_uv_parameterization_mate.md`](domains/01_texture_maps_pbr_channels_uv_parameterization_mate.md) |
-| `02` | **Surface Indentations, Microgeometry, Displacement, Tessellation & Detail Geometry** | **256** | [`domains/02_surface_indentations_microgeometry_displacement_te.md`](domains/02_surface_indentations_microgeometry_displacement_te.md) |
-| `03` | **Procedural Noise, Pattern Synthesis, Terrain, Erosion & PCG Algorithms** | **275** | [`domains/03_procedural_noise_pattern_synthesis_terrain_erosion.md`](domains/03_procedural_noise_pattern_synthesis_terrain_erosion.md) |
-| `04` | **Real-Time Compression, Texture/Mesh/Animation/Audio Codecs & GPU Memory Formats** | **255** | [`domains/04_real_time_compression_texture_mesh_animation_audio.md`](domains/04_real_time_compression_texture_mesh_animation_audio.md) |
-| `05` | **Direct Lighting, Global Illumination, Shadows, Ray Tracing & Reflection Techniques** | **273** | [`domains/05_direct_lighting_global_illumination_shadows_ray_tr.md`](domains/05_direct_lighting_global_illumination_shadows_ray_tr.md) |
-| `06` | **Volumetric Lighting, Participating Media, Sky Maps, Clouds, Water & Atmospheric FX** | **258** | [`domains/06_volumetric_lighting_participating_media_sky_maps_c.md`](domains/06_volumetric_lighting_participating_media_sky_maps_c.md) |
-| `07` | **Post-Processing, Anti-Aliasing, Upscaling, Color Grading, Camera Optics & Stylized VFX** | **282** | [`domains/07_post_processing_anti_aliasing_upscaling_color_grad.md`](domains/07_post_processing_anti_aliasing_upscaling_color_grad.md) |
-| `08` | **GPU Pipeline, Shaders, Culling, LOD, Geometry Processing & Performance Engineering** | **252** | [`domains/08_gpu_pipeline_shaders_culling_lod_geometry_processi.md`](domains/08_gpu_pipeline_shaders_culling_lod_geometry_processi.md) |
-| `09` | **Characters, Animation, Facial Rigs, Hair, Cloth, Foliage, Crowds & Physics Rendering** | **255** | [`domains/09_characters_animation_facial_rigs_hair_cloth_foliag.md`](domains/09_characters_animation_facial_rigs_hair_cloth_foliag.md) |
-| `10` | **Graphics APIs, Engines, Authoring & Profiling Tools, Rendering Math & Neural/AI Rendering** | **284** | [`domains/10_graphics_apis_engines_authoring_profiling_tools_re.md`](domains/10_graphics_apis_engines_authoring_profiling_tools_re.md) |
-| `11` | **High-Craft VTuber, Anime NPR/PBR Hybrid & Expressive Digital-Human Rendering** | **250** | [`domains/11_high_craft_vtuber_anime_npr_pbr_hybrid_expressive_.md`](domains/11_high_craft_vtuber_anime_npr_pbr_hybrid_expressive_.md) |
+## Core Lexicon, Synonym Engine, Weighted Scoring & Harnesses
+- **[`GAME_RENDERING_MASTER_INDEX.md`](GAME_RENDERING_MASTER_INDEX.md)**, **[`game_rendering_lexicon.json`](game_rendering_lexicon.json)** & **[`domains/`](domains/)** — 2,918 unique verified rendering terms across 11 domains (including Domain 11 Anti-Robotic High-Craft VTuber/Anime).
+- **[`engine/synonym_engine.py`](engine/synonym_engine.py)** — 239-cluster BM25 + multi-hop semantic synonym graph across 7 style tiers.
+- **[`neural_engine/fidelity_critic.py`](neural_engine/fidelity_critic.py)** — 6-profile sample-weighted, allowance-aware 7-dimension critic + anti-slop hard rejections.
+- **[`harnesses/variation_matrix.py`](harnesses/variation_matrix.py)** — 7-axis composable variation matrix (`2.82M+` combinations) & 52-var catalog ([`variations/SHOWCASE_VARIATIONS_CATALOG.md`](variations/SHOWCASE_VARIATIONS_CATALOG.md)).
+- **[`.agents/skills/game-rendering-harnesses/SKILL.md`](.agents/skills/game-rendering-harnesses/SKILL.md)** — Reusable Antigravity / AI Agent skill.
 
 ## Quick Start CLI (Zero External Dependencies)
 ```bash
 git clone https://github.com/ThatAITechGuy/game-rendering-lexicon.git
 cd game-rendering-lexicon
 
-# 1. Search the 2,918-term lexicon or expand via the 239-cluster semantic synonym graph
-python3 search.py --stats
-python3 search.py --domain 06 "caustics"
-PYTHONPATH=. python3 engine/synonym_engine.py "real video rain highway noisy background" --tier real_video_cinema
+# 1. Run all 14 adaptive GPU & AI/ML tree architectures vs. Classic Quadtree
+PYTHONPATH=. python3 adaptive_hyperrealism/benchmark_arena.py
 
-# 2. Synthesize custom weighted UE5 / Real-Video prompts + 12 Lighting/BG/FG variations
-PYTHONPATH=. python3 prompts/prompt_studio.py \
-  --idea "Real-video 35mm rainy mountain highway at twilight" \
-  --scopes 06,07,02 --tier real_video_cinema --profile real_video_cinema \
-  --lighting tokyo_neon_rain --bg-control noisy_bg_auto_stabilize --fg-control noisy_fg_auto_clamped \
-  --sample-weights "lighting_atmosphere_optics=0.30,bg_fg_composition_optics=0.25" --variations 6 --lbf-variations 12
+# 2. Run supplementary lenses, transformers, guidance, embedding hub & 6 composed stacks
+PYTHONPATH=. python3 supplementary_layers/lenses_and_optics.py
+PYTHONPATH=. python3 supplementary_layers/transformers_and_adapters.py
+PYTHONPATH=. python3 supplementary_layers/embedding_selector_hub.py
+PYTHONPATH=. python3 supplementary_layers/adjustments_and_composer.py
 
-# 3. Run the 7-axis variation matrix or a custom JSON recipe
-PYTHONPATH=. python3 harnesses/variation_matrix.py --list-axes
-PYTHONPATH=. python3 harnesses/variation_matrix.py --recipe variations/sample_custom_recipe.json
+# 3. Run the Closed-Loop Gen-2 Pareto Meta-Learning Optimizer
+PYTHONPATH=. python3 neural_engine/meta_learning_loop.py
 
-# 4. Run full end-to-end automated verification
+# 4. Render 3 Cinema-Grade H.264 MP4 Reels with -14 LUFS Procedural Spatial Audio
+PYTHONPATH=. python3 capstone_showcase/render_capstone_reels.py
+
+# 5. Run full 12-suite automated end-to-end verification
 PYTHONPATH=. python3 tests/test_suite.py
 ```

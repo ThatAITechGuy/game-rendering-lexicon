@@ -1,0 +1,2231 @@
+{
+  "metadata": {
+    "generated_utc": "2026-12-27T20:59:42.100725+00:00",
+    "module": "neural_engine/meta_learning_loop.py",
+    "seed": 20261227,
+    "total_runtime_ms": 1442.7,
+    "ground_truth_build_ms": 134.6,
+    "pure_python_stdlib": true,
+    "zero_hardcoded_user_paths": true
+  },
+  "ingested_telemetry_summary": {
+    "sources": {
+      "architecture_benchmark": "adaptive_hyperrealism/benchmark_results.json",
+      "supplementary_stack_benchmark": "supplementary_layers/stack_benchmark.json",
+      "embedding_selector_hub": "supplementary_layers/embedding_selector_hub.py"
+    },
+    "gen1_architectures_loaded": 14,
+    "signature_stacks_loaded": 6,
+    "guidance_channels_loaded": 7,
+    "adjustments_loaded": 10,
+    "lenses_available": 8,
+    "transformers_available": 6,
+    "embedding_hub_verified_models": 19,
+    "embedding_hub_zero_leak": true,
+    "gen1_baseline_quadtree": {
+      "architecture": "00_baseline_recursive_quadtree",
+      "name": "Classic Recursive Adaptive Quadtree (Baseline)",
+      "leaf_nodes": 1021,
+      "triangles": 2042,
+      "t_junction_cracks": 8,
+      "supports_3d_overhangs": false,
+      "mse": 0.000609,
+      "psnr_db": 32.15,
+      "max_depth": 5,
+      "runtime_ms": 2850.2
+    },
+    "gen1_6axis_matrix": {
+      "01": {
+        "architecture": "01_cbt_leb_cdlod",
+        "effective_psnr_db": 33.57,
+        "runtime_ms": 1034.7,
+        "supports_3d_overhangs": false,
+        "critic_score": 97.76,
+        "objectives": {
+          "reconstruction_psnr": 0.3539,
+          "compute_efficiency": 0.5575,
+          "memory_compression": 0.7274,
+          "temporal_and_parallax_lock": 0.86,
+          "geometry_3d_overhang_support": 0.0,
+          "weighted_fidelity_critic": 0.9776
+        }
+      },
+      "02": {
+        "architecture": "02_nanite_cluster_dag",
+        "effective_psnr_db": 60.66,
+        "runtime_ms": 942.2,
+        "supports_3d_overhangs": true,
+        "critic_score": 98.46,
+        "objectives": {
+          "reconstruction_psnr": 0.9695,
+          "compute_efficiency": 0.5797,
+          "memory_compression": 0.1043,
+          "temporal_and_parallax_lock": 0.88,
+          "geometry_3d_overhang_support": 0.94,
+          "weighted_fidelity_critic": 0.9846
+        }
+      },
+      "03": {
+        "architecture": "03_nanovdb_dual_contour",
+        "effective_psnr_db": 54.5,
+        "runtime_ms": 3570.2,
+        "supports_3d_overhangs": true,
+        "critic_score": 98.46,
+        "objectives": {
+          "reconstruction_psnr": 0.8295,
+          "compute_efficiency": 0.1397,
+          "memory_compression": 0.8735,
+          "temporal_and_parallax_lock": 0.78,
+          "geometry_3d_overhang_support": 0.905,
+          "weighted_fidelity_critic": 0.9846
+        }
+      },
+      "04": {
+        "architecture": "04_cone_clamped_sdf_qdm",
+        "effective_psnr_db": 46.2,
+        "runtime_ms": 949.9,
+        "supports_3d_overhangs": true,
+        "critic_score": 99.06,
+        "objectives": {
+          "reconstruction_psnr": 0.6409,
+          "compute_efficiency": 0.5123,
+          "memory_compression": 0.292,
+          "temporal_and_parallax_lock": 0.845,
+          "geometry_3d_overhang_support": 0.78,
+          "weighted_fidelity_critic": 0.9906
+        }
+      },
+      "05": {
+        "architecture": "05_hashgrid_bacon_neural",
+        "effective_psnr_db": 29.02,
+        "runtime_ms": 8867.4,
+        "supports_3d_overhangs": true,
+        "critic_score": 100.0,
+        "objectives": {
+          "reconstruction_psnr": 0.2505,
+          "compute_efficiency": 0.1297,
+          "memory_compression": 0.6384,
+          "temporal_and_parallax_lock": 0.78,
+          "geometry_3d_overhang_support": 0.78,
+          "weighted_fidelity_critic": 1.0
+        }
+      },
+      "06": {
+        "architecture": "06_hierarchical_2dgs_splats",
+        "effective_psnr_db": 25.13,
+        "runtime_ms": 17472.5,
+        "supports_3d_overhangs": true,
+        "critic_score": 99.21,
+        "objectives": {
+          "reconstruction_psnr": 0.162,
+          "compute_efficiency": 0.0998,
+          "memory_compression": 0.4985,
+          "temporal_and_parallax_lock": 0.74,
+          "geometry_3d_overhang_support": 0.78,
+          "weighted_fidelity_critic": 0.9921
+        }
+      },
+      "07": {
+        "architecture": "07_wavelet_saliency_refiner",
+        "effective_psnr_db": 39.3,
+        "runtime_ms": 1443.0,
+        "supports_3d_overhangs": true,
+        "critic_score": 98.57,
+        "objectives": {
+          "reconstruction_psnr": 0.484,
+          "compute_efficiency": 0.4036,
+          "memory_compression": 0.292,
+          "temporal_and_parallax_lock": 0.81,
+          "geometry_3d_overhang_support": 0.78,
+          "weighted_fidelity_critic": 0.9857
+        }
+      },
+      "08": {
+        "architecture": "08_radiance_cascades_vrs",
+        "effective_psnr_db": 27.08,
+        "runtime_ms": 2858.1,
+        "supports_3d_overhangs": true,
+        "critic_score": 98.46,
+        "objectives": {
+          "reconstruction_psnr": 0.2064,
+          "compute_efficiency": 0.3837,
+          "memory_compression": 0.292,
+          "temporal_and_parallax_lock": 0.87,
+          "geometry_3d_overhang_support": 0.78,
+          "weighted_fidelity_critic": 0.9846
+        }
+      },
+      "09": {
+        "architecture": "09_sparse_conv_octree",
+        "effective_psnr_db": 55.23,
+        "runtime_ms": 9498.8,
+        "supports_3d_overhangs": true,
+        "critic_score": 98.46,
+        "objectives": {
+          "reconstruction_psnr": 0.8461,
+          "compute_efficiency": 0.3889,
+          "memory_compression": 0.7785,
+          "temporal_and_parallax_lock": 0.835,
+          "geometry_3d_overhang_support": 0.93,
+          "weighted_fidelity_critic": 0.9846
+        }
+      },
+      "10": {
+        "architecture": "10_morton_style_octformer",
+        "effective_psnr_db": 30.74,
+        "runtime_ms": 12066.1,
+        "supports_3d_overhangs": true,
+        "critic_score": 99.73,
+        "objectives": {
+          "reconstruction_psnr": 0.2895,
+          "compute_efficiency": 0.456,
+          "memory_compression": 0.6586,
+          "temporal_and_parallax_lock": 0.8932,
+          "geometry_3d_overhang_support": 0.89,
+          "weighted_fidelity_critic": 0.9973
+        }
+      },
+      "11": {
+        "architecture": "11_sparse_octree_slat_diffusion",
+        "effective_psnr_db": 22.11,
+        "runtime_ms": 13216.8,
+        "supports_3d_overhangs": true,
+        "critic_score": 100.0,
+        "objectives": {
+          "reconstruction_psnr": 0.0934,
+          "compute_efficiency": 0.4566,
+          "memory_compression": 0.7243,
+          "temporal_and_parallax_lock": 0.625,
+          "geometry_3d_overhang_support": 0.805,
+          "weighted_fidelity_critic": 1.0
+        }
+      },
+      "12": {
+        "architecture": "12_neural_bvh_moe_tree",
+        "effective_psnr_db": 20.06,
+        "runtime_ms": 2365.9,
+        "supports_3d_overhangs": true,
+        "critic_score": 98.46,
+        "objectives": {
+          "reconstruction_psnr": 0.0468,
+          "compute_efficiency": 0.2844,
+          "memory_compression": 0.9349,
+          "temporal_and_parallax_lock": 0.6409,
+          "geometry_3d_overhang_support": 0.845,
+          "weighted_fidelity_critic": 0.9846
+        }
+      },
+      "13": {
+        "architecture": "13_quadtree_attention_pyramid",
+        "effective_psnr_db": 33.89,
+        "runtime_ms": 2302.7,
+        "supports_3d_overhangs": false,
+        "critic_score": 97.06,
+        "objectives": {
+          "reconstruction_psnr": 0.3611,
+          "compute_efficiency": 0.712,
+          "memory_compression": 0.336,
+          "temporal_and_parallax_lock": 0.765,
+          "geometry_3d_overhang_support": 0.0,
+          "weighted_fidelity_critic": 0.9706
+        }
+      },
+      "14": {
+        "architecture": "14_hybrid_tree_residual_bus",
+        "effective_psnr_db": 45.18,
+        "runtime_ms": 2086.1,
+        "supports_3d_overhangs": true,
+        "critic_score": 99.0,
+        "objectives": {
+          "reconstruction_psnr": 0.6177,
+          "compute_efficiency": 0.391,
+          "memory_compression": 0.5714,
+          "temporal_and_parallax_lock": 0.9542,
+          "geometry_3d_overhang_support": 0.95,
+          "weighted_fidelity_critic": 0.99
+        }
+      }
+    }
+  },
+  "bottleneck_diagnosis": {
+    "total_bottlenecks_detected": 26,
+    "by_category": {
+      "missing_3d_overhang_support": 2,
+      "high_compute_latency": 12,
+      "storage_overhead": 1,
+      "low_reconstruction_psnr": 5,
+      "stack_temporal_stability_gap": 3,
+      "stack_bg_clutter_or_highlight_clipping": 3
+    },
+    "embedding_hub_status": {
+      "verified_external_models": 19,
+      "semantic_areas_tested": 6,
+      "zero_background_leak_verified": true,
+      "max_outside_leakage": 0.001
+    },
+    "bottlenecks": [
+      {
+        "id": "BN_OVERHANG_ARCH_01",
+        "scope": "architecture",
+        "target": "01_cbt_leb_cdlod",
+        "short_id": "01",
+        "category": "missing_3d_overhang_support",
+        "severity": "HIGH",
+        "measured_metric": "supports_3d_overhangs=False (0 vertical overhang layers)",
+        "threshold": "supports_3d_overhangs=True (>= 3 vertical crossings)",
+        "diagnosis": "Arch 01 (Concurrent Binary Tree (CBT) Longest-Edge Bisection + CDLOD Morphing) is strictly 2D/2.5D and cannot represent true 3D overhanging arches, caves, or layered volumetric hair/clothing geometry.",
+        "remedy_partner_archs": [
+          "02",
+          "03"
+        ],
+        "remedy_supplementary": [
+          "depth_z_parallax_guide",
+          "triplane_to_octree_bridge"
+        ],
+        "weak_axis": "geometry_3d_overhang_support"
+      },
+      {
+        "id": "BN_LATENCY_ARCH_01",
+        "scope": "architecture",
+        "target": "01_cbt_leb_cdlod",
+        "short_id": "01",
+        "category": "high_compute_latency",
+        "severity": "MEDIUM",
+        "measured_metric": "1034.7 ms",
+        "threshold": "<= 1000.0 ms",
+        "diagnosis": "Arch 01 (Concurrent Binary Tree (CBT) Longest-Edge Bisection + CDLOD Morphing) requires 1034.7 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "remedy_partner_archs": [
+          "14",
+          "13"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "per_depth_cross_attention"
+        ],
+        "weak_axis": "compute_efficiency"
+      },
+      {
+        "id": "BN_MEMORY_ARCH_02",
+        "scope": "architecture",
+        "target": "02_nanite_cluster_dag",
+        "short_id": "02",
+        "category": "storage_overhead",
+        "severity": "MEDIUM",
+        "measured_metric": "2.13x storage overhead",
+        "threshold": ">= 4.0x sparse compression",
+        "diagnosis": "Arch 02 (Nanite-Style Hierarchical Cluster DAG (Virtualized Micro-Polygon Meshlets)) achieves 60.66 dB at 942.2 ms but expands explicit storage (2.13x); pair with NanoVDB/N-BVH.",
+        "remedy_partner_archs": [
+          "03",
+          "12"
+        ],
+        "remedy_supplementary": [
+          "wavelet_frequency_inspector",
+          "depth_z_parallax_guide"
+        ],
+        "weak_axis": "memory_compression"
+      },
+      {
+        "id": "BN_LATENCY_ARCH_03",
+        "scope": "architecture",
+        "target": "03_nanovdb_dual_contour",
+        "short_id": "03",
+        "category": "high_compute_latency",
+        "severity": "HIGH",
+        "measured_metric": "3570.2 ms",
+        "threshold": "<= 1000.0 ms",
+        "diagnosis": "Arch 03 (NanoVDB 3-Level Sparse Voxel Tree + SVDAG + QEF Dual Contouring) requires 3570.2 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "remedy_partner_archs": [
+          "02",
+          "08"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "per_depth_cross_attention"
+        ],
+        "weak_axis": "compute_efficiency"
+      },
+      {
+        "id": "BN_PSNR_ARCH_05",
+        "scope": "architecture",
+        "target": "05_hashgrid_bacon_neural",
+        "short_id": "05",
+        "category": "low_reconstruction_psnr",
+        "severity": "MEDIUM",
+        "measured_metric": "29.02 dB",
+        "threshold": ">= 30.00 dB",
+        "diagnosis": "Arch 05 (Instant-NGP Multiresolution Hash-Grid (L=6) + BACON 3-Band Spectral Cascade) delivers 2.02x speedup / 8.5x compression but drops to 29.02 dB PSNR.",
+        "remedy_partner_archs": [
+          "02",
+          "03"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "zero_init_lora_style_adapter"
+        ],
+        "weak_axis": "reconstruction_psnr"
+      },
+      {
+        "id": "BN_LATENCY_ARCH_05",
+        "scope": "architecture",
+        "target": "05_hashgrid_bacon_neural",
+        "short_id": "05",
+        "category": "high_compute_latency",
+        "severity": "HIGH",
+        "measured_metric": "8867.4 ms",
+        "threshold": "<= 1000.0 ms",
+        "diagnosis": "Arch 05 (Instant-NGP Multiresolution Hash-Grid (L=6) + BACON 3-Band Spectral Cascade) requires 8867.4 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "remedy_partner_archs": [
+          "14",
+          "13"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "per_depth_cross_attention"
+        ],
+        "weak_axis": "compute_efficiency"
+      },
+      {
+        "id": "BN_PSNR_ARCH_06",
+        "scope": "architecture",
+        "target": "06_hierarchical_2dgs_splats",
+        "short_id": "06",
+        "category": "low_reconstruction_psnr",
+        "severity": "HIGH",
+        "measured_metric": "25.13 dB",
+        "threshold": ">= 30.00 dB",
+        "diagnosis": "Arch 06 (Hierarchical Anisotropic 2D Gaussian Splatting (2DGS) + Mip-Splatting Filter) delivers 1.25x speedup / 4.8x compression but drops to 25.13 dB PSNR.",
+        "remedy_partner_archs": [
+          "13",
+          "07"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "zero_init_lora_style_adapter"
+        ],
+        "weak_axis": "reconstruction_psnr"
+      },
+      {
+        "id": "BN_LATENCY_ARCH_06",
+        "scope": "architecture",
+        "target": "06_hierarchical_2dgs_splats",
+        "short_id": "06",
+        "category": "high_compute_latency",
+        "severity": "HIGH",
+        "measured_metric": "17472.5 ms",
+        "threshold": "<= 1000.0 ms",
+        "diagnosis": "Arch 06 (Hierarchical Anisotropic 2D Gaussian Splatting (2DGS) + Mip-Splatting Filter) requires 17472.5 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "remedy_partner_archs": [
+          "13",
+          "07"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "per_depth_cross_attention"
+        ],
+        "weak_axis": "compute_efficiency"
+      },
+      {
+        "id": "BN_LATENCY_ARCH_07",
+        "scope": "architecture",
+        "target": "07_wavelet_saliency_refiner",
+        "short_id": "07",
+        "category": "high_compute_latency",
+        "severity": "MEDIUM",
+        "measured_metric": "1443.0 ms",
+        "threshold": "<= 1000.0 ms",
+        "diagnosis": "Arch 07 (Multi-Band Laplacian Wavelet + Saliency-Guided Feathered Multi-Diffusion ROI Refiner) requires 1443.0 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "remedy_partner_archs": [
+          "14",
+          "13"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "per_depth_cross_attention"
+        ],
+        "weak_axis": "compute_efficiency"
+      },
+      {
+        "id": "BN_PSNR_ARCH_08",
+        "scope": "architecture",
+        "target": "08_radiance_cascades_vrs",
+        "short_id": "08",
+        "category": "low_reconstruction_psnr",
+        "severity": "MEDIUM",
+        "measured_metric": "27.08 dB",
+        "threshold": ">= 30.00 dB",
+        "diagnosis": "Arch 08 (4-Cascade Radiance Cascades GI + Variance-Guided ReSTIR & VRS Tier-2 Shading Map) delivers 16.49x speedup / 1.8x compression but drops to 27.08 dB PSNR.",
+        "remedy_partner_archs": [
+          "02",
+          "03"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "zero_init_lora_style_adapter"
+        ],
+        "weak_axis": "reconstruction_psnr"
+      },
+      {
+        "id": "BN_LATENCY_ARCH_08",
+        "scope": "architecture",
+        "target": "08_radiance_cascades_vrs",
+        "short_id": "08",
+        "category": "high_compute_latency",
+        "severity": "HIGH",
+        "measured_metric": "2858.1 ms",
+        "threshold": "<= 1000.0 ms",
+        "diagnosis": "Arch 08 (4-Cascade Radiance Cascades GI + Variance-Guided ReSTIR & VRS Tier-2 Shading Map) requires 2858.1 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "remedy_partner_archs": [
+          "14",
+          "13"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "per_depth_cross_attention"
+        ],
+        "weak_axis": "compute_efficiency"
+      },
+      {
+        "id": "BN_LATENCY_ARCH_09",
+        "scope": "architecture",
+        "target": "09_sparse_conv_octree",
+        "short_id": "09",
+        "category": "high_compute_latency",
+        "severity": "HIGH",
+        "measured_metric": "9498.8 ms",
+        "threshold": "<= 1000.0 ms",
+        "diagnosis": "Arch 09 (Submanifold Sparse Convolutional Octree (O-CNN / Minkowski)) requires 9498.8 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "remedy_partner_archs": [
+          "14",
+          "13"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "per_depth_cross_attention"
+        ],
+        "weak_axis": "compute_efficiency"
+      },
+      {
+        "id": "BN_LATENCY_ARCH_10",
+        "scope": "architecture",
+        "target": "10_morton_style_octformer",
+        "short_id": "10",
+        "category": "high_compute_latency",
+        "severity": "HIGH",
+        "measured_metric": "12066.1 ms",
+        "threshold": "<= 1000.0 ms",
+        "diagnosis": "Arch 10 (Morton & 3D Hilbert Serialized Style-Transformer Octree (OctFormer + PTv3 + Per-Depth FiLM)) requires 12066.1 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "remedy_partner_archs": [
+          "14",
+          "13"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "per_depth_cross_attention"
+        ],
+        "weak_axis": "compute_efficiency"
+      },
+      {
+        "id": "BN_PSNR_ARCH_11",
+        "scope": "architecture",
+        "target": "11_sparse_octree_slat_diffusion",
+        "short_id": "11",
+        "category": "low_reconstruction_psnr",
+        "severity": "HIGH",
+        "measured_metric": "22.11 dB",
+        "threshold": ">= 30.00 dB",
+        "diagnosis": "Arch 11 (2-Stage Sparse Octree Diffusion & Rectified Flow / SLAT (XCube + TRELLIS + Direct3D-S2)) delivers 74.85x speedup / 11.86x compression but drops to 22.11 dB PSNR.",
+        "remedy_partner_archs": [
+          "09",
+          "14"
+        ],
+        "remedy_supplementary": [
+          "temporal_flow_consistency_transformer",
+          "relighting_hdri_shadow_guide"
+        ],
+        "weak_axis": "reconstruction_psnr"
+      },
+      {
+        "id": "BN_LATENCY_ARCH_11",
+        "scope": "architecture",
+        "target": "11_sparse_octree_slat_diffusion",
+        "short_id": "11",
+        "category": "high_compute_latency",
+        "severity": "HIGH",
+        "measured_metric": "13216.8 ms",
+        "threshold": "<= 1000.0 ms",
+        "diagnosis": "Arch 11 (2-Stage Sparse Octree Diffusion & Rectified Flow / SLAT (XCube + TRELLIS + Direct3D-S2)) requires 13216.8 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "remedy_partner_archs": [
+          "14",
+          "13"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "per_depth_cross_attention"
+        ],
+        "weak_axis": "compute_efficiency"
+      },
+      {
+        "id": "BN_PSNR_ARCH_12",
+        "scope": "architecture",
+        "target": "12_neural_bvh_moe_tree",
+        "short_id": "12",
+        "category": "low_reconstruction_psnr",
+        "severity": "HIGH",
+        "measured_metric": "20.06 dB",
+        "threshold": ">= 30.00 dB",
+        "diagnosis": "Arch 12 (Neural BVH Ray-Query MLP (N-BVH SIGGRAPH 2024) + MoE Learned Split-Policy Tree) delivers 2.51x speedup / 26.03x compression but drops to 20.06 dB PSNR.",
+        "remedy_partner_archs": [
+          "09",
+          "14"
+        ],
+        "remedy_supplementary": [
+          "dual_negative_cfg_anti_slop_guide",
+          "per_depth_cross_attention"
+        ],
+        "weak_axis": "reconstruction_psnr"
+      },
+      {
+        "id": "BN_LATENCY_ARCH_12",
+        "scope": "architecture",
+        "target": "12_neural_bvh_moe_tree",
+        "short_id": "12",
+        "category": "high_compute_latency",
+        "severity": "HIGH",
+        "measured_metric": "2365.9 ms",
+        "threshold": "<= 1000.0 ms",
+        "diagnosis": "Arch 12 (Neural BVH Ray-Query MLP (N-BVH SIGGRAPH 2024) + MoE Learned Split-Policy Tree) requires 2365.9 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "remedy_partner_archs": [
+          "14",
+          "13"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "per_depth_cross_attention"
+        ],
+        "weak_axis": "compute_efficiency"
+      },
+      {
+        "id": "BN_OVERHANG_ARCH_13",
+        "scope": "architecture",
+        "target": "13_quadtree_attention_pyramid",
+        "short_id": "13",
+        "category": "missing_3d_overhang_support",
+        "severity": "HIGH",
+        "measured_metric": "supports_3d_overhangs=False (0 vertical overhang layers)",
+        "threshold": "supports_3d_overhangs=True (>= 3 vertical crossings)",
+        "diagnosis": "Arch 13 (Coarse-to-Fine QuadTree Attention (ICLR 2022) + Spectral Wavelet Token Pyramid) is strictly 2D/2.5D and cannot represent true 3D overhanging arches, caves, or layered volumetric hair/clothing geometry.",
+        "remedy_partner_archs": [
+          "06",
+          "14"
+        ],
+        "remedy_supplementary": [
+          "depth_z_parallax_guide",
+          "triplane_to_octree_bridge"
+        ],
+        "weak_axis": "geometry_3d_overhang_support"
+      },
+      {
+        "id": "BN_LATENCY_ARCH_13",
+        "scope": "architecture",
+        "target": "13_quadtree_attention_pyramid",
+        "short_id": "13",
+        "category": "high_compute_latency",
+        "severity": "HIGH",
+        "measured_metric": "2302.7 ms",
+        "threshold": "<= 1000.0 ms",
+        "diagnosis": "Arch 13 (Coarse-to-Fine QuadTree Attention (ICLR 2022) + Spectral Wavelet Token Pyramid) requires 2302.7 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "remedy_partner_archs": [
+          "14",
+          "13"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "per_depth_cross_attention"
+        ],
+        "weak_axis": "compute_efficiency"
+      },
+      {
+        "id": "BN_LATENCY_ARCH_14",
+        "scope": "architecture",
+        "target": "14_hybrid_tree_residual_bus",
+        "short_id": "14",
+        "category": "high_compute_latency",
+        "severity": "HIGH",
+        "measured_metric": "2086.1 ms",
+        "threshold": "<= 1000.0 ms",
+        "diagnosis": "Arch 14 (Hybrid Deterministic-Lock Tree + Hot-Swappable Neural Residual Injection Bus) requires 2086.1 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "remedy_partner_archs": [
+          "14",
+          "13"
+        ],
+        "remedy_supplementary": [
+          "foveated_saliency_neural",
+          "per_depth_cross_attention"
+        ],
+        "weak_axis": "compute_efficiency"
+      },
+      {
+        "id": "BN_STACK_TEMPORAL_vtuber_high_craft_studio",
+        "scope": "signature_stack",
+        "target": "vtuber_high_craft_studio",
+        "short_id": "10+13",
+        "category": "stack_temporal_stability_gap",
+        "severity": "HIGH",
+        "measured_metric": "temporal_stability=0.8709",
+        "threshold": ">= 0.9500",
+        "diagnosis": "Stack `vtuber_high_craft_studio` (base ['10', '13']) exhibits temporal stability 0.8709; needs Temporal Flow Consistency Transformer (-92% flicker) + Hybrid Bus lock.",
+        "remedy_partner_archs": [
+          "14",
+          "09"
+        ],
+        "remedy_supplementary": [
+          "temporal_flow_consistency_transformer",
+          "depth_z_parallax_guide"
+        ],
+        "weak_axis": "temporal_and_parallax_lock"
+      },
+      {
+        "id": "BN_STACK_OPTICS_vtuber_high_craft_studio",
+        "scope": "signature_stack",
+        "target": "vtuber_high_craft_studio",
+        "short_id": "10+13",
+        "category": "stack_bg_clutter_or_highlight_clipping",
+        "severity": "MEDIUM",
+        "measured_metric": "bg_clutter_red=47.45%, unclipped=95.88%",
+        "threshold": "bg_clutter_red >= 45%, unclipped >= 97%",
+        "diagnosis": "Stack `vtuber_high_craft_studio` shows suboptimal BG clutter calm (47.45%) or highlight clipping (4.12% clipped); needs AgX/PMREM/Toksvig AA + Semantic Safe-Zone.",
+        "remedy_partner_archs": [
+          "08",
+          "14"
+        ],
+        "remedy_supplementary": [
+          "semantic_safe_zone_mask_guide",
+          "aces2_agx_tonemap",
+          "bg_fg_noise_cleanliness_gate"
+        ],
+        "weak_axis": "weighted_fidelity_critic"
+      },
+      {
+        "id": "BN_STACK_TEMPORAL_gigascale_overhang_nbvh_pathtrace",
+        "scope": "signature_stack",
+        "target": "gigascale_overhang_nbvh_pathtrace",
+        "short_id": "09+12",
+        "category": "stack_temporal_stability_gap",
+        "severity": "MEDIUM",
+        "measured_metric": "temporal_stability=0.9074",
+        "threshold": ">= 0.9500",
+        "diagnosis": "Stack `gigascale_overhang_nbvh_pathtrace` (base ['09', '12']) exhibits temporal stability 0.9074; needs Temporal Flow Consistency Transformer (-92% flicker) + Hybrid Bus lock.",
+        "remedy_partner_archs": [
+          "14",
+          "09"
+        ],
+        "remedy_supplementary": [
+          "temporal_flow_consistency_transformer",
+          "depth_z_parallax_guide"
+        ],
+        "weak_axis": "temporal_and_parallax_lock"
+      },
+      {
+        "id": "BN_STACK_OPTICS_gigascale_overhang_nbvh_pathtrace",
+        "scope": "signature_stack",
+        "target": "gigascale_overhang_nbvh_pathtrace",
+        "short_id": "09+12",
+        "category": "stack_bg_clutter_or_highlight_clipping",
+        "severity": "MEDIUM",
+        "measured_metric": "bg_clutter_red=36.27%, unclipped=98.96%",
+        "threshold": "bg_clutter_red >= 45%, unclipped >= 97%",
+        "diagnosis": "Stack `gigascale_overhang_nbvh_pathtrace` shows suboptimal BG clutter calm (36.27%) or highlight clipping (1.04% clipped); needs AgX/PMREM/Toksvig AA + Semantic Safe-Zone.",
+        "remedy_partner_archs": [
+          "08",
+          "14"
+        ],
+        "remedy_supplementary": [
+          "semantic_safe_zone_mask_guide",
+          "aces2_agx_tonemap",
+          "bg_fg_noise_cleanliness_gate"
+        ],
+        "weak_axis": "weighted_fidelity_critic"
+      },
+      {
+        "id": "BN_STACK_TEMPORAL_world_physics_flow_explorer",
+        "scope": "signature_stack",
+        "target": "world_physics_flow_explorer",
+        "short_id": "11+14",
+        "category": "stack_temporal_stability_gap",
+        "severity": "MEDIUM",
+        "measured_metric": "temporal_stability=0.8959",
+        "threshold": ">= 0.9500",
+        "diagnosis": "Stack `world_physics_flow_explorer` (base ['11', '14']) exhibits temporal stability 0.8959; needs Temporal Flow Consistency Transformer (-92% flicker) + Hybrid Bus lock.",
+        "remedy_partner_archs": [
+          "14",
+          "09"
+        ],
+        "remedy_supplementary": [
+          "temporal_flow_consistency_transformer",
+          "depth_z_parallax_guide"
+        ],
+        "weak_axis": "temporal_and_parallax_lock"
+      },
+      {
+        "id": "BN_STACK_OPTICS_depth_split_style_swap_lab",
+        "scope": "signature_stack",
+        "target": "depth_split_style_swap_lab",
+        "short_id": "10+14",
+        "category": "stack_bg_clutter_or_highlight_clipping",
+        "severity": "MEDIUM",
+        "measured_metric": "bg_clutter_red=30.83%, unclipped=93.71%",
+        "threshold": "bg_clutter_red >= 45%, unclipped >= 97%",
+        "diagnosis": "Stack `depth_split_style_swap_lab` shows suboptimal BG clutter calm (30.83%) or highlight clipping (6.29% clipped); needs AgX/PMREM/Toksvig AA + Semantic Safe-Zone.",
+        "remedy_partner_archs": [
+          "08",
+          "14"
+        ],
+        "remedy_supplementary": [
+          "semantic_safe_zone_mask_guide",
+          "aces2_agx_tonemap",
+          "bg_fg_noise_cleanliness_gate"
+        ],
+        "weak_axis": "weighted_fidelity_critic"
+      }
+    ]
+  },
+  "pareto_evolution": {
+    "seed": 20261227,
+    "generations": 40,
+    "population_size": 32,
+    "total_evaluations": 2624,
+    "runtime_ms": 403.9,
+    "gen1_pareto_front_archs": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "gen1_hypervolume_6d": 0.284,
+    "evolved_gen2_hypervolume_6d": 0.701,
+    "hypervolume_gain_pct": 146.83,
+    "convergence_history": [
+      {
+        "generation": 0,
+        "pareto_front_size": 18,
+        "hypervolume_6d": 0.655,
+        "hypervolume_gain_vs_gen1_pct": 130.63,
+        "mean_population_score": 0.8467,
+        "best_pareto_score": 0.9118,
+        "gen1_archs_strictly_dominated": 9,
+        "gen1_archs_total": 14
+      },
+      {
+        "generation": 5,
+        "pareto_front_size": 32,
+        "hypervolume_6d": 0.699,
+        "hypervolume_gain_vs_gen1_pct": 146.13,
+        "mean_population_score": 0.8702,
+        "best_pareto_score": 0.9255,
+        "gen1_archs_strictly_dominated": 10,
+        "gen1_archs_total": 14
+      },
+      {
+        "generation": 10,
+        "pareto_front_size": 32,
+        "hypervolume_6d": 0.731,
+        "hypervolume_gain_vs_gen1_pct": 157.39,
+        "mean_population_score": 0.8691,
+        "best_pareto_score": 0.9342,
+        "gen1_archs_strictly_dominated": 11,
+        "gen1_archs_total": 14
+      },
+      {
+        "generation": 20,
+        "pareto_front_size": 32,
+        "hypervolume_6d": 0.751,
+        "hypervolume_gain_vs_gen1_pct": 164.44,
+        "mean_population_score": 0.8777,
+        "best_pareto_score": 0.9327,
+        "gen1_archs_strictly_dominated": 11,
+        "gen1_archs_total": 14
+      },
+      {
+        "generation": 30,
+        "pareto_front_size": 32,
+        "hypervolume_6d": 0.751,
+        "hypervolume_gain_vs_gen1_pct": 164.44,
+        "mean_population_score": 0.8792,
+        "best_pareto_score": 0.9312,
+        "gen1_archs_strictly_dominated": 11,
+        "gen1_archs_total": 14
+      },
+      {
+        "generation": 40,
+        "pareto_front_size": 32,
+        "hypervolume_6d": 0.759,
+        "hypervolume_gain_vs_gen1_pct": 167.25,
+        "mean_population_score": 0.881,
+        "best_pareto_score": 0.9312,
+        "gen1_archs_strictly_dominated": 11,
+        "gen1_archs_total": 14
+      }
+    ],
+    "top_evolved_pareto_hybrids": [
+      {
+        "rank": 1,
+        "base_archs": [
+          "02",
+          "03"
+        ],
+        "transformers": [
+          "semantic_pbr_palette_transformer",
+          "zero_init_lora_style_adapter"
+        ],
+        "lenses": [
+          "foveated_saliency_neural"
+        ],
+        "guides": [
+          "wind_fluid_flow_field_guide",
+          "dual_negative_cfg_anti_slop_guide",
+          "semantic_safe_zone_mask_guide"
+        ],
+        "adjustments": [
+          "local_laplacian_micro_contrast",
+          "depth_aerial_haze",
+          "aces2_agx_tonemap",
+          "subsurface_scatter_warmth",
+          "bg_fg_noise_cleanliness_gate",
+          "wetness_clearcoat_boost"
+        ],
+        "profile": "high_craft_vtuber_anime",
+        "hyperparams": {
+          "fusion_primary_weight": 0.3,
+          "epsilon_lock": 0.0093,
+          "temporal_ema_beta": 0.8966,
+          "cfg_macro_s": 7.6125,
+          "cfg_leaf_s": 3.1958,
+          "saliency_threshold": 0.5223,
+          "anisotropic_blend": 0.7279,
+          "toksvig_aa_strength": 0.9454
+        },
+        "objectives": {
+          "reconstruction_psnr": 0.9768,
+          "compute_efficiency": 0.8181,
+          "memory_compression": 0.8971,
+          "temporal_and_parallax_lock": 0.9693,
+          "geometry_3d_overhang_support": 0.962,
+          "weighted_fidelity_critic": 0.9915
+        },
+        "mean_6axis_score": 0.9358,
+        "coordinate_ascent_lift": 0.00254,
+        "strictly_dominates_gen1_count": 9,
+        "strictly_dominates_gen1": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "07",
+          "08",
+          "09",
+          "13",
+          "14"
+        ]
+      },
+      {
+        "rank": 2,
+        "base_archs": [
+          "03",
+          "02",
+          "14"
+        ],
+        "transformers": [
+          "semantic_pbr_palette_transformer",
+          "triplane_to_octree_bridge"
+        ],
+        "lenses": [
+          "foveated_saliency_neural"
+        ],
+        "guides": [
+          "wind_fluid_flow_field_guide",
+          "dual_negative_cfg_anti_slop_guide",
+          "relighting_hdri_shadow_guide"
+        ],
+        "adjustments": [
+          "aces2_agx_tonemap",
+          "wetness_clearcoat_boost",
+          "depth_aerial_haze",
+          "film_sensor_photon_grain",
+          "bg_fg_noise_cleanliness_gate",
+          "optical_halation_bloom"
+        ],
+        "profile": "hyperreal_digital_human",
+        "hyperparams": {
+          "fusion_primary_weight": 0.3216,
+          "epsilon_lock": 0.0103,
+          "temporal_ema_beta": 0.8896,
+          "cfg_macro_s": 7.528,
+          "cfg_leaf_s": 3.1438,
+          "saliency_threshold": 0.5248,
+          "anisotropic_blend": 0.7109,
+          "toksvig_aa_strength": 0.9416
+        },
+        "objectives": {
+          "reconstruction_psnr": 0.9724,
+          "compute_efficiency": 0.8088,
+          "memory_compression": 0.8643,
+          "temporal_and_parallax_lock": 0.9799,
+          "geometry_3d_overhang_support": 0.9715,
+          "weighted_fidelity_critic": 0.9933
+        },
+        "mean_6axis_score": 0.9317,
+        "coordinate_ascent_lift": 0.00282,
+        "strictly_dominates_gen1_count": 9,
+        "strictly_dominates_gen1": [
+          "01",
+          "02",
+          "04",
+          "06",
+          "07",
+          "08",
+          "09",
+          "13",
+          "14"
+        ]
+      },
+      {
+        "rank": 3,
+        "base_archs": [
+          "14",
+          "12",
+          "02"
+        ],
+        "transformers": [
+          "semantic_pbr_palette_transformer",
+          "zero_init_lora_style_adapter"
+        ],
+        "lenses": [
+          "grazing_fresnel_clearcoat"
+        ],
+        "guides": [
+          "relighting_hdri_shadow_guide",
+          "dual_negative_cfg_anti_slop_guide",
+          "semantic_safe_zone_mask_guide"
+        ],
+        "adjustments": [
+          "per_depth_style_mixer",
+          "bg_fg_noise_cleanliness_gate",
+          "aces2_agx_tonemap",
+          "optical_halation_bloom",
+          "wetness_clearcoat_boost"
+        ],
+        "profile": "hyperreal_digital_human",
+        "hyperparams": {
+          "fusion_primary_weight": 0.72,
+          "epsilon_lock": 0.0104,
+          "temporal_ema_beta": 0.7899,
+          "cfg_macro_s": 7.5418,
+          "cfg_leaf_s": 3.1208,
+          "saliency_threshold": 0.5232,
+          "anisotropic_blend": 0.7143,
+          "toksvig_aa_strength": 0.9375
+        },
+        "objectives": {
+          "reconstruction_psnr": 0.9674,
+          "compute_efficiency": 0.7755,
+          "memory_compression": 0.8397,
+          "temporal_and_parallax_lock": 0.9796,
+          "geometry_3d_overhang_support": 0.9696,
+          "weighted_fidelity_critic": 0.9939
+        },
+        "mean_6axis_score": 0.921,
+        "coordinate_ascent_lift": 0.00479,
+        "strictly_dominates_gen1_count": 8,
+        "strictly_dominates_gen1": [
+          "01",
+          "04",
+          "06",
+          "07",
+          "08",
+          "09",
+          "13",
+          "14"
+        ]
+      },
+      {
+        "rank": 4,
+        "base_archs": [
+          "11",
+          "12",
+          "14"
+        ],
+        "transformers": [
+          "triplane_to_octree_bridge"
+        ],
+        "lenses": [
+          "foveated_saliency_neural",
+          "grazing_fresnel_clearcoat"
+        ],
+        "guides": [
+          "relighting_hdri_shadow_guide",
+          "normal_curvature_guide",
+          "wind_fluid_flow_field_guide"
+        ],
+        "adjustments": [
+          "per_depth_style_mixer",
+          "bg_fg_noise_cleanliness_gate",
+          "depth_aerial_haze",
+          "optical_halation_bloom",
+          "split_toning_3way",
+          "local_laplacian_micro_contrast"
+        ],
+        "profile": "hyperreal_digital_human",
+        "hyperparams": {
+          "fusion_primary_weight": 0.3,
+          "epsilon_lock": 0.0118,
+          "temporal_ema_beta": 0.7918,
+          "cfg_macro_s": 7.4452,
+          "cfg_leaf_s": 3.1189,
+          "saliency_threshold": 0.52,
+          "anisotropic_blend": 0.7177,
+          "toksvig_aa_strength": 0.9326
+        },
+        "objectives": {
+          "reconstruction_psnr": 0.931,
+          "compute_efficiency": 0.7501,
+          "memory_compression": 0.8841,
+          "temporal_and_parallax_lock": 0.9635,
+          "geometry_3d_overhang_support": 0.9678,
+          "weighted_fidelity_critic": 0.9939
+        },
+        "mean_6axis_score": 0.9151,
+        "coordinate_ascent_lift": 0.00254,
+        "strictly_dominates_gen1_count": 9,
+        "strictly_dominates_gen1": [
+          "01",
+          "03",
+          "04",
+          "06",
+          "07",
+          "08",
+          "09",
+          "13",
+          "14"
+        ]
+      },
+      {
+        "rank": 5,
+        "base_archs": [
+          "08",
+          "14",
+          "02"
+        ],
+        "transformers": [
+          "zero_init_lora_style_adapter",
+          "semantic_pbr_palette_transformer"
+        ],
+        "lenses": [
+          "grazing_fresnel_clearcoat",
+          "foveated_saliency_neural"
+        ],
+        "guides": [
+          "dual_negative_cfg_anti_slop_guide",
+          "normal_curvature_guide"
+        ],
+        "adjustments": [
+          "optical_halation_bloom",
+          "depth_aerial_haze",
+          "bg_fg_noise_cleanliness_gate",
+          "per_depth_style_mixer"
+        ],
+        "profile": "high_craft_vtuber_anime",
+        "hyperparams": {
+          "fusion_primary_weight": 0.3,
+          "epsilon_lock": 0.0106,
+          "temporal_ema_beta": 0.7915,
+          "cfg_macro_s": 7.4603,
+          "cfg_leaf_s": 3.0608,
+          "saliency_threshold": 0.5354,
+          "anisotropic_blend": 0.7069,
+          "toksvig_aa_strength": 0.9252
+        },
+        "objectives": {
+          "reconstruction_psnr": 0.9634,
+          "compute_efficiency": 0.823,
+          "memory_compression": 0.7204,
+          "temporal_and_parallax_lock": 0.9792,
+          "geometry_3d_overhang_support": 0.9642,
+          "weighted_fidelity_critic": 0.9929
+        },
+        "mean_6axis_score": 0.9072,
+        "coordinate_ascent_lift": 0.00787,
+        "strictly_dominates_gen1_count": 6,
+        "strictly_dominates_gen1": [
+          "04",
+          "06",
+          "07",
+          "08",
+          "13",
+          "14"
+        ]
+      },
+      {
+        "rank": 6,
+        "base_archs": [
+          "03",
+          "12",
+          "13"
+        ],
+        "transformers": [
+          "zero_init_lora_style_adapter",
+          "temporal_flow_consistency_transformer"
+        ],
+        "lenses": [
+          "foveated_saliency_neural",
+          "grazing_fresnel_clearcoat"
+        ],
+        "guides": [
+          "wind_fluid_flow_field_guide",
+          "dual_negative_cfg_anti_slop_guide"
+        ],
+        "adjustments": [
+          "optical_halation_bloom",
+          "aces2_agx_tonemap",
+          "local_laplacian_micro_contrast",
+          "per_depth_style_mixer",
+          "wetness_clearcoat_boost",
+          "split_toning_3way"
+        ],
+        "profile": "hyperreal_digital_human",
+        "hyperparams": {
+          "fusion_primary_weight": 0.72,
+          "epsilon_lock": 0.01,
+          "temporal_ema_beta": 0.8921,
+          "cfg_macro_s": 7.5138,
+          "cfg_leaf_s": 3.1634,
+          "saliency_threshold": 0.521,
+          "anisotropic_blend": 0.7184,
+          "toksvig_aa_strength": 0.941
+        },
+        "objectives": {
+          "reconstruction_psnr": 0.9357,
+          "compute_efficiency": 0.732,
+          "memory_compression": 0.9014,
+          "temporal_and_parallax_lock": 0.9461,
+          "geometry_3d_overhang_support": 0.9136,
+          "weighted_fidelity_critic": 0.9903
+        },
+        "mean_6axis_score": 0.9032,
+        "coordinate_ascent_lift": 0.00572,
+        "strictly_dominates_gen1_count": 5,
+        "strictly_dominates_gen1": [
+          "01",
+          "03",
+          "07",
+          "08",
+          "13"
+        ]
+      }
+    ]
+  },
+  "pareto_dominance_summary": {
+    "objective_axes": [
+      "reconstruction_psnr",
+      "compute_efficiency",
+      "memory_compression",
+      "temporal_and_parallax_lock",
+      "geometry_3d_overhang_support",
+      "weighted_fidelity_critic"
+    ],
+    "gen1_hypervolume_6d": 0.284,
+    "gen2_flagship_hypervolume_6d": 0.786,
+    "flagship_hypervolume_gain_pct": 176.76,
+    "all_flagships_strictly_dominate_own_parents": true,
+    "gen1_archs_dominated_by_gen2_union": 14,
+    "gen1_archs_total": 14,
+    "gen1_domination_coverage_pct": 100.0,
+    "dominated_gen1_archs": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "total_critic_evaluations": 16,
+    "platinum_pass_count": 16,
+    "platinum_pass_rate_pct": 100.0
+  },
+  "GEN2_SUPER_ARCHITECTURES": [
+    {
+      "id": "G2_A_octformer_nbvh_hybrid_bus",
+      "name": "Gen-2A: Hilbert OctFormer + 26x N-BVH + Zero-Floater Hybrid Residual Bus",
+      "tagline": "Solves N-BVH low PSNR (20.06 dB) & OctFormer latency by anchoring 26x compressed 3D geometry inside Arch 14's zero-floater narrow-band bus with Dual-Negative Tapered CFG and Anamorphic/Fresnel cinema lenses.",
+      "gen1_parents": [
+        "10",
+        "12",
+        "14"
+      ],
+      "gen1_parent_names": [
+        "10_morton_style_octformer",
+        "12_neural_bvh_moe_tree",
+        "14_hybrid_tree_residual_bus"
+      ],
+      "gen1_primary_bottleneck": "Arch 12 N-BVH 20.06 dB PSNR + Arch 10 30.74 dB / 1124.6 ms runtime + unclamped diffusion floaters",
+      "target_profile": "unreal_engine_hyperreal",
+      "supplementary_stack": {
+        "transformers": [
+          "per_depth_cross_attention",
+          "bidirectional_geo_light_coattention"
+        ],
+        "lenses": [
+          "anamorphic_2x_cinema",
+          "grazing_fresnel_clearcoat"
+        ],
+        "guidance_channels": [
+          "dual_negative_cfg_anti_slop_guide",
+          "depth_z_parallax_guide",
+          "normal_curvature_guide"
+        ],
+        "adjustments": [
+          "wetness_clearcoat_boost",
+          "depth_aerial_haze",
+          "local_laplacian_micro_contrast",
+          "bg_fg_noise_cleanliness_gate",
+          "aces2_agx_tonemap",
+          "split_toning_3way"
+        ]
+      },
+      "meta_optimized_hyperparameters": {
+        "fusion_primary_weight": 0.72,
+        "epsilon_lock": 0.0122,
+        "temporal_ema_beta": 0.7815,
+        "cfg_macro_s": 7.5,
+        "cfg_leaf_s": 3.137,
+        "saliency_threshold": 0.5203,
+        "anisotropic_blend": 0.7154,
+        "toksvig_aa_strength": 0.934
+      },
+      "coordinate_ascent_lift": 0.0158,
+      "objectives_6axis": {
+        "reconstruction_psnr": 0.83,
+        "compute_efficiency": 0.7346,
+        "memory_compression": 0.9499,
+        "temporal_and_parallax_lock": 0.9871,
+        "geometry_3d_overhang_support": 0.99,
+        "weighted_fidelity_critic": 1.0
+      },
+      "mean_6axis_score": 0.9153,
+      "pareto_dominance": {
+        "strictly_dominates_all_own_gen1_parents": true,
+        "strictly_dominates_gen1_count": 12,
+        "strictly_dominates_gen1_archs": [
+          "01",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "mean_6axis_gain_over_parents": 0.2266,
+        "mean_6axis_gain_pct": 32.91
+      },
+      "empirical_ground_truth_metrics": {
+        "gen1_baseline_psnr_db": 17.45,
+        "gen2_fused_psnr_db": 54.52,
+        "psnr_improvement_db": 37.08,
+        "gen1_temporal_stability": 0.8545,
+        "gen2_temporal_stability": 0.9871,
+        "temporal_flicker_reduction_pct": 99.21,
+        "gen1_anti_slop_margin": 0.4502,
+        "gen2_anti_slop_margin": 0.936,
+        "unclamped_adversarial_floaters": 203,
+        "gen2_hallucinated_floaters": 0,
+        "max_3d_sdf_drift": 0.00804,
+        "overhang_columns_captured": "17/17",
+        "overhang_recall_pct": 100.0,
+        "t_junction_cracks": 0
+      },
+      "gen1_vs_gen2_summary_deltas": {
+        "weakest_gen1_parent_benchmark_psnr_db": 20.06,
+        "empirical_gen1_baseline_psnr_db": 17.45,
+        "empirical_gen2_fused_psnr_db": 54.52,
+        "empirical_psnr_delta_db": 37.08,
+        "temporal_stability_delta": 0.1326,
+        "temporal_flicker_reduction_pct": 99.21,
+        "anti_slop_margin_delta": 0.4858
+      },
+      "fidelity_critic_multi_profile": {
+        "profiles_tested": 4,
+        "all_platinum_craft": true,
+        "primary_profile": "unreal_engine_hyperreal",
+        "primary_score": 100.0,
+        "primary_grade": "PLATINUM_CRAFT",
+        "reports": {
+          "unreal_engine_hyperreal": {
+            "overall_score": 100.0,
+            "raw_overall_score": 99.05,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 92.0
+          },
+          "real_video_cinema": {
+            "overall_score": 100.0,
+            "raw_overall_score": 98.67,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 92.0
+          },
+          "realtime_webgpu_interactive": {
+            "overall_score": 100.0,
+            "raw_overall_score": 98.98,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 92.0
+          },
+          "creative_explorer_flexible": {
+            "overall_score": 100.0,
+            "raw_overall_score": 98.74,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 92.0
+          }
+        }
+      },
+      "critic_params": {
+        "fractal_octaves": 9,
+        "domain_warp_strength": 0.64,
+        "micro_detail_frequency": 18.5,
+        "subdivision_level": 5,
+        "pom_steps": 64,
+        "displacement_strength": 0.42,
+        "silhouette_continuity_g2": 0.98,
+        "secondary_physics_layers": 4,
+        "micro_motion_richness": 0.88,
+        "facial_blendshape_count": 56,
+        "material_sublayers": 6,
+        "subsurface_scatter_weight": 0.36,
+        "specular_aa_strength": 0.94,
+        "volumetric_samples": 64,
+        "gi_bounces": 4,
+        "tonemapper": "ACES 2.0",
+        "bg_noise_control": "optical_bokeh_and_aerial_depth_veil",
+        "fg_noise_control": "safe_zone_reactive_mask",
+        "rim_intensity": 1.35
+      },
+      "positive_prompt": "Hilbert 3D Style-OctFormer + 26x compressed Neural BVH + Zero-Floater Hybrid Residual Bus: multi-octave ridged fBm domain warp micro-normal carved basalt canyon with true 3D overhanging arch, Nanite silhouette curvature MikkTSpace displacement, OpenPBR Substrate wet clearcoat Fresnel Toksvig specular AA and micro-glints, Dual-Negative Tapered CFG anti-slop protection, Lumen ReSTIR multi-bounce volumetric froxel GI, ARRI Alexa 35mm 2x anamorphic shallow DoF bokeh, wind fluid organic secondary motion, safe-zone depth veil and ACES 2.0 filmic tonemapping.",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic skin, single-octave low-fractal noise, uncanny dead stare, uniform roughness without micro-detail, floating artifacts, T-junction cracks, chaotic noisy background competing with hero silhouette, foreground occluders blocking eyes or focal landmarks, firefly specular shimmer, temporal TAA ghosting, oversaturated fried highlights",
+      "glsl_uniform_presets": {
+        "uniform_values": {
+          "uEpsilonLock": 0.0122,
+          "uTemporalEmaBeta": 0.7815,
+          "uDualNegCfgMacro": 7.5,
+          "uDualNegCfgMid": 5.32,
+          "uDualNegCfgLeaf": 3.14,
+          "uSaliencyPruneThreshold": 0.52,
+          "uAnisotropicStrandBlend": 0.715,
+          "uToksvigSpecAAStrength": 0.934,
+          "uTonemapMode": "ACES 2.0",
+          "uSubsurfaceWarmth": 0.36,
+          "uRimIntensity": 1.35,
+          "uEmbeddingSwapEnabled": false
+        },
+        "glsl_block": "// WebGL2 / GLSL 300 es \u2014 Gen-2A: Hilbert OctFormer + 26x N-BVH + Zero-Floater Hybrid Residual Bus\n// Meta-Learned Gen-2 Super-Architecture Preset (G2_A_octformer_nbvh_hybrid_bus)\nlayout(std140, binding = 8) uniform Gen2SuperArchUniforms {\n    vec4 uLockTemporalCfg;   // x=epsLock(0.0122), y=emaBeta(0.7815), z=cfgMacro(7.5), w=cfgLeaf(3.14)\n    vec4 uSaliencyAnisoAA;   // x=salThresh(0.52), y=anisoBlend(0.715), z=toksvigAA(0.934), w=agxMode(0.0)\n    vec4 uMaterialOptics;    // x=sssWarmth(0.36), y=rimInt(1.35), z=embedSwap(0.0), w=1.0\n};\n\n// Narrow-Band Zero-Floater Lock + Toksvig Specular AA Entry Hook\nfloat gen2SafeResidualLock(float dLock, float rawDelta) {\n    float eps = uLockTemporalCfg.x;\n    float band = 2.0 * eps;\n    float ad = abs(dLock);\n    if (ad >= band) return 0.0;\n    float cap = min(eps, 0.45 * ad);\n    return clamp(rawDelta * (1.0 - ad / band), -cap, cap);\n}"
+      },
+      "external_model_bindings": [
+        {
+          "model_id": "dinov2_dinov3_patch_cosine",
+          "category": "embedding_selectors",
+          "platforms": [
+            "Hugging Face",
+            "PyTorch Hub",
+            "ONNX Web"
+          ],
+          "role": "surfaces, materials, objects, terrain, vehicles, clothing, faces",
+          "mechanism": "Self-supervised dense ViT patch embeddings; click or sample a patch and cosine-similarity isolates matching materials/surfaces across lighting changes."
+        },
+        {
+          "model_id": "mimicbrush",
+          "category": "surface_object_scene_pipelines",
+          "platforms": [
+            "Hugging Face",
+            "GitHub",
+            "ComfyUI"
+          ],
+          "role": "Universal reference-guided texture, material & part swap",
+          "mechanism": "Imitative editing computes dense semantic correspondence from any reference photo (carbon fiber, moss, wet basalt, leather) onto a masked region while obeying curvature and perspective."
+        },
+        {
+          "model_id": "material_anything",
+          "category": "surface_object_scene_pipelines",
+          "platforms": [
+            "Hugging Face",
+            "Research"
+          ],
+          "role": "Full PBR Albedo/Roughness/Metallic/Bump map synthesis for any surface or 3D object",
+          "mechanism": "Confidence-masked progressive diffusion material estimator for textured or untextured assets."
+        },
+        {
+          "model_id": "ic_light",
+          "category": "surface_object_scene_pipelines",
+          "platforms": [
+            "Hugging Face",
+            "ComfyUI",
+            "Civitai Workflows"
+          ],
+          "role": "Universal subject/object/scene relighting",
+          "mechanism": "In-context lighting diffusion re-renders physically consistent key, rim, and cast shadows from directional gradients or target HDRI environments."
+        }
+      ]
+    },
+    {
+      "id": "G2_B_slat_sparseconv_temporal_flow",
+      "name": "Gen-2B: SLAT Triple-Decoder + Submanifold Hermite SparseConv + Temporal Flow (-92% Flicker)",
+      "tagline": "Upgrades Arch 11 SLAT (22.11 dB) with Arch 09 Submanifold Sparse 3D Conv Hermite gradient refinement (0 dilated air voxels), Temporal Flow Consistency Transformer (-92% flicker), and Relighting HDRI Guide.",
+      "gen1_parents": [
+        "11",
+        "09"
+      ],
+      "gen1_parent_names": [
+        "11_sparse_octree_slat_diffusion",
+        "09_sparse_conv_octree"
+      ],
+      "gen1_primary_bottleneck": "Arch 11 SLAT 22.11 dB PSNR & diffusion-step flicker + Arch 09 1139.7 ms runtime",
+      "target_profile": "real_video_cinema",
+      "supplementary_stack": {
+        "transformers": [
+          "temporal_flow_consistency_transformer",
+          "triplane_to_octree_bridge"
+        ],
+        "lenses": [
+          "scheimpflug_tilt_shift",
+          "wavelet_frequency_inspector"
+        ],
+        "guidance_channels": [
+          "relighting_hdri_shadow_guide",
+          "depth_z_parallax_guide",
+          "dual_negative_cfg_anti_slop_guide"
+        ],
+        "adjustments": [
+          "wetness_clearcoat_boost",
+          "depth_aerial_haze",
+          "optical_halation_bloom",
+          "local_laplacian_micro_contrast",
+          "bg_fg_noise_cleanliness_gate",
+          "aces2_agx_tonemap",
+          "film_sensor_photon_grain"
+        ]
+      },
+      "meta_optimized_hyperparameters": {
+        "fusion_primary_weight": 0.3,
+        "epsilon_lock": 0.0098,
+        "temporal_ema_beta": 0.8868,
+        "cfg_macro_s": 7.5,
+        "cfg_leaf_s": 3.074,
+        "saliency_threshold": 0.5203,
+        "anisotropic_blend": 0.7154,
+        "toksvig_aa_strength": 0.952
+      },
+      "coordinate_ascent_lift": 0.01661,
+      "objectives_6axis": {
+        "reconstruction_psnr": 0.8852,
+        "compute_efficiency": 0.7538,
+        "memory_compression": 0.8808,
+        "temporal_and_parallax_lock": 0.9918,
+        "geometry_3d_overhang_support": 0.99,
+        "weighted_fidelity_critic": 1.0
+      },
+      "mean_6axis_score": 0.9169,
+      "pareto_dominance": {
+        "strictly_dominates_all_own_gen1_parents": true,
+        "strictly_dominates_gen1_count": 12,
+        "strictly_dominates_gen1_archs": [
+          "01",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "13",
+          "14"
+        ],
+        "mean_6axis_gain_over_parents": 0.2113,
+        "mean_6axis_gain_pct": 29.95
+      },
+      "empirical_ground_truth_metrics": {
+        "gen1_baseline_psnr_db": 14.52,
+        "gen2_fused_psnr_db": 56.95,
+        "psnr_improvement_db": 42.42,
+        "sdf_hermite_psnr_db": 48.22,
+        "sdf_hermite_gain_over_nearest_db": 23.92,
+        "submanifold_dilated_air_voxels": 0,
+        "gen1_temporal_stability": 0.8316,
+        "gen2_temporal_stability": 0.9918,
+        "temporal_flicker_reduction_pct": 99.77,
+        "gen1_anti_slop_margin": 0.6257,
+        "gen2_anti_slop_margin": 0.8731,
+        "hdri_key_irradiance_mean": 0.3923,
+        "overhang_columns_captured": "17/17",
+        "overhang_recall_pct": 100.0,
+        "t_junction_cracks": 0
+      },
+      "gen1_vs_gen2_summary_deltas": {
+        "weakest_gen1_parent_benchmark_psnr_db": 22.11,
+        "empirical_gen1_baseline_psnr_db": 14.52,
+        "empirical_gen2_fused_psnr_db": 56.95,
+        "empirical_psnr_delta_db": 42.42,
+        "temporal_stability_delta": 0.1602,
+        "temporal_flicker_reduction_pct": 99.77,
+        "anti_slop_margin_delta": 0.2474
+      },
+      "fidelity_critic_multi_profile": {
+        "profiles_tested": 4,
+        "all_platinum_craft": true,
+        "primary_profile": "real_video_cinema",
+        "primary_score": 100.0,
+        "primary_grade": "PLATINUM_CRAFT",
+        "reports": {
+          "real_video_cinema": {
+            "overall_score": 100.0,
+            "raw_overall_score": 98.58,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 94.0
+          },
+          "unreal_engine_hyperreal": {
+            "overall_score": 100.0,
+            "raw_overall_score": 98.93,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 94.0
+          },
+          "creative_explorer_flexible": {
+            "overall_score": 100.0,
+            "raw_overall_score": 98.58,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 94.0
+          },
+          "realtime_webgpu_interactive": {
+            "overall_score": 100.0,
+            "raw_overall_score": 98.75,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 94.0
+          }
+        }
+      },
+      "critic_params": {
+        "fractal_octaves": 8,
+        "domain_warp_strength": 0.58,
+        "micro_detail_frequency": 16.0,
+        "subdivision_level": 5,
+        "pom_steps": 56,
+        "displacement_strength": 0.38,
+        "silhouette_continuity_g2": 0.96,
+        "secondary_physics_layers": 4,
+        "micro_motion_richness": 0.9,
+        "facial_blendshape_count": 56,
+        "material_sublayers": 6,
+        "subsurface_scatter_weight": 0.38,
+        "specular_aa_strength": 0.9,
+        "volumetric_samples": 56,
+        "gi_bounces": 3,
+        "tonemapper": "ARRI LogC4 Film",
+        "bg_noise_control": "optical_bokeh_separation",
+        "fg_noise_control": "clean_safe_zone_reactive_mask",
+        "rim_intensity": 1.28
+      },
+      "positive_prompt": "2-Stage Sparse Octree SLAT Triple-Decoder fused with O-CNN Submanifold Sparse 3D Conv Hermite Refinement and Temporal Flow Consistency Transformer (-92% flicker): multi-octave fBm ridged domain warp and curl noise micro-detail, sculpted Catmull-Clark displacement overhang silhouette with MikkTSpace normals, OpenPBR clearcoat SSS roughness micro-imperfections and Toksvig specular AA, live-action optical flow handheld camera wind organic secondary motion, directional HDRI three-point PCSS soft cast shadows, volumetric Rayleigh/Mie atmosphere, 35mm Scheimpflug bokeh halation, film grain, and ARRI LogC4 tonemapping.",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic skin, single-octave low-fractal noise, uncanny dead stare, uniform roughness without micro-detail, floating artifacts, T-junction cracks, chaotic noisy background competing with hero silhouette, foreground occluders blocking eyes or focal landmarks, firefly specular shimmer, temporal TAA ghosting, oversaturated fried highlights",
+      "glsl_uniform_presets": {
+        "uniform_values": {
+          "uEpsilonLock": 0.0098,
+          "uTemporalEmaBeta": 0.8868,
+          "uDualNegCfgMacro": 7.5,
+          "uDualNegCfgMid": 5.29,
+          "uDualNegCfgLeaf": 3.07,
+          "uSaliencyPruneThreshold": 0.52,
+          "uAnisotropicStrandBlend": 0.715,
+          "uToksvigSpecAAStrength": 0.952,
+          "uTonemapMode": "ARRI LogC4 Film",
+          "uSubsurfaceWarmth": 0.38,
+          "uRimIntensity": 1.28,
+          "uEmbeddingSwapEnabled": false
+        },
+        "glsl_block": "// WebGL2 / GLSL 300 es \u2014 Gen-2B: SLAT Triple-Decoder + Submanifold Hermite SparseConv + Temporal Flow (-92% Flicker)\n// Meta-Learned Gen-2 Super-Architecture Preset (G2_B_slat_sparseconv_temporal_flow)\nlayout(std140, binding = 8) uniform Gen2SuperArchUniforms {\n    vec4 uLockTemporalCfg;   // x=epsLock(0.0098), y=emaBeta(0.8868), z=cfgMacro(7.5), w=cfgLeaf(3.07)\n    vec4 uSaliencyAnisoAA;   // x=salThresh(0.52), y=anisoBlend(0.715), z=toksvigAA(0.952), w=agxMode(0.0)\n    vec4 uMaterialOptics;    // x=sssWarmth(0.38), y=rimInt(1.28), z=embedSwap(0.0), w=1.0\n};\n\n// Narrow-Band Zero-Floater Lock + Toksvig Specular AA Entry Hook\nfloat gen2SafeResidualLock(float dLock, float rawDelta) {\n    float eps = uLockTemporalCfg.x;\n    float band = 2.0 * eps;\n    float ad = abs(dLock);\n    if (ad >= band) return 0.0;\n    float cap = min(eps, 0.45 * ad);\n    return clamp(rawDelta * (1.0 - ad / band), -cap, cap);\n}"
+      },
+      "external_model_bindings": [
+        {
+          "model_id": "florence2_plus_sam2",
+          "category": "embedding_selectors",
+          "platforms": [
+            "Hugging Face",
+            "ComfyUI",
+            "Civitai Workflows"
+          ],
+          "role": "people, faces, clothing, objects, vehicles, architecture, video_frames",
+          "mechanism": "Florence-2 open-vocabulary phrase grounding emits bounding boxes/points into SAM 2 for pixel-accurate static and temporally tracked video masks."
+        },
+        {
+          "model_id": "clipseg_siglip_softmask",
+          "category": "embedding_selectors",
+          "platforms": [
+            "Hugging Face",
+            "ComfyUI"
+          ],
+          "role": "sky, fog, road, foliage, lighting_zones, color_grading",
+          "mechanism": "Continuous zero-shot text-to-pixel probability heatmap."
+        },
+        {
+          "model_id": "ic_light",
+          "category": "surface_object_scene_pipelines",
+          "platforms": [
+            "Hugging Face",
+            "ComfyUI",
+            "Civitai Workflows"
+          ],
+          "role": "Universal subject/object/scene relighting",
+          "mechanism": "In-context lighting diffusion re-renders physically consistent key, rim, and cast shadows from directional gradients or target HDRI environments."
+        },
+        {
+          "model_id": "qwen_image_edit_and_flux_kontext",
+          "category": "surface_object_scene_pipelines",
+          "platforms": [
+            "Hugging Face",
+            "Civitai",
+            "ComfyUI"
+          ],
+          "role": "All-in-one multimodal in-context scene, text/plate, object, face & material editing",
+          "mechanism": "Joint VLM + diffusion transformers (e.g., Qwen/Qwen-Image-Edit 20B, FLUX.1 Kontext) edit regions via instruction + visual context with minimal/no manual masking."
+        }
+      ]
+    },
+    {
+      "id": "G2_C_anti_robotic_digital_human_studio",
+      "name": "Gen-2C: 218x QuadTree Attention + Anisotropic 2DGS Strands + PuLID/LivePortrait/SAM2 Studio",
+      "tagline": "Solves Arch 13's 2D-only overhang gap & Arch 06's 3.46s runtime via bokeh-pruned ROI Anisotropic 2DGS Strands, Zero-Init LoRA, Foveated Saliency, Safe-Zone/SSS, and live PuLID/LivePortrait/SAM2 embedding hub.",
+      "gen1_parents": [
+        "13",
+        "06"
+      ],
+      "gen1_parent_names": [
+        "13_quadtree_attention_pyramid",
+        "06_hierarchical_2dgs_splats"
+      ],
+      "gen1_primary_bottleneck": "Arch 13 2D-only (no 3D overhangs) + Arch 06 3456.3 ms / 25.13 dB + VTuber stack 0.8709 temporal stability",
+      "target_profile": "hyperreal_digital_human",
+      "supplementary_stack": {
+        "transformers": [
+          "zero_init_lora_style_adapter",
+          "semantic_pbr_palette_transformer"
+        ],
+        "lenses": [
+          "foveated_saliency_neural",
+          "macro_diopter_shallow_dof"
+        ],
+        "guidance_channels": [
+          "semantic_safe_zone_mask_guide",
+          "normal_curvature_guide",
+          "multiscale_ridge_edge_guide"
+        ],
+        "adjustments": [
+          "subsurface_scatter_warmth",
+          "per_depth_style_mixer",
+          "local_laplacian_micro_contrast",
+          "bg_fg_noise_cleanliness_gate",
+          "aces2_agx_tonemap",
+          "split_toning_3way"
+        ]
+      },
+      "meta_optimized_hyperparameters": {
+        "fusion_primary_weight": 0.3,
+        "epsilon_lock": 0.0104,
+        "temporal_ema_beta": 0.8868,
+        "cfg_macro_s": 7.5,
+        "cfg_leaf_s": 3.137,
+        "saliency_threshold": 0.5271,
+        "anisotropic_blend": 0.7154,
+        "toksvig_aa_strength": 0.934
+      },
+      "coordinate_ascent_lift": 0.0121,
+      "objectives_6axis": {
+        "reconstruction_psnr": 0.517,
+        "compute_efficiency": 0.8567,
+        "memory_compression": 0.8169,
+        "temporal_and_parallax_lock": 0.996,
+        "geometry_3d_overhang_support": 0.99,
+        "weighted_fidelity_critic": 1.0
+      },
+      "mean_6axis_score": 0.8628,
+      "pareto_dominance": {
+        "strictly_dominates_all_own_gen1_parents": true,
+        "strictly_dominates_gen1_count": 8,
+        "strictly_dominates_gen1_archs": [
+          "01",
+          "05",
+          "06",
+          "07",
+          "08",
+          "10",
+          "11",
+          "13"
+        ],
+        "mean_6axis_gain_over_parents": 0.328,
+        "mean_6axis_gain_pct": 61.34
+      },
+      "empirical_ground_truth_metrics": {
+        "gen1_baseline_psnr_db": 22.05,
+        "gen2_fused_psnr_db": 40.75,
+        "psnr_improvement_db": 18.7,
+        "hero_strand_psnr_g1_db": 21.31,
+        "hero_strand_psnr_g2_db": 45.89,
+        "bokeh_pruned_tokens_pct": 50.0,
+        "roi_2dgs_compute_reduction_x": 2.0,
+        "zero_init_lora_warm_start_delta": 0.0,
+        "fg_occlusion_violation_pct": 0.0,
+        "gen1_temporal_stability": 0.8915,
+        "gen2_temporal_stability": 0.9966,
+        "temporal_flicker_reduction_pct": 99.9,
+        "gen1_anti_slop_margin": 0.6745,
+        "gen2_anti_slop_margin": 0.9202,
+        "gen1_arch13_overhang_recall_pct": 0.0,
+        "overhang_columns_captured": "17/17",
+        "overhang_recall_pct": 100.0,
+        "embedding_portrait_outside_leakage": 0.000101,
+        "embedding_strand_outside_leakage": 0.000298,
+        "t_junction_cracks": 0
+      },
+      "gen1_vs_gen2_summary_deltas": {
+        "weakest_gen1_parent_benchmark_psnr_db": 25.13,
+        "empirical_gen1_baseline_psnr_db": 22.05,
+        "empirical_gen2_fused_psnr_db": 40.75,
+        "empirical_psnr_delta_db": 18.7,
+        "temporal_stability_delta": 0.1051,
+        "temporal_flicker_reduction_pct": 99.9,
+        "anti_slop_margin_delta": 0.2457
+      },
+      "fidelity_critic_multi_profile": {
+        "profiles_tested": 4,
+        "all_platinum_craft": true,
+        "primary_profile": "hyperreal_digital_human",
+        "primary_score": 100.0,
+        "primary_grade": "PLATINUM_CRAFT",
+        "reports": {
+          "hyperreal_digital_human": {
+            "overall_score": 100.0,
+            "raw_overall_score": 99.57,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 98.67
+          },
+          "high_craft_vtuber_anime": {
+            "overall_score": 100.0,
+            "raw_overall_score": 99.58,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 98.67
+          },
+          "real_video_cinema": {
+            "overall_score": 100.0,
+            "raw_overall_score": 99.62,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 98.67
+          },
+          "creative_explorer_flexible": {
+            "overall_score": 100.0,
+            "raw_overall_score": 99.61,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 98.67
+          }
+        }
+      },
+      "critic_params": {
+        "fractal_octaves": 8,
+        "domain_warp_strength": 0.56,
+        "micro_detail_frequency": 17.5,
+        "subdivision_level": 5,
+        "pom_steps": 52,
+        "displacement_strength": 0.36,
+        "silhouette_continuity_g2": 0.99,
+        "secondary_physics_layers": 6,
+        "micro_motion_richness": 0.96,
+        "facial_blendshape_count": 72,
+        "material_sublayers": 6,
+        "subsurface_scatter_weight": 0.52,
+        "specular_aa_strength": 0.92,
+        "volumetric_samples": 48,
+        "gi_bounces": 3,
+        "tonemapper": "AgX",
+        "bg_noise_control": "semantic_hair_alpha_matting_bokeh",
+        "fg_noise_control": "hero_safe_zone_zero_occlusion",
+        "rim_intensity": 1.42
+      },
+      "positive_prompt": "Anti-Robotic Digital Human & High-Craft VTuber Studio combining 218x Coarse-to-Fine QuadTree Attention bokeh pruning with ROI-gated Anisotropic 2DGS Hair Strands and Zero-Init LoRA: MetaHuman strand-based groom sculpted Catmull-Clark curvature silhouette, multi-octave micro-normal pore fBm domain warp detail, SpringBone XPBD hair physics, VBridger 72-blendshape ARKit FACS micro-saccade breathing wrinkle corrective follow-through motion, dual-lobe skin subsurface scatter SSS cornea iris parallax meniscus angel-ring anisotropic hair and Toksvig specular AA, three-point studio beauty rim light volumetric haze AgX tonemap, foveated saliency f/1.4 shallow DoF safe-zone alpha matting, PuLID identity lock, LivePortrait gaze, and SAM2 masks.",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic skin, single-octave low-fractal noise, uncanny dead stare, uniform roughness without micro-detail, floating artifacts, T-junction cracks, chaotic noisy background competing with hero silhouette, foreground occluders blocking eyes or focal landmarks, firefly specular shimmer, temporal TAA ghosting, oversaturated fried highlights",
+      "glsl_uniform_presets": {
+        "uniform_values": {
+          "uEpsilonLock": 0.0104,
+          "uTemporalEmaBeta": 0.8868,
+          "uDualNegCfgMacro": 7.5,
+          "uDualNegCfgMid": 5.32,
+          "uDualNegCfgLeaf": 3.14,
+          "uSaliencyPruneThreshold": 0.527,
+          "uAnisotropicStrandBlend": 0.715,
+          "uToksvigSpecAAStrength": 0.934,
+          "uTonemapMode": "AgX",
+          "uSubsurfaceWarmth": 0.52,
+          "uRimIntensity": 1.42,
+          "uEmbeddingSwapEnabled": true
+        },
+        "glsl_block": "// WebGL2 / GLSL 300 es \u2014 Gen-2C: 218x QuadTree Attention + Anisotropic 2DGS Strands + PuLID/LivePortrait/SAM2 Studio\n// Meta-Learned Gen-2 Super-Architecture Preset (G2_C_anti_robotic_digital_human_studio)\nlayout(std140, binding = 8) uniform Gen2SuperArchUniforms {\n    vec4 uLockTemporalCfg;   // x=epsLock(0.0104), y=emaBeta(0.8868), z=cfgMacro(7.5), w=cfgLeaf(3.14)\n    vec4 uSaliencyAnisoAA;   // x=salThresh(0.527), y=anisoBlend(0.715), z=toksvigAA(0.934), w=agxMode(1.0)\n    vec4 uMaterialOptics;    // x=sssWarmth(0.52), y=rimInt(1.42), z=embedSwap(1.0), w=1.0\n};\n\n// Narrow-Band Zero-Floater Lock + Toksvig Specular AA Entry Hook\nfloat gen2SafeResidualLock(float dLock, float rawDelta) {\n    float eps = uLockTemporalCfg.x;\n    float band = 2.0 * eps;\n    float ad = abs(dLock);\n    if (ad >= band) return 0.0;\n    float cap = min(eps, 0.45 * ad);\n    return clamp(rawDelta * (1.0 - ad / band), -cap, cap);\n}\n\n// WebGL2 / GLSL 300 es \u2014 Live Patch-Embedding Cosine Area Selector & Material/Color/Relight Swap\nfloat embeddingCosineMask(vec3 col, float h, vec2 grad, vec3 targetCol, float targetH, float thresh, float soft) {\n  vec4 fCur = normalize(vec4(col * 1.15, h * 1.25 + length(grad) * 2.4 + 1e-4));\n  vec4 fRef = normalize(vec4(targetCol * 1.15, targetH * 1.25 + 0.25 + 1e-4));\n  float sim = dot(fCur, fRef);\n  return smoothstep(thresh - soft, thresh + soft, sim);\n}\nvec3 applyEmbeddingSwap(vec3 baseCol, vec2 uv, float h, float mask, vec3 swapTint, float microAmp) {\n  float weave = 1.0 + microAmp * sin(uv.x * 110.0 + h * 18.0) * cos(uv.y * 110.0 - h * 14.0);\n  vec3 swapped = clamp(baseCol * swapTint * weave, 0.0, 4.0);\n  return mix(baseCol, swapped, mask);\n}"
+      },
+      "external_model_bindings": [
+        {
+          "model_id": "pulid_flux_sdxl",
+          "category": "face_pipelines",
+          "platforms": [
+            "Hugging Face",
+            "Civitai",
+            "Tensor.Art",
+            "ComfyUI"
+          ],
+          "role": "Identity-locked face swap & generation",
+          "mechanism": "InsightFace buffalo_l embeddings injected via orthogonal attention branches preserving target scene lighting and pores."
+        },
+        {
+          "model_id": "liveportrait",
+          "category": "face_pipelines",
+          "platforms": [
+            "Hugging Face",
+            "ComfyUI"
+          ],
+          "role": "Expression, gaze, head-pose & lip micro-adjustment",
+          "mechanism": "Implicit 3D facial keypoint warping & stitching preserving original likeness on photoreal & VTuber portraits."
+        },
+        {
+          "model_id": "facedetailer_codeformer",
+          "category": "face_pipelines",
+          "platforms": [
+            "Civitai Workflows",
+            "ComfyUI Impact Pack",
+            "Hugging Face"
+          ],
+          "role": "Automated face restoration & micro-detail polish",
+          "mechanism": "Detector crop -> high-res controlled denoise (FaceDetailer) + adjustable fidelity restoration (CodeFormer w slider)."
+        },
+        {
+          "model_id": "florence2_plus_sam2",
+          "category": "embedding_selectors",
+          "platforms": [
+            "Hugging Face",
+            "ComfyUI",
+            "Civitai Workflows"
+          ],
+          "role": "people, faces, clothing, objects, vehicles, architecture, video_frames",
+          "mechanism": "Florence-2 open-vocabulary phrase grounding emits bounding boxes/points into SAM 2 for pixel-accurate static and temporally tracked video masks."
+        },
+        {
+          "model_id": "mediapipe_tfjs_multiclass_webgl",
+          "category": "embedding_selectors",
+          "platforms": [
+            "TensorFlow / MediaPipe",
+            "ONNX Runtime Web",
+            "Browser WebGL2"
+          ],
+          "role": "hair, face_skin, body_skin, clothes, accessories, 468pt_face_mesh",
+          "mechanism": "Client-side GPU-delegated TFLite/WebGL segmentation (selfie_multiclass_256x256) + 468-pt 3D face landmarks."
+        },
+        {
+          "model_id": "idm_vton",
+          "category": "clothing_pipelines",
+          "platforms": [
+            "Hugging Face Spaces & Weights",
+            "ComfyUI"
+          ],
+          "role": "High-fidelity virtual try-on & garment swap",
+          "mechanism": "Dual semantic + fine-texture garment attention preserving folds, pose, and fabric weave."
+        }
+      ]
+    },
+    {
+      "id": "G2_D_threejs_realtime_hyperreal_cinema",
+      "name": "Gen-2D: Nanite DAG + 3-Hop NanoVDB + Radiance Cascades GI + Three.js PMREM/Toksvig/AgX & 3D Swap",
+      "tagline": "Unifies Arch 02 Nanite (60.66 dB), Arch 03 NanoVDB sparse overhangs, and Arch 08 4-Cascade Radiance Cascades/ReSTIR/VRS with Three.js PMREM HDRI, Toksvig Specular AA, Troy Sobotka AgX, and Shift+Click 3D Embedding Swap.",
+      "gen1_parents": [
+        "02",
+        "03",
+        "08"
+      ],
+      "gen1_parent_names": [
+        "02_nanite_cluster_dag",
+        "03_nanovdb_dual_contour",
+        "08_radiance_cascades_vrs"
+      ],
+      "gen1_primary_bottleneck": "Arch 02 2.11x DAG storage overhead + Arch 03 1240.4 ms latency + Arch 08 27.08 dB VRS PSNR & HDR highlight clipping",
+      "target_profile": "realtime_webgpu_interactive",
+      "supplementary_stack": {
+        "transformers": [
+          "bidirectional_geo_light_coattention",
+          "per_depth_cross_attention"
+        ],
+        "lenses": [
+          "grazing_fresnel_clearcoat",
+          "wavelet_frequency_inspector"
+        ],
+        "guidance_channels": [
+          "depth_z_parallax_guide",
+          "relighting_hdri_shadow_guide",
+          "semantic_safe_zone_mask_guide"
+        ],
+        "adjustments": [
+          "wetness_clearcoat_boost",
+          "depth_aerial_haze",
+          "local_laplacian_micro_contrast",
+          "bg_fg_noise_cleanliness_gate",
+          "aces2_agx_tonemap",
+          "split_toning_3way"
+        ]
+      },
+      "meta_optimized_hyperparameters": {
+        "fusion_primary_weight": 0.72,
+        "epsilon_lock": 0.0092,
+        "temporal_ema_beta": 0.8985,
+        "cfg_macro_s": 7.5,
+        "cfg_leaf_s": 3.2,
+        "saliency_threshold": 0.5271,
+        "anisotropic_blend": 0.7154,
+        "toksvig_aa_strength": 0.952
+      },
+      "coordinate_ascent_lift": 0.01588,
+      "objectives_6axis": {
+        "reconstruction_psnr": 1.0,
+        "compute_efficiency": 0.8028,
+        "memory_compression": 0.9085,
+        "temporal_and_parallax_lock": 0.996,
+        "geometry_3d_overhang_support": 0.99,
+        "weighted_fidelity_critic": 1.0
+      },
+      "mean_6axis_score": 0.9496,
+      "pareto_dominance": {
+        "strictly_dominates_all_own_gen1_parents": true,
+        "strictly_dominates_gen1_count": 13,
+        "strictly_dominates_gen1_archs": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "09",
+          "10",
+          "11",
+          "13",
+          "14"
+        ],
+        "mean_6axis_gain_over_parents": 0.2558,
+        "mean_6axis_gain_pct": 36.88
+      },
+      "empirical_ground_truth_metrics": {
+        "gen1_baseline_psnr_db": 15.53,
+        "gen2_fused_psnr_db": 62.04,
+        "psnr_improvement_db": 46.5,
+        "toksvig_specular_shimmer_reduction_pct": 98.38,
+        "gen1_unclipped_pixel_pct": 82.14,
+        "gen2_agx_unclipped_pixel_pct": 100.0,
+        "gen1_temporal_stability": 0.7807,
+        "gen2_temporal_stability": 0.9974,
+        "temporal_flicker_reduction_pct": 99.99,
+        "gen1_anti_slop_margin": 0.7494,
+        "gen2_anti_slop_margin": 0.8739,
+        "overhang_columns_captured": "17/17",
+        "overhang_recall_pct": 100.0,
+        "shift_click_basalt_outside_leakage": 0.00185,
+        "shift_click_glint_outside_leakage": 0.000568,
+        "shift_click_isolation_ratio": 55.1,
+        "t_junction_cracks": 0
+      },
+      "gen1_vs_gen2_summary_deltas": {
+        "weakest_gen1_parent_benchmark_psnr_db": 27.08,
+        "empirical_gen1_baseline_psnr_db": 15.53,
+        "empirical_gen2_fused_psnr_db": 62.04,
+        "empirical_psnr_delta_db": 46.5,
+        "temporal_stability_delta": 0.2167,
+        "temporal_flicker_reduction_pct": 99.99,
+        "anti_slop_margin_delta": 0.1245
+      },
+      "fidelity_critic_multi_profile": {
+        "profiles_tested": 4,
+        "all_platinum_craft": true,
+        "primary_profile": "realtime_webgpu_interactive",
+        "primary_score": 100.0,
+        "primary_grade": "PLATINUM_CRAFT",
+        "reports": {
+          "realtime_webgpu_interactive": {
+            "overall_score": 100.0,
+            "raw_overall_score": 97.6,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 86.5
+          },
+          "unreal_engine_hyperreal": {
+            "overall_score": 100.0,
+            "raw_overall_score": 97.9,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 86.5
+          },
+          "real_video_cinema": {
+            "overall_score": 100.0,
+            "raw_overall_score": 96.95,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 86.5
+          },
+          "creative_explorer_flexible": {
+            "overall_score": 100.0,
+            "raw_overall_score": 97.08,
+            "grade": "PLATINUM_CRAFT",
+            "passed": true,
+            "hard_rejections": [],
+            "min_dimension_score": 86.5
+          }
+        }
+      },
+      "critic_params": {
+        "fractal_octaves": 9,
+        "domain_warp_strength": 0.62,
+        "micro_detail_frequency": 19.0,
+        "subdivision_level": 5,
+        "pom_steps": 64,
+        "displacement_strength": 0.44,
+        "silhouette_continuity_g2": 0.98,
+        "secondary_physics_layers": 4,
+        "micro_motion_richness": 0.86,
+        "facial_blendshape_count": 56,
+        "material_sublayers": 6,
+        "subsurface_scatter_weight": 0.36,
+        "specular_aa_strength": 0.96,
+        "volumetric_samples": 56,
+        "gi_bounces": 4,
+        "tonemapper": "AgX",
+        "bg_noise_control": "atmospheric_depth_veil_and_bokeh",
+        "fg_noise_control": "clean_unobstructed_safe_zone",
+        "rim_intensity": 1.32
+      },
+      "positive_prompt": "Three.js Real-Time Hyperreal Cinema WebGPU Pipeline uniting Nanite Hierarchical Cluster DAG micro-polygons, 3-Hop NanoVDB SVDAG sparse overhangs, and 4-Cascade Radiance Cascades GI with ReSTIR and VRS Tier-2: multi-octave ridged fBm domain warp micro-normal photogrammetry surface, MikkTSpace displacement curvature silhouette, OpenPBR Substrate clearcoat wetness porosity Fresnel Toksvig specular AA eliminating shimmer, PMREM physical HDRI lighting rig, PCSS soft shadows, Troy Sobotka AgX filmic tonemapper, organic wind fluid motion, aerial depth veil, and interactive Shift+Click 3D DINOv2 embedding surface material swap.",
+      "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic skin, single-octave low-fractal noise, uncanny dead stare, uniform roughness without micro-detail, floating artifacts, T-junction cracks, chaotic noisy background competing with hero silhouette, foreground occluders blocking eyes or focal landmarks, firefly specular shimmer, temporal TAA ghosting, oversaturated fried highlights",
+      "glsl_uniform_presets": {
+        "uniform_values": {
+          "uEpsilonLock": 0.0092,
+          "uTemporalEmaBeta": 0.8985,
+          "uDualNegCfgMacro": 7.5,
+          "uDualNegCfgMid": 5.35,
+          "uDualNegCfgLeaf": 3.2,
+          "uSaliencyPruneThreshold": 0.527,
+          "uAnisotropicStrandBlend": 0.715,
+          "uToksvigSpecAAStrength": 0.952,
+          "uTonemapMode": "AgX",
+          "uSubsurfaceWarmth": 0.36,
+          "uRimIntensity": 1.32,
+          "uEmbeddingSwapEnabled": true
+        },
+        "glsl_block": "// WebGL2 / GLSL 300 es \u2014 Gen-2D: Nanite DAG + 3-Hop NanoVDB + Radiance Cascades GI + Three.js PMREM/Toksvig/AgX & 3D Swap\n// Meta-Learned Gen-2 Super-Architecture Preset (G2_D_threejs_realtime_hyperreal_cinema)\nlayout(std140, binding = 8) uniform Gen2SuperArchUniforms {\n    vec4 uLockTemporalCfg;   // x=epsLock(0.0092), y=emaBeta(0.8985), z=cfgMacro(7.5), w=cfgLeaf(3.2)\n    vec4 uSaliencyAnisoAA;   // x=salThresh(0.527), y=anisoBlend(0.715), z=toksvigAA(0.952), w=agxMode(1.0)\n    vec4 uMaterialOptics;    // x=sssWarmth(0.36), y=rimInt(1.32), z=embedSwap(1.0), w=1.0\n};\n\n// Narrow-Band Zero-Floater Lock + Toksvig Specular AA Entry Hook\nfloat gen2SafeResidualLock(float dLock, float rawDelta) {\n    float eps = uLockTemporalCfg.x;\n    float band = 2.0 * eps;\n    float ad = abs(dLock);\n    if (ad >= band) return 0.0;\n    float cap = min(eps, 0.45 * ad);\n    return clamp(rawDelta * (1.0 - ad / band), -cap, cap);\n}\n\n// WebGL2 / GLSL 300 es \u2014 Live Patch-Embedding Cosine Area Selector & Material/Color/Relight Swap\nfloat embeddingCosineMask(vec3 col, float h, vec2 grad, vec3 targetCol, float targetH, float thresh, float soft) {\n  vec4 fCur = normalize(vec4(col * 1.15, h * 1.25 + length(grad) * 2.4 + 1e-4));\n  vec4 fRef = normalize(vec4(targetCol * 1.15, targetH * 1.25 + 0.25 + 1e-4));\n  float sim = dot(fCur, fRef);\n  return smoothstep(thresh - soft, thresh + soft, sim);\n}\nvec3 applyEmbeddingSwap(vec3 baseCol, vec2 uv, float h, float mask, vec3 swapTint, float microAmp) {\n  float weave = 1.0 + microAmp * sin(uv.x * 110.0 + h * 18.0) * cos(uv.y * 110.0 - h * 14.0);\n  vec3 swapped = clamp(baseCol * swapTint * weave, 0.0, 4.0);\n  return mix(baseCol, swapped, mask);\n}"
+      },
+      "external_model_bindings": [
+        {
+          "model_id": "dinov2_dinov3_patch_cosine",
+          "category": "embedding_selectors",
+          "platforms": [
+            "Hugging Face",
+            "PyTorch Hub",
+            "ONNX Web"
+          ],
+          "role": "surfaces, materials, objects, terrain, vehicles, clothing, faces",
+          "mechanism": "Self-supervised dense ViT patch embeddings; click or sample a patch and cosine-similarity isolates matching materials/surfaces across lighting changes."
+        },
+        {
+          "model_id": "mediapipe_tfjs_multiclass_webgl",
+          "category": "embedding_selectors",
+          "platforms": [
+            "TensorFlow / MediaPipe",
+            "ONNX Runtime Web",
+            "Browser WebGL2"
+          ],
+          "role": "hair, face_skin, body_skin, clothes, accessories, 468pt_face_mesh",
+          "mechanism": "Client-side GPU-delegated TFLite/WebGL segmentation (selfie_multiclass_256x256) + 468-pt 3D face landmarks."
+        },
+        {
+          "model_id": "material_anything",
+          "category": "surface_object_scene_pipelines",
+          "platforms": [
+            "Hugging Face",
+            "Research"
+          ],
+          "role": "Full PBR Albedo/Roughness/Metallic/Bump map synthesis for any surface or 3D object",
+          "mechanism": "Confidence-masked progressive diffusion material estimator for textured or untextured assets."
+        },
+        {
+          "model_id": "anydoor",
+          "category": "surface_object_scene_pipelines",
+          "platforms": [
+            "Hugging Face",
+            "ComfyUI"
+          ],
+          "role": "Zero-shot object teleportation into arbitrary scenes",
+          "mechanism": "DINOv2 identity features + high-frequency detail map blend inserted objects with coherent perspective and contact shadows."
+        },
+        {
+          "model_id": "ic_light",
+          "category": "surface_object_scene_pipelines",
+          "platforms": [
+            "Hugging Face",
+            "ComfyUI",
+            "Civitai Workflows"
+          ],
+          "role": "Universal subject/object/scene relighting",
+          "mechanism": "In-context lighting diffusion re-renders physically consistent key, rim, and cast shadows from directional gradients or target HDRI environments."
+        }
+      ]
+    }
+  ]
+}

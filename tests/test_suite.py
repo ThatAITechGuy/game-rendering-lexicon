@@ -167,28 +167,69 @@ def test_variation_matrix_and_custom_recipe():
     print(f"[PASS] VariationMatrix: 12 worlds x 10 cameras, 52-var catalog & custom JSON recipe ({len(out)}/{len(out)} passing) verified")
 
 
-def test_adaptive_hyperrealism_8_architectures():
+def test_adaptive_hyperrealism_14_architectures():
     from adaptive_hyperrealism.benchmark_arena import run_arena
     res = run_arena()
-    assert res["architectures_tested"] == 8, f"Expected 8 architectures, got {res['architectures_tested']}"
+    assert res["architectures_tested"] == 14, f"Expected 14 architectures, got {res['architectures_tested']}"
     assert res["all_zero_cracks"], "Every modern adaptive architecture must achieve 0 T-junction cracks!"
-    assert res["all_passed_critic"], "All 8 adaptive architectures must pass the weighted FidelityCritic!"
+    assert res["all_passed_critic"], "All 14 adaptive architectures must pass the weighted FidelityCritic!"
     assert os.path.exists(os.path.join(ROOT, "adaptive_hyperrealism", "BENCHMARK_REPORT.md"))
-    print(f"[PASS] AdaptiveHyperrealism: all 8 modern architectures verified (0 cracks, 8/8 critic PASS) vs. Classic Quadtree baseline")
+    print(f"[PASS] AdaptiveHyperrealism: all 14 modern architectures (01-08 GPU + 09-14 AI/ML Tree Remakes) verified (0 cracks, 14/14 critic PASS)")
+
+
+def test_supplementary_layers_and_embedding_hub():
+    from supplementary_layers.lenses_and_optics import LENS_REGISTRY, run_lens_benchmark
+    from supplementary_layers.transformers_and_adapters import TRANSFORMER_REGISTRY, run_transformer_benchmark
+    from supplementary_layers.guided_conditioning import GUIDANCE_REGISTRY, run_guidance_benchmark
+    from supplementary_layers.adjustments_and_composer import ADJUSTMENT_REGISTRY, SIGNATURE_STACK_PRESETS, run_stack_benchmark
+    from supplementary_layers.embedding_selector_hub import run_embedding_hub_benchmark
+
+    assert len(LENS_REGISTRY) == 8 and len(TRANSFORMER_REGISTRY) == 6
+    assert len(GUIDANCE_REGISTRY) == 7 and len(ADJUSTMENT_REGISTRY) == 10 and len(SIGNATURE_STACK_PRESETS) == 6
+    lb = run_lens_benchmark()
+    tb = run_transformer_benchmark()
+    gb = run_guidance_benchmark()
+    sb = run_stack_benchmark()
+    eh = run_embedding_hub_benchmark()
+    assert lb.get("all_assertions_passed", True)
+    assert tb.get("all_assertions_passed", True)
+    assert eh["verified_external_models"] >= 19 and eh["zero_background_leak_verified"]
+    assert sb["presets_passed"] == len(SIGNATURE_STACK_PRESETS)
+    print(f"[PASS] SupplementaryLayers + EmbeddingHub: 8 lenses, 6 transformers, 7 guides, 10 adjustments, 6/6 stacks PASS, {eh['verified_external_models']} cross-platform models (0 leak)")
+
+
+def test_gen2_meta_learning_loop():
+    from neural_engine.meta_learning_loop import run_closed_loop_meta_learning
+    res = run_closed_loop_meta_learning()
+    dom = res["pareto_dominance_summary"]
+    assert dom["platinum_pass_rate_pct"] == 100.0, f"Gen-2 flagships must pass all profiles: {dom}"
+    assert dom["gen1_archs_dominated_by_gen2_union"] == 14
+    assert dom["all_flagships_strictly_dominate_own_parents"]
+    assert os.path.exists(os.path.join(ROOT, "docs", "META_LEARNING_IMPROVEMENT_REPORT.md"))
+    assert os.path.exists(os.path.join(ROOT, "variations", "gen2_super_presets.json"))
+    print(f"[PASS] MetaLearningLoop: 40-gen 6-axis NSGA-II Pareto optimizer verified (14/14 Gen-1 dominated, 6D HV +{dom['flagship_hypervolume_gain_pct']:.2f}%)")
 
 
 def test_workbench_and_open_html():
     node = shutil.which("node") or os.environ.get("NODE_BIN", "")
     assert os.path.exists(os.path.join(ROOT, "index.html"))
-    for fn in ("Open.html", "Workbench.html", "AdaptiveWorkbench.html"):
+    for fn, is_mod in (
+        ("Open.html", False),
+        ("Workbench.html", False),
+        ("AdaptiveWorkbench.html", False),
+        ("CapstoneGallery.html", False),
+        ("ThreeHyperrealStudio.html", True),
+    ):
         with open(os.path.join(ROOT, fn)) as f:
             txt = f.read()
-        m = re.search(r"<script>(.*)</script>", txt, re.S)
+        pat = r"<script\s+type=\"module\">(.*)</script>" if is_mod else r"<script>(.*)</script>"
+        m = re.search(pat, txt, re.S)
         assert m, f"Missing script in {fn}"
         if node and os.path.exists(node):
-            p = subprocess.run([node, "--check"], input=m.group(1), text=True, capture_output=True)
+            cmd = [node, "--input-type=module", "--check"] if is_mod else [node, "--check"]
+            p = subprocess.run(cmd, input=m.group(1), text=True, capture_output=True)
             assert p.returncode == 0, f"JS syntax error in {fn}: {p.stderr}"
-    print("[PASS] index.html, Open.html, Workbench.html & AdaptiveWorkbench.html: markup & inline JS syntax verified cleanly")
+    print("[PASS] All 6 HTML studios (index, Open, Workbench, AdaptiveWorkbench v2.0, CapstoneGallery, ThreeHyperrealStudio): markup & JS/ESM syntax verified cleanly")
 
 
 if __name__ == "__main__":
@@ -198,6 +239,8 @@ if __name__ == "__main__":
     test_neural_mlp_training_insert_blend_export()
     test_prompt_studio_and_generated_packs()
     test_variation_matrix_and_custom_recipe()
-    test_adaptive_hyperrealism_8_architectures()
+    test_adaptive_hyperrealism_14_architectures()
+    test_supplementary_layers_and_embedding_hub()
+    test_gen2_meta_learning_loop()
     test_workbench_and_open_html()
-    print("\nALL 8 END-TO-END VERIFICATION SUITES PASSED!")
+    print("\nALL 10 END-TO-END VERIFICATION SUITES PASSED!")

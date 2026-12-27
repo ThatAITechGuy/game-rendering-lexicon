@@ -1,0 +1,2740 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capstone Showcase Gallery — Interactive Remix Lab, 6-Plate Cinema Lightbox &amp; 14-Architecture Scorecard</title>
+<style>
+  :root {
+    --bg: #050810;
+    --bg-elev: #0a101d;
+    --panel: #0e1627;
+    --card: #10192b;
+    --card-hi: #152238;
+    --border: #1e2d47;
+    --border-hi: #355482;
+    --text: #eef3fc;
+    --muted: #93a7c8;
+    --dim: #6c81a3;
+    --accent: #5ec2ff;
+    --ai: #b48cff;
+    --ok: #35d49c;
+    --gold: #ffbe55;
+    --warn: #ff944d;
+    --bad: #ff5b77;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font: 14.5px/1.55 var(--sans);
+    color: var(--text);
+    background:
+      radial-gradient(1200px 640px at 14% -8%, rgba(28, 72, 134, 0.42) 0%, transparent 62%),
+      radial-gradient(900px 560px at 88% 2%, rgba(92, 48, 148, 0.28) 0%, transparent 60%),
+      radial-gradient(1000px 680px at 50% 100%, rgba(18, 66, 72, 0.20) 0%, transparent 65%),
+      var(--bg);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(6, 10, 19, 0.84);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(48, 74, 114, 0.45);
+  }
+  .topbar-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 11px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    color: #fff;
+    text-decoration: none;
+  }
+  .brand:hover { text-decoration: none; }
+  .brand-orb {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2ca4f4 0%, #8e5eff 55%, #35d49c 100%);
+    box-shadow: 0 0 18px rgba(94, 194, 255, 0.45);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: #040914;
+    font-weight: 900;
+  }
+  .brand-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(53, 212, 156, 0.14);
+    border: 1px solid rgba(53, 212, 156, 0.48);
+    color: #b7ffe4;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #d6e4fb;
+    background: rgba(16, 26, 46, 0.72);
+    border: 1px solid var(--border);
+    transition: border-color 0.15s, background 0.15s, transform 0.12s;
+  }
+  .nav-link:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+    background: #172742;
+    transform: translateY(-1px);
+  }
+  .nav-link.active {
+    background: linear-gradient(135deg, rgba(31, 102, 160, 0.55), rgba(86, 52, 163, 0.55));
+    border-color: rgba(114, 196, 255, 0.7);
+    color: #fff;
+  }
+  .nav-link.gh {
+    background: rgba(24, 34, 54, 0.8);
+    border-color: rgba(148, 173, 214, 0.35);
+  }
+
+  /* Page Wrapper */
+  .wrap {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 32px 22px 84px;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 28px 30px 26px;
+    border-radius: 18px;
+    background:
+      linear-gradient(145deg, rgba(16, 27, 48, 0.92) 0%, rgba(9, 15, 29, 0.95) 60%, rgba(16, 18, 40, 0.92) 100%);
+    border: 1px solid rgba(72, 112, 174, 0.42);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(620px 280px at 92% 0%, rgba(94, 194, 255, 0.14), transparent 70%);
+  }
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.15px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 10px var(--ok);
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(25px, 3.3vw, 40px);
+    line-height: 1.12;
+    letter-spacing: -0.6px;
+    color: #fff;
+  }
+  .hero-sub {
+    margin: 0;
+    max-width: 860px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .hero-sub strong { color: #e8f2ff; }
+  .jump-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font: 600 12.8px/1 var(--sans);
+    color: var(--text);
+    background: #142138;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s, transform 0.12s, box-shadow 0.15s;
+  }
+  .btn:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+    background: #1a2d4c;
+    transform: translateY(-1px);
+  }
+  .btn.primary {
+    background: linear-gradient(135deg, #1a66a3, #2d8fd8);
+    border-color: #62c1ff;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(45, 143, 216, 0.28);
+  }
+  .btn.primary:hover { background: linear-gradient(135deg, #2178be, #3ca0eb); }
+  .btn.ai {
+    background: linear-gradient(135deg, #3f287a, #6340b5);
+    border-color: #b48cff;
+    color: #fff;
+  }
+  .btn.ok-active {
+    background: rgba(20, 86, 68, 0.72);
+    border-color: var(--ok);
+    color: #caffec;
+  }
+  .btn.sm {
+    padding: 6px 10px;
+    font-size: 11.8px;
+    border-radius: 7px;
+  }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 22px;
+    position: relative;
+    z-index: 1;
+  }
+  .kpi {
+    background: rgba(8, 14, 26, 0.78);
+    border: 1px solid rgba(40, 62, 98, 0.7);
+    border-radius: 11px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .kpi strong {
+    font-family: var(--mono);
+    font-size: 21px;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+  .kpi.ok strong { color: var(--ok); }
+  .kpi.cyan strong { color: var(--accent); }
+  .kpi.ai strong { color: var(--ai); }
+  .kpi.gold strong { color: var(--gold); }
+  .kpi span { font-size: 11.5px; color: var(--muted); }
+
+  /* Section Headings */
+  .section { margin-top: 44px; scroll-margin-top: 74px; }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .section-title {
+    margin: 0;
+    font-size: clamp(20px, 2.3vw, 28px);
+    letter-spacing: -0.4px;
+    color: #fff;
+  }
+  .section-desc {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 13.8px;
+    max-width: 780px;
+  }
+  .section-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* =====================================================================
+     SECTION 1: INTERACTIVE BEFORE/AFTER DRAG-WIPE REMIX LAB
+     ===================================================================== */
+  .remix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .remix-grid.theater-mode {
+    grid-template-columns: 1fr;
+  }
+  @media (max-width: 980px) {
+    .remix-grid { grid-template-columns: 1fr; }
+  }
+
+  .wipe-card {
+    background: linear-gradient(180deg, rgba(16, 25, 43, 0.96), rgba(10, 16, 29, 0.98));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .wipe-card:hover {
+    border-color: rgba(94, 194, 255, 0.55);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.54);
+  }
+
+  .wipe-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #04070e;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+    --pos: 50%;
+  }
+  .wipe-stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .wipe-after-wrap {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 var(--pos));
+    will-change: clip-path;
+  }
+  /* Fallback spectral autumn grading ONLY if remix_04 hasn't loaded yet */
+  .wipe-after-img.spectral-autumn-fallback {
+    filter: hue-rotate(-46deg) saturate(1.58) sepia(0.30) contrast(1.09) brightness(1.04);
+  }
+
+  .wipe-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: linear-gradient(180deg, rgba(94, 194, 255, 0.85), #ffffff 50%, rgba(180, 140, 255, 0.85));
+    box-shadow: 0 0 16px rgba(94, 194, 255, 0.85), 0 0 4px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+    z-index: 6;
+  }
+  .wipe-handle {
+    position: absolute;
+    top: 50%;
+    left: var(--pos);
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(7, 13, 24, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 0 0 4px rgba(94, 194, 255, 0.24), 0 8px 24px rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: -1px;
+    z-index: 8;
+    pointer-events: none;
+    transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+  }
+  .wipe-stage:hover .wipe-handle,
+  .wipe-stage.dragging .wipe-handle {
+    transform: translate(-50%, -50%) scale(1.09);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 6px rgba(94, 194, 255, 0.34), 0 10px 28px rgba(0, 0, 0, 0.72);
+  }
+  .wipe-pct {
+    position: absolute;
+    bottom: 12px;
+    left: var(--pos);
+    transform: translateX(-50%);
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(6, 10, 19, 0.86);
+    border: 1px solid rgba(94, 194, 255, 0.55);
+    color: #d9f1ff;
+    font: 700 10.5px/1.2 var(--mono);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    z-index: 7;
+    opacity: 0;
+    transition: opacity 0.16s;
+  }
+  .wipe-stage:hover .wipe-pct,
+  .wipe-stage.dragging .wipe-pct,
+  .wipe-stage.sweeping .wipe-pct {
+    opacity: 1;
+  }
+
+  .wipe-badge {
+    position: absolute;
+    top: 12px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 10.8px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    pointer-events: none;
+    z-index: 5;
+    max-width: 44%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wipe-badge.before {
+    left: 12px;
+    background: rgba(8, 15, 29, 0.80);
+    border: 1px solid rgba(94, 194, 255, 0.52);
+    color: #d8efff;
+  }
+  .wipe-badge.after {
+    right: 12px;
+    background: rgba(29, 18, 52, 0.82);
+    border: 1px solid rgba(180, 140, 255, 0.58);
+    color: #ebddff;
+  }
+  .fallback-ribbon {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    z-index: 7;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: rgba(58, 36, 10, 0.88);
+    border: 1px solid rgba(255, 190, 85, 0.72);
+    color: #ffe8b8;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+  }
+  .fallback-ribbon.visible { display: inline-flex; }
+
+  .wipe-body {
+    padding: 15px 17px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .wipe-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pair-kicker {
+    font-family: var(--mono);
+    font-size: 10.8px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .wipe-title {
+    margin: 2px 0 0;
+    font-size: 16px;
+    line-height: 1.28;
+    color: #fff;
+  }
+  .wipe-title .arrow { color: var(--ai); font-weight: 700; padding: 0 4px; }
+  .wipe-formula {
+    margin: 0;
+    font-size: 12.6px;
+    color: #c5d6f2;
+  }
+  .wipe-formula em { color: #e2d4ff; font-style: normal; font-weight: 600; }
+  .wipe-note {
+    margin: 0;
+    font-size: 12.4px;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3.5px 8.5px;
+    border-radius: 999px;
+    font-size: 10.8px;
+    font-weight: 600;
+    letter-spacing: 0.15px;
+    border: 1px solid var(--border);
+    background: #121e33;
+    color: #cfe0fa;
+  }
+  .chip.arch { background: rgba(22, 66, 108, 0.45); border-color: rgba(94, 194, 255, 0.46); color: #cbeaff; }
+  .chip.xfmr { background: rgba(56, 34, 106, 0.48); border-color: rgba(180, 140, 255, 0.48); color: #e5d4ff; }
+  .chip.mask { background: rgba(16, 72, 58, 0.48); border-color: rgba(53, 212, 156, 0.46); color: #c4ffea; }
+  .chip.relight { background: rgba(84, 56, 16, 0.48); border-color: rgba(255, 190, 85, 0.5); color: #ffe7b8; }
+
+  .wipe-controls {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(35, 53, 84, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .snap-group {
+    display: inline-flex;
+    gap: 4px;
+    background: #09101d;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .snap-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font: 600 11px/1 var(--mono);
+    padding: 5px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+  }
+  .snap-btn:hover { background: #162540; color: #fff; }
+  .wipe-ctrl-right {
+    display: inline-flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  /* =====================================================================
+     SECTION 2: 6-PLATE HYPERREAL MASTER CINEMA LIGHTBOX GALLERY
+     ===================================================================== */
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill-btn {
+    background: #0f182a;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font: 600 12px/1 var(--sans);
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .pill-btn:hover { border-color: var(--accent); color: #fff; }
+  .pill-btn.active {
+    background: rgba(34, 96, 152, 0.55);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .plate-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 1080px) {
+    .plate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .plate-grid { grid-template-columns: 1fr; }
+  }
+
+  .plate-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    text-align: left;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+  }
+  .plate-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
+  }
+  .plate-card.hidden { display: none; }
+  .plate-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #04070e;
+  }
+  .plate-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .plate-card:hover .plate-thumb img { transform: scale(1.045); }
+  .plate-num {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(6, 10, 19, 0.82);
+    border: 1px solid rgba(94, 194, 255, 0.48);
+    font: 700 10.5px/1 var(--mono);
+    color: #d6eeff;
+    backdrop-filter: blur(8px);
+  }
+  .plate-grade {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(14, 58, 46, 0.86);
+    border: 1px solid rgba(53, 212, 156, 0.65);
+    font: 700 10px/1 var(--mono);
+    color: #c2ffe9;
+    backdrop-filter: blur(8px);
+  }
+  .plate-hover-cta {
+    position: absolute;
+    inset: auto 10px 10px auto;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: rgba(6, 10, 19, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.18s, transform 0.18s;
+  }
+  .plate-card:hover .plate-hover-cta { opacity: 1; transform: translateY(0); }
+
+  .plate-info {
+    padding: 13px 15px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .plate-info h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #fff;
+    line-height: 1.25;
+  }
+  .plate-sub {
+    margin: 0;
+    font-size: 12.2px;
+    color: var(--muted);
+    line-height: 1.44;
+  }
+  .plate-meta-row {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #a9c4e8;
+    border-top: 1px solid rgba(30, 45, 71, 0.7);
+  }
+  .plate-meta-row code {
+    font-family: var(--mono);
+    font-size: 10.6px;
+    color: var(--accent);
+    background: rgba(20, 42, 74, 0.6);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  /* =====================================================================
+     FULL-SCREEN LIGHTBOX MODAL
+     ===================================================================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(3, 6, 13, 0.90);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-dialog {
+    width: min(1320px, 100%);
+    max-height: 94vh;
+    background: #0a101d;
+    border: 1px solid rgba(84, 132, 202, 0.5);
+    border-radius: 16px;
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.8);
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.95fr);
+    overflow: hidden;
+  }
+  @media (max-width: 980px) {
+    .modal-dialog {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto minmax(0, 1fr);
+      max-height: 96vh;
+    }
+  }
+  .modal-media {
+    background: #03060c;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--border);
+    min-height: 0;
+  }
+  @media (max-width: 980px) {
+    .modal-media { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+  .modal-media-top {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid rgba(30, 45, 71, 0.7);
+    background: rgba(9, 15, 28, 0.9);
+    flex-wrap: wrap;
+  }
+  .modal-img-wrap {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    min-height: 260px;
+    background: radial-gradient(circle at center, #0d1629 0%, #03060c 78%);
+  }
+  .modal-img-wrap img {
+    max-width: 100%;
+    max-height: 68vh;
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
+    display: block;
+  }
+  .modal-img-wrap img.spectral-autumn-fallback {
+    filter: hue-rotate(-46deg) saturate(1.58) sepia(0.30) contrast(1.09) brightness(1.04);
+  }
+  .modal-media-foot {
+    padding: 10px 16px;
+    border-top: 1px solid rgba(30, 45, 71, 0.7);
+    background: rgba(9, 15, 28, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11.8px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .modal-inspector {
+    padding: 18px 20px 22px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    max-height: 94vh;
+  }
+  .modal-head-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .modal-close {
+    background: #17233a;
+    border: 1px solid var(--border);
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .modal-close:hover { border-color: var(--bad); background: #2c1622; }
+  .modal-title {
+    margin: 3px 0 0;
+    font-size: 19px;
+    line-height: 1.22;
+    color: #fff;
+  }
+  .spec-block {
+    background: #0e1729;
+    border: 1px solid rgba(36, 54, 86, 0.85);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .spec-block h4 {
+    margin: 0 0 6px;
+    font-size: 10.6px;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .spec-block.ai h4 { color: var(--ai); }
+  .spec-block.ok h4 { color: var(--ok); }
+  .spec-block.gold h4 { color: var(--gold); }
+  .spec-block p {
+    margin: 0;
+    font-size: 12.6px;
+    color: #d6e2f6;
+    line-height: 1.48;
+  }
+  .model-stack-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .model-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: #091120;
+    border: 1px solid rgba(36, 56, 88, 0.72);
+    font-size: 11.8px;
+  }
+  .model-item strong { color: #eef5ff; }
+  .plat-badges { display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .plat {
+    font-size: 9.8px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #172742;
+    color: #aad7ff;
+    white-space: nowrap;
+  }
+  .plat.hf { background: rgba(255, 190, 85, 0.16); color: #ffd98a; border: 1px solid rgba(255, 190, 85, 0.35); }
+  .plat.civ { background: rgba(94, 194, 255, 0.16); color: #a7dcff; border: 1px solid rgba(94, 194, 255, 0.35); }
+  .plat.ta { background: rgba(180, 140, 255, 0.16); color: #dcc5ff; border: 1px solid rgba(180, 140, 255, 0.35); }
+  .plat.mp { background: rgba(53, 212, 156, 0.16); color: #aefce0; border: 1px solid rgba(53, 212, 156, 0.35); }
+
+  /* =====================================================================
+     SECTION 3: 14-ARCHITECTURE + SUPPLEMENTARY STACK LIVE SCORECARD
+     ===================================================================== */
+  .scorecard-shell {
+    background: linear-gradient(180deg, rgba(14, 22, 39, 0.96), rgba(8, 13, 24, 0.98));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
+  }
+  .highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .hl-card {
+    background: #0a1221;
+    border: 1px solid #1d2f4d;
+    border-radius: 11px;
+    padding: 12px 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hl-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+  .hl-card.ok::before { background: var(--ok); }
+  .hl-card.ai::before { background: var(--ai); }
+  .hl-card.gold::before { background: var(--gold); }
+  .hl-val {
+    font: 800 22px/1.1 var(--mono);
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .hl-card.ok .hl-val { color: var(--ok); }
+  .hl-card.ai .hl-val { color: var(--ai); }
+  .hl-card.gold .hl-val { color: var(--gold); }
+  .hl-lbl {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #dce7fa;
+  }
+  .hl-sub {
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .tab-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    padding: 9px 14px;
+    border-radius: 9px;
+    background: #0d1628;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font: 600 12.8px/1 var(--sans);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.14s;
+  }
+  .tab-btn:hover { border-color: var(--accent); color: #fff; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(28, 92, 148, 0.65), rgba(76, 46, 144, 0.55));
+    border-color: rgba(114, 198, 255, 0.78);
+    color: #fff;
+  }
+  .tab-count {
+    font: 700 10.5px/1 var(--mono);
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.11);
+    color: #eaf3ff;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .search-input {
+    background: #091120;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font: 12.8px var(--sans);
+    min-width: 240px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+
+  /* Architecture Table */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: #080f1d;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  thead th {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 10.6px;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    color: var(--muted);
+    background: #0d172b;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(30, 45, 71, 0.58);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(24, 42, 72, 0.36); }
+  tbody tr.baseline-row {
+    background: rgba(94, 24, 38, 0.18);
+  }
+  tbody tr.ai-row td:first-child { border-left: 3px solid var(--ai); }
+  tbody tr.gpu-row td:first-child { border-left: 3px solid var(--accent); }
+  tbody tr.baseline-row td:first-child { border-left: 3px solid var(--bad); }
+
+  .arch-id {
+    font: 700 11.5px/1 var(--mono);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .ai-row .arch-id { color: var(--ai); }
+  .baseline-row .arch-id { color: #ff8ea2; }
+  .arch-name { font-weight: 700; color: #fff; display: block; margin-bottom: 2px; }
+  .arch-persona { font-size: 11.2px; color: var(--muted); }
+  .metric-main {
+    font: 700 12px/1.3 var(--mono);
+    color: #9bf6d3;
+    white-space: nowrap;
+  }
+  .metric-sub { font-size: 11.2px; color: var(--muted); display: block; margin-top: 2px; }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font: 700 10.3px/1 var(--mono);
+    white-space: nowrap;
+  }
+  .status-pill.plat {
+    background: rgba(20, 82, 64, 0.55);
+    border: 1px solid rgba(53, 212, 156, 0.65);
+    color: #c0ffe9;
+  }
+  .status-pill.fail {
+    background: rgba(96, 24, 38, 0.6);
+    border: 1px solid rgba(255, 91, 119, 0.65);
+    color: #ffd0d9;
+  }
+  .score-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font: 700 11.2px/1 var(--mono);
+    color: #d9f3ff;
+    margin-top: 5px;
+  }
+  .score-bar {
+    width: 68px;
+    height: 5px;
+    border-radius: 999px;
+    background: #17253e;
+    overflow: hidden;
+  }
+  .score-bar > i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--ok));
+  }
+
+  /* Supplementary Cards Grids */
+  .dual-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 960px) {
+    .dual-col { grid-template-columns: 1fr; }
+  }
+  .sub-panel {
+    background: #091120;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+  }
+  .sub-panel h3 {
+    margin: 0 0 11px;
+    font-size: 14.5px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mini-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mini-row {
+    background: #0e182c;
+    border: 1px solid rgba(35, 53, 84, 0.78);
+    border-radius: 8px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .mini-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .mini-row-top strong { font-size: 12.6px; color: #eef5ff; }
+  .mini-stat {
+    font: 700 11px/1 var(--mono);
+    color: var(--ok);
+    background: rgba(20, 74, 58, 0.45);
+    border: 1px solid rgba(53, 212, 156, 0.35);
+    padding: 3px 7px;
+    border-radius: 5px;
+  }
+  .mini-stat.ai {
+    color: #e3d0ff;
+    background: rgba(62, 36, 114, 0.45);
+    border-color: rgba(180, 140, 255, 0.38);
+  }
+  .mini-stat.cyan {
+    color: #c8ebff;
+    background: rgba(22, 62, 102, 0.45);
+    border-color: rgba(94, 194, 255, 0.38);
+  }
+  .mini-desc { font-size: 11.8px; color: var(--muted); }
+
+  /* 19 Models Grid */
+  .model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 11px;
+  }
+  .model-card {
+    background: #0a1324;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .model-card.hidden { display: none; }
+  .model-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .model-card h4 {
+    margin: 0;
+    font-size: 13.5px;
+    color: #fff;
+  }
+  .model-cat {
+    font: 700 9.8px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .model-cat.selector { background: rgba(53, 212, 156, 0.16); color: #a7fce0; }
+  .model-cat.face { background: rgba(180, 140, 255, 0.18); color: #dfc9ff; }
+  .model-cat.clothing { background: rgba(94, 194, 255, 0.18); color: #bce6ff; }
+  .model-cat.surface { background: rgba(255, 190, 85, 0.18); color: #ffe0a3; }
+  .model-role { font-size: 12px; color: #d5e3f8; font-weight: 600; }
+  .model-mech { font-size: 11.6px; color: var(--muted); line-height: 1.44; }
+
+  /* Preset Bar inside Tab 3 */
+  .preset-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 9px;
+    margin-top: 16px;
+  }
+  .preset-mini {
+    background: #0d172b;
+    border: 1px solid rgba(53, 212, 156, 0.35);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .preset-mini strong { display: block; font-size: 12.2px; color: #fff; font-family: var(--mono); }
+  .preset-mini span { display: block; font-size: 11.2px; color: var(--muted); margin-top: 3px; }
+  .preset-mini em {
+    display: inline-block;
+    margin-top: 6px;
+    font: 700 10.5px/1 var(--mono);
+    font-style: normal;
+    color: var(--ok);
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 12.6px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .footer-links a { font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="CapstoneGallery.html">
+      <span class="brand-orb">G</span>
+      <span>Game Rendering Lexicon · Capstone Gallery</span>
+      <span class="brand-tag">14/14 Platinum</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a class="nav-link" href="index.html">Portal</a>
+      <a class="nav-link active" href="CapstoneGallery.html">Capstone Gallery</a>
+      <a class="nav-link" href="AdaptiveWorkbench.html">14-Arch GPU Studio</a>
+      <a class="nav-link" href="Workbench.html">WebGL2 Workbench</a>
+      <a class="nav-link" href="Open.html">2,918-Term Lexicon</a>
+      <a class="nav-link gh" href="https://github.com/ThatAITechGuy/game-rendering-lexicon" target="_blank" rel="noopener">GitHub Repo &nearr;</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow"><span class="pulse-dot"></span>Zero-Dependency Interactive Showcase · Verified Cinema Plates &amp; Benchmark Telemetry</div>
+        <h1>Hyperreal Multi-Layer Rendering &amp; Targeted Remix Capstone</h1>
+        <p class="hero-sub">
+          Interactive proof of our end-to-end <strong>14-Architecture Adaptive Multi-Scale Engine</strong>,
+          <strong>Supplementary Optics / Style-Transformer / Guidance Stack</strong>, and
+          <strong>19 Cross-Platform Embedding &amp; Material/Garment/Relight Swap Models</strong>.
+          Drag any remix divider below to inspect deterministic geometry locking against targeted material, garment, seasonal, and HDRI relighting transformations.
+        </p>
+      </div>
+    </div>
+
+    <div class="jump-bar">
+      <a class="btn primary" href="#remix-lab">Interactive Drag-Wipe Remix Lab (4 Pairs)</a>
+      <a class="btn ai" href="#cinema-lightbox">6-Plate Master Cinema Lightbox</a>
+      <a class="btn" href="#scorecard">14-Architecture &amp; Stack Scorecard</a>
+      <a class="btn" href="AdaptiveWorkbench.html">Launch Live 14-Arch WebGL2 Studio &rarr;</a>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi ok"><strong>14 / 14</strong><span>PLATINUM_CRAFT · 0 T-Junction Cracks</span></div>
+      <div class="kpi cyan"><strong>97.36%</strong><span>Sparse 3D Conv FLOP Savings (Arch 09)</span></div>
+      <div class="kpi ai"><strong>74.37x</strong><span>OctFormer Hilbert Speedup (Arch 10)</span></div>
+      <div class="kpi cyan"><strong>74.85x</strong><span>Direct3D-S2 SSA Speedup (Arch 11)</span></div>
+      <div class="kpi gold"><strong>218.36x</strong><span>QuadTree Attn FLOP Cut (Arch 13)</span></div>
+      <div class="kpi ok"><strong>0 Floaters</strong><span>Arch 14 Lock · -92.21% Flicker</span></div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: BEFORE / AFTER DRAG-WIPE REMIX LAB -->
+  <section class="section" id="remix-lab">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Section 01 · Deterministic Lock vs. Targeted Neural Transformation</div>
+        <h2 class="section-title">Interactive Before / After Drag-Wipe Remix Lab</h2>
+        <p class="section-desc">
+          Drag any handle (mouse, touch, or keyboard <code>&larr;</code>/<code>&rarr;</code> when focused) or enable <strong>Auto-Sweep</strong> to verify millimeter-locked geometry, zero background leakage, and physically coherent relighting across all 4 master-to-remix pairs.
+        </p>
+      </div>
+      <div class="section-actions">
+        <button class="btn sm" id="toggleAllSweepBtn" type="button">Auto-Sweep All 4</button>
+        <button class="btn sm" id="resetAllWipeBtn" type="button">Reset All to 50%</button>
+        <button class="btn sm" id="layoutToggleBtn" type="button">Theater 1-Up View</button>
+      </div>
+    </div>
+
+    <div class="remix-grid" id="remixGrid"></div>
+  </section>
+
+  <!-- SECTION 2: FULL 6-PLATE MASTER CINEMA LIGHTBOX -->
+  <section class="section" id="cinema-lightbox">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Section 02 · Full-Resolution 1344&times;756 Reference Renders</div>
+        <h2 class="section-title">6-Plate Hyperreal Master Cinema Lightbox</h2>
+        <p class="section-desc">
+          Click any plate to open the full-screen cinema inspection modal detailing camera optics, lighting rig, adaptive base tree architectures, supplementary lenses/transformers/guides, and verified Hugging Face / Civitai / Tensor.Art / MediaPipe model stacks.
+        </p>
+      </div>
+      <div class="filter-pills" id="plateFilters" role="group" aria-label="Filter cinema plates">
+        <button class="pill-btn active" data-filter="all" type="button">All 6 Plates</button>
+        <button class="pill-btn" data-filter="ue5" type="button">UE5.5 Hyperreal</button>
+        <button class="pill-btn" data-filter="cinema" type="button">35mm Cinema &amp; Race</button>
+        <button class="pill-btn" data-filter="human" type="button">Digital Human / VTuber</button>
+        <button class="pill-btn" data-filter="world" type="button">Nature &amp; Sci-Fi Worlds</button>
+      </div>
+    </div>
+
+    <div class="plate-grid" id="plateGrid"></div>
+  </section>
+
+  <!-- SECTION 3: 14-ARCHITECTURE + SUPPLEMENTARY STACK LIVE SCORECARD -->
+  <section class="section" id="scorecard">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Section 03 · Pure-Python Verified Telemetry (benchmark_results.json + stack_benchmark.json)</div>
+        <h2 class="section-title">14-Architecture &amp; Supplementary Stack Live Scorecard</h2>
+        <p class="section-desc">
+          Every number below is measured directly from our pure-Python benchmark suites across all 14 adaptive tree architectures, 8 optical/neural lenses, 6 pluggable transformers, 7 multi-modal guidance channels, 10 cinema adjustments, and 19 verified external swap models.
+        </p>
+      </div>
+      <div class="section-actions">
+        <a class="btn sm" href="https://github.com/ThatAITechGuy/game-rendering-lexicon/blob/main/adaptive_hyperrealism/BENCHMARK_REPORT.md" target="_blank" rel="noopener">14-Arch Report &nearr;</a>
+        <a class="btn sm" href="https://github.com/ThatAITechGuy/game-rendering-lexicon/blob/main/supplementary_layers/SUPPLEMENTARY_STACK_REPORT.md" target="_blank" rel="noopener">Supplementary Report &nearr;</a>
+      </div>
+    </div>
+
+    <div class="scorecard-shell">
+      <div class="highlight-grid">
+        <div class="hl-card ok">
+          <div class="hl-val">14/14 PLATINUM</div>
+          <div class="hl-lbl">Weighted Fidelity Critic</div>
+          <div class="hl-sub">0 cracks across all 14 (vs. 8 baseline)</div>
+        </div>
+        <div class="hl-card">
+          <div class="hl-val">97.36%</div>
+          <div class="hl-lbl">Sparse 3D Conv FLOP Cut</div>
+          <div class="hl-sub">Arch 09 · 14.57x mem · 0 air dilation</div>
+        </div>
+        <div class="hl-card ai">
+          <div class="hl-val">74.37x</div>
+          <div class="hl-lbl">OctFormer Linear Speedup</div>
+          <div class="hl-sub">Arch 10 · 11,629x style disentanglement</div>
+        </div>
+        <div class="hl-card">
+          <div class="hl-val">74.85x</div>
+          <div class="hl-lbl">Direct3D-S2 SSA Speedup</div>
+          <div class="hl-sub">Arch 11 · 10,520.7x vs dense · 3 decoders</div>
+        </div>
+        <div class="hl-card gold">
+          <div class="hl-val">26.03x</div>
+          <div class="hl-lbl">Neural BVH Compression</div>
+          <div class="hl-sub">Arch 12 · 60.11% MoE DoF FLOP savings</div>
+        </div>
+        <div class="hl-card ai">
+          <div class="hl-val">218.36x</div>
+          <div class="hl-lbl">QuadTree Attn Reduction</div>
+          <div class="hl-sub">Arch 13 · 0.0 seam err vs 264 cracks</div>
+        </div>
+        <div class="hl-card ok">
+          <div class="hl-val">0 Floaters</div>
+          <div class="hl-lbl">Arch 14 Hybrid Residual Bus</div>
+          <div class="hl-sub">vs 1,557 unclamped · +27.29 dB gain</div>
+        </div>
+        <div class="hl-card ok">
+          <div class="hl-val">0.0 / -92.21%</div>
+          <div class="hl-lbl">LoRA Warm-Start &amp; Flicker</div>
+          <div class="hl-sub">8 Lenses · 6 Xfmrs · 7 Guides · 10 Adj</div>
+        </div>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="tab-archs" role="tab" aria-selected="true" type="button">
+          14 Adaptive Architectures <span class="tab-count">14 + Baseline</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-lens-xfmr" role="tab" aria-selected="false" type="button">
+          8 Lenses &amp; 6 Transformers <span class="tab-count">14 PASS</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-guides-adj" role="tab" aria-selected="false" type="button">
+          7 Guides, 10 Adjustments &amp; 6 Presets <span class="tab-count">100% PASS</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-models" role="tab" aria-selected="false" type="button">
+          19 External Swap Models <span class="tab-count">HF / Civitai / TA / MP</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: 14 ARCHITECTURES -->
+      <div class="tab-panel active" id="tab-archs">
+        <div class="toolbar">
+          <div class="filter-pills" id="archTierFilters">
+            <button class="pill-btn active" data-tier="all" type="button">All 14 + Baseline</button>
+            <button class="pill-btn" data-tier="gpu" type="button">01–08 GPU Geometry, SDF &amp; GI</button>
+            <button class="pill-btn" data-tier="ai" type="button">09–14 Sparse Neural &amp; Style Trees</button>
+            <button class="pill-btn" data-tier="overhang" type="button">True 3D Overhangs Only (12)</button>
+          </div>
+          <input class="search-input" id="archSearch" type="search" placeholder="Filter architectures, metrics, personas...">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Arch</th>
+                <th>Architecture &amp; Lead Persona</th>
+                <th>Headline Speedup / Compression</th>
+                <th>Quality &amp; Lock</th>
+                <th>3D Overhangs</th>
+                <th>Cracks</th>
+                <th>Critic Grade</th>
+              </tr>
+            </thead>
+            <tbody id="archTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: 8 LENSES + 6 TRANSFORMERS -->
+      <div class="tab-panel" id="tab-lens-xfmr">
+        <div class="dual-col">
+          <div class="sub-panel">
+            <h3>8 Optical, Spectral &amp; Neural Lenses <span class="status-pill plat">8/8 PASS · 97.93 Stack</span></h3>
+            <div class="mini-list" id="lensList"></div>
+          </div>
+          <div class="sub-panel">
+            <h3>6 Pluggable Tree Transformers &amp; Adapters <span class="status-pill plat">6/6 PASS · 0.0 Warm-Start</span></h3>
+            <div class="mini-list" id="xfmrList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 7 GUIDES + 10 ADJUSTMENTS + 6 PRESETS -->
+      <div class="tab-panel" id="tab-guides-adj">
+        <div class="dual-col">
+          <div class="sub-panel">
+            <h3>7 Multi-Modal Guidance Channels <span class="status-pill plat">7/7 PASS</span></h3>
+            <div class="mini-list" id="guideList"></div>
+          </div>
+          <div class="sub-panel">
+            <h3>10-Stage Cinema Adjustment Chain <span class="status-pill plat">10/10 ACTIVE · 67.08 ms</span></h3>
+            <div class="mini-list" id="adjList"></div>
+          </div>
+        </div>
+        <h3 style="margin:20px 0 8px;font-size:14.5px;color:#fff;">6 Signature End-to-End Composed Presets (100.0 / 100 PLATINUM_CRAFT · 0.0% FG Occlusion Violation)</h3>
+        <div class="preset-strip" id="presetStrip"></div>
+      </div>
+
+      <!-- TAB 4: 19 EXTERNAL EMBEDDING & SWAP MODELS -->
+      <div class="tab-panel" id="tab-models">
+        <div class="toolbar">
+          <div class="filter-pills" id="modelPlatformFilters">
+            <button class="pill-btn active" data-plat="all" type="button">All 19 Verified Models</button>
+            <button class="pill-btn" data-plat="Hugging Face" type="button">Hugging Face</button>
+            <button class="pill-btn" data-plat="Civitai" type="button">Civitai</button>
+            <button class="pill-btn" data-plat="Tensor.Art" type="button">Tensor.Art</button>
+            <button class="pill-btn" data-plat="MediaPipe" type="button">TensorFlow / MediaPipe</button>
+            <button class="pill-btn" data-plat="ComfyUI" type="button">ComfyUI</button>
+          </div>
+          <span style="font-size:12px;color:var(--muted);">Zero-leak cosine embedding benchmark: <strong style="color:var(--ok);">6/6 semantic areas verified</strong></span>
+        </div>
+        <div class="model-grid" id="modelGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <strong>Game Rendering Lexicon · Capstone Showcase</strong> — Zero external runtime dependencies · Works identically on local disk and GitHub Pages.
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Portal (index.html)</a>
+      <a href="AdaptiveWorkbench.html">14-Arch GPU Studio</a>
+      <a href="Workbench.html">WebGL2 Workbench</a>
+      <a href="Open.html">2,918-Term Lexicon</a>
+      <a href="https://github.com/ThatAITechGuy/game-rendering-lexicon" target="_blank" rel="noopener">GitHub Repository</a>
+    </div>
+  </footer>
+</main>
+
+<!-- FULL-SCREEN CINEMA LIGHTBOX MODAL -->
+<div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-dialog">
+    <div class="modal-media">
+      <div class="modal-media-top">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="status-pill plat" id="modalPlateBadge">PLATE 01</span>
+          <span id="modalResBadge" style="font:600 11.5px/1 var(--mono);color:var(--muted);">1344 &times; 756 · 16:9</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button class="btn sm" id="modalToggleRemixBtn" type="button" style="display:none;">View Remix Plate</button>
+          <button class="btn sm" id="modalPrevBtn" type="button">&larr; Prev</button>
+          <button class="btn sm" id="modalNextBtn" type="button">Next &rarr;</button>
+        </div>
+      </div>
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="">
+        <div class="fallback-ribbon" id="modalFallbackRibbon">AUTUMN REMIX PLATE PENDING · LIVE SPECTRAL PREVIEW</div>
+      </div>
+      <div class="modal-media-foot">
+        <span id="modalFilePath" style="font-family:var(--mono);font-size:11px;color:#9cc9f7;"></span>
+        <span>Keys: <code>&larr;</code> / <code>&rarr;</code> Navigate · <code>Esc</code> Close</span>
+      </div>
+    </div>
+
+    <aside class="modal-inspector">
+      <div class="modal-head-row">
+        <div>
+          <div class="pair-kicker" id="modalProfileTag">UNREAL ENGINE HYPERREAL · PLATINUM_CRAFT</div>
+          <h3 class="modal-title" id="modalTitle">Plate Title</h3>
+        </div>
+        <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <p id="modalSummary" style="margin:0;font-size:12.8px;color:var(--muted);line-height:1.5;"></p>
+
+      <div class="spec-block">
+        <h4>Camera Optics &amp; Active Lenses <span id="modalLensTag"></span></h4>
+        <p id="modalOptics"></p>
+      </div>
+
+      <div class="spec-block gold">
+        <h4>Lighting Rig &amp; Atmospheric Scattering</h4>
+        <p id="modalLighting"></p>
+      </div>
+
+      <div class="spec-block ok">
+        <h4>Base Tree Architectures &amp; Lock Telemetry <span id="modalArchTag"></span></h4>
+        <p id="modalArch"></p>
+      </div>
+
+      <div class="spec-block ai">
+        <h4>Supplementary Transformers, Guides &amp; Adjustments</h4>
+        <div class="chip-row" id="modalSuppChips" style="margin-top:4px;"></div>
+      </div>
+
+      <div class="spec-block">
+        <h4>Verified External Model Stack (HF · Civitai · Tensor.Art · MediaPipe)</h4>
+        <div class="model-stack-list" id="modalModelStack"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =========================================================================
+     DATA 1: FOUR INTERACTIVE BEFORE / AFTER REMIX PAIRS
+     ========================================================================= */
+  const REMIX_PAIRS = [
+    {
+      id: "pair-1",
+      plateIndex: 0,
+      kicker: "PAIR 01 · GEOMETRY-LOCKED BIOME & AURORA RELIGHT",
+      beforeTitle: "UE5.5 Rain Basalt Canyon Arch",
+      afterTitle: "Arctic Aurora Glacier Arch Remix",
+      beforeSrc: "capstone_showcase/photos/01_ue55_rain_basalt_canyon_arch.jpg",
+      afterSrc: "capstone_showcase/remixes/remix_01_basalt_arch_frozen_aurora.jpg",
+      beforeLabel: "BEFORE · UE5.5 Rain Basalt Arch",
+      afterLabel: "AFTER · Arctic Aurora Glacier Arch",
+      formula: "Deterministic 3D Arch Lock (Arch 14) + Per-Depth Style-Transformer (Arch 10) + IC-Light Aurora Relight",
+      note: "The overhanging columnar basalt bridge, cavern silhouette, and river boulders remain locked within <= 0.015 SDF drift while moss and warm sun shafts transform into translucent glacier ice, icicles, snow crust, and polar aurora borealis reflections.",
+      chips: [
+        { text: "Arch 14 · 3D Arch Lock (0 Floaters)", cls: "arch" },
+        { text: "Arch 10 · Per-Depth FiLM (0.000018 Lock)", cls: "xfmr" },
+        { text: "IC-Light Aurora Relight", cls: "relight" },
+        { text: "Depth + Normal Curvature Guide", cls: "mask" }
+      ],
+      allowSpectralFallback: false
+    },
+    {
+      id: "pair-2",
+      plateIndex: 1,
+      kicker: "PAIR 02 · EMBEDDING-MASKED VEHICLE PBR & STORM RELIGHT",
+      beforeTitle: "35mm Nocturnal Rain Highway GT",
+      afterTitle: "Brushed Liquid-Bronze & Forged Carbon Sunset GT",
+      beforeSrc: "capstone_showcase/photos/02_cinema_35mm_nocturnal_rain_street_gt.jpg",
+      afterSrc: "capstone_showcase/remixes/remix_02_gt_car_brushed_bronze_golden_hour.jpg",
+      beforeLabel: "BEFORE · 35mm Nocturnal Rain GT",
+      afterLabel: "AFTER · Brushed Bronze Sunset GT",
+      formula: "DINOv2/SAM2 Car-Body Embedding Mask + MimicBrush PBR Swap + Golden Storm Relight",
+      note: "Dense patch-embedding + SAM 2 isolation swaps the matte metallic graphite bodywork into anisotropic brushed liquid-bronze and forged carbon aero while preserving wheel spray, wet tarmac tire tracks, LED diffuser bloom, and alpine highway layout under golden-hour storm clouds.",
+      chips: [
+        { text: "DINOv2 + SAM 2 Car Mask", cls: "mask" },
+        { text: "MimicBrush PBR Bronze/Carbon", cls: "xfmr" },
+        { text: "IC-Light Golden Storm HDRI", cls: "relight" },
+        { text: "Arch 08 · Radiance Cascades GI", cls: "arch" }
+      ],
+      allowSpectralFallback: false
+    },
+    {
+      id: "pair-3",
+      plateIndex: 2,
+      kicker: "PAIR 03 · IDENTITY-LOCKED GARMENT & NEON RIM SWAP",
+      beforeTitle: "High-Craft Digital Human / Anime-PBR Studio",
+      afterTitle: "Indigo Techwear & Tokyo Neon Relight Remix",
+      beforeSrc: "capstone_showcase/photos/03_high_craft_digital_human_vtuber_studio.jpg",
+      afterSrc: "capstone_showcase/remixes/remix_03_portrait_cyber_rain_neon_relight.jpg",
+      beforeLabel: "BEFORE · Knit Cardigan Twilight Studio",
+      afterLabel: "AFTER · Indigo Techwear & Neon Rim",
+      formula: "PuLID Identity Lock + IDM-VTON/CatVTON Garment Swap + IC-Light Neon Rim",
+      note: "PuLID orthogonal identity attention freezes facial geometry, freckles, warm iris catchlights, and gaze while IDM-VTON/CatVTON swaps the hand-knitted cardigan for a satin indigo techwear jacket lit by magenta-cyan rain-streaked Tokyo neon rim highlights.",
+      chips: [
+        { text: "PuLID Identity Lock", cls: "mask" },
+        { text: "IDM-VTON / CatVTON Garment", cls: "xfmr" },
+        { text: "IC-Light Magenta-Cyan Rim", cls: "relight" },
+        { text: "Arch 13 · QuadTree Hair Strands", cls: "arch" }
+      ],
+      allowSpectralFallback: false
+    },
+    {
+      id: "pair-4",
+      plateIndex: 3,
+      kicker: "PAIR 04 · OPEN-VOCABULARY FOLIAGE & SEASONAL PBR SWAP",
+      beforeTitle: "Fernwater Twilight Mountain Creek",
+      afterTitle: "Autumn Crimson-Gold Fernwater Remix",
+      beforeSrc: "capstone_showcase/photos/04_fernwater_bioluminescent_creek_twilight.jpg",
+      afterSrc: "capstone_showcase/remixes/remix_04_fernwater_autumn_golden_amber.jpg",
+      beforeLabel: "BEFORE · Emerald Fernwater Creek",
+      afterLabel: "AFTER · Autumn Crimson-Gold Remix",
+      formula: "Florence-2/SAM2 Foliage Embedding Mask + Seasonal Material Swap",
+      note: "Florence-2 phrase grounding + SAM 2 masks the ferns, mossy boulders, and forest canopy for warm crimson-gold seasonal PBR pigment substitution while keeping creek rapids, refractive stone caustics, and swimming brook trout untouched.",
+      chips: [
+        { text: "Florence-2 + SAM 2 Foliage Mask", cls: "mask" },
+        { text: "CLIPSeg Soft Canopy Grade", cls: "xfmr" },
+        { text: "Seasonal PBR Albedo Swap", cls: "relight" },
+        { text: "Arch 06 + 14 · 2DGS & Creek Lock", cls: "arch" }
+      ],
+      allowSpectralFallback: true
+    }
+  ];
+
+  /* =========================================================================
+     DATA 2: FULL 6-PLATE HYPERREAL MASTER CINEMA LIGHTBOX
+     ========================================================================= */
+  const CINEMA_PLATES = [
+    {
+      num: "PLATE 01",
+      title: "UE5.5 Rain Basalt Canyon Arch",
+      category: "ue5",
+      profile: "unreal_engine_hyperreal · 100.0 PLATINUM_CRAFT",
+      src: "capstone_showcase/photos/01_ue55_rain_basalt_canyon_arch.jpg",
+      remixSrc: "capstone_showcase/remixes/remix_01_basalt_arch_frozen_aurora.jpg",
+      remixLabel: "Arctic Aurora Glacier Arch Remix",
+      fallbackRemix: false,
+      shortDesc: "True 3D overhanging columnar basalt canyon arch with rain-soaked micro-cracks, volumetric crepuscular shafts, mossy ledges, and rushing whitewater creek.",
+      optics: "35mm 2x Anamorphic Cinema Prime (T2.0) · Subtle barrel distortion, cat's-eye bokeh rolloff, Grazing Schlick Fresnel + Toksvig Specular AA clearcoat damping (-51.9% fireflies).",
+      lensTag: "Anamorphic 2x + Grazing Fresnel",
+      lighting: "Three-Point Volumetric Sun-Break Rig · Golden morning crepuscular god-rays piercing the overhanging canyon arch, deep cavern sky-occlusion shadow, cool wet sky bounce off river basalt.",
+      archTag: "Arch 10 + Arch 14 + Arch 03",
+      archDetail: "Arch 14 Deterministic 3D Arch Lock (<= 0.015 drift, 0 hallucinated floaters, +27.29 dB gain) + Arch 10 3D Hilbert Per-Depth Style-Transformer (74.37x speedup, 0.000018 coarse lock) + Arch 03 NanoVDB 3-hop sparse overhang geometry (0 T-junction cracks).",
+      suppChips: [
+        "Lens: anamorphic_2x_cinema",
+        "Lens: grazing_fresnel_clearcoat",
+        "Xfmr: per_depth_cross_attention",
+        "Guide: depth_z_parallax (0.00189 MAE)",
+        "Guide: normal_curvature (0.9963 cos)",
+        "Guide: relighting_hdri_shadow",
+        "Adj: wetness_clearcoat + aces2_agx"
+      ],
+      models: [
+        { name: "DINOv2 / DINOv3 Patch Cosine", role: "Basalt & wet stone patch isolation", platforms: ["HF", "ONNX"] },
+        { name: "IC-Light", role: "Volumetric aurora / sun-shaft relighting", platforms: ["HF", "Civitai", "ComfyUI"] },
+        { name: "Material Anything", role: "Wet rock & glacial ice PBR maps", platforms: ["HF"] },
+        { name: "Qwen-Image-Edit / FLUX Kontext", role: "In-context biome seasonal transform", platforms: ["HF", "Civitai"] }
+      ]
+    },
+    {
+      num: "PLATE 02",
+      title: "35mm Nocturnal Rain Highway GT",
+      category: "cinema",
+      profile: "real_video_cinema · 100.0 PLATINUM_CRAFT",
+      src: "capstone_showcase/photos/02_cinema_35mm_nocturnal_rain_street_gt.jpg",
+      remixSrc: "capstone_showcase/remixes/remix_02_gt_car_brushed_bronze_golden_hour.jpg",
+      remixLabel: "Brushed Liquid-Bronze Sunset GT Remix",
+      fallbackRemix: false,
+      shortDesc: "Rain-lashed mountain highway GT coupe slicing through rooster-tail spray under sodium-amber and cyan highway lamps with physically smeared wet asphalt reflections.",
+      optics: "50mm 35mm Cinema Spherical + Scheimpflug Tilt-Shift focal plane along the rear wing and taillight strip (-36.8% flank clutter) + Optical Red-Channel Film Halation & 35mm Photon Grain.",
+      lensTag: "Scheimpflug + Optical Halation",
+      lighting: "Dual-Temperature Nocturnal Wet Rig · Warm 2400K sodium streetlamp streaks vs. 6500K cyan highway mercury lamps, red LED diffuser scatter in tire spray, overcast blue-hour twilight sky fill.",
+      archTag: "Arch 11 + Arch 08 + Arch 04",
+      archDetail: "Arch 08 4-Cascade Radiance Cascades GI (16.49x fewer rays, -95.44% ReSTIR variance, 100% 1x1 hero edge VRS) + Arch 11 Sparse Octree SLAT Rectified Flow (74.85x SSA speedup) + Arch 04 RCSM Wet Asphalt Glint Raymarching.",
+      suppChips: [
+        "Lens: scheimpflug_tilt_shift",
+        "Lens: macro_diopter_shallow_dof",
+        "Xfmr: temporal_flow_consistency (-92.21% flicker)",
+        "Guide: dual_negative_cfg (+10.61 dB)",
+        "Guide: multiscale_ridge_edge (96.25% recall)",
+        "Adj: optical_halation_bloom + photon_grain"
+      ],
+      models: [
+        { name: "DINOv2 + SAM 2", role: "Sub-pixel GT body & carbon wing mask", platforms: ["HF", "Civitai"] },
+        { name: "MimicBrush", role: "Brushed liquid-bronze & forged carbon swap", platforms: ["HF", "ComfyUI"] },
+        { name: "IC-Light", role: "Golden-hour storm HDRI clearcoat relight", platforms: ["HF", "Civitai"] },
+        { name: "IP-Adapter / FLUX Redux", role: "Metallic satin-bronze look injection", platforms: ["HF", "Civitai", "TA"] }
+      ]
+    },
+    {
+      num: "PLATE 03",
+      title: "High-Craft Digital Human / Anime-PBR Studio",
+      category: "human",
+      profile: "high_craft_vtuber_anime · 100.0 PLATINUM_CRAFT",
+      src: "capstone_showcase/photos/03_high_craft_digital_human_vtuber_studio.jpg",
+      remixSrc: "capstone_showcase/remixes/remix_03_portrait_cyber_rain_neon_relight.jpg",
+      remixLabel: "Indigo Techwear & Tokyo Neon Rim Remix",
+      fallbackRemix: false,
+      shortDesc: "Anti-robotic digital human portrait beside a raindrop-beaded skyline window with delicate subsurface skin scattering, individual flyaway hair strands, and tactile woven knitwear.",
+      optics: "85mm f/1.4 Portrait Prime + Foveated Saliency Neural Lens (63.2% compute concentrated on eyes/skin/strands, 48.1% BG savings) + Dual-Plane Wet Window Bokeh.",
+      lensTag: "Foveated Saliency Neural Lens",
+      lighting: "Soft Diffused Window Twilight Key + Warm Interior Practical Fill · Natural dual-lobe subsurface skin warmth (0% plastic specular sheen) paired with cool blue-hour skyscraper bokeh.",
+      archTag: "Arch 10 + Arch 13 + Arch 06",
+      archDetail: "Arch 13 Coarse-to-Fine QuadTree Attention (218.36x FLOP cut, 55.96% flat bokeh pruned, 35.87 dB hero hair PSNR) + Arch 10 Per-Depth Style-Transformer + Arch 06 Anisotropic 2DGS Mip-Splatting for curved eyelashes & hair.",
+      suppChips: [
+        "Lens: foveated_saliency_neural (1.93x VRS)",
+        "Xfmr: zero_init_lora_style (0.0 warm-start)",
+        "Xfmr: semantic_pbr_palette (-68.74% plastic clash)",
+        "Guide: semantic_safe_zone (+9.12 dB hero SNR)",
+        "Adj: subsurface_scatter_warmth + split_toning"
+      ],
+      models: [
+        { name: "PuLID (FLUX / SDXL)", role: "Orthogonal face identity & pore lock", platforms: ["HF", "Civitai", "TA"] },
+        { name: "IDM-VTON & CatVTON", role: "Knit cardigan -> indigo techwear swap", platforms: ["HF", "ComfyUI"] },
+        { name: "MediaPipe / TF.js Multiclass", role: "60 FPS hair/skin/clothes WebGL mask", platforms: ["MP"] },
+        { name: "LivePortrait + FaceDetailer", role: "Micro-gaze preservation & eye polish", platforms: ["HF", "Civitai"] },
+        { name: "Concept LoRA Sliders", role: "Continuous skin/catchlight micro-tuning", platforms: ["Civitai", "TA"] }
+      ]
+    },
+    {
+      num: "PLATE 04",
+      title: "Fernwater Twilight Mountain Creek",
+      category: "world",
+      profile: "world_physics_flow_explorer · 100.0 PLATINUM_CRAFT",
+      src: "capstone_showcase/photos/04_fernwater_bioluminescent_creek_twilight.jpg",
+      remixSrc: "capstone_showcase/remixes/remix_04_fernwater_autumn_golden_amber.jpg",
+      remixLabel: "Autumn Crimson-Gold Fernwater Remix",
+      fallbackRemix: true,
+      shortDesc: "Old-growth Pacific rainforest creek with translucent mossy fern fronds, sunbeams through cedar mist, aerated whitewater eddies, and two brook trout above sunlit pebble caustics.",
+      optics: "40mm Macro-Capable Cinema Prime + Spectral Dispersion Aerial Perspective + Wavelet Frequency Inspector (+24.1% fern vein & water ripple clarity, 0.0% ringing).",
+      lensTag: "Wavelet Inspector + Spectral Aerial",
+      lighting: "Canopy Sun-Shaft Volumetric Rig · Cool emerald forest ambient occlusion contrasted against golden sunlit streambed caustics and floating firefly micro-bokeh.",
+      archTag: "Arch 06 + Arch 07 + Arch 14",
+      archDetail: "Arch 06 Anisotropic 2DGS Mip-Splatting (+7.43 dB over quadtree on curved fern blades) + Arch 07 Wavelet Saliency Feathered ROI Refiner (60.04% compute saved, 0.0 seam error, 56.82 dB hero detail) + Arch 14 Creek Anchor Lock.",
+      suppChips: [
+        "Lens: spectral_dispersion_aerial",
+        "Lens: wavelet_frequency_inspector",
+        "Xfmr: triplane_to_octree_bridge (+8.03 dB)",
+        "Guide: wind_fluid_flow_field (div 3.77e-15)",
+        "Adj: wetness_clearcoat + depth_aerial_haze"
+      ],
+      models: [
+        { name: "Florence-2 + SAM 2", role: "Open-vocabulary fern/moss/canopy mask", platforms: ["HF", "Civitai"] },
+        { name: "CLIPSeg / SigLIP SoftMask", role: "Feathered forest foliage seasonal grade", platforms: ["HF", "ComfyUI"] },
+        { name: "MimicBrush", role: "Crimson-gold autumn fern PBR texture swap", platforms: ["HF", "ComfyUI"] },
+        { name: "AnyDoor", role: "Zero-shot flora & river stone composition", platforms: ["HF", "ComfyUI"] }
+      ]
+    },
+    {
+      num: "PLATE 05",
+      title: "Space Explorer Alien Ocean World",
+      category: "world",
+      profile: "gigascale_overhang_nbvh_pathtrace · 100.0 PLATINUM_CRAFT",
+      src: "capstone_showcase/photos/05_space_explorer_alien_ocean_world.jpg",
+      remixSrc: null,
+      remixLabel: null,
+      fallbackRemix: false,
+      shortDesc: "Stratified sea-stack natural arches carved by turquoise bioluminescent-tinted swells beneath a colossal ringed gas giant reflected crisply in foreground basalt tidepools.",
+      optics: "24mm Wide Cinema Anamorphic Prime (T2.8) · Deep horizon hyperfocal sharpness with Spectral Dispersion Aerial Scattering (0.0 midtone chroma drift) and clean mirror-tidepool reflections.",
+      lensTag: "Spectral Aerial + Wavelet Inspector",
+      lighting: "Dual-Body Exoplanet Twilight Rig · Low golden sunset rim grazing layered cliff overhangs, turquoise subsurface wave crest scatter, and crisp planetary ring reflection in still tidepools.",
+      archTag: "Arch 09 + Arch 12 + Arch 02",
+      archDetail: "Arch 09 Submanifold Sparse 3D Conv Octree (97.36% FLOP savings, 55.23 dB PSNR, 4 overhang vertical bands) + Arch 12 Neural BVH (26.03x memory compression, 60.11% MoE FLOP cut) + Arch 02 Nanite Cluster DAG (60.66 dB overhang meshlets).",
+      suppChips: [
+        "Lens: wavelet_frequency_inspector",
+        "Lens: spectral_dispersion_aerial",
+        "Xfmr: bidirectional_geo_light (+98.54% bevel)",
+        "Guide: depth_z_parallax (overhangs locked)",
+        "Guide: relighting_hdri_shadow (0.9946 align)",
+        "Adj: depth_aerial_haze + aces2_agx_tonemap"
+      ],
+      models: [
+        { name: "Grounded-SAM 2", role: "Sea-arch, wave crest & tidepool segmentation", platforms: ["HF", "ComfyUI"] },
+        { name: "Material Anything", role: "Wet stratified volcanic shelf PBR synthesis", platforms: ["HF"] },
+        { name: "CLIPSeg / SigLIP SoftMask", role: "Sky dome & ringed planet atmospheric blend", platforms: ["HF"] },
+        { name: "Qwen-Image-Edit / FLUX Kontext", role: "Planetary sky & reflection synchronization", platforms: ["HF", "Civitai"] }
+      ]
+    },
+    {
+      num: "PLATE 06",
+      title: "Full Race Wet Hairpin Cinematic",
+      category: "cinema",
+      profile: "real_video_cinema · 100.0 PLATINUM_CRAFT",
+      src: "capstone_showcase/photos/06_full_race_wet_hairpin_cinematic.jpg",
+      remixSrc: null,
+      remixLabel: null,
+      fallbackRemix: false,
+      shortDesc: "Wheel-to-wheel GT3 crimson and silver-grey race cars charging through a torrential pine-lined hairpin with illuminated translucent rain spray, glowing carbon brake rotors, and mirrored curbs.",
+      optics: "70mm Telephoto Motorsport Cinema Zoom (T2.8) · Crisp tracking focus across both front splitters, subtle rain-mist veil contrast, and Stochastic Sample-Weight Critic (97.93 PLATINUM).",
+      lensTag: "Grazing Fresnel + Stochastic Critic",
+      lighting: "Storm-Track Floodlight & Headlight Scatter Rig · High-intensity trackside tower floodlights backlighting vortex tire spray, twin LED headlight beams on standing water, and hot orange brake caliper glow.",
+      archTag: "Arch 11 + Arch 08 + Arch 14",
+      archDetail: "Arch 11 Sparse Octree SLAT Flow + Arch 08 Radiance Cascades GI (-95.44% volumetric spray variance, 100% 1x1 hero bodywork VRS) + Arch 14 Hybrid Residual Bus (0.000004 temporal orbit parallax error).",
+      suppChips: [
+        "Lens: grazing_fresnel_clearcoat",
+        "Lens: stochastic_sample_weight_critic",
+        "Xfmr: temporal_flow_consistency (-92.21% flicker)",
+        "Guide: wind_fluid_flow_field (vortex spray)",
+        "Guide: dual_negative_cfg_anti_slop",
+        "Adj: wetness_clearcoat + photon_grain"
+      ],
+      models: [
+        { name: "Florence-2 + SAM 2", role: "Temporally tracked dual-GT3 video masks", platforms: ["HF", "Civitai", "ComfyUI"] },
+        { name: "MimicBrush", role: "Livery carbon/metallic paint swaps per car", platforms: ["HF", "ComfyUI"] },
+        { name: "IC-Light", role: "Headlight & floodlight spray relight harmony", platforms: ["HF", "Civitai"] },
+        { name: "IP-Adapter / FLUX Redux", role: "Motorsport broadcast film grade consistency", platforms: ["HF", "Civitai", "TA"] }
+      ]
+    }
+  ];
+
+  /* =========================================================================
+     DATA 3: VERIFIED 14-ARCHITECTURE BENCHMARK SCORECARD (benchmark_results.json)
+     ========================================================================= */
+  const ARCHITECTURES = [
+    {
+      id: "00",
+      tier: "baseline",
+      name: "Classic Recursive Adaptive Quadtree (Baseline)",
+      persona: "Reference Comparison Baseline",
+      headline: "1.00x Baseline",
+      headlineSub: "1,021 leaves · 2,042 tris · 920.9 ms",
+      quality: "32.15 dB PSNR",
+      qualitySub: "Axis-aligned blocky seams · MSE 0.000609",
+      overhangs: false,
+      cracks: 8,
+      score: 64.0,
+      grade: "BASELINE (8 CRACKS)"
+    },
+    {
+      id: "01",
+      tier: "gpu",
+      name: "Concurrent Binary Tree (CBT) Longest-Edge Bisection + CDLOD",
+      persona: "Dr. Evelyn Kestrel — GPU Geometry Architect",
+      headline: "8.48x Compute Speedup",
+      headlineSub: "1-bit/leaf CBT (2,048 B) · 6 CDLOD rings",
+      quality: "33.57 dB PSNR",
+      qualitySub: "0.0 morph pop · 0.0 area error · 1,932 tris",
+      overhangs: false,
+      cracks: 0,
+      score: 97.76,
+      grade: "PLATINUM_CRAFT"
+    },
+    {
+      id: "02",
+      tier: "gpu",
+      name: "Nanite-Style Hierarchical Cluster DAG (Virtualized Meshlets)",
+      persona: "Dr. Evelyn Kestrel — GPU Geometry Architect",
+      headline: "9.49x Compute Cut",
+      headlineSub: "7 DAG levels · 225 meshlet clusters · 0 holes",
+      quality: "60.66 dB PSNR",
+      qualitySub: "499 overhang tris · 72 multi-layer columns",
+      overhangs: true,
+      cracks: 0,
+      score: 98.46,
+      grade: "PLATINUM_CRAFT"
+    },
+    {
+      id: "03",
+      tier: "gpu",
+      name: "NanoVDB 3-Level Sparse Voxel Tree + SVDAG + QEF Dual Contour",
+      persona: "Marcus Vance — Volumetric & SDF Physicist",
+      headline: "15.38x Sparse · 2.36x SVDAG",
+      headlineSub: "Strictly 3 tree hops (vs 7 octree hops)",
+      quality: "0.000179 SDF Err",
+      qualitySub: "45,184 QEF quads · 3 vertical overhang crossings",
+      overhangs: true,
+      cracks: 0,
+      score: 98.46,
+      grade: "PLATINUM_CRAFT"
+    },
+    {
+      id: "04",
+      tier: "gpu",
+      name: "Cone-Clamped Spectral SDF + QDM Min-Max Pyramid + RCSM",
+      persona: "Marcus Vance — Volumetric & SDF Physicist",
+      headline: "4.45x Raymarch Speedup",
+      headlineSub: "21.67 RCSM steps vs 96.36 brute-force POM",
+      quality: "-67.43% Moire Var",
+      qualitySub: "5e-6 RCSM hit MAE · Nyquist octave clamp",
+      overhangs: true,
+      cracks: 0,
+      score: 99.06,
+      grade: "PLATINUM_CRAFT"
+    },
+    {
+      id: "05",
+      tier: "gpu",
+      name: "Instant-NGP Hash-Grid (L=6) + BACON 3-Band Spectral Cascade",
+      persona: "Dr. Sora Takahashi — Neural & Splatting Scientist",
+      headline: "50.5% FLOP Savings",
+      headlineSub: "6,715 params · Band-2 active on only 29.0%",
+      quality: "29.02 dB PSNR",
+      qualitySub: "Val MAE 0.3203 -> 0.0271 · O(1) XOR hash",
+      overhangs: true,
+      cracks: 0,
+      score: 100.0,
+      grade: "PLATINUM_CRAFT"
+    },
+    {
+      id: "06",
+      tier: "gpu",
+      name: "Hierarchical Anisotropic 2D Gaussian Splatting + Mip-Splatting",
+      persona: "Dr. Sora Takahashi — Neural & Splatting Scientist",
+      headline: "+7.43 dB vs Quadtree",
+      headlineSub: "5.85x mean anisotropy · 100 oriented surfels",
+      quality: "26.46 dB Mip PSNR",
+      qualitySub: "25.13 dB vs 17.70 dB equal-budget quadtree",
+      overhangs: true,
+      cracks: 0,
+      score: 99.21,
+      grade: "PLATINUM_CRAFT"
+    },
+    {
+      id: "07",
+      tier: "gpu",
+      name: "Multi-Band Laplacian Wavelet + Feathered Multi-Diffusion ROI",
+      persona: "Elena Rostova — Real-Video Optics & GI Director",
+      headline: "60.04% Compute Saved",
+      headlineSub: "2.50x speedup · 105/289 Hann ROI tiles",
+      quality: "56.82 dB Hero PSNR",
+      qualitySub: "0.0000 seam err vs 0.0209 rigid quadtree",
+      overhangs: true,
+      cracks: 0,
+      score: 98.57,
+      grade: "PLATINUM_CRAFT"
+    },
+    {
+      id: "08",
+      tier: "gpu",
+      name: "4-Cascade Radiance Cascades GI + ReSTIR & VRS Tier-2",
+      persona: "Elena Rostova — Real-Video Optics & GI Director",
+      headline: "16.49x Fewer GI Rays",
+      headlineSub: "-95.44% ReSTIR variance · -56.12% VRS pixels",
+      quality: "0.0 Light Leaks",
+      qualitySub: "100% 1x1 hero edges · 0.840 penumbra smooth",
+      overhangs: true,
+      cracks: 0,
+      score: 98.46,
+      grade: "PLATINUM_CRAFT"
+    },
+    {
+      id: "09",
+      tier: "ai",
+      name: "Submanifold Sparse Convolutional Octree (O-CNN / Minkowski)",
+      persona: "Dr. Aris Thorne — Sparse 3D Conv & OctFormer Architect",
+      headline: "97.36% FLOP Savings",
+      headlineSub: "14.57x mem compression · 0 dilated air voxels",
+      quality: "55.23 dB PSNR",
+      qualitySub: "Split F1=0.9345 (94.76% acc) · 4 overhang bands",
+      overhangs: true,
+      cracks: 0,
+      score: 98.46,
+      grade: "PLATINUM_CRAFT"
+    },
+    {
+      id: "10",
+      tier: "ai",
+      name: "Morton & 3D Hilbert Style-Transformer Octree (OctFormer + FiLM)",
+      persona: "Dr. Aris Thorne — Sparse 3D Conv & OctFormer Architect",
+      headline: "74.37x Attn Speedup",
+      headlineSub: "132.93x kernel speedup · -20.04% Hilbert jump",
+      quality: "11,629x Style Sep.",
+      qualitySub: "0.000018 coarse lock · 49.24 dB SDF PSNR",
+      overhangs: true,
+      cracks: 0,
+      score: 99.73,
+      grade: "PLATINUM_CRAFT"
+    },
+    {
+      id: "11",
+      tier: "ai",
+      name: "2-Stage Sparse Octree SLAT Diffusion (XCube + TRELLIS + Direct3D-S2)",
+      persona: "Dr. Mei-Ling Zhou — Sparse Diffusion & Neural BVH Scientist",
+      headline: "74.85x SSA Speedup",
+      headlineSub: "10,520.7x vs dense · 11.86x token cut · 4-step Heun",
+      quality: "24.55 dB SLAT · 0.994 cos",
+      qualitySub: "Triple decoder: 3DGS + Mesh + Radiance (22.1 dB sync)",
+      overhangs: true,
+      cracks: 0,
+      score: 100.0,
+      grade: "PLATINUM_CRAFT"
+    },
+    {
+      id: "12",
+      tier: "ai",
+      name: "Neural BVH Ray-Query MLP (N-BVH) + 4-Expert MoE Split-Policy Tree",
+      persona: "Dr. Mei-Ling Zhou — Sparse Diffusion & Neural BVH Scientist",
+      headline: "26.03x BVH Compression",
+      headlineSub: "60.11% MoE FLOP savings · 31.99% DoF pruned",
+      quality: "88.94% Router Acc",
+      qualitySub: "88.09% hit acc · 0.886 normal cos · 5 vert hits",
+      overhangs: true,
+      cracks: 0,
+      score: 98.46,
+      grade: "PLATINUM_CRAFT"
+    },
+    {
+      id: "13",
+      tier: "ai",
+      name: "Coarse-to-Fine QuadTree Attention (ICLR 2022) + Wavelet Pyramid",
+      persona: "Dr. Julian Reyes — QuadTree Attention & Hybrid Bus Architect",
+      headline: "218.36x Attn Reduction",
+      headlineSub: "162.84x full-layer cut · 55.96% bokeh pruned",
+      quality: "35.87 dB Hero PSNR",
+      qualitySub: "0.0000 seam err vs 264 rigid block cracks",
+      overhangs: false,
+      cracks: 0,
+      score: 97.06,
+      grade: "PLATINUM_CRAFT"
+    },
+    {
+      id: "14",
+      tier: "ai",
+      name: "Hybrid Deterministic-Lock Tree + Hot-Swappable Neural Residual Bus",
+      persona: "Dr. Julian Reyes — QuadTree Attention & Hybrid Bus Architect",
+      headline: "0 Floaters (vs 1,557)",
+      headlineSub: "0.0 identity warm-start · <=0.015 hard drift lock",
+      quality: "+27.29 dB PSNR Gain",
+      qualitySub: "45.18 dB final · 0.000004 12-frame orbit parallax",
+      overhangs: true,
+      cracks: 0,
+      score: 99.0,
+      grade: "PLATINUM_CRAFT"
+    }
+  ];
+
+  /* =========================================================================
+     DATA 4: 8 LENSES, 6 TRANSFORMERS, 7 GUIDES, 10 ADJUSTMENTS, 6 PRESETS
+     ========================================================================= */
+  const LENSES_8 = [
+    { id: "anamorphic_2x_cinema", stat: "105.92% hero sharp", desc: "2x oval bokeh, cat's-eye corner clip, horizontal cyan/amber streak flares (194 streak px)." },
+    { id: "macro_diopter_shallow_dof", stat: "-30.03% BG noise", desc: "Shallow macro focal plane (24.1% coverage) with 1.103x center crack gradient preservation." },
+    { id: "scheimpflug_tilt_shift", stat: "1.672x hero/flank", desc: "Tilted optical focal plane (-34.8 deg) keeping diagonal ridges sharp while calming flanks (-36.75%)." },
+    { id: "wavelet_frequency_inspector", stat: "+24.07% grooves · 0% ring", desc: "Multi-band Laplacian micro-groove enhancement with mathematically 0.0% halo ringing overshoot." },
+    { id: "foveated_saliency_neural", stat: "1.925x VRS · -48.1% BG", desc: "Concentrates 63.18% shading budget onto salient hero features while saving 48.06% BG compute." },
+    { id: "spectral_dispersion_aerial", stat: "0.0 chroma drift", desc: "Physically grounded Beer-Lambert aerial perspective + subtle highlight-only edge dispersion." },
+    { id: "grazing_fresnel_clearcoat", stat: "-51.89% fireflies", desc: "Schlick Fresnel wet clearcoat sheen paired with Toksvig normal-variance specular anti-aliasing." },
+    { id: "stochastic_sample_weight_critic", stat: "97.38 PLATINUM", desc: "Live stochastic sample-weighting & allowance lens scoring hero/BG/FG budgets in real time." }
+  ];
+
+  const TRANSFORMERS_6 = [
+    { id: "per_depth_cross_attention", stat: "0.8995 disentangle", desc: "Mid-depth band router keeps 88–92% on-scale attention mass across L0–L2 macro, L3–L4 mid, L5–L6 micro." },
+    { id: "zero_init_lora_style_adapter", stat: "0.0 warm-start · -99.63% loss", desc: "Bit-exact 0.0 delta at alpha=0.0 with verified monotonic continuous style sweep across alpha in [0, 1.5]." },
+    { id: "temporal_flow_consistency_transformer", stat: "-92.21% flicker · +1.88 dB", desc: "Post-temporal flow-warped octree transformer slashing 6-frame flicker MSE from 0.00506 to 0.000394." },
+    { id: "triplane_to_octree_bridge", stat: "+8.03 dB · 0.929 IoU", desc: "Pre-tree bridge lifts 3D overhanging arch SDF from 30.18 dB (triplane-only) to 38.21 dB sparse octree." },
+    { id: "bidirectional_geo_light_coattention", stat: "+98.54% bevel · 2.33x gain", desc: "Co-attends geometry curvature & light vectors for crisp grazing bevel highlights and 88.6% deeper crack AO." },
+    { id: "semantic_pbr_palette_transformer", stat: "-68.74% plastic clash", desc: "Harmonizes foreground/hero/background albedo, roughness, SSS & anisotropy while obeying energy conservation." }
+  ];
+
+  const GUIDES_7 = [
+    { id: "depth_z_parallax_guide", stat: "0.00189 MAE · 99.66% par.", desc: "Multi-layer metric Z-lock preserving 229 overhanging pixels across camera motion (2.44 ms)." },
+    { id: "normal_curvature_guide", stat: "0.9963 cos · 99.61% curv", desc: "Tangent-normal + mean curvature ridge projection (ridge cosine 0.9981, 6.30 ms)." },
+    { id: "multiscale_ridge_edge_guide", stat: "96.25% recall · +131% sharp", desc: "Multi-scale Sobel/Hessian ridge lock preserving micro-cracks, hair strands & foliage edges." },
+    { id: "semantic_safe_zone_mask_guide", stat: "+9.12 dB SNR · 0.0% FG viol.", desc: "Protects hero silhouette with 0.0% foreground occlusion violation and 76.89% BG noise attenuation." },
+    { id: "relighting_hdri_shadow_guide", stat: "0.9946 align · 0.962 IoU", desc: "Physical 3-point + HDRI raymarched shadow steering delivering 3.1x crisp lighting contrast." },
+    { id: "dual_negative_cfg_anti_slop_guide", stat: "+10.61 dB · -88.58% oversat", desc: "Per-depth dual negative CFG schedule preventing plastic sheen, neon slop & clipping (0.694 margin)." },
+    { id: "wind_fluid_flow_field_guide", stat: "div 3.775e-15 · 0.965 coh", desc: "Divergence-free curl-noise velocity field for rain streaks, spray, mist & foliage sway (0.999 stability)." }
+  ];
+
+  const ADJUSTMENTS_10 = [
+    { order: "01", id: "wetness_clearcoat_boost", stage: "pre_tonemap_material", ms: "1.35 ms", desc: "Porosity albedo darkening + wet dielectric clearcoat specular sheen." },
+    { order: "02", id: "subsurface_scatter_warmth", stage: "pre_tonemap_material", ms: "0.77 ms", desc: "Dual-lobe warm subsurface transmission for skin, foliage & snow." },
+    { order: "03", id: "depth_aerial_haze", stage: "pre_tonemap_atmosphere", ms: "0.82 ms", desc: "Depth-stratified Beer-Lambert aerial extinction and sky inscattering." },
+    { order: "04", id: "per_depth_style_mixer", stage: "pre_tonemap_style", ms: "16.26 ms", desc: "Independent L0–L2 / L3–L5 / L6–L9 aesthetic weight blending." },
+    { order: "05", id: "optical_halation_bloom", stage: "pre_tonemap_optics", ms: "12.20 ms", desc: "Physical film-emulsion red/orange highlight halation & soft bloom." },
+    { order: "06", id: "local_laplacian_micro_contrast", stage: "pre_tonemap_detail", ms: "16.73 ms", desc: "Edge-aware local Laplacian clarity boost without halo artifacts." },
+    { order: "07", id: "bg_fg_noise_cleanliness_gate", stage: "pre_tonemap_cleanliness", ms: "7.43 ms", desc: "Calms background clutter & caps foreground noise ceiling around hero." },
+    { order: "08", id: "aces2_agx_tonemap", stage: "display_tonemap", ms: "9.92 ms", desc: "ACES 2.0 / AgX cinema highlight rolloff preventing clipped channels." },
+    { order: "09", id: "split_toning_3way", stage: "post_tonemap_grade", ms: "6.25 ms", desc: "Shadow / Midtone / Highlight 3-way cinema color-grading wheels." },
+    { order: "10", id: "film_sensor_photon_grain", stage: "post_tonemap_sensor", ms: "6.62 ms", desc: "Luminance-dependent 35mm shot-noise photon grain (never muddy)." }
+  ];
+
+  const PRESETS_6 = [
+    { name: "ue5_rain_basalt_canyon", arch: "Arch 10+14 · unreal_engine_hyperreal", stats: "+56.2% sharp · -51.1% BG · 0.942 stab" },
+    { name: "cinema_35mm_nocturnal_street", arch: "Arch 11+08 · real_video_cinema", stats: "+62.1% sharp · -63.6% BG · 11.1 stops DR" },
+    { name: "vtuber_high_craft_studio", arch: "Arch 10+13 · high_craft_vtuber_anime", stats: "+84.2% sharp · -47.5% BG · 15.6 stops DR" },
+    { name: "gigascale_overhang_nbvh_pathtrace", arch: "Arch 09+12 · unreal_engine_hyperreal", stats: "+65.5% sharp · 99.0% unclipped · 0.835 anti-slop" },
+    { name: "world_physics_flow_explorer", arch: "Arch 11+14 · creative_explorer_flexible", stats: "+58.2% sharp · -64.0% BG · 99.7% unclipped" },
+    { name: "depth_split_style_swap_lab", arch: "Arch 10+14 · realtime_webgpu_interactive", stats: "+115.7% sharp · 15.9 stops DR · 0.926 stab" }
+  ];
+
+  /* =========================================================================
+     DATA 5: 19 VERIFIED CROSS-PLATFORM EMBEDDING & SWAP MODELS
+     ========================================================================= */
+  const MODELS_19 = [
+    // 5 Embedding Selectors
+    { name: "DINOv2 / DINOv3 Patch Cosine", cat: "selector", catLabel: "Selector", role: "Zero-text dense material & surface cosine matching", mech: "Self-supervised ViT patch embeddings isolate matching textures (wet asphalt, basalt, chrome, skin, weave) across lighting shifts.", platforms: ["Hugging Face", "PyTorch Hub", "ONNX Web"] },
+    { name: "Florence-2 + SAM 2", cat: "selector", catLabel: "Selector", role: "Open-vocabulary text-to-mask & video tracking", mech: "Florence-2 phrase grounding emits boxes/points into SAM 2 for pixel-accurate static and temporally tracked video masks.", platforms: ["Hugging Face", "ComfyUI", "Civitai"] },
+    { name: "Grounded-SAM 2", cat: "selector", catLabel: "Selector", role: "Open-set scene object & prop segmentation", mech: "Grounding DINO 1.5/1.6 open-set detector coupled with SAM 2 mask propagation for uncommon scene objects.", platforms: ["Hugging Face", "GitHub", "ComfyUI"] },
+    { name: "CLIPSeg / SigLIP SoftMask", cat: "selector", catLabel: "Selector", role: "Continuous feathered probability heatmap", mech: "Soft zero-shot text-to-pixel gradients ideal for cinematic sky, fog, road & foliage grading without hard cutout seams.", platforms: ["Hugging Face", "ComfyUI"] },
+    { name: "MediaPipe / TF.js Multiclass WebGL", cat: "selector", catLabel: "Selector", role: "30–60 FPS zero-latency browser WebGL2 masking", mech: "Client-side GPU TFLite/WebGL multiclass segmentation (hair, skin, clothes, accessories) + 468-pt 3D face landmarks.", platforms: ["MediaPipe", "ONNX Web", "Browser WebGL2"] },
+    // 5 Face Pipelines
+    { name: "PuLID (FLUX / SDXL)", cat: "face", catLabel: "Face", role: "Identity-locked face swap & generation", mech: "InsightFace buffalo_l embeddings injected via orthogonal attention branches preserving target scene lighting and pores.", platforms: ["Hugging Face", "Civitai", "Tensor.Art", "ComfyUI"] },
+    { name: "InstantID", cat: "face", catLabel: "Face", role: "Single-photo zero-shot identity + pose lock", mech: "Face embedding adapter paired with facial keypoint ControlNet for rapid identity consistency.", platforms: ["Hugging Face", "Civitai", "ComfyUI"] },
+    { name: "LivePortrait", cat: "face", catLabel: "Face", role: "Expression, gaze, head-pose & lip micro-tuning", mech: "Implicit 3D facial keypoint warping & stitching preserving original likeness on photoreal and VTuber portraits.", platforms: ["Hugging Face", "ComfyUI"] },
+    { name: "FaceDetailer + CodeFormer", cat: "face", catLabel: "Face", role: "Automated face restoration & micro-detail polish", mech: "Detector crop -> high-res controlled denoise (FaceDetailer) + adjustable fidelity CodeFormer restoration.", platforms: ["Civitai", "ComfyUI", "Hugging Face"] },
+    { name: "Concept LoRA Sliders", cat: "face", catLabel: "Face", role: "Continuous micro-adjustments (-2.0 to +2.0)", mech: "Low-rank orthogonal LoRA directions for skin pores, eye catchlight, age, lighting warmth & detail crispness.", platforms: ["Civitai", "Tensor.Art"] },
+    // 3 Clothing Pipelines
+    { name: "IDM-VTON", cat: "clothing", catLabel: "Clothing", role: "High-fidelity virtual try-on & garment swap", mech: "Dual semantic + fine-texture garment attention preserving cloth folds, pose, lighting and fabric weave.", platforms: ["Hugging Face", "ComfyUI"] },
+    { name: "CatVTON", cat: "clothing", catLabel: "Clothing", role: "Lightweight fast garment swap (FLUX-ready)", mech: "Concatenation-based latent try-on delivering crisp garment swaps with minimal parameter overhead.", platforms: ["Hugging Face", "ComfyUI"] },
+    { name: "OOTDiffusion + SegFormer-B2 Clothes", cat: "clothing", catLabel: "Clothing", role: "Per-garment masked outfit replacement", mech: "SegFormer-B2 Clothes isolates upper/lower/outerwear/shoes independently for targeted fabric or outfit swaps.", platforms: ["Hugging Face", "Civitai"] },
+    // 6 Surface / Object / Scene Pipelines
+    { name: "MimicBrush", cat: "surface", catLabel: "Surface / Scene", role: "Reference-guided texture, PBR & part swap", mech: "Computes dense semantic correspondence from any reference photo (bronze, carbon, moss, leather) obeying surface curvature.", platforms: ["Hugging Face", "GitHub", "ComfyUI"] },
+    { name: "Material Anything", cat: "surface", catLabel: "Surface / Scene", role: "Full PBR Albedo/Roughness/Metallic/Bump synthesis", mech: "Confidence-masked progressive diffusion material estimator for arbitrary textured or untextured 3D surfaces.", platforms: ["Hugging Face"] },
+    { name: "AnyDoor", cat: "surface", catLabel: "Surface / Scene", role: "Zero-shot object teleportation into scenes", mech: "DINOv2 identity features + high-frequency detail map blend inserted objects with coherent perspective and contact shadows.", platforms: ["Hugging Face", "ComfyUI"] },
+    { name: "IC-Light", cat: "surface", catLabel: "Surface / Scene", role: "Universal subject, object & scene relighting", mech: "In-context lighting diffusion re-renders physically consistent key, rim & cast shadows from directional gradients or HDRI.", platforms: ["Hugging Face", "ComfyUI", "Civitai"] },
+    { name: "IP-Adapter / FLUX Redux", cat: "surface", catLabel: "Surface / Scene", role: "Reference visual-embedding style & look injection", mech: "Injects visual embedding of a target aesthetic or material into a masked region without copying spatial layout.", platforms: ["Hugging Face", "Civitai", "Tensor.Art", "ComfyUI"] },
+    { name: "Qwen-Image-Edit & FLUX.1 Kontext", cat: "surface", catLabel: "Surface / Scene", role: "All-in-one multimodal in-context scene editing", mech: "Joint VLM + diffusion transformers edit faces, plates, objects & materials via instruction + visual context with minimal masking.", platforms: ["Hugging Face", "Civitai", "ComfyUI"] }
+  ];
+
+  /* =========================================================================
+     HELPERS
+     ========================================================================= */
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function platClass(p) {
+    if (p.indexOf("Hugging") >= 0 || p === "HF") return "hf";
+    if (p.indexOf("Civitai") >= 0) return "civ";
+    if (p.indexOf("Tensor.Art") >= 0 || p === "TA") return "ta";
+    if (p.indexOf("MediaPipe") >= 0 || p === "MP" || p.indexOf("WebGL") >= 0) return "mp";
+    return "";
+  }
+
+  /* =========================================================================
+     SECTION 1 RENDER & SILKY-SMOOTH POINTER/TOUCH WIPE ENGINE
+     ========================================================================= */
+  const wipeState = {}; // id -> { pos: 50, sweeping: false, phase: number, stageEl, pctEl, sweepBtn, fallbackActive: false }
+  const remixGrid = document.getElementById("remixGrid");
+
+  function setWipePos(id, pct) {
+    const st = wipeState[id];
+    if (!st) return;
+    const clamped = Math.max(0, Math.min(100, pct));
+    st.pos = clamped;
+    st.stageEl.style.setProperty("--pos", clamped.toFixed(2) + "%");
+    st.pctEl.textContent = Math.round(clamped) + "%";
+    st.stageEl.setAttribute("aria-valuenow", String(Math.round(clamped)));
+  }
+
+  function setSweeping(id, on) {
+    const st = wipeState[id];
+    if (!st) return;
+    st.sweeping = Boolean(on);
+    st.stageEl.classList.toggle("sweeping", st.sweeping);
+    st.sweepBtn.classList.toggle("ok-active", st.sweeping);
+    st.sweepBtn.textContent = st.sweeping ? "Pause Sweep" : "Auto-Sweep";
+    if (st.sweeping) {
+      // Seed phase from current position so there is zero jump when toggled on
+      const norm = Math.max(-1, Math.min(1, (st.pos - 50) / 42));
+      st.phase = Math.asin(norm);
+    }
+    syncGlobalSweepButton();
+  }
+
+  function syncGlobalSweepButton() {
+    const anyOn = REMIX_PAIRS.some(function (p) { return wipeState[p.id] && wipeState[p.id].sweeping; });
+    const btn = document.getElementById("toggleAllSweepBtn");
+    btn.classList.toggle("ok-active", anyOn);
+    btn.textContent = anyOn ? "Pause All Sweeps" : "Auto-Sweep All 4";
+  }
+
+  REMIX_PAIRS.forEach(function (pair, idx) {
+    const card = document.createElement("article");
+    card.className = "wipe-card";
+    card.innerHTML =
+      '<div class="wipe-stage" id="stage-' + pair.id + '" tabindex="0" role="slider" aria-label="' + esc(pair.beforeTitle + " vs " + pair.afterTitle) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' +
+        '<img class="wipe-before-img" src="' + esc(pair.beforeSrc) + '" alt="' + esc(pair.beforeTitle) + '" loading="eager" draggable="false">' +
+        '<div class="wipe-after-wrap">' +
+          '<img class="wipe-after-img" id="after-img-' + pair.id + '" alt="' + esc(pair.afterTitle) + '" loading="eager" draggable="false">' +
+        '</div>' +
+        '<div class="wipe-badge before">' + esc(pair.beforeLabel) + '</div>' +
+        '<div class="wipe-badge after">' + esc(pair.afterLabel) + '</div>' +
+        '<div class="fallback-ribbon" id="fallback-' + pair.id + '" title="Displaying live spectral autumn grading over the master creek plate until remix_04_fernwater_autumn_golden_amber.jpg is added.">AUTUMN REMIX PLATE PENDING · LIVE SPECTRAL PREVIEW</div>' +
+        '<div class="wipe-divider"></div>' +
+        '<div class="wipe-handle" aria-hidden="true">&lsaquo;&rsaquo;</div>' +
+        '<div class="wipe-pct" id="pct-' + pair.id + '">50%</div>' +
+      '</div>' +
+      '<div class="wipe-body">' +
+        '<div class="wipe-header">' +
+          '<div>' +
+            '<div class="pair-kicker">' + esc(pair.kicker) + '</div>' +
+            '<h3 class="wipe-title">' + esc(pair.beforeTitle) + '<span class="arrow">&rlarr;</span>' + esc(pair.afterTitle) + '</h3>' +
+          '</div>' +
+        '</div>' +
+        '<p class="wipe-formula">Pipeline: <em>' + esc(pair.formula) + '</em></p>' +
+        '<p class="wipe-note">' + esc(pair.note) + '</p>' +
+        '<div class="chip-row">' +
+          pair.chips.map(function (c) {
+            return '<span class="chip ' + c.cls + '">' + esc(c.text) + '</span>';
+          }).join("") +
+        '</div>' +
+        '<div class="wipe-controls">' +
+          '<div class="snap-group" aria-label="Quick split positions">' +
+            '<button class="snap-btn" data-snap="0" type="button" title="Show 100% After Remix">After</button>' +
+            '<button class="snap-btn" data-snap="50" type="button" title="50/50 Split">50/50</button>' +
+            '<button class="snap-btn" data-snap="100" type="button" title="Show 100% Before Original">Before</button>' +
+          '</div>' +
+          '<div class="wipe-ctrl-right">' +
+            '<button class="btn sm" id="sweep-' + pair.id + '" type="button">Auto-Sweep</button>' +
+            '<button class="btn sm" data-inspect="' + pair.plateIndex + '" type="button">Inspect Stack</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    remixGrid.appendChild(card);
+
+    const stageEl = document.getElementById("stage-" + pair.id);
+    const pctEl = document.getElementById("pct-" + pair.id);
+    const sweepBtn = document.getElementById("sweep-" + pair.id);
+    const afterImg = document.getElementById("after-img-" + pair.id);
+    const fallbackRibbon = document.getElementById("fallback-" + pair.id);
+
+    wipeState[pair.id] = {
+      pos: 50,
+      sweeping: false,
+      phase: idx * 1.15,
+      stageEl: stageEl,
+      pctEl: pctEl,
+      sweepBtn: sweepBtn,
+      fallbackActive: false
+    };
+
+    // Graceful fallback if remix_04 image hasn't landed yet (listeners attached BEFORE setting src)
+    function activateSpectralFallback() {
+      if (pair.allowSpectralFallback && !wipeState[pair.id].fallbackActive) {
+        wipeState[pair.id].fallbackActive = true;
+        afterImg.src = pair.beforeSrc;
+        afterImg.classList.add("spectral-autumn-fallback");
+        fallbackRibbon.classList.add("visible");
+      }
+    }
+    afterImg.addEventListener("error", activateSpectralFallback);
+    afterImg.addEventListener("load", function () {
+      if (!wipeState[pair.id].fallbackActive) {
+        afterImg.classList.remove("spectral-autumn-fallback");
+        fallbackRibbon.classList.remove("visible");
+      }
+    });
+    afterImg.src = pair.afterSrc;
+    if (afterImg.complete && afterImg.naturalWidth === 0) {
+      activateSpectralFallback();
+    }
+
+    // Pointer / Touch Drag Handling
+    let isDragging = false;
+    function updateFromClientX(clientX) {
+      const rect = stageEl.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setWipePos(pair.id, pct);
+    }
+
+    stageEl.addEventListener("pointerdown", function (ev) {
+      if (ev.button !== 0 && ev.pointerType === "mouse") return;
+      isDragging = true;
+      setSweeping(pair.id, false);
+      stageEl.classList.add("dragging");
+      if (stageEl.setPointerCapture) {
+        try { stageEl.setPointerCapture(ev.pointerId); } catch (e) {}
+      }
+      updateFromClientX(ev.clientX);
+    });
+    stageEl.addEventListener("pointermove", function (ev) {
+      if (!isDragging) return;
+      updateFromClientX(ev.clientX);
+    });
+    function endDrag(ev) {
+      if (!isDragging) return;
+      isDragging = false;
+      stageEl.classList.remove("dragging");
+      if (stageEl.releasePointerCapture && ev && ev.pointerId !== undefined) {
+        try { stageEl.releasePointerCapture(ev.pointerId); } catch (e) {}
+      }
+    }
+    stageEl.addEventListener("pointerup", endDrag);
+    stageEl.addEventListener("pointercancel", endDrag);
+
+    // Keyboard accessibility for wipe slider
+    stageEl.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        setSweeping(pair.id, false);
+        setWipePos(pair.id, wipeState[pair.id].pos - (ev.shiftKey ? 10 : 3));
+      } else if (ev.key === "ArrowRight") {
+        ev.preventDefault();
+        setSweeping(pair.id, false);
+        setWipePos(pair.id, wipeState[pair.id].pos + (ev.shiftKey ? 10 : 3));
+      } else if (ev.key === " ") {
+        ev.preventDefault();
+        setSweeping(pair.id, !wipeState[pair.id].sweeping);
+      }
+    });
+
+    // Snap Buttons
+    card.querySelectorAll(".snap-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setSweeping(pair.id, false);
+        setWipePos(pair.id, Number(btn.getAttribute("data-snap")));
+      });
+    });
+
+    // Sweep Toggle
+    sweepBtn.addEventListener("click", function () {
+      setSweeping(pair.id, !wipeState[pair.id].sweeping);
+    });
+
+    // Open Lightbox button
+    const inspectBtn = card.querySelector("[data-inspect]");
+    inspectBtn.addEventListener("click", function () {
+      openLightbox(Number(inspectBtn.getAttribute("data-inspect")), false);
+    });
+  });
+
+  // Global Sweep All / Reset All / Theater View controls
+  document.getElementById("toggleAllSweepBtn").addEventListener("click", function () {
+    const anyOn = REMIX_PAIRS.some(function (p) { return wipeState[p.id].sweeping; });
+    REMIX_PAIRS.forEach(function (p) { setSweeping(p.id, !anyOn); });
+  });
+
+  document.getElementById("resetAllWipeBtn").addEventListener("click", function () {
+    REMIX_PAIRS.forEach(function (p) {
+      setSweeping(p.id, false);
+      setWipePos(p.id, 50);
+    });
+  });
+
+  document.getElementById("layoutToggleBtn").addEventListener("click", function () {
+    const theater = remixGrid.classList.toggle("theater-mode");
+    this.classList.toggle("ok-active", theater);
+    this.textContent = theater ? "2x2 Grid View" : "Theater 1-Up View";
+  });
+
+  // Smooth requestAnimationFrame loop for Auto-Sweep
+  let lastTs = 0;
+  function tickSweeps(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    for (let i = 0; i < REMIX_PAIRS.length; i++) {
+      const id = REMIX_PAIRS[i].id;
+      const st = wipeState[id];
+      if (st && st.sweeping) {
+        st.phase += dt * 1.15;
+        const pct = 50 + Math.sin(st.phase) * 42;
+        setWipePos(id, pct);
+      }
+    }
+    window.requestAnimationFrame(tickSweeps);
+  }
+  window.requestAnimationFrame(tickSweeps);
+
+  /* =========================================================================
+     SECTION 2 RENDER & FULL-SCREEN CINEMA LIGHTBOX MODAL
+     ========================================================================= */
+  const plateGrid = document.getElementById("plateGrid");
+
+  CINEMA_PLATES.forEach(function (plate, idx) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "plate-card";
+    card.setAttribute("data-category", plate.category);
+    card.innerHTML =
+      '<div class="plate-thumb">' +
+        '<img src="' + esc(plate.src) + '" alt="' + esc(plate.title) + '" loading="lazy">' +
+        '<span class="plate-num">' + esc(plate.num) + '</span>' +
+        '<span class="plate-grade">PLATINUM 100</span>' +
+        '<span class="plate-hover-cta">Inspect Full Optics &amp; Stack &nearr;</span>' +
+      '</div>' +
+      '<div class="plate-info">' +
+        '<h3>' + esc(plate.title) + '</h3>' +
+        '<p class="plate-sub">' + esc(plate.shortDesc) + '</p>' +
+        '<div class="plate-meta-row">' +
+          '<code>' + esc(plate.archTag) + '</code>' +
+          '<span>' + esc(plate.lensTag) + '</span>' +
+        '</div>' +
+      '</div>';
+
+    card.addEventListener("click", function () {
+      openLightbox(idx, false);
+    });
+    plateGrid.appendChild(card);
+  });
+
+  // Plate Category Filters
+  document.querySelectorAll("#plateFilters .pill-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#plateFilters .pill-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      const filter = btn.getAttribute("data-filter");
+      plateGrid.querySelectorAll(".plate-card").forEach(function (card) {
+        const match = filter === "all" || card.getAttribute("data-category") === filter;
+        card.classList.toggle("hidden", !match);
+      });
+    });
+  });
+
+  // Lightbox Modal Controls
+  const modal = document.getElementById("lightboxModal");
+  const modalImg = document.getElementById("modalImg");
+  const modalFallbackRibbon = document.getElementById("modalFallbackRibbon");
+  const modalToggleRemixBtn = document.getElementById("modalToggleRemixBtn");
+  let activePlateIdx = 0;
+  let viewingRemixInModal = false;
+  let modalFallbackApplied = false;
+
+  function renderLightboxImage() {
+    const plate = CINEMA_PLATES[activePlateIdx];
+    modalFallbackApplied = false;
+    modalImg.classList.remove("spectral-autumn-fallback");
+    modalFallbackRibbon.classList.remove("visible");
+
+    if (viewingRemixInModal && plate.remixSrc) {
+      modalImg.src = plate.remixSrc;
+      modalImg.alt = plate.remixLabel || plate.title;
+      document.getElementById("modalFilePath").textContent = plate.remixSrc;
+      modalToggleRemixBtn.classList.add("ok-active");
+      modalToggleRemixBtn.textContent = "Back to Master Plate";
+    } else {
+      modalImg.src = plate.src;
+      modalImg.alt = plate.title;
+      document.getElementById("modalFilePath").textContent = plate.src;
+      modalToggleRemixBtn.classList.remove("ok-active");
+      modalToggleRemixBtn.textContent = "View Remix Plate";
+    }
+  }
+
+  modalImg.addEventListener("error", function () {
+    const plate = CINEMA_PLATES[activePlateIdx];
+    if (viewingRemixInModal && plate && plate.fallbackRemix && !modalFallbackApplied) {
+      modalFallbackApplied = true;
+      modalImg.src = plate.src;
+      modalImg.classList.add("spectral-autumn-fallback");
+      modalFallbackRibbon.classList.add("visible");
+    }
+  });
+
+  function openLightbox(idx, showRemix) {
+    activePlateIdx = (idx + CINEMA_PLATES.length) % CINEMA_PLATES.length;
+    const plate = CINEMA_PLATES[activePlateIdx];
+    viewingRemixInModal = Boolean(showRemix && plate.remixSrc);
+
+    document.getElementById("modalPlateBadge").textContent = plate.num;
+    document.getElementById("modalProfileTag").textContent = plate.profile;
+    document.getElementById("modalTitle").textContent = plate.title;
+    document.getElementById("modalSummary").textContent = plate.shortDesc;
+    document.getElementById("modalOptics").textContent = plate.optics;
+    document.getElementById("modalLensTag").textContent = plate.lensTag;
+    document.getElementById("modalLighting").textContent = plate.lighting;
+    document.getElementById("modalArchTag").textContent = plate.archTag;
+    document.getElementById("modalArch").textContent = plate.archDetail;
+
+    document.getElementById("modalSuppChips").innerHTML = plate.suppChips.map(function (t) {
+      let cls = "arch";
+      if (t.indexOf("Xfmr:") === 0) cls = "xfmr";
+      else if (t.indexOf("Guide:") === 0) cls = "mask";
+      else if (t.indexOf("Adj:") === 0) cls = "relight";
+      return '<span class="chip ' + cls + '">' + esc(t) + '</span>';
+    }).join("");
+
+    document.getElementById("modalModelStack").innerHTML = plate.models.map(function (m) {
+      const plats = m.platforms.map(function (p) {
+        return '<span class="plat ' + platClass(p) + '">' + esc(p) + '</span>';
+      }).join("");
+      return (
+        '<div class="model-item">' +
+          '<div><strong>' + esc(m.name) + '</strong><div style="font-size:11px;color:var(--muted);">' + esc(m.role) + '</div></div>' +
+          '<div class="plat-badges">' + plats + '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    modalToggleRemixBtn.style.display = plate.remixSrc ? "inline-flex" : "none";
+    renderLightboxImage();
+
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  modalToggleRemixBtn.addEventListener("click", function () {
+    viewingRemixInModal = !viewingRemixInModal;
+    renderLightboxImage();
+  });
+  document.getElementById("modalCloseBtn").addEventListener("click", closeLightbox);
+  document.getElementById("modalPrevBtn").addEventListener("click", function () { openLightbox(activePlateIdx - 1, false); });
+  document.getElementById("modalNextBtn").addEventListener("click", function () { openLightbox(activePlateIdx + 1, false); });
+  modal.addEventListener("click", function (ev) {
+    if (ev.target === modal) closeLightbox();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (!modal.classList.contains("open")) return;
+    if (ev.key === "Escape") closeLightbox();
+    else if (ev.key === "ArrowLeft") openLightbox(activePlateIdx - 1, false);
+    else if (ev.key === "ArrowRight") openLightbox(activePlateIdx + 1, false);
+  });
+
+  /* =========================================================================
+     SECTION 3: SCORECARD TABLES, TABS & FILTERS
+     ========================================================================= */
+  const archTableBody = document.getElementById("archTableBody");
+  let activeArchTier = "all";
+
+  function renderArchTable() {
+    const q = (document.getElementById("archSearch").value || "").trim().toLowerCase();
+    const rows = ARCHITECTURES.filter(function (a) {
+      if (activeArchTier === "gpu" && a.tier !== "gpu") return false;
+      if (activeArchTier === "ai" && a.tier !== "ai") return false;
+      if (activeArchTier === "overhang" && !a.overhangs) return false;
+      if (q) {
+        const hay = (a.id + " " + a.name + " " + a.persona + " " + a.headline + " " + a.headlineSub + " " + a.quality + " " + a.qualitySub).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+
+    archTableBody.innerHTML = rows.map(function (a) {
+      const rowCls = a.tier === "baseline" ? "baseline-row" : (a.tier === "ai" ? "ai-row" : "gpu-row");
+      const crackBadge = a.cracks === 0
+        ? '<span class="status-pill plat">0 cracks</span>'
+        : '<span class="status-pill fail">' + a.cracks + ' cracks</span>';
+      const gradeBadge = a.tier === "baseline"
+        ? '<span class="status-pill fail">' + esc(a.grade) + '</span>'
+        : '<span class="status-pill plat">' + esc(a.grade) + '</span>' +
+          '<div class="score-bar-wrap"><span class="score-bar"><i style="width:' + Math.min(100, a.score) + '%"></i></span><span>' + a.score.toFixed(1) + '</span></div>';
+      const overhangCell = a.overhangs
+        ? '<span style="color:var(--ok);font-weight:700;">Yes (3D)</span>'
+        : '<span style="color:var(--dim);">2.5D Surface</span>';
+
+      return (
+        '<tr class="' + rowCls + '">' +
+          '<td><span class="arch-id">ARCH ' + esc(a.id) + '</span></td>' +
+          '<td><span class="arch-name">' + esc(a.name) + '</span><span class="arch-persona">' + esc(a.persona) + '</span></td>' +
+          '<td><span class="metric-main">' + esc(a.headline) + '</span><span class="metric-sub">' + esc(a.headlineSub) + '</span></td>' +
+          '<td><strong style="color:#fff;">' + esc(a.quality) + '</strong><span class="metric-sub">' + esc(a.qualitySub) + '</span></td>' +
+          '<td>' + overhangCell + '</td>' +
+          '<td>' + crackBadge + '</td>' +
+          '<td>' + gradeBadge + '</td>' +
+        '</tr>'
+      );
+    }).join("");
+  }
+
+  document.querySelectorAll("#archTierFilters .pill-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#archTierFilters .pill-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      activeArchTier = btn.getAttribute("data-tier");
+      renderArchTable();
+    });
+  });
+  document.getElementById("archSearch").addEventListener("input", renderArchTable);
+  renderArchTable();
+
+  // Render 8 Lenses & 6 Transformers
+  document.getElementById("lensList").innerHTML = LENSES_8.map(function (l, i) {
+    return (
+      '<div class="mini-row">' +
+        '<div class="mini-row-top"><strong>0' + (i + 1) + ' · ' + esc(l.id) + '</strong><span class="mini-stat cyan">' + esc(l.stat) + '</span></div>' +
+        '<div class="mini-desc">' + esc(l.desc) + '</div>' +
+      '</div>'
+    );
+  }).join("");
+
+  document.getElementById("xfmrList").innerHTML = TRANSFORMERS_6.map(function (t, i) {
+    return (
+      '<div class="mini-row">' +
+        '<div class="mini-row-top"><strong>0' + (i + 1) + ' · ' + esc(t.id) + '</strong><span class="mini-stat ai">' + esc(t.stat) + '</span></div>' +
+        '<div class="mini-desc">' + esc(t.desc) + '</div>' +
+      '</div>'
+    );
+  }).join("");
+
+  // Render 7 Guidance Channels, 10 Adjustments & 6 Presets
+  document.getElementById("guideList").innerHTML = GUIDES_7.map(function (g, i) {
+    return (
+      '<div class="mini-row">' +
+        '<div class="mini-row-top"><strong>0' + (i + 1) + ' · ' + esc(g.id) + '</strong><span class="mini-stat">' + esc(g.stat) + '</span></div>' +
+        '<div class="mini-desc">' + esc(g.desc) + '</div>' +
+      '</div>'
+    );
+  }).join("");
+
+  document.getElementById("adjList").innerHTML = ADJUSTMENTS_10.map(function (a) {
+    return (
+      '<div class="mini-row">' +
+        '<div class="mini-row-top"><strong>' + esc(a.order + ' · ' + a.id) + '</strong><span class="mini-stat cyan">' + esc(a.stage + ' · ' + a.ms) + '</span></div>' +
+        '<div class="mini-desc">' + esc(a.desc) + '</div>' +
+      '</div>'
+    );
+  }).join("");
+
+  document.getElementById("presetStrip").innerHTML = PRESETS_6.map(function (p) {
+    return (
+      '<div class="preset-mini">' +
+        '<strong>' + esc(p.name) + '</strong>' +
+        '<span>' + esc(p.arch) + '</span>' +
+        '<span>' + esc(p.stats) + '</span>' +
+        '<em>100.0 · PLATINUM_CRAFT</em>' +
+      '</div>'
+    );
+  }).join("");
+
+  // Render 19 Cross-Platform Embedding & Swap Models
+  const modelGrid = document.getElementById("modelGrid");
+  modelGrid.innerHTML = MODELS_19.map(function (m) {
+    const platAttr = m.platforms.join("|");
+    const platHtml = m.platforms.map(function (p) {
+      return '<span class="plat ' + platClass(p) + '">' + esc(p) + '</span>';
+    }).join("");
+    return (
+      '<article class="model-card" data-plats="' + esc(platAttr) + '">' +
+        '<div class="model-card-top">' +
+          '<h4>' + esc(m.name) + '</h4>' +
+          '<span class="model-cat ' + esc(m.cat) + '">' + esc(m.catLabel) + '</span>' +
+        '</div>' +
+        '<div class="model-role">' + esc(m.role) + '</div>' +
+        '<div class="model-mech">' + esc(m.mech) + '</div>' +
+        '<div class="plat-badges" style="justify-content:flex-start;margin-top:auto;padding-top:4px;">' + platHtml + '</div>' +
+      '</article>'
+    );
+  }).join("");
+
+  document.querySelectorAll("#modelPlatformFilters .pill-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("#modelPlatformFilters .pill-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      const targetPlat = btn.getAttribute("data-plat");
+      modelGrid.querySelectorAll(".model-card").forEach(function (card) {
+        const plats = card.getAttribute("data-plats") || "";
+        const match = targetPlat === "all" || plats.indexOf(targetPlat) >= 0;
+        card.classList.toggle("hidden", !match);
+      });
+    });
+  });
+
+  // Scorecard Tab Switching
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const targetId = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tab-btn").forEach(function (b) {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach(function (panel) {
+        panel.classList.toggle("active", panel.id === targetId);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

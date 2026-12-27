@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Unified Adaptive Multi-Scale Hyperrealism Benchmark Arena.
+Unified Adaptive Multi-Scale Hyperrealism & AI/ML Tree Remake Benchmark Arena (14 Architectures).
 
-Executes the Classic Recursive Adaptive Quadtree baseline alongside all 8 modern
-adaptive hyperrealism architectures built by the 4 specialist personas:
+Executes the Classic Recursive Adaptive Quadtree baseline alongside all 14 modern
+architectures (01-08 GPU/Geometric/Splat/GI + 09-14 AI/ML Spatial-Tree Remakes):
   00. Baseline: Classic Recursive Adaptive Quadtree
   01. Concurrent Binary Trees (CBT) / Longest-Edge Bisection (LEB) + CDLOD Morphing
   02. Nanite-Style Hierarchical Cluster DAG (True 3D Overhanging Meshlets)
@@ -13,6 +13,12 @@ adaptive hyperrealism architectures built by the 4 specialist personas:
   06. Hierarchical Anisotropic 2D Gaussian Splatting (2DGS) + Mip-Splatting Filter
   07. Multi-Band Laplacian Wavelet + Saliency-Guided Feathered Multi-Diffusion ROI Refiner
   08. 4-Cascade Radiance Cascades GI + Variance-Guided ReSTIR & VRS Tier-2 Shading Map
+  09. Submanifold Sparse Convolutional Octree (O-CNN / Minkowski) + Learned Split Predictor
+  10. Morton & 3D Hilbert Serialized Style-Transformer Octree (OctFormer + PTv3 + Per-Depth FiLM)
+  11. 2-Stage Sparse Octree Diffusion & Rectified Flow / SLAT (XCube + TRELLIS + Direct3D-S2)
+  12. Neural BVH Ray-Query MLP (N-BVH SIGGRAPH 2024) + 4-Expert MoE Split-Policy Tree
+  13. Coarse-to-Fine Top-K QuadTree Attention (ICLR 2022) + Spectral Wavelet Token Pyramid
+  14. Hybrid Deterministic-Lock Tree + Hot-Swappable Clamped Neural Residual Injection Bus
 
 Writes:
   - adaptive_hyperrealism/benchmark_results.json
@@ -44,6 +50,12 @@ ARCH_MODULES = [
     ("adaptive_hyperrealism.arch_06_hierarchical_2dgs_splats", "real_video_cinema"),
     ("adaptive_hyperrealism.arch_07_wavelet_saliency_refiner", "real_video_cinema"),
     ("adaptive_hyperrealism.arch_08_radiance_cascades_vrs", "unreal_engine_hyperreal"),
+    ("adaptive_hyperrealism.arch_09_sparse_conv_octree", "unreal_engine_hyperreal"),
+    ("adaptive_hyperrealism.arch_10_morton_style_octformer", "unreal_engine_hyperreal"),
+    ("adaptive_hyperrealism.arch_11_sparse_octree_slat_diffusion", "creative_explorer_flexible"),
+    ("adaptive_hyperrealism.arch_12_neural_bvh_moe_tree", "unreal_engine_hyperreal"),
+    ("adaptive_hyperrealism.arch_13_quadtree_attention_pyramid", "real_video_cinema"),
+    ("adaptive_hyperrealism.arch_14_hybrid_tree_residual_bus", "unreal_engine_hyperreal"),
 ]
 
 
@@ -116,10 +128,10 @@ def run_arena() -> Dict[str, Any]:
 
     # Build rich Markdown Benchmark Report
     md = [
-        "# Adaptive Multi-Scale Hyperrealism Benchmark Arena (8 Architectures vs. Classic Quadtree)",
+        "# Adaptive Multi-Scale Hyperrealism & AI/ML Tree Remake Benchmark Arena (14 Architectures vs. Classic Quadtree)",
         "",
         f"> **Generated (UTC):** `{payload['generated_utc']}` · **Zero External Dependencies (Pure Python 3 Stdlib + WebGL2)**",
-        f"> **Live Interactive Split-Screen GPU Demo:** [`AdaptiveWorkbench.html`](../AdaptiveWorkbench.html)",
+        f"> **Live Interactive Split-Screen GPU Studio:** [`AdaptiveWorkbench.html`](../AdaptiveWorkbench.html) · **Supplementary Layers Report:** [`SUPPLEMENTARY_STACK_REPORT.md`](../supplementary_layers/SUPPLEMENTARY_STACK_REPORT.md)",
         "",
         "## Baseline Failure Mode: Classic Recursive Adaptive Quadtree",
         f"- **Leaves / Triangles:** `{baseline['leaf_nodes']}` leaves (`{baseline['triangles']}` triangles), max depth `{baseline['max_depth']}`",
@@ -127,7 +139,7 @@ def run_arena() -> Dict[str, Any]:
         f"- **3D Overhangs / Caves Supported:** **`False`** (strictly 2.5D heightfield)",
         f"- **Reconstruction Quality:** `PSNR = {baseline['psnr_db']} dB` (`MSE = {baseline['mse']}`)",
         "",
-        "## Head-to-Head Measured Results Across All 8 Modern Architectures",
+        "## Head-to-Head Measured Results Across All 14 Modern Architectures (01-08 GPU + 09-14 AI/ML Tree Remakes)",
         "",
         "| # | Architecture | Specialist Persona | T-Junction Cracks | 3D Overhangs | Measured Key Highlight | Weighted Critic | Runtime |",
         "|---|---|---|---:|:---:|---|---|---:|",
@@ -141,6 +153,18 @@ def run_arena() -> Dict[str, Any]:
             ("psnr_gain_over_quadtree_db", "+{:.2f} dB vs Quadtree"),
             ("compute_reduction_ratio", "{:.2f}x far-cut reduction"),
             ("sparse_compression_ratio", "{:.1f}x sparse compression"),
+            ("sparse_memory_compression_ratio", "{:.1f}x sparse mem"),
+            ("submanifold_flop_savings_pct", "-{:.1f}% sparse conv FLOPs"),
+            ("split_predictor_f1", "split F1={:.3f}"),
+            ("linear_attention_flop_speedup", "{:.1f}x O(N) attn"),
+            ("hilbert_locality_gain_pct", "+{:.1f}% Hilbert locality"),
+            ("ssa_attention_speedup", "{:.1f}x SSA speedup"),
+            ("sparse_token_reduction_ratio", "{:.1f}x sparse tokens"),
+            ("bvh_memory_compression_ratio", "{:.1f}x N-BVH compress"),
+            ("moe_flop_savings_pct", "-{:.1f}% MoE FLOPs"),
+            ("attention_flop_reduction_ratio", "{:.1f}x QuadTree attn"),
+            ("pruned_bokeh_tokens_pct", "-{:.1f}% bokeh pruned"),
+            ("hallucinated_floaters", "floaters={:d}"),
             ("svdag_dedup_ratio", "{:.2f}x SVDAG dedup"),
             ("raymarch_speedup", "{:.2f}x raymarch speedup"),
             ("aliasing_variance_reduction_pct", "-{:.1f}% alias shimmer"),
@@ -176,6 +200,6 @@ def run_arena() -> Dict[str, Any]:
 
 if __name__ == "__main__":
     res = run_arena()
-    print(f"BENCHMARK ARENA COMPLETE: {res['architectures_tested']}/8 architectures tested | all_zero_cracks={res['all_zero_cracks']} | all_passed_critic={res['all_passed_critic']}")
+    print(f"BENCHMARK ARENA COMPLETE: {res['architectures_tested']}/14 architectures tested | all_zero_cracks={res['all_zero_cracks']} | all_passed_critic={res['all_passed_critic']}")
     for r in res["results"]:
-        print(f"  {r['architecture']:30s} | cracks={r.get('t_junction_cracks',0)} | 3D={str(r.get('supports_3d_overhangs')):5s} | critic={r['weighted_critic']['overall_score']:5.1f} ({r['weighted_critic']['grade']}) | {r['runtime_ms']:6.1f}ms")
+        print(f"  {r['architecture']:34s} | cracks={r.get('t_junction_cracks',0)} | 3D={str(r.get('supports_3d_overhangs')):5s} | critic={r['weighted_critic']['overall_score']:5.1f} ({r['weighted_critic']['grade']}) | {r['runtime_ms']:6.1f}ms")
