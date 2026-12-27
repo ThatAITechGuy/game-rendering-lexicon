@@ -1,0 +1,15 @@
+{
+  "generated_utc": "2026-12-27T18:24:48.525180+00:00",
+  "owner": "ThatAITechGuy",
+  "repository": "ThatAITechGuy/game-rendering-lexicon",
+  "items_count": 4,
+  "connections_count": 8,
+  "shards": [
+    {
+      "file": "graph/items.jsonl",
+      "count": 4,
+      "sha256": "aed6daf341dd83a35881218a8f6e321597ac6891bc349353516da466131fc6cb",
+      "raw_url": "https://raw.githubusercontent.com/ThatAITechGuy/game-rendering-lexicon/main/graph/items.jsonl"
+    }
+  ]
+}

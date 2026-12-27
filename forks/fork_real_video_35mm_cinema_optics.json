@@ -1,0 +1,75 @@
+{
+  "name": "Real-Video 35mm Live-Action Cinema & Handheld Optics Harness Fork",
+  "description": "Mutated UE5/35mm real-video harness for authentic camera optics, rain bokeh, grain & natural lighting allowances.",
+  "parent_repository": "ThatAITechGuy/game-rendering-lexicon",
+  "prefix": "RV35",
+  "count": 8,
+  "seed": 3501,
+  "worlds": [
+    "wet_night_highway_race",
+    "fernwater_mountain_creek",
+    "tokyo_neon_rain_alley",
+    "misty_redwood_sunbeam_forest"
+  ],
+  "cameras": [
+    "arri_alexa35_35mm_anamorphic",
+    "handheld_35mm_documentary_rain",
+    "sony_venice2_50mm_f14_portrait",
+    "vintage_kodak_16mm_halation"
+  ],
+  "lightings": [
+    "golden_hour_rim",
+    "overcast_diffused_softbox",
+    "tokyo_neon_rain",
+    "candlelit_warm_volumetric"
+  ],
+  "bg_controls": [
+    "optical_bokeh_separation",
+    "atmospheric_depth_veil",
+    "noisy_bg_auto_stabilize",
+    "shadow_bounce_grounding"
+  ],
+  "fg_controls": [
+    "glass_raindrop_refraction",
+    "atmospheric_mist_wisps",
+    "noisy_fg_auto_clamped",
+    "clean_unobstructed_lens"
+  ],
+  "profiles": [
+    "real_video_cinema",
+    "creative_explorer_flexible"
+  ],
+  "custom_weights": {
+    "lighting_atmosphere_optics": 0.28,
+    "bg_fg_composition_optics": 0.24,
+    "organic_motion_anti_robotic": 0.18,
+    "material_micro_fidelity": 0.16
+  },
+  "custom_allowances": {
+    "fractal_complexity": 9.0,
+    "geometric_density": 8.0,
+    "bg_fg_composition_optics": 6.0
+  },
+  "tolerance_override": 10.0,
+  "custom_sublayers": [
+    {
+      "after_layer_id": "L06",
+      "layer_id": "L06D_REAL_VIDEO_GATE",
+      "stage": "CUSTOM_SUBLAYER",
+      "title": "Real-Video 35mm Halation, Breathing & Imperfect Exposure Gate",
+      "techniques": [
+        "ARRI LogC4 Natural Roll-Off",
+        "Subtle Red-Fringe Film Halation",
+        "Authentic Organic 35mm Grain",
+        "Handheld Micro-Breathing"
+      ],
+      "parameters": {
+        "grain_strength": 0.18,
+        "halation_radius_px": 9.0
+      },
+      "shader_hooks": [
+        "applyRealVideoOpticsGate"
+      ]
+    }
+  ]
+}

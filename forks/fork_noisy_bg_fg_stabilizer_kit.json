@@ -1,0 +1,81 @@
+{
+  "name": "Noisy Background & Noisy Foreground Stabilization Harness Fork",
+  "description": "Mutated composition harness turning cluttered noisy backgrounds and storm foregrounds into clean subject-locked shots.",
+  "parent_repository": "ThatAITechGuy/game-rendering-lexicon",
+  "prefix": "BGFG",
+  "count": 8,
+  "seed": 8803,
+  "worlds": [
+    "wet_night_highway_race",
+    "tokyo_neon_rain_alley",
+    "hyperreal_metahuman_rain_portrait",
+    "high_craft_vtuber_broadcast_stage"
+  ],
+  "cameras": [
+    "sony_venice2_50mm_f14_portrait",
+    "arri_alexa35_35mm_anamorphic",
+    "dashcam_wide_night_telemetry",
+    "broadcast_ptz_vtuber_studio"
+  ],
+  "lightings": [
+    "tokyo_neon_rain",
+    "storm_lightning_flash",
+    "studio_beauty_three_point",
+    "moonlit_bioluminescent"
+  ],
+  "bg_controls": [
+    "noisy_bg_auto_stabilize",
+    "optical_bokeh_separation",
+    "kuwahara_bilateral_bg_calm",
+    "atmospheric_depth_veil",
+    "semantic_hair_alpha_matting",
+    "chromatic_value_hierarchy",
+    "parallax_multi_plane_stage",
+    "shadow_bounce_grounding"
+  ],
+  "fg_controls": [
+    "noisy_fg_auto_clamped",
+    "soft_near_bokeh_petals_rain",
+    "glass_raindrop_refraction",
+    "atmospheric_mist_wisps",
+    "foreground_vignette_framing",
+    "depth_faded_soft_particles"
+  ],
+  "profiles": [
+    "real_video_cinema",
+    "creative_explorer_flexible"
+  ],
+  "custom_weights": {
+    "bg_fg_composition_optics": 0.32,
+    "lighting_atmosphere_optics": 0.22,
+    "anti_slop_compliance": 0.16,
+    "material_micro_fidelity": 0.14
+  },
+  "custom_allowances": {
+    "fractal_complexity": 9.0,
+    "geometric_density": 7.0
+  },
+  "tolerance_override": 9.0,
+  "custom_sublayers": [
+    {
+      "after_layer_id": "L05",
+      "layer_id": "L05C_KARIS_SAFEZONE",
+      "stage": "CUSTOM_SUBLAYER",
+      "title": "Karis Firefly Clamp + Focal Safe-Zone Landmark Guard",
+      "techniques": [
+        "Karis-Average Firefly Suppression",
+        "STBN Spatiotemporal Blue-Noise Stabilization",
+        "Focal Safe-Zone Landmark Exclusion",
+        "Per-Pixel TAA Reactive Mask"
+      ],
+      "parameters": {
+        "karis_clamp": 2.2,
+        "safe_zone_radius": 0.4
+      },
+      "shader_hooks": [
+        "applyKarisClamp",
+        "maskFocalSafeZone"
+      ]
+    }
+  ]
+}

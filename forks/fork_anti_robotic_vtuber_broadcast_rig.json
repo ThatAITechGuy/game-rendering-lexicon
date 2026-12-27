@@ -1,0 +1,71 @@
+{
+  "name": "Anti-Robotic VTuber & Expressive Digital-Human Broadcast Harness Fork",
+  "description": "Mutated VRM 1.0 / Live2D & MetaHuman harness enforcing smooth physics, SDF face shadows, cornea eyes & zero blocky slop.",
+  "parent_repository": "ThatAITechGuy/game-rendering-lexicon",
+  "prefix": "VTB",
+  "count": 8,
+  "seed": 1104,
+  "worlds": [
+    "high_craft_vtuber_broadcast_stage",
+    "hyperreal_metahuman_rain_portrait"
+  ],
+  "cameras": [
+    "broadcast_ptz_vtuber_studio",
+    "sony_venice2_50mm_f14_portrait",
+    "arri_alexa35_35mm_anamorphic"
+  ],
+  "lightings": [
+    "studio_beauty_three_point",
+    "sakura_pastel_backlit",
+    "cyber_prism_iridescent",
+    "golden_hour_rim"
+  ],
+  "bg_controls": [
+    "optical_bokeh_separation",
+    "semantic_hair_alpha_matting",
+    "parallax_multi_plane_stage",
+    "kuwahara_bilateral_bg_calm"
+  ],
+  "fg_controls": [
+    "soft_near_bokeh_petals_rain",
+    "clean_unobstructed_lens",
+    "depth_faded_soft_particles"
+  ],
+  "profiles": [
+    "high_craft_vtuber_anime",
+    "hyperreal_digital_human"
+  ],
+  "custom_weights": {
+    "organic_motion_anti_robotic": 0.28,
+    "material_micro_fidelity": 0.22,
+    "bg_fg_composition_optics": 0.18,
+    "anti_slop_compliance": 0.14
+  },
+  "custom_allowances": {
+    "fractal_complexity": 11.0,
+    "geometric_density": 7.0
+  },
+  "tolerance_override": 8.0,
+  "custom_sublayers": [
+    {
+      "after_layer_id": "L03",
+      "layer_id": "L03D_CORNEA_ANGELRING",
+      "stage": "CUSTOM_SUBLAYER",
+      "title": "Cornea-Dome Parallax Iris Caustics & Dual Angel-Ring Hair Pass",
+      "techniques": [
+        "Cornea-Dome Parallax Iris Caustics",
+        "Lower-Lid Tear Meniscus",
+        "Kajiya-Kay Dual Angel-Ring Hair",
+        "Transparent Bangs-Over-Eyes Stencil"
+      ],
+      "parameters": {
+        "iris_parallax": 0.14,
+        "angel_ring_gain": 0.95
+      },
+      "shader_hooks": [
+        "evalAnimeIrisCaustic",
+        "evalAngelRingHair"
+      ]
+    }
+  ]
+}

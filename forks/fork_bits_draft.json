@@ -1,0 +1,301 @@
+{
+  "bits": [
+    {
+      "title": "Real-Video 35mm Live-Action Cinema & Handheld Optics Harness Fork",
+      "short": "Mutated UE5/35mm real-video harness for authentic camera optics, rain bokeh, grain & natural lighting allowances.",
+      "text": "MIT-licensed runnable harness mutation published 2026-12-27 in ThatAITechGuy/game-rendering-lexicon (verified 8/8 passing variations, weighted score 100.0-100.0/100, mean 100.0/100, zero external dependencies). Video agencies, real-estate tour producers, automotive channels, and solo creators can run this MIT JSON recipe immediately on Python 3 (zero paid dependencies, zero cloud lock-in) to emit 8 scored camera/lighting/BG-FG prompt packs targeting ARRI Alexa 35 LogC4, Sony Venice 2, and handheld 35mm documentary setups. Applies custom sample weights (lighting_atmosphere_optics=0.28, bg_fg_composition_optics=0.24, organic_motion_anti_robotic=0.18, material_micro_fidelity=0.16), creative tolerance +/-10.0, and hot-inserted sublayer 'Real-Video 35mm Halation, Breathing & Imperfect Exposure Gate'.",
+      "link": "https://github.com/ThatAITechGuy/game-rendering-lexicon/blob/main/forks/fork_real_video_35mm_cinema_optics.md",
+      "kind": "guide",
+      "topic": "Real video 35mm camera rendering fork",
+      "level": 90,
+      "at": "2026-12-27",
+      "categories": [
+        "video",
+        "3D and graphics",
+        "creative_software"
+      ],
+      "labels": [
+        "real-video",
+        "35mm-cinema",
+        "arri-alexa",
+        "anamorphic",
+        "bokeh",
+        "lighting-rigs",
+        "harness-fork"
+      ],
+      "other_names": [
+        "Real-Video Cinema Harness Fork",
+        "ARRI Alexa 35 Rendering Mutation"
+      ],
+      "asked_as": [
+        "how to make Unreal Engine or AI video look like real 35mm live-action footage instead of sterile CG",
+        "camera optics and natural fidelity allowance settings for real estate and automotive rain videos",
+        "forkable JSON recipe for ARRI Alexa 35 anamorphic bokeh, film halation, and handheld breathing"
+      ],
+      "in_languages": {
+        "es": {
+          "short": "Fork de arnes 35mm cine real con optica ARRI Alexa, bokeh, grano natural y tolerancia fotografica.",
+          "asked_as": [
+            "como lograr que video 3D o Unreal Engine parezca cine real 35mm sin aspecto plastico"
+          ]
+        },
+        "tl": {
+          "short": "Real-video 35mm cinema harness fork para sa natural camera optics, bokeh, grain at realistic lighting.",
+          "asked_as": [
+            "paano gawing mukhang totoong 35mm live-action video ang Unreal Engine o AI renders"
+          ]
+        }
+      },
+      "example": "PYTHONPATH=. python3 harnesses/variation_matrix.py --recipe forks/fork_real_video_35mm_cinema_optics.json",
+      "example_lang": "bash",
+      "attributes": {
+        "licence": "MIT",
+        "free": true,
+        "runs_offline": true,
+        "repository": "ThatAITechGuy/game-rendering-lexicon",
+        "fork_recipe": "forks/fork_real_video_35mm_cinema_optics.json",
+        "variations_passing": 8,
+        "mean_weighted_score": 100.0,
+        "tolerance_band": 10.0,
+        "checked": "2026-12-27"
+      },
+      "connections": [
+        {
+          "to": "https://github.com/ThatAITechGuy/game-rendering-lexicon",
+          "kind": "built_on",
+          "strength": 92,
+          "why": "Specialized real-video 35mm camera and natural-allowance mutation forked from the 11-domain game-rendering-lexicon harness suite."
+        },
+        {
+          "to": "https://thataitechguy.github.io/game-rendering-lexicon/Workbench.html",
+          "kind": "compatible_with",
+          "strength": 88,
+          "why": "Parameters, lighting rigs, BG/FG noise controls, and weighted scoring profile mirror live WebGL2 Workbench controls."
+        }
+      ]
+    },
+    {
+      "title": "UE5.5+ Hyper-Real Architectural, Product & Photogrammetry Harness Fork",
+      "short": "Mutated UE5.5 Nanite, Substrate & Lumen harness for photoreal property tours, product lookdev & eroded terrain.",
+      "text": "MIT-licensed runnable harness mutation published 2026-12-27 in ThatAITechGuy/game-rendering-lexicon (verified 8/8 passing variations, weighted score 100.0-100.0/100, mean 100.0/100, zero external dependencies). Architectural visualization teams, 3D real-estate studios, and product designers can run this MIT recipe offline in Python 3 to generate 8 verified UE5.5+ Nanite/Substrate/Lumen specifications enforcing >=8-octave micro-detail, stochastic hex-tiling, Toksvig Specular AA, and ACES 2.0 color mastering. Applies custom sample weights (geometric_density=0.25, fractal_complexity=0.23, material_micro_fidelity=0.22, lighting_atmosphere_optics=0.16), creative tolerance +/-7.0, and hot-inserted sublayer 'Zero-Tiling Stochastic Hex Blend & Nanite Micro-Displacement'.",
+      "link": "https://github.com/ThatAITechGuy/game-rendering-lexicon/blob/main/forks/fork_ue5_nanite_lumen_architectural_pbr.md",
+      "kind": "guide",
+      "topic": "Unreal Engine 5 hyperreal harness fork",
+      "level": 90,
+      "at": "2026-12-27",
+      "categories": [
+        "3D and graphics",
+        "game_development",
+        "tools"
+      ],
+      "labels": [
+        "unreal-engine",
+        "nanite",
+        "lumen",
+        "substrate",
+        "photogrammetry",
+        "openpbr",
+        "harness-fork"
+      ],
+      "other_names": [
+        "UE5.5 Hyper-Real Visualization Fork",
+        "Nanite Substrate PBR Mutation"
+      ],
+      "asked_as": [
+        "Unreal Engine 5.5 Nanite Lumen Substrate settings for hyper-realistic architectural and product renders",
+        "how to avoid repeating texture tiling and plastic shading in UE5 photogrammetry scenes",
+        "weighted quality critic recipe prioritizing micro-indentations, POM, and Lumen GI"
+      ],
+      "in_languages": {
+        "es": {
+          "short": "Fork Unreal Engine 5.5 con Nanite, Substrate y Lumen para arquitectura, producto y fotogrametria hiperrealista.",
+          "asked_as": [
+            "configuracion Unreal Engine 5.5 Nanite y Lumen para visualizacion arquitectonica hiperrealista"
+          ]
+        },
+        "tl": {
+          "short": "UE5.5 hyper-real harness fork na may Nanite, Substrate at Lumen para sa product at architectural 3D.",
+          "asked_as": [
+            "Unreal Engine 5.5 Nanite at Lumen settings para sa hyper-realistic 3D visualization"
+          ]
+        }
+      },
+      "example": "PYTHONPATH=. python3 harnesses/variation_matrix.py --recipe forks/fork_ue5_nanite_lumen_architectural_pbr.json",
+      "example_lang": "bash",
+      "attributes": {
+        "licence": "MIT",
+        "free": true,
+        "runs_offline": true,
+        "repository": "ThatAITechGuy/game-rendering-lexicon",
+        "fork_recipe": "forks/fork_ue5_nanite_lumen_architectural_pbr.json",
+        "variations_passing": 8,
+        "mean_weighted_score": 100.0,
+        "tolerance_band": 7.0,
+        "checked": "2026-12-27"
+      },
+      "connections": [
+        {
+          "to": "https://github.com/ThatAITechGuy/game-rendering-lexicon",
+          "kind": "built_on",
+          "strength": 92,
+          "why": "UE5.5 Nanite, Substrate, and Lumen micro-geometry mutation forked from the core game-rendering-lexicon harnesses."
+        },
+        {
+          "to": "https://thataitechguy.github.io/game-rendering-lexicon/Workbench.html",
+          "kind": "compatible_with",
+          "strength": 88,
+          "why": "Parameters, lighting rigs, BG/FG noise controls, and weighted scoring profile mirror live WebGL2 Workbench controls."
+        }
+      ]
+    },
+    {
+      "title": "Noisy Background & Noisy Foreground Stabilization Harness Fork",
+      "short": "Mutated composition harness turning cluttered noisy backgrounds and storm foregrounds into clean subject-locked shots.",
+      "text": "MIT-licensed runnable harness mutation published 2026-12-27 in ThatAITechGuy/game-rendering-lexicon (verified 8/8 passing variations, weighted score 100.0-100.0/100, mean 100.0/100, zero external dependencies). Video editors, live-streamers, real-time shader engineers, and AI video operators can run this MIT recipe immediately (zero external dependencies) to sweep all 8 background de-cluttering modes × 7 foreground focal safe-zone controls and inspect RAW vs. stabilized results live in Workbench.html. Applies custom sample weights (bg_fg_composition_optics=0.32, lighting_atmosphere_optics=0.22, anti_slop_compliance=0.16, material_micro_fidelity=0.14), creative tolerance +/-9.0, and hot-inserted sublayer 'Karis Firefly Clamp + Focal Safe-Zone Landmark Guard'.",
+      "link": "https://github.com/ThatAITechGuy/game-rendering-lexicon/blob/main/forks/fork_noisy_bg_fg_stabilizer_kit.md",
+      "kind": "tool",
+      "topic": "Noisy background and foreground control",
+      "level": 90,
+      "at": "2026-12-27",
+      "categories": [
+        "video",
+        "images",
+        "developer_tools"
+      ],
+      "labels": [
+        "background-blur",
+        "bokeh",
+        "denoising",
+        "kuwahara",
+        "safe-zone",
+        "karis-average",
+        "harness-fork"
+      ],
+      "other_names": [
+        "Noisy BG/FG Remediation Fork",
+        "Focal Safe-Zone Compositing Harness"
+      ],
+      "asked_as": [
+        "how to calm a busy noisy background without losing crisp hero subject detail in video or WebGL",
+        "how to prevent noisy rain or foreground particles from blocking faces and causing TAA smear",
+        "comparison of optical bokeh, Rayleigh depth veil, Kuwahara calm, and Karis STBN stabilization"
+      ],
+      "in_languages": {
+        "es": {
+          "short": "Fork especializado para controlar fondos ruidosos y primeros planos con bokeh, velo atmosferico y zona segura.",
+          "asked_as": [
+            "como reducir ruido visual en fondos complejos y primeros planos sin tapar al sujeto"
+          ]
+        },
+        "tl": {
+          "short": "Noisy background at foreground control fork gamit ang optical bokeh, depth veil at focal safe-zone.",
+          "asked_as": [
+            "paano linisin ang magulong background at foreground noise sa video o WebGL render"
+          ]
+        }
+      },
+      "example": "PYTHONPATH=. python3 harnesses/variation_matrix.py --recipe forks/fork_noisy_bg_fg_stabilizer_kit.json",
+      "example_lang": "bash",
+      "attributes": {
+        "licence": "MIT",
+        "free": true,
+        "runs_offline": true,
+        "repository": "ThatAITechGuy/game-rendering-lexicon",
+        "fork_recipe": "forks/fork_noisy_bg_fg_stabilizer_kit.json",
+        "variations_passing": 8,
+        "mean_weighted_score": 100.0,
+        "tolerance_band": 9.0,
+        "checked": "2026-12-27"
+      },
+      "connections": [
+        {
+          "to": "https://github.com/ThatAITechGuy/game-rendering-lexicon",
+          "kind": "compatible_with",
+          "strength": 92,
+          "why": "Extends the WebGL2 workbench and core harnesses with dedicated 30%-weighted background and foreground noise remediation."
+        },
+        {
+          "to": "https://thataitechguy.github.io/game-rendering-lexicon/Workbench.html",
+          "kind": "compatible_with",
+          "strength": 88,
+          "why": "Parameters, lighting rigs, BG/FG noise controls, and weighted scoring profile mirror live WebGL2 Workbench controls."
+        }
+      ]
+    },
+    {
+      "title": "Anti-Robotic VTuber & Expressive Digital-Human Broadcast Harness Fork",
+      "short": "Mutated VRM 1.0 / Live2D & MetaHuman harness enforcing smooth physics, SDF face shadows, cornea eyes & zero blocky slop.",
+      "text": "MIT-licensed runnable harness mutation published 2026-12-27 in ThatAITechGuy/game-rendering-lexicon (verified 8/8 passing variations, weighted score 100.0-100.0/100, mean 100.0/100, zero external dependencies). Independent creators, virtual spokespeople, and livestream studios can run this MIT recipe offline in Python 3 (zero paid plugins) to generate 8 broadcast-grade VRM 1.0 / Live2D / MetaHuman configurations enforcing >=52 ARKit+VBridger blendshapes, layered SpringBone/XPBD physics, three-point rim lighting, and clean Syphon/Spout2 alpha compositing. Applies custom sample weights (organic_motion_anti_robotic=0.28, material_micro_fidelity=0.22, bg_fg_composition_optics=0.18, anti_slop_compliance=0.14), creative tolerance +/-8.0, and hot-inserted sublayer 'Cornea-Dome Parallax Iris Caustics & Dual Angel-Ring Hair Pass'.",
+      "link": "https://github.com/ThatAITechGuy/game-rendering-lexicon/blob/main/forks/fork_anti_robotic_vtuber_broadcast_rig.md",
+      "kind": "skill",
+      "topic": "Anti-robotic VTuber broadcast harness",
+      "level": 90,
+      "at": "2026-12-27",
+      "categories": [
+        "3D and graphics",
+        "design_and_interfaces",
+        "creative_software"
+      ],
+      "labels": [
+        "vtuber",
+        "vrm",
+        "live2d",
+        "liltoon",
+        "springbone",
+        "arkit",
+        "anti-robotic",
+        "harness-fork"
+      ],
+      "other_names": [
+        "Anti-Robotic VTuber Harness Fork",
+        "Expressive Digital Human Broadcast Recipe"
+      ],
+      "asked_as": [
+        "how to avoid robotic movement and flat low-poly shading on a VTuber or digital spokesperson avatar",
+        "VRM 1.0 LilToon SDF face shadow, cornea caustic eyes, and SpringBone hair physics checklist",
+        "free open-source VTuber lighting and bokeh background separation recipe for OBS and Syphon/Spout"
+      ],
+      "in_languages": {
+        "es": {
+          "short": "Fork anti-robotico para VTubers y avatares digitales con VRM 1.0, sombras SDF faciales y fisica SpringBone.",
+          "asked_as": [
+            "como evitar que un avatar VTuber se vea robotico o low-poly usando VRM 1.0 y LilToon"
+          ]
+        },
+        "tl": {
+          "short": "Anti-robotic VTuber broadcast fork na may VRM 1.0, SDF face shadows, cornea eyes at SpringBone physics.",
+          "asked_as": [
+            "paano gawing natural at hindi robotic ang VTuber avatar gamit ang VRM 1.0 at SpringBone"
+          ]
+        }
+      },
+      "example": "PYTHONPATH=. python3 harnesses/variation_matrix.py --recipe forks/fork_anti_robotic_vtuber_broadcast_rig.json",
+      "example_lang": "bash",
+      "attributes": {
+        "licence": "MIT",
+        "free": true,
+        "runs_offline": true,
+        "repository": "ThatAITechGuy/game-rendering-lexicon",
+        "fork_recipe": "forks/fork_anti_robotic_vtuber_broadcast_rig.json",
+        "variations_passing": 8,
+        "mean_weighted_score": 100.0,
+        "tolerance_band": 8.0,
+        "checked": "2026-12-27"
+      },
+      "connections": [
+        {
+          "to": "https://github.com/ThatAITechGuy/game-rendering-lexicon",
+          "kind": "alternative_to",
+          "strength": 92,
+          "why": "Expressive non-robotic broadcast character and stylized NPR-PBR hybrid fork offering an alternative to pure photoreal landscape rigs."
+        },
+        {
+          "to": "https://thataitechguy.github.io/game-rendering-lexicon/Workbench.html",
+          "kind": "compatible_with",
+          "strength": 88,
+          "why": "Parameters, lighting rigs, BG/FG noise controls, and weighted scoring profile mirror live WebGL2 Workbench controls."
+        }
+      ]
+    }
+  ]
+}

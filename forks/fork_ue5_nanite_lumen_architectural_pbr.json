@@ -1,0 +1,75 @@
+{
+  "name": "UE5.5+ Hyper-Real Architectural, Product & Photogrammetry Harness Fork",
+  "description": "Mutated UE5.5 Nanite, Substrate & Lumen harness for photoreal property tours, product lookdev & eroded terrain.",
+  "parent_repository": "ThatAITechGuy/game-rendering-lexicon",
+  "prefix": "UE55",
+  "count": 8,
+  "seed": 5502,
+  "worlds": [
+    "volcanic_basalt_rain_canyon",
+    "storm_ocean_caustics_horizon",
+    "alpine_snow_glacier_peaks",
+    "volcanic_lava_ember_forge"
+  ],
+  "cameras": [
+    "imax_65mm_epic_landscape",
+    "macro_100mm_surface_inspection",
+    "red_v_raptor_24mm_wide_action",
+    "drone_fpv_cinema_chase"
+  ],
+  "lightings": [
+    "rembrandt_chiaroscuro",
+    "golden_hour_rim",
+    "storm_lightning_flash",
+    "overcast_diffused_softbox"
+  ],
+  "bg_controls": [
+    "atmospheric_depth_veil",
+    "shadow_bounce_grounding",
+    "chromatic_value_hierarchy",
+    "optical_bokeh_separation"
+  ],
+  "fg_controls": [
+    "clean_unobstructed_lens",
+    "atmospheric_mist_wisps",
+    "depth_faded_soft_particles",
+    "foreground_vignette_framing"
+  ],
+  "profiles": [
+    "unreal_engine_hyperreal",
+    "realtime_webgpu_interactive"
+  ],
+  "custom_weights": {
+    "geometric_density": 0.25,
+    "fractal_complexity": 0.23,
+    "material_micro_fidelity": 0.22,
+    "lighting_atmosphere_optics": 0.16
+  },
+  "custom_allowances": {
+    "organic_motion_anti_robotic": 6.0,
+    "bg_fg_composition_optics": 7.0
+  },
+  "tolerance_override": 7.0,
+  "custom_sublayers": [
+    {
+      "after_layer_id": "L02",
+      "layer_id": "L02B_HEX_ANTI_TILE",
+      "stage": "CUSTOM_SUBLAYER",
+      "title": "Zero-Tiling Stochastic Hex Blend & Nanite Micro-Displacement",
+      "techniques": [
+        "Stochastic Hex-Tiling",
+        "Histogram-Preserving Blending",
+        "Nanite Displacement",
+        "Toksvig Specular AA"
+      ],
+      "parameters": {
+        "hex_contrast": 0.75,
+        "max_disp_cm": 5.5
+      },
+      "shader_hooks": [
+        "sampleHexAntiTile",
+        "evalNaniteMicroDisp"
+      ]
+    }
+  ]
+}
