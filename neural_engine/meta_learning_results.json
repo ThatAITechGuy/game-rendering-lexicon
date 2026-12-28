@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "generated_utc": "2026-12-27T20:59:42.100725+00:00",
+    "generated_utc": "2026-12-27T23:55:44.532889+00:00",
     "module": "neural_engine/meta_learning_loop.py",
     "seed": 20261227,
-    "total_runtime_ms": 1442.7,
-    "ground_truth_build_ms": 134.6,
+    "total_runtime_ms": 365.2,
+    "ground_truth_build_ms": 44.7,
     "pure_python_stdlib": true,
     "zero_hardcoded_user_paths": true
   },
@@ -32,18 +32,18 @@
       "mse": 0.000609,
       "psnr_db": 32.15,
       "max_depth": 5,
-      "runtime_ms": 2850.2
+      "runtime_ms": 1051.1
     },
     "gen1_6axis_matrix": {
       "01": {
         "architecture": "01_cbt_leb_cdlod",
         "effective_psnr_db": 33.57,
-        "runtime_ms": 1034.7,
+        "runtime_ms": 436.3,
         "supports_3d_overhangs": false,
         "critic_score": 97.76,
         "objectives": {
           "reconstruction_psnr": 0.3539,
-          "compute_efficiency": 0.5575,
+          "compute_efficiency": 0.6349,
           "memory_compression": 0.7274,
           "temporal_and_parallax_lock": 0.86,
           "geometry_3d_overhang_support": 0.0,
@@ -53,12 +53,12 @@
       "02": {
         "architecture": "02_nanite_cluster_dag",
         "effective_psnr_db": 60.66,
-        "runtime_ms": 942.2,
+        "runtime_ms": 303.4,
         "supports_3d_overhangs": true,
         "critic_score": 98.46,
         "objectives": {
           "reconstruction_psnr": 0.9695,
-          "compute_efficiency": 0.5797,
+          "compute_efficiency": 0.6624,
           "memory_compression": 0.1043,
           "temporal_and_parallax_lock": 0.88,
           "geometry_3d_overhang_support": 0.94,
@@ -68,12 +68,12 @@
       "03": {
         "architecture": "03_nanovdb_dual_contour",
         "effective_psnr_db": 54.5,
-        "runtime_ms": 3570.2,
+        "runtime_ms": 1351.3,
         "supports_3d_overhangs": true,
         "critic_score": 98.46,
         "objectives": {
           "reconstruction_psnr": 0.8295,
-          "compute_efficiency": 0.1397,
+          "compute_efficiency": 0.4105,
           "memory_compression": 0.8735,
           "temporal_and_parallax_lock": 0.78,
           "geometry_3d_overhang_support": 0.905,
@@ -83,12 +83,12 @@
       "04": {
         "architecture": "04_cone_clamped_sdf_qdm",
         "effective_psnr_db": 46.2,
-        "runtime_ms": 949.9,
+        "runtime_ms": 342.8,
         "supports_3d_overhangs": true,
         "critic_score": 99.06,
         "objectives": {
           "reconstruction_psnr": 0.6409,
-          "compute_efficiency": 0.5123,
+          "compute_efficiency": 0.5909,
           "memory_compression": 0.292,
           "temporal_and_parallax_lock": 0.845,
           "geometry_3d_overhang_support": 0.78,
@@ -98,12 +98,12 @@
       "05": {
         "architecture": "05_hashgrid_bacon_neural",
         "effective_psnr_db": 29.02,
-        "runtime_ms": 8867.4,
+        "runtime_ms": 2902.2,
         "supports_3d_overhangs": true,
         "critic_score": 100.0,
         "objectives": {
           "reconstruction_psnr": 0.2505,
-          "compute_efficiency": 0.1297,
+          "compute_efficiency": 0.1998,
           "memory_compression": 0.6384,
           "temporal_and_parallax_lock": 0.78,
           "geometry_3d_overhang_support": 0.78,
@@ -113,7 +113,7 @@
       "06": {
         "architecture": "06_hierarchical_2dgs_splats",
         "effective_psnr_db": 25.13,
-        "runtime_ms": 17472.5,
+        "runtime_ms": 3449.5,
         "supports_3d_overhangs": true,
         "critic_score": 99.21,
         "objectives": {
@@ -128,12 +128,12 @@
       "07": {
         "architecture": "07_wavelet_saliency_refiner",
         "effective_psnr_db": 39.3,
-        "runtime_ms": 1443.0,
+        "runtime_ms": 297.8,
         "supports_3d_overhangs": true,
         "critic_score": 98.57,
         "objectives": {
           "reconstruction_psnr": 0.484,
-          "compute_efficiency": 0.4036,
+          "compute_efficiency": 0.5518,
           "memory_compression": 0.292,
           "temporal_and_parallax_lock": 0.81,
           "geometry_3d_overhang_support": 0.78,
@@ -143,12 +143,12 @@
       "08": {
         "architecture": "08_radiance_cascades_vrs",
         "effective_psnr_db": 27.08,
-        "runtime_ms": 2858.1,
+        "runtime_ms": 398.2,
         "supports_3d_overhangs": true,
         "critic_score": 98.46,
         "objectives": {
           "reconstruction_psnr": 0.2064,
-          "compute_efficiency": 0.3837,
+          "compute_efficiency": 0.702,
           "memory_compression": 0.292,
           "temporal_and_parallax_lock": 0.87,
           "geometry_3d_overhang_support": 0.78,
@@ -158,12 +158,12 @@
       "09": {
         "architecture": "09_sparse_conv_octree",
         "effective_psnr_db": 55.23,
-        "runtime_ms": 9498.8,
+        "runtime_ms": 1113.8,
         "supports_3d_overhangs": true,
         "critic_score": 98.46,
         "objectives": {
           "reconstruction_psnr": 0.8461,
-          "compute_efficiency": 0.3889,
+          "compute_efficiency": 0.6904,
           "memory_compression": 0.7785,
           "temporal_and_parallax_lock": 0.835,
           "geometry_3d_overhang_support": 0.93,
@@ -173,12 +173,12 @@
       "10": {
         "architecture": "10_morton_style_octformer",
         "effective_psnr_db": 30.74,
-        "runtime_ms": 12066.1,
+        "runtime_ms": 1124.9,
         "supports_3d_overhangs": true,
         "critic_score": 99.73,
         "objectives": {
           "reconstruction_psnr": 0.2895,
-          "compute_efficiency": 0.456,
+          "compute_efficiency": 0.7561,
           "memory_compression": 0.6586,
           "temporal_and_parallax_lock": 0.8932,
           "geometry_3d_overhang_support": 0.89,
@@ -188,12 +188,12 @@
       "11": {
         "architecture": "11_sparse_octree_slat_diffusion",
         "effective_psnr_db": 22.11,
-        "runtime_ms": 13216.8,
+        "runtime_ms": 1788.7,
         "supports_3d_overhangs": true,
         "critic_score": 100.0,
         "objectives": {
           "reconstruction_psnr": 0.0934,
-          "compute_efficiency": 0.4566,
+          "compute_efficiency": 0.6708,
           "memory_compression": 0.7243,
           "temporal_and_parallax_lock": 0.625,
           "geometry_3d_overhang_support": 0.805,
@@ -203,12 +203,12 @@
       "12": {
         "architecture": "12_neural_bvh_moe_tree",
         "effective_psnr_db": 20.06,
-        "runtime_ms": 2365.9,
+        "runtime_ms": 1481.2,
         "supports_3d_overhangs": true,
         "critic_score": 98.46,
         "objectives": {
           "reconstruction_psnr": 0.0468,
-          "compute_efficiency": 0.2844,
+          "compute_efficiency": 0.3989,
           "memory_compression": 0.9349,
           "temporal_and_parallax_lock": 0.6409,
           "geometry_3d_overhang_support": 0.845,
@@ -218,12 +218,12 @@
       "13": {
         "architecture": "13_quadtree_attention_pyramid",
         "effective_psnr_db": 33.89,
-        "runtime_ms": 2302.7,
+        "runtime_ms": 332.8,
         "supports_3d_overhangs": false,
         "critic_score": 97.06,
         "objectives": {
           "reconstruction_psnr": 0.3611,
-          "compute_efficiency": 0.712,
+          "compute_efficiency": 0.967,
           "memory_compression": 0.336,
           "temporal_and_parallax_lock": 0.765,
           "geometry_3d_overhang_support": 0.0,
@@ -233,12 +233,12 @@
       "14": {
         "architecture": "14_hybrid_tree_residual_bus",
         "effective_psnr_db": 45.18,
-        "runtime_ms": 2086.1,
+        "runtime_ms": 347.3,
         "supports_3d_overhangs": true,
         "critic_score": 99.0,
         "objectives": {
           "reconstruction_psnr": 0.6177,
-          "compute_efficiency": 0.391,
+          "compute_efficiency": 0.6161,
           "memory_compression": 0.5714,
           "temporal_and_parallax_lock": 0.9542,
           "geometry_3d_overhang_support": 0.95,
@@ -248,11 +248,11 @@
     }
   },
   "bottleneck_diagnosis": {
-    "total_bottlenecks_detected": 26,
+    "total_bottlenecks_detected": 21,
     "by_category": {
       "missing_3d_overhang_support": 2,
-      "high_compute_latency": 12,
       "storage_overhead": 1,
+      "high_compute_latency": 7,
       "low_reconstruction_psnr": 5,
       "stack_temporal_stability_gap": 3,
       "stack_bg_clutter_or_highlight_clipping": 3
@@ -285,26 +285,6 @@
         "weak_axis": "geometry_3d_overhang_support"
       },
       {
-        "id": "BN_LATENCY_ARCH_01",
-        "scope": "architecture",
-        "target": "01_cbt_leb_cdlod",
-        "short_id": "01",
-        "category": "high_compute_latency",
-        "severity": "MEDIUM",
-        "measured_metric": "1034.7 ms",
-        "threshold": "<= 1000.0 ms",
-        "diagnosis": "Arch 01 (Concurrent Binary Tree (CBT) Longest-Edge Bisection + CDLOD Morphing) requires 1034.7 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
-        "remedy_partner_archs": [
-          "14",
-          "13"
-        ],
-        "remedy_supplementary": [
-          "foveated_saliency_neural",
-          "per_depth_cross_attention"
-        ],
-        "weak_axis": "compute_efficiency"
-      },
-      {
         "id": "BN_MEMORY_ARCH_02",
         "scope": "architecture",
         "target": "02_nanite_cluster_dag",
@@ -313,7 +293,7 @@
         "severity": "MEDIUM",
         "measured_metric": "2.13x storage overhead",
         "threshold": ">= 4.0x sparse compression",
-        "diagnosis": "Arch 02 (Nanite-Style Hierarchical Cluster DAG (Virtualized Micro-Polygon Meshlets)) achieves 60.66 dB at 942.2 ms but expands explicit storage (2.13x); pair with NanoVDB/N-BVH.",
+        "diagnosis": "Arch 02 (Nanite-Style Hierarchical Cluster DAG (Virtualized Micro-Polygon Meshlets)) achieves 60.66 dB at 303.4 ms but expands explicit storage (2.13x); pair with NanoVDB/N-BVH.",
         "remedy_partner_archs": [
           "03",
           "12"
@@ -330,10 +310,10 @@
         "target": "03_nanovdb_dual_contour",
         "short_id": "03",
         "category": "high_compute_latency",
-        "severity": "HIGH",
-        "measured_metric": "3570.2 ms",
+        "severity": "MEDIUM",
+        "measured_metric": "1351.3 ms",
         "threshold": "<= 1000.0 ms",
-        "diagnosis": "Arch 03 (NanoVDB 3-Level Sparse Voxel Tree + SVDAG + QEF Dual Contouring) requires 3570.2 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "diagnosis": "Arch 03 (NanoVDB 3-Level Sparse Voxel Tree + SVDAG + QEF Dual Contouring) requires 1351.3 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
         "remedy_partner_archs": [
           "02",
           "08"
@@ -371,9 +351,9 @@
         "short_id": "05",
         "category": "high_compute_latency",
         "severity": "HIGH",
-        "measured_metric": "8867.4 ms",
+        "measured_metric": "2902.2 ms",
         "threshold": "<= 1000.0 ms",
-        "diagnosis": "Arch 05 (Instant-NGP Multiresolution Hash-Grid (L=6) + BACON 3-Band Spectral Cascade) requires 8867.4 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "diagnosis": "Arch 05 (Instant-NGP Multiresolution Hash-Grid (L=6) + BACON 3-Band Spectral Cascade) requires 2902.2 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
         "remedy_partner_archs": [
           "14",
           "13"
@@ -411,32 +391,12 @@
         "short_id": "06",
         "category": "high_compute_latency",
         "severity": "HIGH",
-        "measured_metric": "17472.5 ms",
+        "measured_metric": "3449.5 ms",
         "threshold": "<= 1000.0 ms",
-        "diagnosis": "Arch 06 (Hierarchical Anisotropic 2D Gaussian Splatting (2DGS) + Mip-Splatting Filter) requires 17472.5 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "diagnosis": "Arch 06 (Hierarchical Anisotropic 2D Gaussian Splatting (2DGS) + Mip-Splatting Filter) requires 3449.5 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
         "remedy_partner_archs": [
           "13",
           "07"
-        ],
-        "remedy_supplementary": [
-          "foveated_saliency_neural",
-          "per_depth_cross_attention"
-        ],
-        "weak_axis": "compute_efficiency"
-      },
-      {
-        "id": "BN_LATENCY_ARCH_07",
-        "scope": "architecture",
-        "target": "07_wavelet_saliency_refiner",
-        "short_id": "07",
-        "category": "high_compute_latency",
-        "severity": "MEDIUM",
-        "measured_metric": "1443.0 ms",
-        "threshold": "<= 1000.0 ms",
-        "diagnosis": "Arch 07 (Multi-Band Laplacian Wavelet + Saliency-Guided Feathered Multi-Diffusion ROI Refiner) requires 1443.0 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
-        "remedy_partner_archs": [
-          "14",
-          "13"
         ],
         "remedy_supplementary": [
           "foveated_saliency_neural",
@@ -465,35 +425,15 @@
         "weak_axis": "reconstruction_psnr"
       },
       {
-        "id": "BN_LATENCY_ARCH_08",
-        "scope": "architecture",
-        "target": "08_radiance_cascades_vrs",
-        "short_id": "08",
-        "category": "high_compute_latency",
-        "severity": "HIGH",
-        "measured_metric": "2858.1 ms",
-        "threshold": "<= 1000.0 ms",
-        "diagnosis": "Arch 08 (4-Cascade Radiance Cascades GI + Variance-Guided ReSTIR & VRS Tier-2 Shading Map) requires 2858.1 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
-        "remedy_partner_archs": [
-          "14",
-          "13"
-        ],
-        "remedy_supplementary": [
-          "foveated_saliency_neural",
-          "per_depth_cross_attention"
-        ],
-        "weak_axis": "compute_efficiency"
-      },
-      {
         "id": "BN_LATENCY_ARCH_09",
         "scope": "architecture",
         "target": "09_sparse_conv_octree",
         "short_id": "09",
         "category": "high_compute_latency",
-        "severity": "HIGH",
-        "measured_metric": "9498.8 ms",
+        "severity": "MEDIUM",
+        "measured_metric": "1113.8 ms",
         "threshold": "<= 1000.0 ms",
-        "diagnosis": "Arch 09 (Submanifold Sparse Convolutional Octree (O-CNN / Minkowski)) requires 9498.8 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "diagnosis": "Arch 09 (Submanifold Sparse Convolutional Octree (O-CNN / Minkowski)) requires 1113.8 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
         "remedy_partner_archs": [
           "14",
           "13"
@@ -510,10 +450,10 @@
         "target": "10_morton_style_octformer",
         "short_id": "10",
         "category": "high_compute_latency",
-        "severity": "HIGH",
-        "measured_metric": "12066.1 ms",
+        "severity": "MEDIUM",
+        "measured_metric": "1124.9 ms",
         "threshold": "<= 1000.0 ms",
-        "diagnosis": "Arch 10 (Morton & 3D Hilbert Serialized Style-Transformer Octree (OctFormer + PTv3 + Per-Depth FiLM)) requires 12066.1 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "diagnosis": "Arch 10 (Morton & 3D Hilbert Serialized Style-Transformer Octree (OctFormer + PTv3 + Per-Depth FiLM)) requires 1124.9 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
         "remedy_partner_archs": [
           "14",
           "13"
@@ -550,10 +490,10 @@
         "target": "11_sparse_octree_slat_diffusion",
         "short_id": "11",
         "category": "high_compute_latency",
-        "severity": "HIGH",
-        "measured_metric": "13216.8 ms",
+        "severity": "MEDIUM",
+        "measured_metric": "1788.7 ms",
         "threshold": "<= 1000.0 ms",
-        "diagnosis": "Arch 11 (2-Stage Sparse Octree Diffusion & Rectified Flow / SLAT (XCube + TRELLIS + Direct3D-S2)) requires 13216.8 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "diagnosis": "Arch 11 (2-Stage Sparse Octree Diffusion & Rectified Flow / SLAT (XCube + TRELLIS + Direct3D-S2)) requires 1788.7 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
         "remedy_partner_archs": [
           "14",
           "13"
@@ -590,10 +530,10 @@
         "target": "12_neural_bvh_moe_tree",
         "short_id": "12",
         "category": "high_compute_latency",
-        "severity": "HIGH",
-        "measured_metric": "2365.9 ms",
+        "severity": "MEDIUM",
+        "measured_metric": "1481.2 ms",
         "threshold": "<= 1000.0 ms",
-        "diagnosis": "Arch 12 (Neural BVH Ray-Query MLP (N-BVH SIGGRAPH 2024) + MoE Learned Split-Policy Tree) requires 2365.9 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
+        "diagnosis": "Arch 12 (Neural BVH Ray-Query MLP (N-BVH SIGGRAPH 2024) + MoE Learned Split-Policy Tree) requires 1481.2 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
         "remedy_partner_archs": [
           "14",
           "13"
@@ -623,46 +563,6 @@
           "triplane_to_octree_bridge"
         ],
         "weak_axis": "geometry_3d_overhang_support"
-      },
-      {
-        "id": "BN_LATENCY_ARCH_13",
-        "scope": "architecture",
-        "target": "13_quadtree_attention_pyramid",
-        "short_id": "13",
-        "category": "high_compute_latency",
-        "severity": "HIGH",
-        "measured_metric": "2302.7 ms",
-        "threshold": "<= 1000.0 ms",
-        "diagnosis": "Arch 13 (Coarse-to-Fine QuadTree Attention (ICLR 2022) + Spectral Wavelet Token Pyramid) requires 2302.7 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
-        "remedy_partner_archs": [
-          "14",
-          "13"
-        ],
-        "remedy_supplementary": [
-          "foveated_saliency_neural",
-          "per_depth_cross_attention"
-        ],
-        "weak_axis": "compute_efficiency"
-      },
-      {
-        "id": "BN_LATENCY_ARCH_14",
-        "scope": "architecture",
-        "target": "14_hybrid_tree_residual_bus",
-        "short_id": "14",
-        "category": "high_compute_latency",
-        "severity": "HIGH",
-        "measured_metric": "2086.1 ms",
-        "threshold": "<= 1000.0 ms",
-        "diagnosis": "Arch 14 (Hybrid Deterministic-Lock Tree + Hot-Swappable Neural Residual Injection Bus) requires 2086.1 ms; requires sparse ROI gating, coarse-to-fine attention pruning, or VRS/Nanite dispatch to hit real-time targets.",
-        "remedy_partner_archs": [
-          "14",
-          "13"
-        ],
-        "remedy_supplementary": [
-          "foveated_saliency_neural",
-          "per_depth_cross_attention"
-        ],
-        "weak_axis": "compute_efficiency"
       },
       {
         "id": "BN_STACK_TEMPORAL_vtuber_high_craft_studio",
@@ -794,7 +694,7 @@
     "generations": 40,
     "population_size": 32,
     "total_evaluations": 2624,
-    "runtime_ms": 403.9,
+    "runtime_ms": 111.3,
     "gen1_pareto_front_archs": [
       "01",
       "02",
@@ -808,68 +708,68 @@
       "13",
       "14"
     ],
-    "gen1_hypervolume_6d": 0.284,
-    "evolved_gen2_hypervolume_6d": 0.701,
-    "hypervolume_gain_pct": 146.83,
+    "gen1_hypervolume_6d": 0.445,
+    "evolved_gen2_hypervolume_6d": 0.781,
+    "hypervolume_gain_pct": 75.51,
     "convergence_history": [
       {
         "generation": 0,
-        "pareto_front_size": 18,
-        "hypervolume_6d": 0.655,
-        "hypervolume_gain_vs_gen1_pct": 130.63,
-        "mean_population_score": 0.8467,
-        "best_pareto_score": 0.9118,
-        "gen1_archs_strictly_dominated": 9,
+        "pareto_front_size": 19,
+        "hypervolume_6d": 0.727,
+        "hypervolume_gain_vs_gen1_pct": 63.37,
+        "mean_population_score": 0.8645,
+        "best_pareto_score": 0.9168,
+        "gen1_archs_strictly_dominated": 8,
         "gen1_archs_total": 14
       },
       {
         "generation": 5,
         "pareto_front_size": 32,
-        "hypervolume_6d": 0.699,
-        "hypervolume_gain_vs_gen1_pct": 146.13,
-        "mean_population_score": 0.8702,
-        "best_pareto_score": 0.9255,
-        "gen1_archs_strictly_dominated": 10,
+        "hypervolume_6d": 0.78,
+        "hypervolume_gain_vs_gen1_pct": 75.28,
+        "mean_population_score": 0.8801,
+        "best_pareto_score": 0.9291,
+        "gen1_archs_strictly_dominated": 9,
         "gen1_archs_total": 14
       },
       {
         "generation": 10,
         "pareto_front_size": 32,
-        "hypervolume_6d": 0.731,
-        "hypervolume_gain_vs_gen1_pct": 157.39,
-        "mean_population_score": 0.8691,
-        "best_pareto_score": 0.9342,
-        "gen1_archs_strictly_dominated": 11,
+        "hypervolume_6d": 0.787,
+        "hypervolume_gain_vs_gen1_pct": 76.85,
+        "mean_population_score": 0.881,
+        "best_pareto_score": 0.9286,
+        "gen1_archs_strictly_dominated": 9,
         "gen1_archs_total": 14
       },
       {
         "generation": 20,
         "pareto_front_size": 32,
-        "hypervolume_6d": 0.751,
-        "hypervolume_gain_vs_gen1_pct": 164.44,
-        "mean_population_score": 0.8777,
-        "best_pareto_score": 0.9327,
-        "gen1_archs_strictly_dominated": 11,
+        "hypervolume_6d": 0.816,
+        "hypervolume_gain_vs_gen1_pct": 83.37,
+        "mean_population_score": 0.8955,
+        "best_pareto_score": 0.9351,
+        "gen1_archs_strictly_dominated": 9,
         "gen1_archs_total": 14
       },
       {
         "generation": 30,
         "pareto_front_size": 32,
-        "hypervolume_6d": 0.751,
-        "hypervolume_gain_vs_gen1_pct": 164.44,
-        "mean_population_score": 0.8792,
-        "best_pareto_score": 0.9312,
-        "gen1_archs_strictly_dominated": 11,
+        "hypervolume_6d": 0.825,
+        "hypervolume_gain_vs_gen1_pct": 85.39,
+        "mean_population_score": 0.8875,
+        "best_pareto_score": 0.9268,
+        "gen1_archs_strictly_dominated": 10,
         "gen1_archs_total": 14
       },
       {
         "generation": 40,
         "pareto_front_size": 32,
-        "hypervolume_6d": 0.759,
-        "hypervolume_gain_vs_gen1_pct": 167.25,
-        "mean_population_score": 0.881,
-        "best_pareto_score": 0.9312,
-        "gen1_archs_strictly_dominated": 11,
+        "hypervolume_6d": 0.827,
+        "hypervolume_gain_vs_gen1_pct": 85.84,
+        "mean_population_score": 0.8966,
+        "best_pareto_score": 0.9361,
+        "gen1_archs_strictly_dominated": 10,
         "gen1_archs_total": 14
       }
     ],
@@ -877,60 +777,58 @@
       {
         "rank": 1,
         "base_archs": [
+          "14",
           "02",
           "03"
         ],
         "transformers": [
-          "semantic_pbr_palette_transformer",
-          "zero_init_lora_style_adapter"
+          "triplane_to_octree_bridge"
         ],
         "lenses": [
           "foveated_saliency_neural"
         ],
         "guides": [
-          "wind_fluid_flow_field_guide",
-          "dual_negative_cfg_anti_slop_guide",
-          "semantic_safe_zone_mask_guide"
+          "semantic_safe_zone_mask_guide",
+          "depth_z_parallax_guide",
+          "normal_curvature_guide"
         ],
         "adjustments": [
-          "local_laplacian_micro_contrast",
           "depth_aerial_haze",
+          "split_toning_3way",
           "aces2_agx_tonemap",
-          "subsurface_scatter_warmth",
+          "per_depth_style_mixer",
           "bg_fg_noise_cleanliness_gate",
           "wetness_clearcoat_boost"
         ],
-        "profile": "high_craft_vtuber_anime",
+        "profile": "hyperreal_digital_human",
         "hyperparams": {
-          "fusion_primary_weight": 0.3,
-          "epsilon_lock": 0.0093,
-          "temporal_ema_beta": 0.8966,
-          "cfg_macro_s": 7.6125,
-          "cfg_leaf_s": 3.1958,
-          "saliency_threshold": 0.5223,
-          "anisotropic_blend": 0.7279,
-          "toksvig_aa_strength": 0.9454
+          "fusion_primary_weight": 0.72,
+          "epsilon_lock": 0.0109,
+          "temporal_ema_beta": 0.7819,
+          "cfg_macro_s": 7.4602,
+          "cfg_leaf_s": 3.1616,
+          "saliency_threshold": 0.5262,
+          "anisotropic_blend": 0.7272,
+          "toksvig_aa_strength": 0.9317
         },
         "objectives": {
-          "reconstruction_psnr": 0.9768,
-          "compute_efficiency": 0.8181,
-          "memory_compression": 0.8971,
-          "temporal_and_parallax_lock": 0.9693,
-          "geometry_3d_overhang_support": 0.962,
-          "weighted_fidelity_critic": 0.9915
+          "reconstruction_psnr": 0.9672,
+          "compute_efficiency": 0.8458,
+          "memory_compression": 0.8715,
+          "temporal_and_parallax_lock": 0.9792,
+          "geometry_3d_overhang_support": 0.976,
+          "weighted_fidelity_critic": 0.9935
         },
-        "mean_6axis_score": 0.9358,
-        "coordinate_ascent_lift": 0.00254,
-        "strictly_dominates_gen1_count": 9,
+        "mean_6axis_score": 0.9389,
+        "coordinate_ascent_lift": 0.0035,
+        "strictly_dominates_gen1_count": 7,
         "strictly_dominates_gen1": [
           "01",
-          "02",
-          "03",
           "04",
+          "06",
           "07",
           "08",
           "09",
-          "13",
           "14"
         ]
       },
@@ -939,59 +837,58 @@
         "base_archs": [
           "03",
           "02",
-          "14"
+          "07"
         ],
         "transformers": [
           "semantic_pbr_palette_transformer",
-          "triplane_to_octree_bridge"
+          "zero_init_lora_style_adapter"
         ],
         "lenses": [
           "foveated_saliency_neural"
         ],
         "guides": [
-          "wind_fluid_flow_field_guide",
-          "dual_negative_cfg_anti_slop_guide",
-          "relighting_hdri_shadow_guide"
+          "relighting_hdri_shadow_guide",
+          "semantic_safe_zone_mask_guide",
+          "dual_negative_cfg_anti_slop_guide"
         ],
         "adjustments": [
-          "aces2_agx_tonemap",
-          "wetness_clearcoat_boost",
+          "per_depth_style_mixer",
+          "optical_halation_bloom",
+          "local_laplacian_micro_contrast",
+          "subsurface_scatter_warmth",
           "depth_aerial_haze",
-          "film_sensor_photon_grain",
-          "bg_fg_noise_cleanliness_gate",
-          "optical_halation_bloom"
+          "aces2_agx_tonemap"
         ],
         "profile": "hyperreal_digital_human",
         "hyperparams": {
-          "fusion_primary_weight": 0.3216,
-          "epsilon_lock": 0.0103,
-          "temporal_ema_beta": 0.8896,
-          "cfg_macro_s": 7.528,
-          "cfg_leaf_s": 3.1438,
-          "saliency_threshold": 0.5248,
-          "anisotropic_blend": 0.7109,
-          "toksvig_aa_strength": 0.9416
+          "fusion_primary_weight": 0.72,
+          "epsilon_lock": 0.0091,
+          "temporal_ema_beta": 0.8972,
+          "cfg_macro_s": 7.4817,
+          "cfg_leaf_s": 3.1129,
+          "saliency_threshold": 0.5241,
+          "anisotropic_blend": 0.6942,
+          "toksvig_aa_strength": 0.9395
         },
         "objectives": {
-          "reconstruction_psnr": 0.9724,
-          "compute_efficiency": 0.8088,
-          "memory_compression": 0.8643,
-          "temporal_and_parallax_lock": 0.9799,
-          "geometry_3d_overhang_support": 0.9715,
-          "weighted_fidelity_critic": 0.9933
+          "reconstruction_psnr": 0.9729,
+          "compute_efficiency": 0.8491,
+          "memory_compression": 0.8929,
+          "temporal_and_parallax_lock": 0.964,
+          "geometry_3d_overhang_support": 0.9603,
+          "weighted_fidelity_critic": 0.9913
         },
-        "mean_6axis_score": 0.9317,
-        "coordinate_ascent_lift": 0.00282,
-        "strictly_dominates_gen1_count": 9,
+        "mean_6axis_score": 0.9384,
+        "coordinate_ascent_lift": 0.00944,
+        "strictly_dominates_gen1_count": 8,
         "strictly_dominates_gen1": [
           "01",
           "02",
+          "03",
           "04",
-          "06",
           "07",
           "08",
           "09",
-          "13",
           "14"
         ]
       },
@@ -999,233 +896,230 @@
         "rank": 3,
         "base_archs": [
           "14",
-          "12",
-          "02"
+          "12"
         ],
         "transformers": [
-          "semantic_pbr_palette_transformer",
+          "temporal_flow_consistency_transformer",
           "zero_init_lora_style_adapter"
         ],
         "lenses": [
-          "grazing_fresnel_clearcoat"
+          "foveated_saliency_neural"
         ],
         "guides": [
-          "relighting_hdri_shadow_guide",
-          "dual_negative_cfg_anti_slop_guide",
-          "semantic_safe_zone_mask_guide"
+          "depth_z_parallax_guide",
+          "dual_negative_cfg_anti_slop_guide"
         ],
         "adjustments": [
           "per_depth_style_mixer",
-          "bg_fg_noise_cleanliness_gate",
           "aces2_agx_tonemap",
           "optical_halation_bloom",
-          "wetness_clearcoat_boost"
+          "local_laplacian_micro_contrast"
         ],
-        "profile": "hyperreal_digital_human",
+        "profile": "realtime_webgpu_interactive",
         "hyperparams": {
           "fusion_primary_weight": 0.72,
-          "epsilon_lock": 0.0104,
-          "temporal_ema_beta": 0.7899,
-          "cfg_macro_s": 7.5418,
-          "cfg_leaf_s": 3.1208,
-          "saliency_threshold": 0.5232,
-          "anisotropic_blend": 0.7143,
-          "toksvig_aa_strength": 0.9375
+          "epsilon_lock": 0.0122,
+          "temporal_ema_beta": 0.7875,
+          "cfg_macro_s": 7.3941,
+          "cfg_leaf_s": 3.0796,
+          "saliency_threshold": 0.5225,
+          "anisotropic_blend": 0.7005,
+          "toksvig_aa_strength": 0.9501
         },
         "objectives": {
-          "reconstruction_psnr": 0.9674,
-          "compute_efficiency": 0.7755,
-          "memory_compression": 0.8397,
-          "temporal_and_parallax_lock": 0.9796,
-          "geometry_3d_overhang_support": 0.9696,
-          "weighted_fidelity_critic": 0.9939
+          "reconstruction_psnr": 0.941,
+          "compute_efficiency": 0.8198,
+          "memory_compression": 0.8839,
+          "temporal_and_parallax_lock": 0.9778,
+          "geometry_3d_overhang_support": 0.9694,
+          "weighted_fidelity_critic": 0.9935
         },
-        "mean_6axis_score": 0.921,
-        "coordinate_ascent_lift": 0.00479,
+        "mean_6axis_score": 0.9309,
+        "coordinate_ascent_lift": 0.00255,
         "strictly_dominates_gen1_count": 8,
         "strictly_dominates_gen1": [
           "01",
+          "03",
           "04",
           "06",
           "07",
           "08",
           "09",
-          "13",
           "14"
         ]
       },
       {
         "rank": 4,
         "base_archs": [
-          "11",
-          "12",
-          "14"
+          "13",
+          "09",
+          "11"
         ],
         "transformers": [
           "triplane_to_octree_bridge"
         ],
         "lenses": [
-          "foveated_saliency_neural",
-          "grazing_fresnel_clearcoat"
+          "wavelet_frequency_inspector",
+          "foveated_saliency_neural"
         ],
         "guides": [
-          "relighting_hdri_shadow_guide",
-          "normal_curvature_guide",
-          "wind_fluid_flow_field_guide"
+          "depth_z_parallax_guide",
+          "semantic_safe_zone_mask_guide",
+          "dual_negative_cfg_anti_slop_guide"
         ],
         "adjustments": [
-          "per_depth_style_mixer",
-          "bg_fg_noise_cleanliness_gate",
-          "depth_aerial_haze",
+          "subsurface_scatter_warmth",
           "optical_halation_bloom",
-          "split_toning_3way",
+          "aces2_agx_tonemap",
           "local_laplacian_micro_contrast"
         ],
         "profile": "hyperreal_digital_human",
         "hyperparams": {
           "fusion_primary_weight": 0.3,
-          "epsilon_lock": 0.0118,
-          "temporal_ema_beta": 0.7918,
-          "cfg_macro_s": 7.4452,
-          "cfg_leaf_s": 3.1189,
-          "saliency_threshold": 0.52,
-          "anisotropic_blend": 0.7177,
-          "toksvig_aa_strength": 0.9326
+          "epsilon_lock": 0.0095,
+          "temporal_ema_beta": 0.8955,
+          "cfg_macro_s": 7.4631,
+          "cfg_leaf_s": 3.1062,
+          "saliency_threshold": 0.5347,
+          "anisotropic_blend": 0.7208,
+          "toksvig_aa_strength": 0.947
         },
         "objectives": {
-          "reconstruction_psnr": 0.931,
-          "compute_efficiency": 0.7501,
-          "memory_compression": 0.8841,
-          "temporal_and_parallax_lock": 0.9635,
-          "geometry_3d_overhang_support": 0.9678,
+          "reconstruction_psnr": 0.9494,
+          "compute_efficiency": 0.921,
+          "memory_compression": 0.8638,
+          "temporal_and_parallax_lock": 0.9417,
+          "geometry_3d_overhang_support": 0.942,
           "weighted_fidelity_critic": 0.9939
         },
-        "mean_6axis_score": 0.9151,
-        "coordinate_ascent_lift": 0.00254,
-        "strictly_dominates_gen1_count": 9,
+        "mean_6axis_score": 0.9353,
+        "coordinate_ascent_lift": 0.01134,
+        "strictly_dominates_gen1_count": 6,
         "strictly_dominates_gen1": [
           "01",
-          "03",
           "04",
           "06",
           "07",
           "08",
-          "09",
-          "13",
-          "14"
+          "09"
         ]
       },
       {
         "rank": 5,
         "base_archs": [
-          "08",
-          "14",
-          "02"
+          "02",
+          "03"
         ],
         "transformers": [
-          "zero_init_lora_style_adapter",
+          "temporal_flow_consistency_transformer",
           "semantic_pbr_palette_transformer"
         ],
         "lenses": [
-          "grazing_fresnel_clearcoat",
           "foveated_saliency_neural"
         ],
         "guides": [
           "dual_negative_cfg_anti_slop_guide",
-          "normal_curvature_guide"
+          "semantic_safe_zone_mask_guide",
+          "relighting_hdri_shadow_guide"
         ],
         "adjustments": [
-          "optical_halation_bloom",
           "depth_aerial_haze",
-          "bg_fg_noise_cleanliness_gate",
-          "per_depth_style_mixer"
+          "optical_halation_bloom",
+          "wetness_clearcoat_boost",
+          "aces2_agx_tonemap",
+          "local_laplacian_micro_contrast"
         ],
         "profile": "high_craft_vtuber_anime",
         "hyperparams": {
           "fusion_primary_weight": 0.3,
-          "epsilon_lock": 0.0106,
-          "temporal_ema_beta": 0.7915,
-          "cfg_macro_s": 7.4603,
-          "cfg_leaf_s": 3.0608,
-          "saliency_threshold": 0.5354,
-          "anisotropic_blend": 0.7069,
-          "toksvig_aa_strength": 0.9252
+          "epsilon_lock": 0.0094,
+          "temporal_ema_beta": 0.8935,
+          "cfg_macro_s": 7.4855,
+          "cfg_leaf_s": 3.0098,
+          "saliency_threshold": 0.5236,
+          "anisotropic_blend": 0.6993,
+          "toksvig_aa_strength": 0.9249
         },
         "objectives": {
-          "reconstruction_psnr": 0.9634,
-          "compute_efficiency": 0.823,
-          "memory_compression": 0.7204,
-          "temporal_and_parallax_lock": 0.9792,
-          "geometry_3d_overhang_support": 0.9642,
-          "weighted_fidelity_critic": 0.9929
+          "reconstruction_psnr": 0.978,
+          "compute_efficiency": 0.8479,
+          "memory_compression": 0.8904,
+          "temporal_and_parallax_lock": 0.9723,
+          "geometry_3d_overhang_support": 0.9634,
+          "weighted_fidelity_critic": 0.9908
         },
-        "mean_6axis_score": 0.9072,
-        "coordinate_ascent_lift": 0.00787,
-        "strictly_dominates_gen1_count": 6,
+        "mean_6axis_score": 0.9405,
+        "coordinate_ascent_lift": 0.01819,
+        "strictly_dominates_gen1_count": 8,
         "strictly_dominates_gen1": [
+          "01",
+          "02",
+          "03",
           "04",
-          "06",
           "07",
           "08",
-          "13",
+          "09",
           "14"
         ]
       },
       {
         "rank": 6,
         "base_archs": [
-          "03",
+          "08",
           "12",
-          "13"
+          "14"
         ],
         "transformers": [
-          "zero_init_lora_style_adapter",
-          "temporal_flow_consistency_transformer"
+          "bidirectional_geo_light_coattention",
+          "per_depth_cross_attention"
         ],
         "lenses": [
           "foveated_saliency_neural",
-          "grazing_fresnel_clearcoat"
+          "wavelet_frequency_inspector"
         ],
         "guides": [
-          "wind_fluid_flow_field_guide",
-          "dual_negative_cfg_anti_slop_guide"
+          "dual_negative_cfg_anti_slop_guide",
+          "normal_curvature_guide",
+          "depth_z_parallax_guide"
         ],
         "adjustments": [
-          "optical_halation_bloom",
-          "aces2_agx_tonemap",
-          "local_laplacian_micro_contrast",
-          "per_depth_style_mixer",
+          "split_toning_3way",
           "wetness_clearcoat_boost",
-          "split_toning_3way"
+          "film_sensor_photon_grain",
+          "per_depth_style_mixer",
+          "aces2_agx_tonemap",
+          "depth_aerial_haze"
         ],
         "profile": "hyperreal_digital_human",
         "hyperparams": {
-          "fusion_primary_weight": 0.72,
-          "epsilon_lock": 0.01,
-          "temporal_ema_beta": 0.8921,
-          "cfg_macro_s": 7.5138,
-          "cfg_leaf_s": 3.1634,
-          "saliency_threshold": 0.521,
-          "anisotropic_blend": 0.7184,
-          "toksvig_aa_strength": 0.941
+          "fusion_primary_weight": 0.3,
+          "epsilon_lock": 0.0116,
+          "temporal_ema_beta": 0.7881,
+          "cfg_macro_s": 7.36,
+          "cfg_leaf_s": 3.0419,
+          "saliency_threshold": 0.5263,
+          "anisotropic_blend": 0.7388,
+          "toksvig_aa_strength": 0.9328
         },
         "objectives": {
-          "reconstruction_psnr": 0.9357,
-          "compute_efficiency": 0.732,
-          "memory_compression": 0.9014,
-          "temporal_and_parallax_lock": 0.9461,
-          "geometry_3d_overhang_support": 0.9136,
-          "weighted_fidelity_critic": 0.9903
+          "reconstruction_psnr": 0.9427,
+          "compute_efficiency": 0.8421,
+          "memory_compression": 0.8571,
+          "temporal_and_parallax_lock": 0.9704,
+          "geometry_3d_overhang_support": 0.9644,
+          "weighted_fidelity_critic": 0.9929
         },
-        "mean_6axis_score": 0.9032,
-        "coordinate_ascent_lift": 0.00572,
-        "strictly_dominates_gen1_count": 5,
+        "mean_6axis_score": 0.9283,
+        "coordinate_ascent_lift": 0.01089,
+        "strictly_dominates_gen1_count": 7,
         "strictly_dominates_gen1": [
           "01",
-          "03",
+          "04",
+          "06",
           "07",
           "08",
-          "13"
+          "09",
+          "14"
         ]
       }
     ]
@@ -1239,9 +1133,9 @@
       "geometry_3d_overhang_support",
       "weighted_fidelity_critic"
     ],
-    "gen1_hypervolume_6d": 0.284,
-    "gen2_flagship_hypervolume_6d": 0.786,
-    "flagship_hypervolume_gain_pct": 176.76,
+    "gen1_hypervolume_6d": 0.445,
+    "gen2_flagship_hypervolume_6d": 0.851,
+    "flagship_hypervolume_gain_pct": 91.24,
     "all_flagships_strictly_dominate_own_parents": true,
     "gen1_archs_dominated_by_gen2_union": 14,
     "gen1_archs_total": 14,
@@ -1311,24 +1205,24 @@
         "epsilon_lock": 0.0122,
         "temporal_ema_beta": 0.7815,
         "cfg_macro_s": 7.5,
-        "cfg_leaf_s": 3.137,
-        "saliency_threshold": 0.5203,
+        "cfg_leaf_s": 3.074,
+        "saliency_threshold": 0.5271,
         "anisotropic_blend": 0.7154,
-        "toksvig_aa_strength": 0.934
+        "toksvig_aa_strength": 0.952
       },
-      "coordinate_ascent_lift": 0.0158,
+      "coordinate_ascent_lift": 0.01221,
       "objectives_6axis": {
-        "reconstruction_psnr": 0.83,
-        "compute_efficiency": 0.7346,
+        "reconstruction_psnr": 0.8323,
+        "compute_efficiency": 0.8391,
         "memory_compression": 0.9499,
-        "temporal_and_parallax_lock": 0.9871,
+        "temporal_and_parallax_lock": 0.9874,
         "geometry_3d_overhang_support": 0.99,
         "weighted_fidelity_critic": 1.0
       },
-      "mean_6axis_score": 0.9153,
+      "mean_6axis_score": 0.9331,
       "pareto_dominance": {
         "strictly_dominates_all_own_gen1_parents": true,
-        "strictly_dominates_gen1_count": 12,
+        "strictly_dominates_gen1_count": 11,
         "strictly_dominates_gen1_archs": [
           "01",
           "03",
@@ -1340,21 +1234,20 @@
           "10",
           "11",
           "12",
-          "13",
           "14"
         ],
-        "mean_6axis_gain_over_parents": 0.2266,
-        "mean_6axis_gain_pct": 32.91
+        "mean_6axis_gain_over_parents": 0.2089,
+        "mean_6axis_gain_pct": 28.85
       },
       "empirical_ground_truth_metrics": {
         "gen1_baseline_psnr_db": 17.45,
-        "gen2_fused_psnr_db": 54.52,
-        "psnr_improvement_db": 37.08,
+        "gen2_fused_psnr_db": 54.62,
+        "psnr_improvement_db": 37.18,
         "gen1_temporal_stability": 0.8545,
-        "gen2_temporal_stability": 0.9871,
-        "temporal_flicker_reduction_pct": 99.21,
+        "gen2_temporal_stability": 0.9874,
+        "temporal_flicker_reduction_pct": 99.25,
         "gen1_anti_slop_margin": 0.4502,
-        "gen2_anti_slop_margin": 0.936,
+        "gen2_anti_slop_margin": 0.9359,
         "unclamped_adversarial_floaters": 203,
         "gen2_hallucinated_floaters": 0,
         "max_3d_sdf_drift": 0.00804,
@@ -1365,11 +1258,11 @@
       "gen1_vs_gen2_summary_deltas": {
         "weakest_gen1_parent_benchmark_psnr_db": 20.06,
         "empirical_gen1_baseline_psnr_db": 17.45,
-        "empirical_gen2_fused_psnr_db": 54.52,
-        "empirical_psnr_delta_db": 37.08,
-        "temporal_stability_delta": 0.1326,
-        "temporal_flicker_reduction_pct": 99.21,
-        "anti_slop_margin_delta": 0.4858
+        "empirical_gen2_fused_psnr_db": 54.62,
+        "empirical_psnr_delta_db": 37.18,
+        "temporal_stability_delta": 0.1329,
+        "temporal_flicker_reduction_pct": 99.25,
+        "anti_slop_margin_delta": 0.4857
       },
       "fidelity_critic_multi_profile": {
         "profiles_tested": 4,
@@ -1440,17 +1333,17 @@
           "uEpsilonLock": 0.0122,
           "uTemporalEmaBeta": 0.7815,
           "uDualNegCfgMacro": 7.5,
-          "uDualNegCfgMid": 5.32,
-          "uDualNegCfgLeaf": 3.14,
-          "uSaliencyPruneThreshold": 0.52,
+          "uDualNegCfgMid": 5.29,
+          "uDualNegCfgLeaf": 3.07,
+          "uSaliencyPruneThreshold": 0.527,
           "uAnisotropicStrandBlend": 0.715,
-          "uToksvigSpecAAStrength": 0.934,
+          "uToksvigSpecAAStrength": 0.952,
           "uTonemapMode": "ACES 2.0",
           "uSubsurfaceWarmth": 0.36,
           "uRimIntensity": 1.35,
           "uEmbeddingSwapEnabled": false
         },
-        "glsl_block": "// WebGL2 / GLSL 300 es \u2014 Gen-2A: Hilbert OctFormer + 26x N-BVH + Zero-Floater Hybrid Residual Bus\n// Meta-Learned Gen-2 Super-Architecture Preset (G2_A_octformer_nbvh_hybrid_bus)\nlayout(std140, binding = 8) uniform Gen2SuperArchUniforms {\n    vec4 uLockTemporalCfg;   // x=epsLock(0.0122), y=emaBeta(0.7815), z=cfgMacro(7.5), w=cfgLeaf(3.14)\n    vec4 uSaliencyAnisoAA;   // x=salThresh(0.52), y=anisoBlend(0.715), z=toksvigAA(0.934), w=agxMode(0.0)\n    vec4 uMaterialOptics;    // x=sssWarmth(0.36), y=rimInt(1.35), z=embedSwap(0.0), w=1.0\n};\n\n// Narrow-Band Zero-Floater Lock + Toksvig Specular AA Entry Hook\nfloat gen2SafeResidualLock(float dLock, float rawDelta) {\n    float eps = uLockTemporalCfg.x;\n    float band = 2.0 * eps;\n    float ad = abs(dLock);\n    if (ad >= band) return 0.0;\n    float cap = min(eps, 0.45 * ad);\n    return clamp(rawDelta * (1.0 - ad / band), -cap, cap);\n}"
+        "glsl_block": "// WebGL2 / GLSL 300 es \u2014 Gen-2A: Hilbert OctFormer + 26x N-BVH + Zero-Floater Hybrid Residual Bus\n// Meta-Learned Gen-2 Super-Architecture Preset (G2_A_octformer_nbvh_hybrid_bus)\nlayout(std140, binding = 8) uniform Gen2SuperArchUniforms {\n    vec4 uLockTemporalCfg;   // x=epsLock(0.0122), y=emaBeta(0.7815), z=cfgMacro(7.5), w=cfgLeaf(3.07)\n    vec4 uSaliencyAnisoAA;   // x=salThresh(0.527), y=anisoBlend(0.715), z=toksvigAA(0.952), w=agxMode(0.0)\n    vec4 uMaterialOptics;    // x=sssWarmth(0.36), y=rimInt(1.35), z=embedSwap(0.0), w=1.0\n};\n\n// Narrow-Band Zero-Floater Lock + Toksvig Specular AA Entry Hook\nfloat gen2SafeResidualLock(float dLock, float rawDelta) {\n    float eps = uLockTemporalCfg.x;\n    float band = 2.0 * eps;\n    float ad = abs(dLock);\n    if (ad >= band) return 0.0;\n    float cap = min(eps, 0.45 * ad);\n    return clamp(rawDelta * (1.0 - ad / band), -cap, cap);\n}"
       },
       "external_model_bindings": [
         {
@@ -1546,19 +1439,19 @@
         "anisotropic_blend": 0.7154,
         "toksvig_aa_strength": 0.952
       },
-      "coordinate_ascent_lift": 0.01661,
+      "coordinate_ascent_lift": 0.01325,
       "objectives_6axis": {
         "reconstruction_psnr": 0.8852,
-        "compute_efficiency": 0.7538,
+        "compute_efficiency": 0.8412,
         "memory_compression": 0.8808,
         "temporal_and_parallax_lock": 0.9918,
         "geometry_3d_overhang_support": 0.99,
         "weighted_fidelity_critic": 1.0
       },
-      "mean_6axis_score": 0.9169,
+      "mean_6axis_score": 0.9315,
       "pareto_dominance": {
         "strictly_dominates_all_own_gen1_parents": true,
-        "strictly_dominates_gen1_count": 12,
+        "strictly_dominates_gen1_count": 11,
         "strictly_dominates_gen1_archs": [
           "01",
           "03",
@@ -1570,11 +1463,10 @@
           "09",
           "10",
           "11",
-          "13",
           "14"
         ],
-        "mean_6axis_gain_over_parents": 0.2113,
-        "mean_6axis_gain_pct": 29.95
+        "mean_6axis_gain_over_parents": 0.1829,
+        "mean_6axis_gain_pct": 24.43
       },
       "empirical_ground_truth_metrics": {
         "gen1_baseline_psnr_db": 14.52,
@@ -1767,25 +1659,25 @@
         ]
       },
       "meta_optimized_hyperparameters": {
-        "fusion_primary_weight": 0.3,
-        "epsilon_lock": 0.0104,
+        "fusion_primary_weight": 0.72,
+        "epsilon_lock": 0.0101,
         "temporal_ema_beta": 0.8868,
         "cfg_macro_s": 7.5,
-        "cfg_leaf_s": 3.137,
-        "saliency_threshold": 0.5271,
+        "cfg_leaf_s": 3.2,
+        "saliency_threshold": 0.5339,
         "anisotropic_blend": 0.7154,
-        "toksvig_aa_strength": 0.934
+        "toksvig_aa_strength": 0.944
       },
-      "coordinate_ascent_lift": 0.0121,
+      "coordinate_ascent_lift": 0.01037,
       "objectives_6axis": {
         "reconstruction_psnr": 0.517,
-        "compute_efficiency": 0.8567,
-        "memory_compression": 0.8169,
+        "compute_efficiency": 0.979,
+        "memory_compression": 0.8092,
         "temporal_and_parallax_lock": 0.996,
         "geometry_3d_overhang_support": 0.99,
         "weighted_fidelity_critic": 1.0
       },
-      "mean_6axis_score": 0.8628,
+      "mean_6axis_score": 0.8819,
       "pareto_dominance": {
         "strictly_dominates_all_own_gen1_parents": true,
         "strictly_dominates_gen1_count": 8,
@@ -1799,8 +1691,8 @@
           "11",
           "13"
         ],
-        "mean_6axis_gain_over_parents": 0.328,
-        "mean_6axis_gain_pct": 61.34
+        "mean_6axis_gain_over_parents": 0.3259,
+        "mean_6axis_gain_pct": 58.61
       },
       "empirical_ground_truth_metrics": {
         "gen1_baseline_psnr_db": 22.05,
@@ -1899,20 +1791,20 @@
       "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic skin, single-octave low-fractal noise, uncanny dead stare, uniform roughness without micro-detail, floating artifacts, T-junction cracks, chaotic noisy background competing with hero silhouette, foreground occluders blocking eyes or focal landmarks, firefly specular shimmer, temporal TAA ghosting, oversaturated fried highlights",
       "glsl_uniform_presets": {
         "uniform_values": {
-          "uEpsilonLock": 0.0104,
+          "uEpsilonLock": 0.0101,
           "uTemporalEmaBeta": 0.8868,
           "uDualNegCfgMacro": 7.5,
-          "uDualNegCfgMid": 5.32,
-          "uDualNegCfgLeaf": 3.14,
-          "uSaliencyPruneThreshold": 0.527,
+          "uDualNegCfgMid": 5.35,
+          "uDualNegCfgLeaf": 3.2,
+          "uSaliencyPruneThreshold": 0.534,
           "uAnisotropicStrandBlend": 0.715,
-          "uToksvigSpecAAStrength": 0.934,
+          "uToksvigSpecAAStrength": 0.944,
           "uTonemapMode": "AgX",
           "uSubsurfaceWarmth": 0.52,
           "uRimIntensity": 1.42,
           "uEmbeddingSwapEnabled": true
         },
-        "glsl_block": "// WebGL2 / GLSL 300 es \u2014 Gen-2C: 218x QuadTree Attention + Anisotropic 2DGS Strands + PuLID/LivePortrait/SAM2 Studio\n// Meta-Learned Gen-2 Super-Architecture Preset (G2_C_anti_robotic_digital_human_studio)\nlayout(std140, binding = 8) uniform Gen2SuperArchUniforms {\n    vec4 uLockTemporalCfg;   // x=epsLock(0.0104), y=emaBeta(0.8868), z=cfgMacro(7.5), w=cfgLeaf(3.14)\n    vec4 uSaliencyAnisoAA;   // x=salThresh(0.527), y=anisoBlend(0.715), z=toksvigAA(0.934), w=agxMode(1.0)\n    vec4 uMaterialOptics;    // x=sssWarmth(0.52), y=rimInt(1.42), z=embedSwap(1.0), w=1.0\n};\n\n// Narrow-Band Zero-Floater Lock + Toksvig Specular AA Entry Hook\nfloat gen2SafeResidualLock(float dLock, float rawDelta) {\n    float eps = uLockTemporalCfg.x;\n    float band = 2.0 * eps;\n    float ad = abs(dLock);\n    if (ad >= band) return 0.0;\n    float cap = min(eps, 0.45 * ad);\n    return clamp(rawDelta * (1.0 - ad / band), -cap, cap);\n}\n\n// WebGL2 / GLSL 300 es \u2014 Live Patch-Embedding Cosine Area Selector & Material/Color/Relight Swap\nfloat embeddingCosineMask(vec3 col, float h, vec2 grad, vec3 targetCol, float targetH, float thresh, float soft) {\n  vec4 fCur = normalize(vec4(col * 1.15, h * 1.25 + length(grad) * 2.4 + 1e-4));\n  vec4 fRef = normalize(vec4(targetCol * 1.15, targetH * 1.25 + 0.25 + 1e-4));\n  float sim = dot(fCur, fRef);\n  return smoothstep(thresh - soft, thresh + soft, sim);\n}\nvec3 applyEmbeddingSwap(vec3 baseCol, vec2 uv, float h, float mask, vec3 swapTint, float microAmp) {\n  float weave = 1.0 + microAmp * sin(uv.x * 110.0 + h * 18.0) * cos(uv.y * 110.0 - h * 14.0);\n  vec3 swapped = clamp(baseCol * swapTint * weave, 0.0, 4.0);\n  return mix(baseCol, swapped, mask);\n}"
+        "glsl_block": "// WebGL2 / GLSL 300 es \u2014 Gen-2C: 218x QuadTree Attention + Anisotropic 2DGS Strands + PuLID/LivePortrait/SAM2 Studio\n// Meta-Learned Gen-2 Super-Architecture Preset (G2_C_anti_robotic_digital_human_studio)\nlayout(std140, binding = 8) uniform Gen2SuperArchUniforms {\n    vec4 uLockTemporalCfg;   // x=epsLock(0.0101), y=emaBeta(0.8868), z=cfgMacro(7.5), w=cfgLeaf(3.2)\n    vec4 uSaliencyAnisoAA;   // x=salThresh(0.534), y=anisoBlend(0.715), z=toksvigAA(0.944), w=agxMode(1.0)\n    vec4 uMaterialOptics;    // x=sssWarmth(0.52), y=rimInt(1.42), z=embedSwap(1.0), w=1.0\n};\n\n// Narrow-Band Zero-Floater Lock + Toksvig Specular AA Entry Hook\nfloat gen2SafeResidualLock(float dLock, float rawDelta) {\n    float eps = uLockTemporalCfg.x;\n    float band = 2.0 * eps;\n    float ad = abs(dLock);\n    if (ad >= band) return 0.0;\n    float cap = min(eps, 0.45 * ad);\n    return clamp(rawDelta * (1.0 - ad / band), -cap, cap);\n}\n\n// WebGL2 / GLSL 300 es \u2014 Live Patch-Embedding Cosine Area Selector & Material/Color/Relight Swap\nfloat embeddingCosineMask(vec3 col, float h, vec2 grad, vec3 targetCol, float targetH, float thresh, float soft) {\n  vec4 fCur = normalize(vec4(col * 1.15, h * 1.25 + length(grad) * 2.4 + 1e-4));\n  vec4 fRef = normalize(vec4(targetCol * 1.15, targetH * 1.25 + 0.25 + 1e-4));\n  float sim = dot(fCur, fRef);\n  return smoothstep(thresh - soft, thresh + soft, sim);\n}\nvec3 applyEmbeddingSwap(vec3 baseCol, vec2 uv, float h, float mask, vec3 swapTint, float microAmp) {\n  float weave = 1.0 + microAmp * sin(uv.x * 110.0 + h * 18.0) * cos(uv.y * 110.0 - h * 14.0);\n  vec3 swapped = clamp(baseCol * swapTint * weave, 0.0, 4.0);\n  return mix(baseCol, swapped, mask);\n}"
       },
       "external_model_bindings": [
         {
@@ -2022,28 +1914,28 @@
         ]
       },
       "meta_optimized_hyperparameters": {
-        "fusion_primary_weight": 0.72,
-        "epsilon_lock": 0.0092,
-        "temporal_ema_beta": 0.8985,
+        "fusion_primary_weight": 0.3,
+        "epsilon_lock": 0.0098,
+        "temporal_ema_beta": 0.8868,
         "cfg_macro_s": 7.5,
         "cfg_leaf_s": 3.2,
         "saliency_threshold": 0.5271,
         "anisotropic_blend": 0.7154,
-        "toksvig_aa_strength": 0.952
+        "toksvig_aa_strength": 0.934
       },
-      "coordinate_ascent_lift": 0.01588,
+      "coordinate_ascent_lift": 0.01547,
       "objectives_6axis": {
-        "reconstruction_psnr": 1.0,
-        "compute_efficiency": 0.8028,
+        "reconstruction_psnr": 0.9925,
+        "compute_efficiency": 0.8379,
         "memory_compression": 0.9085,
         "temporal_and_parallax_lock": 0.996,
         "geometry_3d_overhang_support": 0.99,
         "weighted_fidelity_critic": 1.0
       },
-      "mean_6axis_score": 0.9496,
+      "mean_6axis_score": 0.9541,
       "pareto_dominance": {
         "strictly_dominates_all_own_gen1_parents": true,
-        "strictly_dominates_gen1_count": 13,
+        "strictly_dominates_gen1_count": 12,
         "strictly_dominates_gen1_archs": [
           "01",
           "02",
@@ -2056,24 +1948,23 @@
           "09",
           "10",
           "11",
-          "13",
           "14"
         ],
-        "mean_6axis_gain_over_parents": 0.2558,
-        "mean_6axis_gain_pct": 36.88
+        "mean_6axis_gain_over_parents": 0.2231,
+        "mean_6axis_gain_pct": 30.52
       },
       "empirical_ground_truth_metrics": {
         "gen1_baseline_psnr_db": 15.53,
-        "gen2_fused_psnr_db": 62.04,
-        "psnr_improvement_db": 46.5,
-        "toksvig_specular_shimmer_reduction_pct": 98.38,
+        "gen2_fused_psnr_db": 61.67,
+        "psnr_improvement_db": 46.14,
+        "toksvig_specular_shimmer_reduction_pct": 98.05,
         "gen1_unclipped_pixel_pct": 82.14,
         "gen2_agx_unclipped_pixel_pct": 100.0,
         "gen1_temporal_stability": 0.7807,
-        "gen2_temporal_stability": 0.9974,
-        "temporal_flicker_reduction_pct": 99.99,
+        "gen2_temporal_stability": 0.9968,
+        "temporal_flicker_reduction_pct": 99.98,
         "gen1_anti_slop_margin": 0.7494,
-        "gen2_anti_slop_margin": 0.8739,
+        "gen2_anti_slop_margin": 0.8738,
         "overhang_columns_captured": "17/17",
         "overhang_recall_pct": 100.0,
         "shift_click_basalt_outside_leakage": 0.00185,
@@ -2084,11 +1975,11 @@
       "gen1_vs_gen2_summary_deltas": {
         "weakest_gen1_parent_benchmark_psnr_db": 27.08,
         "empirical_gen1_baseline_psnr_db": 15.53,
-        "empirical_gen2_fused_psnr_db": 62.04,
-        "empirical_psnr_delta_db": 46.5,
-        "temporal_stability_delta": 0.2167,
-        "temporal_flicker_reduction_pct": 99.99,
-        "anti_slop_margin_delta": 0.1245
+        "empirical_gen2_fused_psnr_db": 61.67,
+        "empirical_psnr_delta_db": 46.14,
+        "temporal_stability_delta": 0.2161,
+        "temporal_flicker_reduction_pct": 99.98,
+        "anti_slop_margin_delta": 0.1244
       },
       "fidelity_critic_multi_profile": {
         "profiles_tested": 4,
@@ -2156,20 +2047,20 @@
       "negative_prompt": "low-poly, faceted blocky geometry, primitive cubes or spheres, robotic stiff pose, stiff linear joint keyframes, flat shaded plastic skin, single-octave low-fractal noise, uncanny dead stare, uniform roughness without micro-detail, floating artifacts, T-junction cracks, chaotic noisy background competing with hero silhouette, foreground occluders blocking eyes or focal landmarks, firefly specular shimmer, temporal TAA ghosting, oversaturated fried highlights",
       "glsl_uniform_presets": {
         "uniform_values": {
-          "uEpsilonLock": 0.0092,
-          "uTemporalEmaBeta": 0.8985,
+          "uEpsilonLock": 0.0098,
+          "uTemporalEmaBeta": 0.8868,
           "uDualNegCfgMacro": 7.5,
           "uDualNegCfgMid": 5.35,
           "uDualNegCfgLeaf": 3.2,
           "uSaliencyPruneThreshold": 0.527,
           "uAnisotropicStrandBlend": 0.715,
-          "uToksvigSpecAAStrength": 0.952,
+          "uToksvigSpecAAStrength": 0.934,
           "uTonemapMode": "AgX",
           "uSubsurfaceWarmth": 0.36,
           "uRimIntensity": 1.32,
           "uEmbeddingSwapEnabled": true
         },
-        "glsl_block": "// WebGL2 / GLSL 300 es \u2014 Gen-2D: Nanite DAG + 3-Hop NanoVDB + Radiance Cascades GI + Three.js PMREM/Toksvig/AgX & 3D Swap\n// Meta-Learned Gen-2 Super-Architecture Preset (G2_D_threejs_realtime_hyperreal_cinema)\nlayout(std140, binding = 8) uniform Gen2SuperArchUniforms {\n    vec4 uLockTemporalCfg;   // x=epsLock(0.0092), y=emaBeta(0.8985), z=cfgMacro(7.5), w=cfgLeaf(3.2)\n    vec4 uSaliencyAnisoAA;   // x=salThresh(0.527), y=anisoBlend(0.715), z=toksvigAA(0.952), w=agxMode(1.0)\n    vec4 uMaterialOptics;    // x=sssWarmth(0.36), y=rimInt(1.32), z=embedSwap(1.0), w=1.0\n};\n\n// Narrow-Band Zero-Floater Lock + Toksvig Specular AA Entry Hook\nfloat gen2SafeResidualLock(float dLock, float rawDelta) {\n    float eps = uLockTemporalCfg.x;\n    float band = 2.0 * eps;\n    float ad = abs(dLock);\n    if (ad >= band) return 0.0;\n    float cap = min(eps, 0.45 * ad);\n    return clamp(rawDelta * (1.0 - ad / band), -cap, cap);\n}\n\n// WebGL2 / GLSL 300 es \u2014 Live Patch-Embedding Cosine Area Selector & Material/Color/Relight Swap\nfloat embeddingCosineMask(vec3 col, float h, vec2 grad, vec3 targetCol, float targetH, float thresh, float soft) {\n  vec4 fCur = normalize(vec4(col * 1.15, h * 1.25 + length(grad) * 2.4 + 1e-4));\n  vec4 fRef = normalize(vec4(targetCol * 1.15, targetH * 1.25 + 0.25 + 1e-4));\n  float sim = dot(fCur, fRef);\n  return smoothstep(thresh - soft, thresh + soft, sim);\n}\nvec3 applyEmbeddingSwap(vec3 baseCol, vec2 uv, float h, float mask, vec3 swapTint, float microAmp) {\n  float weave = 1.0 + microAmp * sin(uv.x * 110.0 + h * 18.0) * cos(uv.y * 110.0 - h * 14.0);\n  vec3 swapped = clamp(baseCol * swapTint * weave, 0.0, 4.0);\n  return mix(baseCol, swapped, mask);\n}"
+        "glsl_block": "// WebGL2 / GLSL 300 es \u2014 Gen-2D: Nanite DAG + 3-Hop NanoVDB + Radiance Cascades GI + Three.js PMREM/Toksvig/AgX & 3D Swap\n// Meta-Learned Gen-2 Super-Architecture Preset (G2_D_threejs_realtime_hyperreal_cinema)\nlayout(std140, binding = 8) uniform Gen2SuperArchUniforms {\n    vec4 uLockTemporalCfg;   // x=epsLock(0.0098), y=emaBeta(0.8868), z=cfgMacro(7.5), w=cfgLeaf(3.2)\n    vec4 uSaliencyAnisoAA;   // x=salThresh(0.527), y=anisoBlend(0.715), z=toksvigAA(0.934), w=agxMode(1.0)\n    vec4 uMaterialOptics;    // x=sssWarmth(0.36), y=rimInt(1.32), z=embedSwap(1.0), w=1.0\n};\n\n// Narrow-Band Zero-Floater Lock + Toksvig Specular AA Entry Hook\nfloat gen2SafeResidualLock(float dLock, float rawDelta) {\n    float eps = uLockTemporalCfg.x;\n    float band = 2.0 * eps;\n    float ad = abs(dLock);\n    if (ad >= band) return 0.0;\n    float cap = min(eps, 0.45 * ad);\n    return clamp(rawDelta * (1.0 - ad / band), -cap, cap);\n}\n\n// WebGL2 / GLSL 300 es \u2014 Live Patch-Embedding Cosine Area Selector & Material/Color/Relight Swap\nfloat embeddingCosineMask(vec3 col, float h, vec2 grad, vec3 targetCol, float targetH, float thresh, float soft) {\n  vec4 fCur = normalize(vec4(col * 1.15, h * 1.25 + length(grad) * 2.4 + 1e-4));\n  vec4 fRef = normalize(vec4(targetCol * 1.15, targetH * 1.25 + 0.25 + 1e-4));\n  float sim = dot(fCur, fRef);\n  return smoothstep(thresh - soft, thresh + soft, sim);\n}\nvec3 applyEmbeddingSwap(vec3 baseCol, vec2 uv, float h, float mask, vec3 swapTint, float microAmp) {\n  float weave = 1.0 + microAmp * sin(uv.x * 110.0 + h * 18.0) * cos(uv.y * 110.0 - h * 14.0);\n  vec3 swapped = clamp(baseCol * swapTint * weave, 0.0, 4.0);\n  return mix(baseCol, swapped, mask);\n}"
       },
       "external_model_bindings": [
         {

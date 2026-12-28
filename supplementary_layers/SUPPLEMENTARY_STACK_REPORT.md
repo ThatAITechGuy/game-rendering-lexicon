@@ -1,10 +1,10 @@
 # Supplementary Multi-Modal Guidance, Cinema Adjustments & Stack Composer Report
 
-- **Generated (UTC):** `2026-12-27T20:59:40.052932+00:00`
+- **Generated (UTC):** `2026-12-27T23:55:44.045169+00:00`
 - **Scene Grid Resolution:** `48x48` (`hyperreal_heightfield` + `hyperreal_anisotropic_signal` + `overhanging_arch_sdf`)
-- **Total Benchmark Runtime:** `5268.25 ms` (100% Pure Python 3 Stdlib)
+- **Total Benchmark Runtime:** `1092.47 ms` (100% Pure Python 3 Stdlib)
 - **Guidance Channels:** `7/7 PASS` (`all_passed=True`)
-- **Cinema/Neural Adjustments:** `10/10 ACTIVE` (`10-stage chain=249.82 ms`)
+- **Cinema/Neural Adjustments:** `10/10 ACTIVE` (`10-stage chain=56.76 ms`)
 - **Signature End-to-End Presets:** `6/6 PASS` (`100%` Weighted Fidelity Critic PASS)
 - **Sibling Integration Status:** `lenses_and_optics=True`, `transformers_and_adapters=True`
 
@@ -14,13 +14,13 @@
 
 | # | Channel ID | Control Mode | Key Measured Telemetry | Runtime | Status |
 |---|---|---|---|---|---|
-| 1 | `depth_z_parallax_guide` | `metric_depth_multilayer_z_lock` | depth_lock_mae=`0.00189` (0.0605m), parallax=`99.66%`, overhangs=`229px` | `6.36 ms` | **PASS** |
-| 2 | `normal_curvature_guide` | `tangent_normal_mean_curvature_projection` | normal_cosine_sim=`0.9963` (ridge=`0.9981`), curv_pres=`99.61%` | `12.5 ms` | **PASS** |
-| 3 | `multiscale_ridge_edge_guide` | `multiscale_sobel_hessian_ridge_lock` | edge_recall=`96.25%`, sharpness=`0.859` (+131.11%) | `150.14 ms` | **PASS** |
-| 4 | `semantic_safe_zone_mask_guide` | `semantic_hero_safe_zone_fg_bg_gate` | hero_snr_gain=`+9.12 dB`, fg_violation=`0.0%`, bg_atten=`76.89%` | `73.32 ms` | **PASS** |
-| 5 | `relighting_hdri_shadow_guide` | `physical_hdri_3point_raymarched_shadow_steer` | light_align=`0.9946`, shadow_iou=`0.9615`, contrast=`3.1x` | `32.08 ms` | **PASS** |
-| 6 | `dual_negative_cfg_anti_slop_guide` | `per_depth_dual_negative_cfg_schedule` | anti_slop_margin=`0.6942`, oversat_prevented=`88.58%`, psnr_gain=`+10.61 dB` | `57.52 ms` | **PASS** |
-| 7 | `wind_fluid_flow_field_guide` | `divergence_free_curl_noise_velocity_field` | max_divergence=`3.775e-15`, flow_coherence=`0.965`, adv_stab=`0.999` | `155.1 ms` | **PASS** |
+| 1 | `depth_z_parallax_guide` | `metric_depth_multilayer_z_lock` | depth_lock_mae=`0.00189` (0.0605m), parallax=`99.66%`, overhangs=`229px` | `2.4 ms` | **PASS** |
+| 2 | `normal_curvature_guide` | `tangent_normal_mean_curvature_projection` | normal_cosine_sim=`0.9963` (ridge=`0.9981`), curv_pres=`99.61%` | `4.37 ms` | **PASS** |
+| 3 | `multiscale_ridge_edge_guide` | `multiscale_sobel_hessian_ridge_lock` | edge_recall=`96.25%`, sharpness=`0.859` (+131.11%) | `27.33 ms` | **PASS** |
+| 4 | `semantic_safe_zone_mask_guide` | `semantic_hero_safe_zone_fg_bg_gate` | hero_snr_gain=`+9.12 dB`, fg_violation=`0.0%`, bg_atten=`76.89%` | `8.68 ms` | **PASS** |
+| 5 | `relighting_hdri_shadow_guide` | `physical_hdri_3point_raymarched_shadow_steer` | light_align=`0.9946`, shadow_iou=`0.9615`, contrast=`3.1x` | `10.02 ms` | **PASS** |
+| 6 | `dual_negative_cfg_anti_slop_guide` | `per_depth_dual_negative_cfg_schedule` | anti_slop_margin=`0.6942`, oversat_prevented=`88.58%`, psnr_gain=`+10.61 dB` | `14.89 ms` | **PASS** |
+| 7 | `wind_fluid_flow_field_guide` | `divergence_free_curl_noise_velocity_field` | max_divergence=`3.775e-15`, flow_coherence=`0.965`, adv_stab=`0.999` | `22.53 ms` | **PASS** |
 
 ---
 
@@ -28,16 +28,16 @@
 
 | Pipeline Order | Adjustment ID | Stage | RMS RGB Delta | Mean Luma Delta | Runtime | Active |
 |---|---|---|---|---|---|---|
-| 1 | `wetness_clearcoat_boost` | `pre_tonemap_material` | `0.04369` | `-0.03566` | `3.7 ms` | **YES** |
-| 2 | `subsurface_scatter_warmth` | `pre_tonemap_material` | `0.02918` | `+0.01547` | `1.75 ms` | **YES** |
-| 3 | `depth_aerial_haze` | `pre_tonemap_atmosphere` | `0.03971` | `-0.00022` | `5.04 ms` | **YES** |
-| 4 | `per_depth_style_mixer` | `pre_tonemap_style` | `0.02167` | `+0.00867` | `46.29 ms` | **YES** |
-| 5 | `optical_halation_bloom` | `pre_tonemap_optics` | `0.01651` | `+0.00735` | `25.17 ms` | **YES** |
-| 6 | `local_laplacian_micro_contrast` | `pre_tonemap_detail` | `0.01009` | `+0.00084` | `16.28 ms` | **YES** |
-| 7 | `bg_fg_noise_cleanliness_gate` | `pre_tonemap_cleanliness` | `0.04409` | `+0.00192` | `18.65 ms` | **YES** |
-| 8 | `aces2_agx_tonemap` | `display_tonemap` | `0.35086` | `+0.33642` | `7.64 ms` | **YES** |
-| 9 | `split_toning_3way` | `post_tonemap_grade` | `0.00565` | `+0.00021` | `5.35 ms` | **YES** |
-| 10 | `film_sensor_photon_grain` | `post_tonemap_sensor` | `0.00554` | `-0.00025` | `24.21 ms` | **YES** |
+| 1 | `wetness_clearcoat_boost` | `pre_tonemap_material` | `0.04369` | `-0.03566` | `1.34 ms` | **YES** |
+| 2 | `subsurface_scatter_warmth` | `pre_tonemap_material` | `0.02918` | `+0.01547` | `0.76 ms` | **YES** |
+| 3 | `depth_aerial_haze` | `pre_tonemap_atmosphere` | `0.03971` | `-0.00022` | `0.77 ms` | **YES** |
+| 4 | `per_depth_style_mixer` | `pre_tonemap_style` | `0.02167` | `+0.00867` | `9.57 ms` | **YES** |
+| 5 | `optical_halation_bloom` | `pre_tonemap_optics` | `0.01651` | `+0.00735` | `8.22 ms` | **YES** |
+| 6 | `local_laplacian_micro_contrast` | `pre_tonemap_detail` | `0.01009` | `+0.00084` | `5.76 ms` | **YES** |
+| 7 | `bg_fg_noise_cleanliness_gate` | `pre_tonemap_cleanliness` | `0.04409` | `+0.00192` | `7.12 ms` | **YES** |
+| 8 | `aces2_agx_tonemap` | `display_tonemap` | `0.35086` | `+0.33642` | `3.22 ms` | **YES** |
+| 9 | `split_toning_3way` | `post_tonemap_grade` | `0.00565` | `+0.00021` | `2.08 ms` | **YES** |
+| 10 | `film_sensor_photon_grain` | `post_tonemap_sensor` | `0.00554` | `-0.00025` | `5.52 ms` | **YES** |
 
 ---
 

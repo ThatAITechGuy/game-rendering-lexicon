@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-12-27T20:59:40.052932+00:00",
+  "generated_utc": "2026-12-27T23:55:44.045169+00:00",
   "module": "supplementary_layers/adjustments_and_composer.py",
   "grid_res": 48,
-  "total_runtime_ms": 5268.25,
+  "total_runtime_ms": 1092.47,
   "sibling_modules_loaded": {
     "lenses_and_optics": true,
     "transformers_and_adapters": true
@@ -13,7 +13,7 @@
     "channels_evaluated": 7,
     "all_passed": true,
     "scene_build_ms": 0.0,
-    "total_runtime_ms": 488.38,
+    "total_runtime_ms": 90.55,
     "channels": [
       {
         "id": "depth_z_parallax_guide",
@@ -25,7 +25,7 @@
         ],
         "strength": 0.92,
         "passed": true,
-        "runtime_ms": 6.36,
+        "runtime_ms": 2.4,
         "metrics": {
           "unguided_depth_mae_m": 1.0946,
           "depth_lock_mae_m": 0.0605,
@@ -48,7 +48,7 @@
         ],
         "strength": 0.9,
         "passed": true,
-        "runtime_ms": 12.5,
+        "runtime_ms": 4.37,
         "metrics": {
           "unguided_normal_cosine_sim": 0.8402,
           "normal_cosine_sim": 0.9963,
@@ -68,7 +68,7 @@
         ],
         "strength": 0.88,
         "passed": true,
-        "runtime_ms": 150.14,
+        "runtime_ms": 27.33,
         "metrics": {
           "unguided_edge_recall_pct": 1.97,
           "edge_recall_pct": 96.25,
@@ -89,7 +89,7 @@
         ],
         "strength": 0.96,
         "passed": true,
-        "runtime_ms": 73.32,
+        "runtime_ms": 8.68,
         "metrics": {
           "hero_snr_before_db": 13.37,
           "hero_snr_after_db": 22.49,
@@ -111,7 +111,7 @@
         ],
         "strength": 0.91,
         "passed": true,
-        "runtime_ms": 32.08,
+        "runtime_ms": 10.02,
         "metrics": {
           "unguided_lighting_alignment": -0.1827,
           "lighting_direction_alignment": 0.9946,
@@ -132,7 +132,7 @@
         ],
         "strength": 5.0,
         "passed": true,
-        "runtime_ms": 57.52,
+        "runtime_ms": 14.89,
         "metrics": {
           "depth_cfg_schedule": {
             "L0_L2_macro": 7.5,
@@ -165,7 +165,7 @@
         ],
         "strength": 0.78,
         "passed": true,
-        "runtime_ms": 155.1,
+        "runtime_ms": 22.53,
         "metrics": {
           "max_divergence": 3.775e-15,
           "mean_abs_divergence": 1.068e-16,
@@ -182,7 +182,7 @@
   "adjustments_benchmark": {
     "adjustments_tested": 10,
     "all_verified_active": true,
-    "full_10_stage_chain_ms": 249.82,
+    "full_10_stage_chain_ms": 56.76,
     "chain_order": [
       "wetness_clearcoat_boost",
       "subsurface_scatter_warmth",
@@ -200,7 +200,7 @@
         "id": "wetness_clearcoat_boost",
         "name": "Wetness Porosity Darkening & Grazing Clearcoat Boost",
         "stage": "pre_tonemap_material",
-        "runtime_ms": 3.7,
+        "runtime_ms": 1.34,
         "rms_rgb_delta": 0.04369,
         "mean_luma_delta": -0.03566,
         "verified_active": true
@@ -209,7 +209,7 @@
         "id": "subsurface_scatter_warmth",
         "name": "Warm Terminator Subsurface Scatter Transmission",
         "stage": "pre_tonemap_material",
-        "runtime_ms": 1.75,
+        "runtime_ms": 0.76,
         "rms_rgb_delta": 0.02918,
         "mean_luma_delta": 0.01547,
         "verified_active": true
@@ -218,7 +218,7 @@
         "id": "depth_aerial_haze",
         "name": "Beer-Lambert Exponential Depth Aerial Haze & Valley Mist",
         "stage": "pre_tonemap_atmosphere",
-        "runtime_ms": 5.04,
+        "runtime_ms": 0.77,
         "rms_rgb_delta": 0.03971,
         "mean_luma_delta": -0.00022,
         "verified_active": true
@@ -227,7 +227,7 @@
         "id": "per_depth_style_mixer",
         "name": "Per-Depth Multi-Band Style Mixer (L0-L2 / L3-L5 / L6-L9)",
         "stage": "pre_tonemap_style",
-        "runtime_ms": 46.29,
+        "runtime_ms": 9.57,
         "rms_rgb_delta": 0.02167,
         "mean_luma_delta": 0.00867,
         "verified_active": true
@@ -236,7 +236,7 @@
         "id": "optical_halation_bloom",
         "name": "Warm Red/Amber 35mm Film-Base Optical Halation Bloom",
         "stage": "pre_tonemap_optics",
-        "runtime_ms": 25.17,
+        "runtime_ms": 8.22,
         "rms_rgb_delta": 0.01651,
         "mean_luma_delta": 0.00735,
         "verified_active": true
@@ -245,7 +245,7 @@
         "id": "local_laplacian_micro_contrast",
         "name": "Halo-Free Edge-Aware Local Laplacian Micro-Contrast",
         "stage": "pre_tonemap_detail",
-        "runtime_ms": 16.28,
+        "runtime_ms": 5.76,
         "rms_rgb_delta": 0.01009,
         "mean_luma_delta": 0.00084,
         "verified_active": true
@@ -254,7 +254,7 @@
         "id": "bg_fg_noise_cleanliness_gate",
         "name": "Hero Safe-Zone BG/FG Noise Cleanliness & Glare Gate",
         "stage": "pre_tonemap_cleanliness",
-        "runtime_ms": 18.65,
+        "runtime_ms": 7.12,
         "rms_rgb_delta": 0.04409,
         "mean_luma_delta": 0.00192,
         "verified_active": true
@@ -263,7 +263,7 @@
         "id": "aces2_agx_tonemap",
         "name": "ACES 2.0 / AgX Filmic Tonemapper + ASC CDL Lift/Gamma/Gain",
         "stage": "display_tonemap",
-        "runtime_ms": 7.64,
+        "runtime_ms": 3.22,
         "rms_rgb_delta": 0.35086,
         "mean_luma_delta": 0.33642,
         "verified_active": true
@@ -272,7 +272,7 @@
         "id": "split_toning_3way",
         "name": "3-Way Independent Shadow / Midtone / Highlight Split Toning",
         "stage": "post_tonemap_grade",
-        "runtime_ms": 5.35,
+        "runtime_ms": 2.08,
         "rms_rgb_delta": 0.00565,
         "mean_luma_delta": 0.00021,
         "verified_active": true
@@ -281,7 +281,7 @@
         "id": "film_sensor_photon_grain",
         "name": "Signal-Dependent Luminance-Weighted 35mm Photon Grain",
         "stage": "post_tonemap_sensor",
-        "runtime_ms": 24.21,
+        "runtime_ms": 5.52,
         "rms_rgb_delta": 0.00554,
         "mean_luma_delta": -0.00025,
         "verified_active": true
@@ -338,7 +338,7 @@
           "depth_z_parallax_guide": {
             "passed": true,
             "strength": 0.92,
-            "runtime_ms": 5.16,
+            "runtime_ms": 3.0,
             "metrics": {
               "unguided_depth_mae_m": 1.0946,
               "depth_lock_mae_m": 0.0605,
@@ -352,7 +352,7 @@
           "normal_curvature_guide": {
             "passed": true,
             "strength": 0.9,
-            "runtime_ms": 17.19,
+            "runtime_ms": 4.72,
             "metrics": {
               "unguided_normal_cosine_sim": 0.8402,
               "normal_cosine_sim": 0.9963,
@@ -363,7 +363,7 @@
           "relighting_hdri_shadow_guide": {
             "passed": true,
             "strength": 0.91,
-            "runtime_ms": 41.97,
+            "runtime_ms": 11.19,
             "metrics": {
               "unguided_lighting_alignment": -0.1827,
               "lighting_direction_alignment": 0.9946,
@@ -385,43 +385,43 @@
         "adjustment_steps": {
           "wetness_clearcoat_boost": {
             "stage": "pre_tonemap_material",
-            "runtime_ms": 3.46,
+            "runtime_ms": 1.45,
             "rms_rgb_delta": 0.19199,
             "mean_luma_delta": 0.02815
           },
           "depth_aerial_haze": {
             "stage": "pre_tonemap_atmosphere",
-            "runtime_ms": 9.05,
+            "runtime_ms": 0.91,
             "rms_rgb_delta": 0.09377,
             "mean_luma_delta": -0.00628
           },
           "local_laplacian_micro_contrast": {
             "stage": "pre_tonemap_detail",
-            "runtime_ms": 87.83,
+            "runtime_ms": 6.28,
             "rms_rgb_delta": 0.01887,
             "mean_luma_delta": 0.00084
           },
           "bg_fg_noise_cleanliness_gate": {
             "stage": "pre_tonemap_cleanliness",
-            "runtime_ms": 25.15,
+            "runtime_ms": 8.4,
             "rms_rgb_delta": 0.21946,
             "mean_luma_delta": -0.00791
           },
           "aces2_agx_tonemap": {
             "stage": "display_tonemap",
-            "runtime_ms": 6.38,
+            "runtime_ms": 4.05,
             "rms_rgb_delta": 0.56715,
             "mean_luma_delta": 0.26601
           },
           "split_toning_3way": {
             "stage": "post_tonemap_grade",
-            "runtime_ms": 7.31,
+            "runtime_ms": 2.95,
             "rms_rgb_delta": 0.00862,
             "mean_luma_delta": 0.00056
           },
           "film_sensor_photon_grain": {
             "stage": "post_tonemap_sensor",
-            "runtime_ms": 15.74,
+            "runtime_ms": 5.96,
             "rms_rgb_delta": 0.00334,
             "mean_luma_delta": 0.00018
           }
@@ -436,7 +436,7 @@
           "unclipped_pixel_pct": 97.14,
           "fg_occlusion_violation_pct": 0.0,
           "hero_fidelity_snr_db": 12.87,
-          "runtime_ms": 714.96
+          "runtime_ms": 126.8
         },
         "fidelity_critic": {
           "overall_score": 100.0,
@@ -555,7 +555,7 @@
           "dual_negative_cfg_anti_slop_guide": {
             "passed": true,
             "strength": 5.0,
-            "runtime_ms": 107.22,
+            "runtime_ms": 15.25,
             "metrics": {
               "depth_cfg_schedule": {
                 "L0_L2_macro": 7.5,
@@ -579,7 +579,7 @@
           "relighting_hdri_shadow_guide": {
             "passed": true,
             "strength": 0.91,
-            "runtime_ms": 66.08,
+            "runtime_ms": 9.88,
             "metrics": {
               "unguided_lighting_alignment": -0.1827,
               "lighting_direction_alignment": 0.9946,
@@ -591,7 +591,7 @@
           "multiscale_ridge_edge_guide": {
             "passed": true,
             "strength": 0.88,
-            "runtime_ms": 140.98,
+            "runtime_ms": 27.97,
             "metrics": {
               "unguided_edge_recall_pct": 1.97,
               "edge_recall_pct": 96.25,
@@ -614,49 +614,49 @@
         "adjustment_steps": {
           "wetness_clearcoat_boost": {
             "stage": "pre_tonemap_material",
-            "runtime_ms": 9.96,
+            "runtime_ms": 1.34,
             "rms_rgb_delta": 0.12792,
             "mean_luma_delta": 0.02139
           },
           "depth_aerial_haze": {
             "stage": "pre_tonemap_atmosphere",
-            "runtime_ms": 1.72,
+            "runtime_ms": 0.84,
             "rms_rgb_delta": 0.07414,
             "mean_luma_delta": -0.00945
           },
           "optical_halation_bloom": {
             "stage": "pre_tonemap_optics",
-            "runtime_ms": 41.58,
+            "runtime_ms": 7.49,
             "rms_rgb_delta": 0.10902,
             "mean_luma_delta": 0.03422
           },
           "local_laplacian_micro_contrast": {
             "stage": "pre_tonemap_detail",
-            "runtime_ms": 16.3,
+            "runtime_ms": 5.78,
             "rms_rgb_delta": 0.01584,
             "mean_luma_delta": 0.00073
           },
           "bg_fg_noise_cleanliness_gate": {
             "stage": "pre_tonemap_cleanliness",
-            "runtime_ms": 20.31,
+            "runtime_ms": 7.1,
             "rms_rgb_delta": 0.2226,
             "mean_luma_delta": -0.0084
           },
           "aces2_agx_tonemap": {
             "stage": "display_tonemap",
-            "runtime_ms": 12.15,
+            "runtime_ms": 4.93,
             "rms_rgb_delta": 0.57461,
             "mean_luma_delta": -0.05526
           },
           "split_toning_3way": {
             "stage": "post_tonemap_grade",
-            "runtime_ms": 6.94,
+            "runtime_ms": 2.11,
             "rms_rgb_delta": 0.00843,
             "mean_luma_delta": -0.00047
           },
           "film_sensor_photon_grain": {
             "stage": "post_tonemap_sensor",
-            "runtime_ms": 16.43,
+            "runtime_ms": 5.45,
             "rms_rgb_delta": 0.00528,
             "mean_luma_delta": -0.0002
           }
@@ -671,7 +671,7 @@
           "unclipped_pixel_pct": 98.83,
           "fg_occlusion_violation_pct": 0.0,
           "hero_fidelity_snr_db": 7.52,
-          "runtime_ms": 886.73
+          "runtime_ms": 179.9
         },
         "fidelity_critic": {
           "overall_score": 100.0,
@@ -791,7 +791,7 @@
           "semantic_safe_zone_mask_guide": {
             "passed": true,
             "strength": 0.96,
-            "runtime_ms": 30.28,
+            "runtime_ms": 9.3,
             "metrics": {
               "hero_snr_before_db": 13.37,
               "hero_snr_after_db": 22.49,
@@ -804,7 +804,7 @@
           "normal_curvature_guide": {
             "passed": true,
             "strength": 0.9,
-            "runtime_ms": 23.2,
+            "runtime_ms": 4.37,
             "metrics": {
               "unguided_normal_cosine_sim": 0.8402,
               "normal_cosine_sim": 0.9963,
@@ -815,7 +815,7 @@
           "multiscale_ridge_edge_guide": {
             "passed": true,
             "strength": 0.88,
-            "runtime_ms": 110.33,
+            "runtime_ms": 27.34,
             "metrics": {
               "unguided_edge_recall_pct": 1.97,
               "edge_recall_pct": 96.25,
@@ -836,37 +836,37 @@
         "adjustment_steps": {
           "subsurface_scatter_warmth": {
             "stage": "pre_tonemap_material",
-            "runtime_ms": 2.38,
+            "runtime_ms": 0.73,
             "rms_rgb_delta": 0.04004,
             "mean_luma_delta": 0.01587
           },
           "per_depth_style_mixer": {
             "stage": "pre_tonemap_style",
-            "runtime_ms": 31.96,
+            "runtime_ms": 9.21,
             "rms_rgb_delta": 0.06674,
             "mean_luma_delta": 0.01527
           },
           "local_laplacian_micro_contrast": {
             "stage": "pre_tonemap_detail",
-            "runtime_ms": 20.75,
+            "runtime_ms": 5.9,
             "rms_rgb_delta": 0.01853,
             "mean_luma_delta": 0.00112
           },
           "bg_fg_noise_cleanliness_gate": {
             "stage": "pre_tonemap_cleanliness",
-            "runtime_ms": 32.98,
+            "runtime_ms": 7.62,
             "rms_rgb_delta": 0.24363,
             "mean_luma_delta": -0.00603
           },
           "aces2_agx_tonemap": {
             "stage": "display_tonemap",
-            "runtime_ms": 24.93,
+            "runtime_ms": 5.32,
             "rms_rgb_delta": 0.5675,
             "mean_luma_delta": -0.05426
           },
           "split_toning_3way": {
             "stage": "post_tonemap_grade",
-            "runtime_ms": 7.92,
+            "runtime_ms": 2.17,
             "rms_rgb_delta": 0.00257,
             "mean_luma_delta": 3e-05
           }
@@ -881,7 +881,7 @@
           "unclipped_pixel_pct": 95.88,
           "fg_occlusion_violation_pct": 0.0,
           "hero_fidelity_snr_db": 6.67,
-          "runtime_ms": 612.29
+          "runtime_ms": 157.28
         },
         "fidelity_critic": {
           "overall_score": 100.0,
@@ -994,7 +994,7 @@
           "depth_z_parallax_guide": {
             "passed": true,
             "strength": 0.92,
-            "runtime_ms": 6.9,
+            "runtime_ms": 3.07,
             "metrics": {
               "unguided_depth_mae_m": 1.0946,
               "depth_lock_mae_m": 0.0605,
@@ -1008,7 +1008,7 @@
           "normal_curvature_guide": {
             "passed": true,
             "strength": 0.9,
-            "runtime_ms": 48.12,
+            "runtime_ms": 5.73,
             "metrics": {
               "unguided_normal_cosine_sim": 0.8402,
               "normal_cosine_sim": 0.9963,
@@ -1019,7 +1019,7 @@
           "relighting_hdri_shadow_guide": {
             "passed": true,
             "strength": 0.91,
-            "runtime_ms": 40.8,
+            "runtime_ms": 11.46,
             "metrics": {
               "unguided_lighting_alignment": -0.1827,
               "lighting_direction_alignment": 0.9946,
@@ -1039,31 +1039,31 @@
         "adjustment_steps": {
           "depth_aerial_haze": {
             "stage": "pre_tonemap_atmosphere",
-            "runtime_ms": 2.18,
+            "runtime_ms": 0.83,
             "rms_rgb_delta": 0.04787,
             "mean_luma_delta": 0.00319
           },
           "local_laplacian_micro_contrast": {
             "stage": "pre_tonemap_detail",
-            "runtime_ms": 27.89,
+            "runtime_ms": 6.4,
             "rms_rgb_delta": 0.01953,
             "mean_luma_delta": 0.00099
           },
           "bg_fg_noise_cleanliness_gate": {
             "stage": "pre_tonemap_cleanliness",
-            "runtime_ms": 68.47,
+            "runtime_ms": 7.84,
             "rms_rgb_delta": 0.1799,
             "mean_luma_delta": -0.00509
           },
           "aces2_agx_tonemap": {
             "stage": "display_tonemap",
-            "runtime_ms": 91.0,
+            "runtime_ms": 3.38,
             "rms_rgb_delta": 0.42624,
             "mean_luma_delta": 0.2804
           },
           "split_toning_3way": {
             "stage": "post_tonemap_grade",
-            "runtime_ms": 28.62,
+            "runtime_ms": 2.23,
             "rms_rgb_delta": 0.00566,
             "mean_luma_delta": 0.00044
           }
@@ -1078,7 +1078,7 @@
           "unclipped_pixel_pct": 98.96,
           "fg_occlusion_violation_pct": 0.0,
           "hero_fidelity_snr_db": 12.89,
-          "runtime_ms": 690.06
+          "runtime_ms": 99.27
         },
         "fidelity_critic": {
           "overall_score": 100.0,
@@ -1189,7 +1189,7 @@
           "wind_fluid_flow_field_guide": {
             "passed": true,
             "strength": 0.78,
-            "runtime_ms": 95.12,
+            "runtime_ms": 23.45,
             "metrics": {
               "max_divergence": 3.775e-15,
               "mean_abs_divergence": 1.068e-16,
@@ -1202,7 +1202,7 @@
           "depth_z_parallax_guide": {
             "passed": true,
             "strength": 0.92,
-            "runtime_ms": 11.9,
+            "runtime_ms": 2.29,
             "metrics": {
               "unguided_depth_mae_m": 1.0946,
               "depth_lock_mae_m": 0.0605,
@@ -1216,7 +1216,7 @@
           "semantic_safe_zone_mask_guide": {
             "passed": true,
             "strength": 0.96,
-            "runtime_ms": 27.33,
+            "runtime_ms": 8.43,
             "metrics": {
               "hero_snr_before_db": 13.37,
               "hero_snr_after_db": 22.49,
@@ -1239,43 +1239,43 @@
         "adjustment_steps": {
           "wetness_clearcoat_boost": {
             "stage": "pre_tonemap_material",
-            "runtime_ms": 4.1,
+            "runtime_ms": 1.35,
             "rms_rgb_delta": 0.09641,
             "mean_luma_delta": 0.00985
           },
           "subsurface_scatter_warmth": {
             "stage": "pre_tonemap_material",
-            "runtime_ms": 1.9,
+            "runtime_ms": 0.76,
             "rms_rgb_delta": 0.0315,
             "mean_luma_delta": 0.01474
           },
           "depth_aerial_haze": {
             "stage": "pre_tonemap_atmosphere",
-            "runtime_ms": 6.27,
+            "runtime_ms": 0.83,
             "rms_rgb_delta": 0.09162,
             "mean_luma_delta": -0.01939
           },
           "local_laplacian_micro_contrast": {
             "stage": "pre_tonemap_detail",
-            "runtime_ms": 27.06,
+            "runtime_ms": 5.82,
             "rms_rgb_delta": 0.01958,
             "mean_luma_delta": 0.00098
           },
           "bg_fg_noise_cleanliness_gate": {
             "stage": "pre_tonemap_cleanliness",
-            "runtime_ms": 16.57,
+            "runtime_ms": 7.2,
             "rms_rgb_delta": 0.17748,
             "mean_luma_delta": -0.00675
           },
           "aces2_agx_tonemap": {
             "stage": "display_tonemap",
-            "runtime_ms": 13.36,
+            "runtime_ms": 4.95,
             "rms_rgb_delta": 0.4421,
             "mean_luma_delta": -0.02011
           },
           "film_sensor_photon_grain": {
             "stage": "post_tonemap_sensor",
-            "runtime_ms": 47.62,
+            "runtime_ms": 5.49,
             "rms_rgb_delta": 0.00387,
             "mean_luma_delta": -9e-05
           }
@@ -1290,7 +1290,7 @@
           "unclipped_pixel_pct": 99.74,
           "fg_occlusion_violation_pct": 0.0,
           "hero_fidelity_snr_db": 8.62,
-          "runtime_ms": 509.15
+          "runtime_ms": 131.11
         },
         "fidelity_critic": {
           "overall_score": 100.0,
@@ -1408,7 +1408,7 @@
           "dual_negative_cfg_anti_slop_guide": {
             "passed": true,
             "strength": 5.0,
-            "runtime_ms": 48.45,
+            "runtime_ms": 14.87,
             "metrics": {
               "depth_cfg_schedule": {
                 "L0_L2_macro": 7.5,
@@ -1432,7 +1432,7 @@
           "multiscale_ridge_edge_guide": {
             "passed": true,
             "strength": 0.88,
-            "runtime_ms": 189.03,
+            "runtime_ms": 27.88,
             "metrics": {
               "unguided_edge_recall_pct": 1.97,
               "edge_recall_pct": 96.25,
@@ -1444,7 +1444,7 @@
           "semantic_safe_zone_mask_guide": {
             "passed": true,
             "strength": 0.96,
-            "runtime_ms": 29.16,
+            "runtime_ms": 8.33,
             "metrics": {
               "hero_snr_before_db": 13.37,
               "hero_snr_after_db": 22.49,
@@ -1466,37 +1466,37 @@
         "adjustment_steps": {
           "per_depth_style_mixer": {
             "stage": "pre_tonemap_style",
-            "runtime_ms": 26.6,
+            "runtime_ms": 9.23,
             "rms_rgb_delta": 0.12448,
             "mean_luma_delta": 0.01681
           },
           "optical_halation_bloom": {
             "stage": "pre_tonemap_optics",
-            "runtime_ms": 25.15,
+            "runtime_ms": 7.42,
             "rms_rgb_delta": 0.10426,
             "mean_luma_delta": 0.04312
           },
           "local_laplacian_micro_contrast": {
             "stage": "pre_tonemap_detail",
-            "runtime_ms": 39.36,
+            "runtime_ms": 5.8,
             "rms_rgb_delta": 0.01677,
             "mean_luma_delta": 0.00093
           },
           "bg_fg_noise_cleanliness_gate": {
             "stage": "pre_tonemap_cleanliness",
-            "runtime_ms": 42.76,
+            "runtime_ms": 10.53,
             "rms_rgb_delta": 0.41072,
             "mean_luma_delta": -0.02157
           },
           "aces2_agx_tonemap": {
             "stage": "display_tonemap",
-            "runtime_ms": 12.77,
+            "runtime_ms": 3.52,
             "rms_rgb_delta": 0.85887,
             "mean_luma_delta": 0.11124
           },
           "split_toning_3way": {
             "stage": "post_tonemap_grade",
-            "runtime_ms": 6.33,
+            "runtime_ms": 2.39,
             "rms_rgb_delta": 0.00772,
             "mean_luma_delta": 0.00047
           }
@@ -1511,7 +1511,7 @@
           "unclipped_pixel_pct": 93.71,
           "fg_occlusion_violation_pct": 0.0,
           "hero_fidelity_snr_db": 9.22,
-          "runtime_ms": 803.46
+          "runtime_ms": 181.68
         },
         "fidelity_critic": {
           "overall_score": 100.0,

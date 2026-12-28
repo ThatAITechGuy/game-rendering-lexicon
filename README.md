@@ -4,6 +4,7 @@ A strictly zero-dependency, end-to-end graphics & AI/ML rendering laboratory uni
 
 ## Live Interactive WebGL2 & Three.js Studios (GitHub Pages & Local Offline)
 - **Portal:** [https://thataitechguy.github.io/game-rendering-lexicon/](https://thataitechguy.github.io/game-rendering-lexicon/) ([`index.html`](index.html))
+- **Photo, Video & 3D Mesh Metrology & Clipping Comparator Lab:** [https://thataitechguy.github.io/game-rendering-lexicon/MetrologyLab.html](https://thataitechguy.github.io/game-rendering-lexicon/MetrologyLab.html) ([`MetrologyLab.html`](MetrologyLab.html)) — live client-side H/W & 5-band taper proportions, RDP contour vertices, Shi-Tomasi corners, 18-bin EOH & PCA angles, interactive 2-pt distance ruler & 3-pt angle protractor, GLCM/OKLab diffs, drag-and-drop photo/video comparison, and exact Möller 3D clipping convergence inspector
 - **Three.js Hyperreal 3D PBR & Neural Shader Studio:** [https://thataitechguy.github.io/game-rendering-lexicon/ThreeHyperrealStudio.html](https://thataitechguy.github.io/game-rendering-lexicon/ThreeHyperrealStudio.html) ([`ThreeHyperrealStudio.html`](ThreeHyperrealStudio.html)) — 100% offline vendored Three.js PBR studio across 4 high-subdivision 3D scenes with live procedural PMREM HDRI rigs, `onBeforeCompile` Toksvig Specular AA, Grazing Wet Fresnel, Per-Depth Style-Transformer + Zero-Init LoRA, live Shift+Click 3D Raycast Embedding Swaps, and full-screen Anamorphic / Scheimpflug / AgX cinema post-processing
 - **14-Architecture Adaptive GPU & Embedding Swap Lab (v2.0):** [https://thataitechguy.github.io/game-rendering-lexicon/AdaptiveWorkbench.html](https://thataitechguy.github.io/game-rendering-lexicon/AdaptiveWorkbench.html) ([`AdaptiveWorkbench.html`](AdaptiveWorkbench.html)) — dual-pass HDR+Embedding MRT split-screen drag-wipe vs. Classic Quadtree across all 14 architectures (`01–08` GPU + `09–14` AI/ML Tree Remakes) with live Shift+Click 1-pixel embedding swaps, lenses, style sliders, and guided overlays
 - **Interactive Capstone Photo & Pixel-Locked Remix Gallery:** [https://thataitechguy.github.io/game-rendering-lexicon/CapstoneGallery.html](https://thataitechguy.github.io/game-rendering-lexicon/CapstoneGallery.html) ([`CapstoneGallery.html`](CapstoneGallery.html)) — interactive before/after drag-wipe showcase across our 12 hyperreal plates & 1:1 remixes, 14-architecture scorecard, and 19-model cross-platform hub
@@ -26,6 +27,10 @@ A strictly zero-dependency, end-to-end graphics & AI/ML rendering laboratory uni
   - **`adjustments_and_composer.py`** — 10 filmic/neural adjustments + `SupplementaryStackComposer` + 6 end-to-end recipes.
   - **`embedding_selector_hub.py`** — 12-D dense patch cosine selector + SAM-style edge refinement (`0.000115`–`0.001` outside leak) + verified manifest of 19 Hugging Face, Civitai, Tensor.Art, and TensorFlow/MediaPipe swap models.
 - **[`docs/META_LEARNING_IMPROVEMENT_REPORT.md`](docs/META_LEARNING_IMPROVEMENT_REPORT.md)** & **[`neural_engine/meta_learning_loop.py`](neural_engine/meta_learning_loop.py)** — 40-generation 6-axis NSGA-II Pareto meta-optimizer (`365 ms`, **`+91.01%`** 6D hypervolume gain, **`14/14` Gen-1 architectures strictly Pareto-dominated**, **`16/16` multi-profile `PLATINUM_CRAFT 100.0`**) outputting [`variations/gen2_super_presets.json`](variations/gen2_super_presets.json).
+- **[`metrology_harness/`](metrology_harness/)** & **[`METROLOGY_BENCHMARK_REPORT.md`](metrology_harness/METROLOGY_BENCHMARK_REPORT.md)** — Universal 9-Axis Photo, Video & 3D Mesh Metrology Harness:
+  - `photo_video_metrology.py`: Subject H/W & 5-band taper proportions, bilateral symmetry, Moore+RDP vertices, Shi-Tomasi corners, 18-bin EOH / PCA / Hough / turning angles, scale-invariant & metric-calibrated (`m`/`mm`) landmark distances, 4-direction GLCM texture, 2D FFT `1/f^β`, OKLab photometrics, and multi-frame video proportion stability / velocity / acceleration / jerk / flicker.
+  - `mesh_3d_clipping_and_geometry.py`: Pure-stdlib `.obj`, binary `.glb`, JSON `.gltf` & Three.js JSON auditor with exact 3D dimensions, signed volume, ground-contact gap, watertight manifold & dihedral angle audit, sub-mesh AABB overlap matrix, spatial-hash exact **Möller (1997) Tri-Tri 3D Clipping & Penetration-Depth Solver** emitting `(x, y, z)` push vectors, and 4-view `96×96` silhouette rasterizer.
+  - `reference_comparator_and_loop.py` & `live_threejs_probe.py`: Non-invasive Headless Chrome Three.js scene-graph probe (`181K` live GPU tris) + 9-Axis weighted comparator + closed-loop auto-adjustment prescriber proving Pass 1 (`60.61`, `74` clips) → Pass 4 (`100.00`, `0` clips) monotonic climb + automatic atomic rollback on regression (`metrology_ledger.jsonl`, `metrology_diff_plate.svg`).
 - **[`capstone_showcase/`](capstone_showcase/)** — 6 hyperreal master plates + 6 pixel-locked remixes (`capstone_contact_sheet.jpg`) + reproducible cinema MP4 & `-14 LUFS` procedural spatial audio renderer [`render_capstone_reels.py`](capstone_showcase/render_capstone_reels.py) (`antipattern_gate.py` `0` blocks / `0` warns).
 
 ## Core Lexicon, Synonym Engine, Weighted Scoring & Harnesses
@@ -55,6 +60,10 @@ PYTHONPATH=. python3 neural_engine/meta_learning_loop.py
 # 4. Render 3 Cinema-Grade H.264 MP4 Reels with -14 LUFS Procedural Spatial Audio
 PYTHONPATH=. python3 capstone_showcase/render_capstone_reels.py
 
-# 5. Run full 12-suite automated end-to-end verification
+# 5. Run the 9-Axis Photo, Video & 3D Mesh Clipping Metrology Harness
+PYTHONPATH=. python3 metrology_harness/mesh_3d_clipping_and_geometry.py --self-test
+PYTHONPATH=. python3 metrology_harness/reference_comparator_and_loop.py
+
+# 6. Run full 11-suite automated end-to-end verification
 PYTHONPATH=. python3 tests/test_suite.py
 ```

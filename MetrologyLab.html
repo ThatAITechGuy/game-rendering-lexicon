@@ -1,0 +1,4542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232ca4f4'/%3E%3Cstop offset='0.55' stop-color='%238e5eff'/%3E%3Cstop offset='1' stop-color='%2335d49c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='18' fill='%23040914'%3EM%3C/text%3E%3C/svg%3E">
+<title>Metrology Lab — Interactive Photo, Video &amp; 3D Mesh Fidelity Comparator</title>
+<style>
+  :root {
+    --bg: #050810;
+    --bg-elev: #0a101d;
+    --panel: #0e1627;
+    --card: #10192b;
+    --card-hi: #152238;
+    --border: #1e2d47;
+    --border-hi: #355482;
+    --text: #eef3fc;
+    --muted: #93a7c8;
+    --dim: #6c81a3;
+    --accent: #5ec2ff;
+    --ai: #b48cff;
+    --ok: #35d49c;
+    --gold: #ffbe55;
+    --warn: #ff944d;
+    --bad: #ff5b77;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font: 13.5px/1.5 var(--sans);
+    color: var(--text);
+    background:
+      radial-gradient(1200px 640px at 14% -8%, rgba(28, 72, 134, 0.42) 0%, transparent 62%),
+      radial-gradient(900px 560px at 88% 2%, rgba(92, 48, 148, 0.28) 0%, transparent 60%),
+      radial-gradient(1000px 680px at 50% 100%, rgba(18, 66, 72, 0.20) 0%, transparent 65%),
+      var(--bg);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, input, select { font-family: inherit; }
+
+  /* Sticky Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: rgba(6, 10, 19, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(48, 74, 114, 0.48);
+  }
+  .topbar-inner {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    color: #fff;
+    text-decoration: none;
+  }
+  .brand:hover { text-decoration: none; }
+  .brand-orb {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2ca4f4 0%, #8e5eff 55%, #35d49c 100%);
+    box-shadow: 0 0 18px rgba(94, 194, 255, 0.45);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: #040914;
+    font-weight: 900;
+  }
+  .brand-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(53, 212, 156, 0.14);
+    border: 1px solid rgba(53, 212, 156, 0.48);
+    color: #b7ffe4;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #d6e4fb;
+    background: rgba(16, 26, 46, 0.72);
+    border: 1px solid var(--border);
+    transition: border-color 0.16s var(--ease), background 0.16s var(--ease), transform 0.14s var(--ease);
+  }
+  .nav-link:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+    background: #172742;
+    transform: translateY(-1px);
+  }
+  .nav-link.active {
+    background: linear-gradient(135deg, rgba(31, 102, 160, 0.58), rgba(86, 52, 163, 0.58));
+    border-color: rgba(114, 196, 255, 0.75);
+    color: #fff;
+  }
+
+  /* Page Wrapper */
+  .wrap {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 20px 20px 72px;
+  }
+
+  /* Hero Command Header */
+  .hero {
+    padding: 18px 22px 18px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(16, 27, 48, 0.92) 0%, rgba(9, 15, 29, 0.96) 60%, rgba(16, 18, 40, 0.92) 100%);
+    border: 1px solid rgba(72, 112, 174, 0.42);
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    margin-bottom: 16px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font: 700 10.5px/1 var(--mono);
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 10px var(--ok);
+  }
+  h1 {
+    margin: 0 0 5px;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.18;
+    letter-spacing: -0.4px;
+    color: #fff;
+  }
+  .hero-sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 840px;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons & Pills */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e4eeff;
+    background: #122038;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.16s var(--ease), background 0.16s var(--ease), transform 0.14s var(--ease);
+    white-space: nowrap;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+    background: #1a2d4d;
+    transform: translateY(-1px);
+  }
+  .btn.primary {
+    background: linear-gradient(135deg, #1b649c, #2d8dd4);
+    border-color: #63c1ff;
+    color: #fff;
+  }
+  .btn.emerald {
+    background: linear-gradient(135deg, #136854, #1f9b7b);
+    border-color: #4be5b8;
+    color: #fff;
+  }
+  .btn.ai {
+    background: linear-gradient(135deg, #4b2d94, #7044c9);
+    border-color: #b88cff;
+    color: #fff;
+  }
+  .btn.active {
+    background: linear-gradient(135deg, rgba(31, 102, 160, 0.85), rgba(86, 52, 163, 0.78));
+    border-color: #7cc9ff;
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(94, 194, 255, 0.35);
+  }
+  .btn.sm { padding: 5px 9px; font-size: 11.4px; }
+  .btn.xs { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font: 700 10.8px/1 var(--mono);
+    background: rgba(14, 28, 48, 0.9);
+    border: 1px solid var(--border-hi);
+    color: #cce6ff;
+  }
+  .status-pill.ok { background: rgba(18, 66, 52, 0.75); border-color: rgba(53, 212, 156, 0.65); color: #beffe6; }
+  .status-pill.gold { background: rgba(74, 52, 16, 0.78); border-color: rgba(255, 190, 85, 0.65); color: #ffe8b5; }
+  .status-pill.warn { background: rgba(84, 38, 16, 0.78); border-color: rgba(255, 148, 77, 0.68); color: #ffd4b3; }
+  .status-pill.bad { background: rgba(86, 22, 36, 0.82); border-color: rgba(255, 91, 119, 0.72); color: #ffd0da; }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 1120px) { .kpi-strip { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: rgba(10, 17, 32, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .kpi-lbl { font-size: 10.6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.45px; color: var(--muted); }
+  .kpi-val { font: 800 19px/1.15 var(--mono); color: #fff; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .kpi.ok .kpi-val { color: var(--ok); }
+  .kpi.cyan .kpi-val { color: var(--accent); }
+  .kpi.ai .kpi-val { color: var(--ai); }
+  .kpi.gold .kpi-val { color: var(--gold); }
+  .kpi.warn .kpi-val { color: var(--warn); }
+  .kpi.bad .kpi-val { color: var(--bad); }
+
+  /* Command Deck */
+  .deck {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .deck-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .deck-label {
+    font: 700 10.5px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--accent);
+    margin-right: 4px;
+  }
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 1180px) { .preset-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 680px) { .preset-grid { grid-template-columns: repeat(2, 1fr); } }
+  .preset-btn {
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: #0a1324;
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: border-color 0.16s var(--ease), background 0.16s var(--ease), transform 0.14s var(--ease);
+  }
+  .preset-btn:hover { border-color: var(--accent); background: #13213a; transform: translateY(-1px); }
+  .preset-btn.active {
+    background: linear-gradient(135deg, rgba(24, 72, 122, 0.65), rgba(64, 38, 122, 0.55));
+    border-color: #7cc9ff;
+    box-shadow: 0 0 0 1px rgba(94, 194, 255, 0.28);
+  }
+  .preset-num { font: 700 10px/1 var(--mono); color: var(--accent); letter-spacing: 0.5px; }
+  .preset-title { font-size: 11.8px; font-weight: 700; color: #fff; line-height: 1.25; }
+  .preset-sub { font-size: 10.5px; color: var(--muted); line-height: 1.2; }
+
+  /* Allowance Weight Sliders Drawer */
+  .weights-drawer {
+    display: none;
+    grid-template-columns: repeat(6, minmax(130px, 1fr));
+    gap: 10px;
+    padding: 11px 12px;
+    background: #081020;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .weights-drawer.open { display: grid; }
+  @media (max-width: 1080px) { .weights-drawer { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .weights-drawer { grid-template-columns: repeat(2, 1fr); } }
+  .w-slider { display: flex; flex-direction: column; gap: 4px; }
+  .w-slider-head { display: flex; justify-content: space-between; font-size: 11px; color: #d6e4fb; font-weight: 600; }
+  .w-slider-head span:last-child { font-family: var(--mono); color: var(--accent); }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin: 0;
+  }
+
+  /* Notice Banner */
+  .notice-bar {
+    display: none;
+    padding: 9px 13px;
+    border-radius: 9px;
+    background: rgba(74, 48, 14, 0.72);
+    border: 1px solid rgba(255, 190, 85, 0.55);
+    color: #ffe9be;
+    font-size: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .notice-bar.visible { display: flex; }
+
+  /* Stage Shell (Dual Interactive Canvases) */
+  .stage-shell {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px 16px;
+    margin-bottom: 18px;
+  }
+  .stage-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tool-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 7px;
+    background: #0a1222;
+    border: 1px solid var(--border);
+    color: #cfe0fa;
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-chip input { margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .ctrl-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.2px;
+    color: var(--muted);
+    background: #0a1222;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4px 8px;
+  }
+  .ctrl-inline select, .ctrl-inline input[type="number"] {
+    background: #0f1b31;
+    border: 1px solid var(--border-hi);
+    color: #fff;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 11.2px;
+    font-family: var(--mono);
+  }
+  .ctrl-inline input[type="number"] { width: 66px; }
+  .ctrl-inline input[type="range"] { width: 72px; }
+
+  .dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .dual-grid.single-view { grid-template-columns: 1fr; }
+  @media (max-width: 960px) { .dual-grid { grid-template-columns: 1fr; } }
+
+  .canvas-card {
+    background: #060b16;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+  }
+  .canvas-card.drag-over {
+    border-color: var(--ok);
+    box-shadow: 0 0 0 2px rgba(53, 212, 156, 0.35);
+  }
+  .canvas-head {
+    padding: 8px 11px;
+    background: #0b1324;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .canvas-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    font-size: 12px;
+    color: #fff;
+  }
+  .dot-ref { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .dot-cand { width: 8px; height: 8px; border-radius: 50%; background: var(--ai); box-shadow: 0 0 8px var(--ai); }
+  .dot-diff { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+  .canvas-meta {
+    font: 600 10.8px/1 var(--mono);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #04070e;
+    overflow: hidden;
+  }
+  .canvas-wrap canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+  }
+  .drop-hint {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(6, 11, 22, 0.80);
+    border: 1px solid rgba(94, 194, 255, 0.35);
+    color: #bcd6f7;
+    font: 600 10px/1.2 var(--mono);
+    pointer-events: none;
+  }
+  .hover-hud {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(6, 11, 22, 0.86);
+    border: 1px solid rgba(53, 212, 156, 0.42);
+    color: #d6f5eb;
+    font: 600 10.3px/1.25 var(--mono);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    display: none;
+  }
+  .hover-hud.visible { display: block; }
+
+  .video-bar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 11px;
+    background: #0a1426;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .video-bar.visible { display: flex; }
+
+  /* Measurement Log Strip */
+  .measure-strip {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #081020;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .measure-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 11.6px;
+  }
+  .measure-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .measure-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: #101b31;
+    border: 1px solid var(--border-hi);
+    font: 600 11px/1.2 var(--mono);
+    color: #e4f0ff;
+    font-variant-numeric: tabular-nums;
+  }
+  .measure-chip .tag {
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 9.8px;
+    font-weight: 700;
+  }
+  .measure-chip .tag.ref { background: rgba(94, 194, 255, 0.2); color: #9ddaff; }
+  .measure-chip .tag.cand { background: rgba(180, 140, 255, 0.22); color: #dcc5ff; }
+  .measure-chip .tag.angle { background: rgba(255, 190, 85, 0.22); color: #ffe09e; }
+
+  /* Section Titles */
+  .section {
+    margin-bottom: 22px;
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .section-eyebrow {
+    font: 700 10.5px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .section-title {
+    margin: 0;
+    font-size: 18px;
+    color: #fff;
+    letter-spacing: -0.25px;
+  }
+  .section-desc {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    max-width: 820px;
+  }
+
+  /* 4-Panel CV Telemetry Grid */
+  .cv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(320px, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 1020px) { .cv-grid { grid-template-columns: 1fr; } }
+
+  .panel-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(30, 45, 71, 0.85);
+  }
+  .panel-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-score {
+    font: 700 11.5px/1 var(--mono);
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(53, 212, 156, 0.14);
+    border: 1px solid rgba(53, 212, 156, 0.45);
+    color: #b7ffe4;
+    font-variant-numeric: tabular-nums;
+  }
+  .panel-score.warn { background: rgba(255, 148, 77, 0.16); border-color: rgba(255, 148, 77, 0.55); color: #ffd4b3; }
+  .panel-score.bad { background: rgba(255, 91, 119, 0.16); border-color: rgba(255, 91, 119, 0.55); color: #ffc8d4; }
+  .panel-score.ai { background: rgba(180, 140, 255, 0.16); border-color: rgba(180, 140, 255, 0.55); color: #e4d2ff; }
+
+  /* Compact Metric Tables */
+  .m-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .m-table th, .m-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid rgba(30, 45, 71, 0.65);
+    text-align: left;
+  }
+  .m-table th {
+    font: 700 10.3px/1.2 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: var(--muted);
+    background: rgba(8, 15, 29, 0.65);
+  }
+  .m-table td.num { font-family: var(--mono); text-align: right; color: #eaf2ff; }
+  .m-table td.ref-col { font-family: var(--mono); text-align: right; color: #9ad8ff; }
+  .m-table td.cand-col { font-family: var(--mono); text-align: right; color: #d9c0ff; }
+  .m-table td.delta-ok { font-family: var(--mono); text-align: right; color: var(--ok); font-weight: 700; }
+  .m-table td.delta-warn { font-family: var(--mono); text-align: right; color: var(--gold); font-weight: 700; }
+  .m-table td.delta-bad { font-family: var(--mono); text-align: right; color: var(--bad); font-weight: 700; }
+
+  .chart-box {
+    background: #070e1c;
+    border: 1px solid rgba(34, 52, 84, 0.85);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .chart-cap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .legend-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font: 600 10.5px/1 var(--mono);
+  }
+  .leg-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .leg-dot i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+  }
+  .chart-svg { width: 100%; height: auto; display: block; }
+
+  /* OKLab Swatches */
+  .swatch-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .swatch-card {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: #081122;
+    border: 1px solid var(--border);
+  }
+  .swatch-chip {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    flex-shrink: 0;
+  }
+  .swatch-info { font: 600 10.8px/1.3 var(--mono); color: #dce8fc; }
+  .swatch-info small { display: block; color: var(--muted); font-weight: 500; }
+
+  /* Actionable Prescription Engine */
+  .rx-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(290px, 1fr));
+    gap: 11px;
+  }
+  @media (max-width: 1080px) { .rx-grid { grid-template-columns: repeat(2, minmax(260px, 1fr)); } }
+  @media (max-width: 680px) { .rx-grid { grid-template-columns: 1fr; } }
+  .rx-card {
+    background: #0b1426;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .rx-card.sev-critical { border-left-color: var(--bad); background: rgba(34, 12, 22, 0.65); }
+  .rx-card.sev-high { border-left-color: var(--warn); background: rgba(34, 20, 12, 0.55); }
+  .rx-card.sev-moderate { border-left-color: var(--gold); }
+  .rx-card.sev-allowed { border-left-color: var(--ai); background: rgba(24, 16, 44, 0.55); }
+  .rx-card.sev-optimal { border-left-color: var(--ok); background: rgba(11, 30, 26, 0.55); }
+  .rx-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .rx-badge {
+    font: 700 10px/1 var(--mono);
+    padding: 3px 7px;
+    border-radius: 5px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .rx-badge.critical { background: rgba(255, 91, 119, 0.2); color: #ffc2ce; border: 1px solid rgba(255, 91, 119, 0.55); }
+  .rx-badge.high { background: rgba(255, 148, 77, 0.2); color: #ffd4b3; border: 1px solid rgba(255, 148, 77, 0.55); }
+  .rx-badge.moderate { background: rgba(255, 190, 85, 0.18); color: #ffe4a8; border: 1px solid rgba(255, 190, 85, 0.5); }
+  .rx-badge.allowed { background: rgba(180, 140, 255, 0.2); color: #e6d4ff; border: 1px solid rgba(180, 140, 255, 0.55); }
+  .rx-badge.optimal { background: rgba(53, 212, 156, 0.18); color: #b7ffe4; border: 1px solid rgba(53, 212, 156, 0.5); }
+  .rx-axis { font: 700 10.3px/1 var(--mono); color: var(--muted); }
+  .rx-title { font-size: 13px; font-weight: 700; color: #fff; margin: 0; }
+  .rx-detail { font-size: 12px; color: #c7d6ef; margin: 0; line-height: 1.45; }
+  .rx-cmd {
+    font: 600 10.8px/1.35 var(--mono);
+    color: #9be0ff;
+    background: #060c18;
+    border: 1px solid rgba(48, 76, 118, 0.7);
+    border-radius: 6px;
+    padding: 6px 8px;
+    word-break: break-word;
+  }
+
+  /* 3D Mesh Metrology Inspector */
+  .mesh-shell {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .mesh-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mesh-kpis {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(130px, 1fr));
+    gap: 9px;
+  }
+  @media (max-width: 1120px) { .mesh-kpis { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .mesh-kpis { grid-template-columns: repeat(2, 1fr); } }
+  .mesh-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 14px;
+  }
+  @media (max-width: 1100px) { .mesh-grid { grid-template-columns: 1fr; } }
+
+  .sub-box {
+    background: #081020;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sub-box h3 {
+    margin: 0;
+    font-size: 13.2px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid rgba(30, 45, 71, 0.75);
+  }
+
+  /* AABB Overlap Matrix */
+  .aabb-wrap {
+    overflow-x: auto;
+  }
+  .aabb-grid {
+    display: grid;
+    gap: 3px;
+    font-family: var(--mono);
+    font-size: 10px;
+  }
+  .aabb-hdr {
+    padding: 5px 4px;
+    color: var(--muted);
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .aabb-row-lbl {
+    padding: 5px 6px;
+    color: #cfe0fa;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .aabb-cell {
+    padding: 5px 4px;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .aabb-diag { background: rgba(30, 46, 74, 0.45); color: var(--dim); }
+  .aabb-clear { background: rgba(20, 68, 56, 0.42); color: #8ff0cb; border-color: rgba(53, 212, 156, 0.25); }
+  .aabb-tight { background: rgba(86, 62, 18, 0.55); color: #ffe19c; border-color: rgba(255, 190, 85, 0.35); }
+  .aabb-clip { background: rgba(118, 24, 44, 0.72); color: #ffc6d3; border-color: rgba(255, 91, 119, 0.62); }
+
+  /* Pill Badges inside Tables */
+  .chip {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font: 700 10px/1.2 var(--mono);
+    white-space: nowrap;
+  }
+  .chip.ok { background: rgba(53, 212, 156, 0.16); color: #a7ffe0; border: 1px solid rgba(53, 212, 156, 0.42); }
+  .chip.warn { background: rgba(255, 190, 85, 0.18); color: #ffe3a3; border: 1px solid rgba(255, 190, 85, 0.45); }
+  .chip.bad { background: rgba(255, 91, 119, 0.2); color: #ffc2cf; border: 1px solid rgba(255, 91, 119, 0.5); }
+  .chip.ai { background: rgba(180, 140, 255, 0.18); color: #e5d2ff; border: 1px solid rgba(180, 140, 255, 0.45); }
+
+  footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="MetrologyLab.html">
+      <span class="brand-orb">M</span>
+      <span>Game Rendering Lexicon &middot; Metrology Lab</span>
+      <span class="brand-tag">Live CV + 3D Mesh QA</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a class="nav-link" href="index.html">Portal</a>
+      <a class="nav-link active" href="MetrologyLab.html">Metrology Lab</a>
+      <a class="nav-link" href="ThreeHyperrealStudio.html">Three.js PBR Studio</a>
+      <a class="nav-link" href="AdaptiveWorkbench.html">14-Arch GPU Lab</a>
+      <a class="nav-link" href="CapstoneGallery.html">Capstone Gallery</a>
+      <a class="nav-link" href="Workbench.html">WebGL2 Workbench</a>
+      <a class="nav-link" href="Open.html">2,918-Term Lexicon</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO + LIVE KPI STRIP -->
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow"><span class="pulse-dot"></span>Zero-Dependency Client-Side Computer Vision &amp; 3D Mesh Metrology Workbench</div>
+        <h1>Interactive Photo, Video &amp; 3D Mesh Fidelity Comparator</h1>
+        <p class="hero-sub">
+          Inspect pre-computed real-reference benchmarks or drag-and-drop <strong>any two local images or video frames</strong> (Reference Photo vs. Candidate 3D Render) to measure live <strong>W/H &amp; 5-band taper proportions</strong>, <strong>Moore + RDP contour vertices</strong>, <strong>Shi-Tomasi corners</strong>, <strong>18-bin EOH &amp; PCA orientation</strong>, <strong>GLCM micro-texture</strong>, <strong>OKLab color/speculars</strong>, interactive <strong>2-point distance / 3-point protractor</strong>, and <strong>M&ouml;ller Tri-Tri 3D mesh clipping convergence</strong>.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <span class="status-pill ok" id="cvEngineStatus">CV Engine: Initializing&hellip;</span>
+        <span class="status-pill" id="jsonSourcePill">3D Data: Embedded Reference</span>
+        <label class="btn sm" for="jsonFileInput">Load Report JSON</label>
+        <input id="jsonFileInput" class="sr-only" type="file" accept=".json,application/json">
+        <button class="btn sm primary" id="exportReportBtn" type="button">Export Live JSON</button>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi ok" id="kpiOverallCard">
+        <span class="kpi-lbl">Weighted Metrology Score</span>
+        <span class="kpi-val" id="kpiOverallVal">--</span>
+        <span class="kpi-sub" id="kpiOverallSub">Awaiting pixel buffer</span>
+      </div>
+      <div class="kpi cyan">
+        <span class="kpi-lbl">Proportion W/H &amp; Taper</span>
+        <span class="kpi-val" id="kpiPropVal">--</span>
+        <span class="kpi-sub" id="kpiPropSub">Ref vs Cand BBox &amp; Symmetry</span>
+      </div>
+      <div class="kpi ai">
+        <span class="kpi-lbl">RDP Vertices &amp; Corners</span>
+        <span class="kpi-val" id="kpiContourVal">--</span>
+        <span class="kpi-sub" id="kpiContourSub">Moore contour &amp; Shi-Tomasi</span>
+      </div>
+      <div class="kpi gold">
+        <span class="kpi-lbl">Dominant Angle &Delta;&theta;</span>
+        <span class="kpi-val" id="kpiAngleVal">--</span>
+        <span class="kpi-sub" id="kpiAngleSub">18-bin EOH &amp; PCA axis</span>
+      </div>
+      <div class="kpi cyan">
+        <span class="kpi-lbl">GLCM &amp; RMS Micro-Texture</span>
+        <span class="kpi-val" id="kpiTexVal">--</span>
+        <span class="kpi-sub" id="kpiTexSub">Contrast / Homogeneity</span>
+      </div>
+      <div class="kpi ok" id="kpiColorCard">
+        <span class="kpi-lbl">OKLab &Delta;E &amp; Spec P99/P50</span>
+        <span class="kpi-val" id="kpiColorVal">--</span>
+        <span class="kpi-sub" id="kpiColorSub">Shadow floor &amp; chroma</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESETS, FILE UPLOAD & WEIGHTED ALLOWANCE DECK -->
+  <section class="deck" aria-label="Preset Selector and Allowance Modes">
+    <div class="deck-row">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="deck-label">Quick-Load Presets (6 Repo Plates)</span>
+        <span style="font-size:11.5px;color:var(--muted);">Or drag &amp; drop any local PNG/JPG/WebP/MP4 directly onto either canvas</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+        <label class="btn sm emerald" for="refUploadInput">Upload Reference</label>
+        <input id="refUploadInput" class="sr-only" type="file" accept="image/*,video/*">
+        <label class="btn sm ai" for="candUploadInput">Upload Candidate</label>
+        <input id="candUploadInput" class="sr-only" type="file" accept="image/*,video/*">
+        <button class="btn sm" id="swapBtn" type="button">Swap Ref &harr; Cand</button>
+        <button class="btn sm" id="reanalyzeBtn" type="button">Re-Run CV</button>
+      </div>
+    </div>
+
+    <div class="preset-grid" id="presetGrid"></div>
+
+    <div class="deck-row" style="padding-top:8px;border-top:1px solid rgba(30,45,71,0.75);">
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+        <span class="deck-label">Weighted Allowance Mode</span>
+        <button class="btn sm active" data-mode="remix" id="modeRemixBtn" type="button">Geometry-Locked Style Remix</button>
+        <button class="btn sm" data-mode="strict" id="modeStrictBtn" type="button">Strict Photoreal Match</button>
+        <button class="btn sm" data-mode="custom" id="modeCustomBtn" type="button">Custom Weights</button>
+      </div>
+      <div id="modeExplain" style="font-size:11.6px;color:var(--muted);">
+        Locks silhouette proportions, RDP contours, EOH angles &amp; 3D zero-clipping while allowing intentional relighting &amp; OKLab material/weather remix shifts.
+      </div>
+    </div>
+
+    <div class="weights-drawer" id="weightsDrawer">
+      <div class="w-slider">
+        <div class="w-slider-head"><span>Proportions &amp; Taper</span><span id="wValProp">22%</span></div>
+        <input type="range" id="wProp" min="0" max="50" step="1" value="22">
+      </div>
+      <div class="w-slider">
+        <div class="w-slider-head"><span>Contour &amp; Corners</span><span id="wValContour">20%</span></div>
+        <input type="range" id="wContour" min="0" max="50" step="1" value="20">
+      </div>
+      <div class="w-slider">
+        <div class="w-slider-head"><span>Dominant Angles</span><span id="wValAngle">20%</span></div>
+        <input type="range" id="wAngle" min="0" max="50" step="1" value="20">
+      </div>
+      <div class="w-slider">
+        <div class="w-slider-head"><span>GLCM Micro-Texture</span><span id="wValTex">16%</span></div>
+        <input type="range" id="wTex" min="0" max="50" step="1" value="16">
+      </div>
+      <div class="w-slider">
+        <div class="w-slider-head"><span>OKLab Color &amp; Spec</span><span id="wValColor">7%</span></div>
+        <input type="range" id="wColor" min="0" max="50" step="1" value="7">
+      </div>
+      <div class="w-slider">
+        <div class="w-slider-head"><span>3D Mesh Integrity</span><span id="wValMesh">15%</span></div>
+        <input type="range" id="wMesh" min="0" max="50" step="1" value="15">
+      </div>
+    </div>
+
+    <div class="notice-bar" id="noticeBar">
+      <span id="noticeText"></span>
+      <button class="btn xs" id="noticeDismissBtn" type="button">Dismiss</button>
+    </div>
+  </section>
+
+  <!-- DUAL INTERACTIVE METROLOGY CANVASES -->
+  <section class="stage-shell" aria-label="Interactive Computer Vision Stage">
+    <div class="stage-toolbar">
+      <div class="tool-group">
+        <span class="deck-label">Tool</span>
+        <button class="btn xs active" data-tool="inspect" type="button">Inspect Pixel</button>
+        <button class="btn xs" data-tool="ruler" type="button">2-Pt Distance Ruler</button>
+        <button class="btn xs" data-tool="protractor" type="button">3-Pt Angle Protractor</button>
+        <button class="btn xs" data-tool="calibrate" type="button">Calibrate Scale</button>
+        <span class="ctrl-inline">
+          <span>Known:</span>
+          <input type="number" id="calibValInput" value="4.52" step="0.01" min="0.01">
+          <select id="calibUnitSelect">
+            <option value="m" selected>m</option>
+            <option value="cm">cm</option>
+          </select>
+        </span>
+        <button class="btn xs" id="undoMarkBtn" type="button">Undo</button>
+        <button class="btn xs" id="clearMarksBtn" type="button">Clear Marks</button>
+      </div>
+
+      <div class="tool-group">
+        <span class="deck-label">View</span>
+        <button class="btn xs active" data-view="dual" type="button">Dual Side-by-Side</button>
+        <button class="btn xs" data-view="wipe" type="button">Split Wipe</button>
+        <button class="btn xs" data-view="diff" type="button">Diff Heatmap</button>
+      </div>
+    </div>
+
+    <div class="stage-toolbar" style="padding-top:0;border-bottom:none;margin-bottom:10px;">
+      <div class="tool-group">
+        <span class="deck-label">Overlays</span>
+        <label class="toggle-chip"><input type="checkbox" id="ovBbox" checked> BBox &amp; 5-Band Taper</label>
+        <label class="toggle-chip"><input type="checkbox" id="ovContour" checked> Moore Contour &amp; RDP</label>
+        <label class="toggle-chip"><input type="checkbox" id="ovCorners" checked> Shi-Tomasi Corners</label>
+        <label class="toggle-chip"><input type="checkbox" id="ovPca" checked> PCA Axis &amp; Centroid</label>
+        <label class="toggle-chip"><input type="checkbox" id="ovSobel"> Sobel Edge Map</label>
+        <label class="toggle-chip"><input type="checkbox" id="ovMarks" checked> Ruler / Protractor</label>
+      </div>
+
+      <div class="tool-group">
+        <span class="ctrl-inline">
+          <span>Mask:</span>
+          <select id="maskModeSelect">
+            <option value="auto" selected>Auto FG + Edge</option>
+            <option value="edge">Edge Saliency</option>
+            <option value="otsu">Luminance Otsu</option>
+          </select>
+        </span>
+        <span class="ctrl-inline">
+          <span>RDP &epsilon;:</span>
+          <input type="range" id="rdpEpsSlider" min="1.5" max="14" step="0.5" value="4.5">
+          <span id="rdpEpsVal" style="font-family:var(--mono);color:var(--accent);">4.5px</span>
+        </span>
+        <span class="ctrl-inline">
+          <span>Corners:</span>
+          <input type="range" id="cornerCountSlider" min="20" max="110" step="5" value="48">
+          <span id="cornerCountVal" style="font-family:var(--mono);color:var(--accent);">48</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Dual Canvas View -->
+    <div class="dual-grid" id="dualStageGrid">
+      <div class="canvas-card" id="refDropCard">
+        <div class="canvas-head">
+          <span class="canvas-title"><span class="dot-ref"></span><span id="refTitleLabel">Reference Photo / Frame</span></span>
+          <span class="canvas-meta" id="refMetaLabel">Loading&hellip;</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="refCanvas" width="960" height="540"></canvas>
+          <div class="hover-hud" id="refHoverHud"></div>
+          <div class="drop-hint">Drop Reference Image / Video</div>
+        </div>
+        <div class="video-bar" id="refVideoBar">
+          <span>Video Frame:</span>
+          <input type="range" id="refVideoSeek" min="0" max="100" step="0.1" value="0" style="flex:1;">
+          <span id="refVideoTime" style="font-family:var(--mono);">0.00s</span>
+          <button class="btn xs primary" id="refVideoCaptureBtn" type="button">Capture Frame</button>
+        </div>
+      </div>
+
+      <div class="canvas-card" id="candDropCard">
+        <div class="canvas-head">
+          <span class="canvas-title"><span class="dot-cand"></span><span id="candTitleLabel">Candidate 3D Render / Remix</span></span>
+          <span class="canvas-meta" id="candMetaLabel">Loading&hellip;</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="candCanvas" width="960" height="540"></canvas>
+          <div class="hover-hud" id="candHoverHud"></div>
+          <div class="drop-hint">Drop Candidate Image / Video</div>
+        </div>
+        <div class="video-bar" id="candVideoBar">
+          <span>Video Frame:</span>
+          <input type="range" id="candVideoSeek" min="0" max="100" step="0.1" value="0" style="flex:1;">
+          <span id="candVideoTime" style="font-family:var(--mono);">0.00s</span>
+          <button class="btn xs ai" id="candVideoCaptureBtn" type="button">Capture Frame</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Single-Canvas Wipe / Diff View -->
+    <div class="dual-grid single-view" id="singleStageGrid" style="display:none;">
+      <div class="canvas-card">
+        <div class="canvas-head">
+          <span class="canvas-title"><span class="dot-diff"></span><span id="singleViewTitle">Split Wipe Comparator</span></span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="canvas-meta" id="singleViewMeta">Drag slider or move pointer across canvas</span>
+            <input type="range" id="wipePosSlider" min="0" max="100" step="1" value="50" style="width:130px;">
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="diffCanvas" width="1280" height="720"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Ruler & Protractor Readout Strip -->
+    <div class="measure-strip">
+      <div class="measure-head">
+        <div>
+          <strong style="color:#fff;">Interactive Protractor &amp; Metric Ruler</strong>
+          <span id="toolInstruction" style="color:var(--muted);margin-left:8px;">
+            Inspect mode: hover either canvas for live RGB / OKLab / Sobel gradient readout, or switch to 2-Pt Ruler / 3-Pt Angle Protractor.
+          </span>
+        </div>
+        <span class="status-pill" id="calibStatusPill">Scale: Uncalibrated (px &amp; %W)</span>
+      </div>
+      <div class="measure-list" id="measureList">
+        <span style="font-size:11.4px;color:var(--dim);">No manual measurements placed yet &mdash; select 2-Pt Distance Ruler, 3-Pt Angle Protractor, or Calibrate Scale above and click directly on either image.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: LIVE 4-PANEL COMPUTER VISION TELEMETRY -->
+  <section class="section" id="cv-telemetry">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Section 01 &middot; Live Browser Pixel Buffer Analysis (Pure Canvas2D + Math)</div>
+        <h2 class="section-title">Quantitative Proportions, Contour Vertices, EOH Angles &amp; OKLab/GLCM Breakdown</h2>
+      </div>
+      <span class="status-pill" id="analysisTimingPill">Compute: -- ms</span>
+    </div>
+
+    <div class="cv-grid">
+      <!-- PANEL A: PROPORTIONS & 5-BAND TAPER -->
+      <article class="panel-card">
+        <div class="panel-head">
+          <h3 class="panel-title">01 &middot; Height, Width &amp; 5-Band Taper Proportions</h3>
+          <span class="panel-score" id="scorePropPill">--</span>
+        </div>
+        <table class="m-table">
+          <thead>
+            <tr><th>Metric</th><th style="text-align:right;">Reference</th><th style="text-align:right;">Candidate</th><th style="text-align:right;">Delta</th></tr>
+          </thead>
+          <tbody id="propTableBody"></tbody>
+        </table>
+        <div class="chart-box">
+          <div class="chart-cap">
+            <span>5-Band Horizontal Silhouette Taper Profile (B1 Top 10% &rarr; B5 Base 90%)</span>
+            <span class="legend-inline">
+              <span class="leg-dot"><i style="background:#5ec2ff;"></i>Ref</span>
+              <span class="leg-dot"><i style="background:#b48cff;"></i>Cand</span>
+            </span>
+          </div>
+          <svg class="chart-svg" id="taperChartSvg" viewBox="0 0 540 165" role="img" aria-label="5-Band Taper Profile Comparison"></svg>
+        </div>
+      </article>
+
+      <!-- PANEL B: CONTOUR VERTICES & SHI-TOMASI CORNERS -->
+      <article class="panel-card">
+        <div class="panel-head">
+          <h3 class="panel-title">02 &middot; Moore Contour, RDP Vertices &amp; Shi-Tomasi Corners</h3>
+          <span class="panel-score" id="scoreContourPill">--</span>
+        </div>
+        <table class="m-table">
+          <thead>
+            <tr><th>Structural Feature</th><th style="text-align:right;">Reference</th><th style="text-align:right;">Candidate</th><th style="text-align:right;">Delta / Match</th></tr>
+          </thead>
+          <tbody id="contourTableBody"></tbody>
+        </table>
+        <div class="chart-box">
+          <div class="chart-cap">
+            <span>Normalized Silhouette Overlay &amp; Corner Spatial Correspondence</span>
+            <span class="legend-inline">
+              <span class="leg-dot"><i style="background:#5ec2ff;"></i>Ref Polygon</span>
+              <span class="leg-dot"><i style="background:#b48cff;"></i>Cand Polygon</span>
+              <span class="leg-dot"><i style="background:#35d49c;"></i>Matched Corners</span>
+            </span>
+          </div>
+          <svg class="chart-svg" id="contourOverlaySvg" viewBox="0 0 540 165" role="img" aria-label="Normalized Contour Overlay"></svg>
+        </div>
+      </article>
+
+      <!-- PANEL C: 18-BIN EOH & PCA DOMINANT ANGLES -->
+      <article class="panel-card">
+        <div class="panel-head">
+          <h3 class="panel-title">03 &middot; 18-Bin Edge Orientation Histogram (EOH) &amp; PCA Axis</h3>
+          <span class="panel-score" id="scoreAnglePill">--</span>
+        </div>
+        <table class="m-table">
+          <thead>
+            <tr><th>Orientation Metric</th><th style="text-align:right;">Reference</th><th style="text-align:right;">Candidate</th><th style="text-align:right;">Delta</th></tr>
+          </thead>
+          <tbody id="angleTableBody"></tbody>
+        </table>
+        <div class="chart-box">
+          <div class="chart-cap">
+            <span>18-Bin Edge Orientation Spectrum (0&deg; Horiz &rarr; 90&deg; Vert &rarr; 180&deg;)</span>
+            <span class="legend-inline">
+              <span class="leg-dot"><i style="background:#5ec2ff;"></i>Ref EOH</span>
+              <span class="leg-dot"><i style="background:#ffbe55;"></i>Cand EOH</span>
+            </span>
+          </div>
+          <svg class="chart-svg" id="eohChartSvg" viewBox="0 0 540 170" role="img" aria-label="18-Bin Edge Orientation Histogram"></svg>
+        </div>
+      </article>
+
+      <!-- PANEL D: GLCM TEXTURE, SPECTRAL & OKLAB COLOR/SPECULAR -->
+      <article class="panel-card">
+        <div class="panel-head">
+          <h3 class="panel-title">04 &middot; GLCM Texture, RMS Contrast &amp; OKLab Color / Speculars</h3>
+          <span class="panel-score" id="scoreTexColorPill">--</span>
+        </div>
+        <div class="swatch-row">
+          <div class="swatch-card">
+            <div class="swatch-chip" id="refColorSwatch"></div>
+            <div class="swatch-info" id="refColorInfo">Ref OKLab: --<small>Mean chroma &amp; shadow floor</small></div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-chip" id="candColorSwatch"></div>
+            <div class="swatch-info" id="candColorInfo">Cand OKLab: --<small>Mean chroma &amp; shadow floor</small></div>
+          </div>
+        </div>
+        <table class="m-table">
+          <thead>
+            <tr><th>Texture / Color / Specular</th><th style="text-align:right;">Reference</th><th style="text-align:right;">Candidate</th><th style="text-align:right;">Delta / Ratio</th></tr>
+          </thead>
+          <tbody id="texColorTableBody"></tbody>
+        </table>
+        <div class="chart-box">
+          <div class="chart-cap">
+            <span>Luminance &amp; Specular Distribution (P05 Shadow Floor &middot; P50 Mid &middot; P99 Specular)</span>
+            <span class="legend-inline">
+              <span class="leg-dot"><i style="background:#5ec2ff;"></i>Ref Luma</span>
+              <span class="leg-dot"><i style="background:#b48cff;"></i>Cand Luma</span>
+            </span>
+          </div>
+          <svg class="chart-svg" id="lumaChartSvg" viewBox="0 0 540 132" role="img" aria-label="Luminance and Specular Histogram"></svg>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 2: LIVE ACTIONABLE PRESCRIPTION ENGINE -->
+  <section class="section" id="prescriptions">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Section 02 &middot; Real-Time Diagnostic &amp; Weighted Allowance Remediation</div>
+        <h2 class="section-title">Live Actionable Prescription Engine</h2>
+        <p class="section-desc">
+          Ranked fixes computed live from the active image pair and 3D mesh telemetry under the current Weighted Allowance profile. Toggle between <strong>Geometry-Locked Style Remix</strong> and <strong>Strict Photoreal Match</strong> above to see chromatic allowances update immediately.
+        </p>
+      </div>
+      <button class="btn sm" id="copyRxBtn" type="button">Copy Prescriptions JSON</button>
+    </div>
+    <div class="rx-grid" id="rxGrid"></div>
+  </section>
+
+  <!-- SECTION 3: 3D MESH CLIPPING, OVERLAP & CLOSED-LOOP CONVERGENCE INSPECTOR -->
+  <section class="section" id="mesh-inspector">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Section 03 &middot; M&ouml;ller Tri-Tri Intersection, AABB Overlap, Dihedral Angles &amp; AP-R07 Rollback Ledger</div>
+        <h2 class="section-title">3D Mesh Clipping, Ground-Contact &amp; Closed-Loop Auto-Adjustment Inspector</h2>
+        <p class="section-desc">
+          Loads live telemetry from <code>./metrology_harness/metrology_report.json</code> when served alongside the Python metrology harness, with full embedded multi-asset telemetry so offline <code>file://</code> and GitHub Pages runs display exact M&ouml;ller clipping hotspots, AABB overlap matrices, dihedral histograms, and Pass 1 &rarr; Pass 4 convergence logs.
+        </p>
+      </div>
+    </div>
+
+    <div class="mesh-shell">
+      <div class="mesh-bar">
+        <div class="tool-group" id="meshAssetTabs"></div>
+        <div class="tool-group">
+          <span class="deck-label">Inspect Stage</span>
+          <button class="btn xs" id="meshPass1Btn" data-pass="pass1" type="button">Pass 1 (Initial Raw)</button>
+          <button class="btn xs active" id="meshPass4Btn" data-pass="pass4" type="button">Pass 4 (Converged)</button>
+        </div>
+      </div>
+
+      <div class="mesh-kpis" id="meshKpiRow"></div>
+
+      <div class="mesh-grid">
+        <!-- Left: Hotspots + AABB Matrix -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="sub-box">
+            <h3>
+              <span>M&ouml;ller Tri-Tri Clipping Hotspots &amp; Ground-Contact Audit</span>
+              <span class="chip ok" id="hotspotSummaryChip">0 Active Clips</span>
+            </h3>
+            <div class="table-scroll">
+              <table class="m-table">
+                <thead>
+                  <tr>
+                    <th>Sub-Assembly Pair</th>
+                    <th style="text-align:right;">Tri Clips</th>
+                    <th style="text-align:right;">Penetration</th>
+                    <th style="text-align:right;">Ground Err</th>
+                    <th>World XYZ (m)</th>
+                    <th>Auto-Fix Action</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="hotspotTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <h3>
+              <span>Sub-Assembly AABB Overlap Matrix (mm clearance / penetration)</span>
+              <span class="legend-inline">
+                <span class="leg-dot"><i style="background:#26795f;"></i>Clear</span>
+                <span class="leg-dot"><i style="background:#8a6820;"></i>&lt;5mm Margin</span>
+                <span class="leg-dot"><i style="background:#9d243e;"></i>Clipping</span>
+              </span>
+            </h3>
+            <div class="aabb-wrap" id="aabbMatrixWrap"></div>
+          </div>
+        </div>
+
+        <!-- Right: Convergence Curve + Dihedral Histogram + Rollback Ledger -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="sub-box">
+            <h3>
+              <span>Pass 1 &rarr; Pass 4 Closed-Loop Auto-Adjustment Convergence</span>
+              <span class="chip ai" id="convergenceGainChip">+33.2 pts &middot; 1 Rollback</span>
+            </h3>
+            <div class="chart-box" style="padding:8px 10px;">
+              <div class="chart-cap">
+                <span>Composite Score (0&ndash;100) vs. M&ouml;ller Clipping Triangles</span>
+                <span class="legend-inline">
+                  <span class="leg-dot"><i style="background:#35d49c;"></i>Score</span>
+                  <span class="leg-dot"><i style="background:#ff5b77;"></i>Clips</span>
+                  <span class="leg-dot"><i style="background:#ffbe55;"></i>Rollback</span>
+                </span>
+              </div>
+              <svg class="chart-svg" id="convergenceSvg" viewBox="0 0 540 190" role="img" aria-label="Pass 1 to Pass 4 Closed-Loop Convergence Curve"></svg>
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <h3>
+              <span>Dihedral Angle Distribution (0&deg;&ndash;180&deg;)</span>
+              <span class="legend-inline">
+                <span class="leg-dot"><i style="background:#ff944d;"></i>Pass 1</span>
+                <span class="leg-dot"><i style="background:#5ec2ff;"></i>Pass 4</span>
+              </span>
+            </h3>
+            <div class="chart-box" style="padding:8px 10px;">
+              <svg class="chart-svg" id="dihedralSvg" viewBox="0 0 540 135" role="img" aria-label="Mesh Dihedral Angle Histogram"></svg>
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <h3>
+              <span>Atomic Rollback &amp; Learning Ledger (AP-R07)</span>
+              <span class="chip ok" id="ledgerStatusChip">Atomic Guard Active</span>
+            </h3>
+            <div class="table-scroll">
+              <table class="m-table">
+                <thead>
+                  <tr>
+                    <th>Pass</th>
+                    <th>Mutation Applied</th>
+                    <th style="text-align:right;">Score</th>
+                    <th style="text-align:right;">Clips</th>
+                    <th style="text-align:right;">Gnd mm</th>
+                    <th>Verdict</th>
+                  </tr>
+                </thead>
+                <tbody id="rollbackTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span><strong>Metrology Lab</strong> &middot; Zero-Dependency Offline CV &amp; 3D Mesh Quality Bench &middot; Part of <a href="index.html">Game Rendering Lexicon</a></span>
+    <span>Runs 100% locally in browser Canvas2D &middot; No external CDN or server required</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+     1. PRESETS & ALLOWANCE PROFILES
+     ========================================================================= */
+  const PRESETS = [
+    {
+      id: 'p01',
+      num: 'PAIR 01',
+      title: 'Basalt Canyon Arch',
+      sub: 'vs. Arctic Aurora Remix',
+      refUrl: 'capstone_showcase/photos/01_ue55_rain_basalt_canyon_arch.jpg',
+      candUrl: 'capstone_showcase/remixes/remix_01_basalt_arch_frozen_aurora.jpg',
+      refName: '01_ue55_rain_basalt_canyon_arch.jpg',
+      candName: 'remix_01_basalt_arch_frozen_aurora.jpg',
+      defaultCalibM: 24.0,
+      linkedMeshId: 'basalt_arch',
+      recommendedMode: 'remix'
+    },
+    {
+      id: 'p02',
+      num: 'PAIR 02',
+      title: 'Nocturnal GT3 Street',
+      sub: 'vs. Brushed Bronze Sunset',
+      refUrl: 'capstone_showcase/photos/02_cinema_35mm_nocturnal_rain_street_gt.jpg',
+      candUrl: 'capstone_showcase/remixes/remix_02_gt_car_brushed_bronze_golden_hour.jpg',
+      refName: '02_cinema_35mm_nocturnal_rain_street_gt.jpg',
+      candName: 'remix_02_gt_car_brushed_bronze_golden_hour.jpg',
+      defaultCalibM: 4.52,
+      linkedMeshId: 'gt3_chassis',
+      recommendedMode: 'remix'
+    },
+    {
+      id: 'p03',
+      num: 'PAIR 03',
+      title: 'Digital Human Portrait',
+      sub: 'vs. Cyber Rain Neon',
+      refUrl: 'capstone_showcase/photos/03_high_craft_digital_human_vtuber_studio.jpg',
+      candUrl: 'capstone_showcase/remixes/remix_03_portrait_cyber_rain_neon_relight.jpg',
+      refName: '03_high_craft_digital_human_vtuber_studio.jpg',
+      candName: 'remix_03_portrait_cyber_rain_neon_relight.jpg',
+      defaultCalibM: 0.48,
+      linkedMeshId: 'gt3_chassis',
+      recommendedMode: 'remix'
+    },
+    {
+      id: 'p04',
+      num: 'PAIR 04',
+      title: 'Fernwater Twilight',
+      sub: 'vs. Autumn Maple Remix',
+      refUrl: 'capstone_showcase/photos/04_fernwater_bioluminescent_creek_twilight.jpg',
+      candUrl: 'capstone_showcase/remixes/remix_04_fernwater_autumn_golden_amber.jpg',
+      refName: '04_fernwater_bioluminescent_creek_twilight.jpg',
+      candName: 'remix_04_fernwater_autumn_golden_amber.jpg',
+      defaultCalibM: 12.5,
+      linkedMeshId: 'basalt_arch',
+      recommendedMode: 'remix'
+    },
+    {
+      id: 'p05',
+      num: 'PAIR 05',
+      title: 'Alien Ocean World',
+      sub: 'vs. Volcanic Eclipse',
+      refUrl: 'capstone_showcase/photos/05_space_explorer_alien_ocean_world.jpg',
+      candUrl: 'capstone_showcase/remixes/remix_05_alien_ocean_volcanic_eclipse.jpg',
+      refName: '05_space_explorer_alien_ocean_world.jpg',
+      candName: 'remix_05_alien_ocean_volcanic_eclipse.jpg',
+      defaultCalibM: 68.0,
+      linkedMeshId: 'f22_aero',
+      recommendedMode: 'remix'
+    },
+    {
+      id: 'p06',
+      num: 'PAIR 06',
+      title: 'Wet Hairpin Race',
+      sub: 'vs. Midnight Storm F1',
+      refUrl: 'capstone_showcase/photos/06_full_race_wet_hairpin_cinematic.jpg',
+      candUrl: 'capstone_showcase/remixes/remix_06_wet_hairpin_cyber_night_rain_f1.jpg',
+      refName: '06_full_race_wet_hairpin_cinematic.jpg',
+      candName: 'remix_06_wet_hairpin_cyber_night_rain_f1.jpg',
+      defaultCalibM: 5.15,
+      linkedMeshId: 'gt3_chassis',
+      recommendedMode: 'remix'
+    }
+  ];
+
+  const ALLOWANCE_MODES = {
+    strict: {
+      name: 'Strict Photoreal Match',
+      desc: 'Enforces tight physical tolerances across all 6 axes including OKLab chroma, luminance shadow floor, and specular dynamic range.',
+      weights: { prop: 18, contour: 16, angle: 16, tex: 18, color: 20, mesh: 12 },
+      colorDeltaCap: 0.06,
+      allowStyleRelight: false
+    },
+    remix: {
+      name: 'Geometry-Locked Style Remix',
+      desc: 'Locks silhouette proportions, RDP contours, EOH angles & 3D zero-clipping while allowing intentional relighting & OKLab material/weather remix shifts.',
+      weights: { prop: 24, contour: 22, angle: 21, tex: 14, color: 5, mesh: 14 },
+      colorDeltaCap: 0.28,
+      allowStyleRelight: true
+    },
+    custom: {
+      name: 'Custom Weights',
+      desc: 'User-defined 6-axis priority weights recomputing composite metrology grade and ranked prescriptions in real time.',
+      weights: { prop: 22, contour: 20, angle: 20, tex: 16, color: 7, mesh: 15 },
+      colorDeltaCap: 0.14,
+      allowStyleRelight: false
+    }
+  };
+
+  /* =========================================================================
+     2. EMBEDDED 3D MESH METROLOGY DATASET (FALLBACK + MERGE TARGET FOR LIVE JSON)
+     ========================================================================= */
+  const EMBEDDED_METROLOGY_REPORT = {
+    schema_version: '2.1',
+    source: 'Embedded Reference Benchmark (Pass 1 -> Pass 4 Closed-Loop)',
+    assets: [
+      {
+        id: 'gt3_chassis',
+        name: 'Nocturnal GT3 Chassis & Aero',
+        triangles: 148420,
+        subAssemblies: 44,
+        fasteners: 2180,
+        pass1: {
+          score: 64.2,
+          clipCount: 142,
+          maxPenetrationMm: 14.8,
+          groundErrorMm: -6.4,
+          watertightPct: 98.4,
+          dihedralBins: [28.4, 21.6, 13.8, 10.2, 8.9, 6.4, 4.1, 2.5, 1.8, 1.1, 0.7, 0.5],
+          hotspots: [
+            { pair: 'Tire_FL <-> Fender_Liner_FL', clips: 58, penMm: 14.8, groundMm: -6.4, xyz: [-0.88, 0.34, 1.38], action: 'Lift suspension +6.6mm Y & offset wheel arch +15.2mm radial', status: 'CLIP_FAIL' },
+            { pair: 'Tire_FR <-> Brake_Duct_FR', clips: 34, penMm: 9.2, groundMm: -6.1, xyz: [0.87, 0.31, 1.36], action: 'Retract carbon brake scoop -10.0mm X toward spindle', status: 'CLIP_FAIL' },
+            { pair: 'Diffuser_Fin_R <-> Exhaust_Tip_R', clips: 29, penMm: 7.6, groundMm: 0.4, xyz: [0.42, 0.19, -2.14], action: 'Bevel diffuser strake & widen exhaust thermal collar +8.2mm', status: 'CLIP_FAIL' },
+            { pair: 'Front_Splitter_Stay <-> Chin_Bumper', clips: 14, penMm: 4.1, groundMm: 0.0, xyz: [0.31, 0.14, 2.18], action: 'Re-anchor clevis bracket flush to lower fascia normal', status: 'CLIP_FAIL' },
+            { pair: 'Bucket_Seat_Rail <-> Rear_Bulkhead', clips: 7, penMm: 2.3, groundMm: 0.0, xyz: [-0.36, 0.52, -0.44], action: 'Shift seat rail +3.5mm Z & verify cockpit clearance', status: 'MONITOR' }
+          ],
+          aabbLabels: ['Chassis', 'Tire_FL', 'Fender_FL', 'Diffuser', 'Exhaust', 'Splitter', 'Cockpit'],
+          aabbMatrix: [
+            [0, 12.0, 2.1, 3.4, 14.0, 1.8, 2.5],
+            [12.0, 0, -14.8, 99.0, 99.0, 42.0, 99.0],
+            [2.1, -14.8, 0, 99.0, 99.0, 4.2, 68.0],
+            [3.4, 99.0, 99.0, 0, -7.6, 99.0, 84.0],
+            [14.0, 99.0, 99.0, -7.6, 0, 99.0, 91.0],
+            [1.8, 42.0, 4.2, 99.0, 99.0, 0, 99.0],
+            [2.5, 99.0, 68.0, 84.0, 91.0, 99.0, 0]
+          ]
+        },
+        pass4: {
+          score: 97.4,
+          clipCount: 0,
+          maxPenetrationMm: 0.0,
+          groundErrorMm: 0.18,
+          watertightPct: 100.0,
+          dihedralBins: [34.2, 24.8, 14.4, 9.8, 7.6, 4.8, 2.4, 1.2, 0.5, 0.2, 0.1, 0.0],
+          hotspots: [
+            { pair: 'Tire_FL <-> Fender_Liner_FL', clips: 0, penMm: 0.0, groundMm: 0.18, xyz: [-0.88, 0.35, 1.38], action: 'Wheel arch cleared (+8.4mm travel margin), tire flush on asphalt', status: 'RESOLVED' },
+            { pair: 'Tire_FR <-> Brake_Duct_FR', clips: 0, penMm: 0.0, groundMm: 0.16, xyz: [0.87, 0.32, 1.36], action: 'Brake duct shifted inboard; full-lock steering sweep verified', status: 'RESOLVED' },
+            { pair: 'Diffuser_Fin_R <-> Exhaust_Tip_R', clips: 0, penMm: 0.0, groundMm: 0.22, xyz: [0.42, 0.19, -2.14], action: 'Thermal clearance ring +6.4mm verified (zero tri-tri hits)', status: 'RESOLVED' },
+            { pair: 'Front_Splitter_Stay <-> Chin_Bumper', clips: 0, penMm: 0.0, groundMm: 0.0, xyz: [0.31, 0.14, 2.18], action: 'Clevis seated to surface tangent with 1.4mm gasket gap', status: 'RESOLVED' },
+            { pair: 'Bucket_Seat_Rail <-> Rear_Bulkhead', clips: 0, penMm: 0.0, groundMm: 0.0, xyz: [-0.36, 0.52, -0.44], action: 'Interior rail seated (+4.1mm bulkhead clearance)', status: 'RESOLVED' }
+          ],
+          aabbLabels: ['Chassis', 'Tire_FL', 'Fender_FL', 'Diffuser', 'Exhaust', 'Splitter', 'Cockpit'],
+          aabbMatrix: [
+            [0, 14.5, 5.4, 6.2, 15.8, 5.2, 6.0],
+            [14.5, 0, 8.4, 99.0, 99.0, 46.0, 99.0],
+            [5.4, 8.4, 0, 99.0, 99.0, 7.5, 68.0],
+            [6.2, 99.0, 99.0, 0, 6.4, 99.0, 84.0],
+            [15.8, 99.0, 99.0, 6.4, 0, 99.0, 91.0],
+            [5.2, 46.0, 7.5, 99.0, 99.0, 0, 99.0],
+            [6.0, 99.0, 68.0, 84.0, 91.0, 99.0, 0]
+          ]
+        },
+        passes: [
+          { pass: 'Pass 1', mutation: 'Baseline raw assembly audit (Möller Tri-Tri + contact raycast)', score: 64.2, clips: 142, groundMm: -6.4, verdict: 'BASELINE' },
+          { pass: 'Pass 2a', mutation: 'Ground-snap wheels (+6.6mm Y) + fender radial clearance +15.2mm', score: 83.6, clips: 43, groundMm: 0.24, verdict: 'COMMITTED' },
+          { pass: 'Pass 2b', mutation: 'Aggressive global shrink-wrap (-1.8% hull scale) [regression test]', score: 74.1, clips: 51, groundMm: 4.8, verdict: 'ROLLED BACK' },
+          { pass: 'Pass 3', mutation: 'Targeted diffuser collar bevel + brake scoop retraction + splitter clevis', score: 92.8, clips: 7, groundMm: 0.20, verdict: 'COMMITTED' },
+          { pass: 'Pass 4', mutation: 'Cockpit bulkhead rail shift + curvature smoothing (zero folded tris)', score: 97.4, clips: 0, groundMm: 0.18, verdict: 'COMMITTED' }
+        ]
+      },
+      {
+        id: 'basalt_arch',
+        name: 'Basalt Canyon Arch & Columns',
+        triangles: 184960,
+        subAssemblies: 38,
+        fasteners: 1640,
+        pass1: {
+          score: 68.9,
+          clipCount: 96,
+          maxPenetrationMm: 38.4,
+          groundErrorMm: -18.2,
+          watertightPct: 97.9,
+          dihedralBins: [22.1, 19.4, 16.5, 12.1, 10.4, 7.6, 5.1, 3.0, 1.9, 1.0, 0.6, 0.3],
+          hotspots: [
+            { pair: 'Arch_Keystone_C <-> West_Buttress', clips: 42, penMm: 38.4, groundMm: 0.0, xyz: [-2.40, 8.92, 0.15], action: 'Boolean seam weld & hex-column joint realignment +40mm', status: 'CLIP_FAIL' },
+            { pair: 'Basalt_HexCluster_04 <-> Wet_Riverbed', clips: 31, penMm: 22.1, groundMm: -18.2, xyz: [4.12, 0.02, -3.60], action: 'Project column plinths to heightfield spline (+18.4mm Y)', status: 'CLIP_FAIL' },
+            { pair: 'Wet_Moss_Cap_02 <-> Overhang_Lip', clips: 15, penMm: 11.5, groundMm: 0.0, xyz: [0.64, 9.84, 0.88], action: 'Conform displacement shell along outward vertex normal', status: 'CLIP_FAIL' },
+            { pair: 'Waterfall_Sheet <-> Basalt_Ledge_E', clips: 8, penMm: 6.8, groundMm: 0.0, xyz: [6.80, 4.10, -1.25], action: 'Offset fluid ribbon +9.0mm forward of cliff face', status: 'MONITOR' }
+          ],
+          aabbLabels: ['Keystone', 'Buttress_W', 'Buttress_E', 'HexCluster', 'Riverbed', 'MossCap'],
+          aabbMatrix: [
+            [0, -38.4, 4.8, 99.0, 99.0, -11.5],
+            [-38.4, 0, 99.0, 14.0, 2.4, 24.0],
+            [4.8, 99.0, 0, 8.6, 3.2, 18.0],
+            [99.0, 14.0, 8.6, 0, -22.1, 99.0],
+            [99.0, 2.4, 3.2, -22.1, 0, 99.0],
+            [-11.5, 24.0, 18.0, 99.0, 99.0, 0]
+          ]
+        },
+        pass4: {
+          score: 96.8,
+          clipCount: 0,
+          maxPenetrationMm: 0.0,
+          groundErrorMm: 0.42,
+          watertightPct: 100.0,
+          dihedralBins: [27.5, 22.4, 16.9, 11.8, 9.6, 6.2, 3.2, 1.4, 0.6, 0.3, 0.1, 0.0],
+          hotspots: [
+            { pair: 'Arch_Keystone_C <-> West_Buttress', clips: 0, penMm: 0.0, groundMm: 0.0, xyz: [-2.40, 8.96, 0.15], action: 'Manifold dual-contour weld completed (0 interpenetrations)', status: 'RESOLVED' },
+            { pair: 'Basalt_HexCluster_04 <-> Wet_Riverbed', clips: 0, penMm: 0.0, groundMm: 0.42, xyz: [4.12, 0.04, -3.60], action: 'Plinth bases seated to riverbed DEM within 0.42mm', status: 'RESOLVED' },
+            { pair: 'Wet_Moss_Cap_02 <-> Overhang_Lip', clips: 0, penMm: 0.0, groundMm: 0.0, xyz: [0.64, 9.86, 0.88], action: 'Normal-offset moss shell locked (+4.8mm clean contact)', status: 'RESOLVED' },
+            { pair: 'Waterfall_Sheet <-> Basalt_Ledge_E', clips: 0, penMm: 0.0, groundMm: 0.0, xyz: [6.80, 4.10, -1.24], action: 'Fluid curtain offset verified free of ledge Z-fight', status: 'RESOLVED' }
+          ],
+          aabbLabels: ['Keystone', 'Buttress_W', 'Buttress_E', 'HexCluster', 'Riverbed', 'MossCap'],
+          aabbMatrix: [
+            [0, 5.2, 6.4, 99.0, 99.0, 4.8],
+            [5.2, 0, 99.0, 14.0, 5.8, 24.0],
+            [6.4, 99.0, 0, 8.6, 6.1, 18.0],
+            [99.0, 14.0, 8.6, 0, 5.4, 99.0],
+            [99.0, 5.8, 6.1, 5.4, 0, 99.0],
+            [4.8, 24.0, 18.0, 99.0, 99.0, 0]
+          ]
+        },
+        passes: [
+          { pass: 'Pass 1', mutation: 'Raw photogrammetry + procedural basalt column merge', score: 68.9, clips: 96, groundMm: -18.2, verdict: 'BASELINE' },
+          { pass: 'Pass 2a', mutation: 'Heightfield base projection + keystone seam remesh', score: 85.4, clips: 23, groundMm: 0.55, verdict: 'COMMITTED' },
+          { pass: 'Pass 2b', mutation: 'Coarse Laplacian smooth (5 iter) flattened basalt edges', score: 78.2, clips: 19, groundMm: 1.90, verdict: 'ROLLED BACK' },
+          { pass: 'Pass 3', mutation: 'Normal-projected moss shell + waterfall curtain clearance', score: 94.1, clips: 4, groundMm: 0.48, verdict: 'COMMITTED' },
+          { pass: 'Pass 4', mutation: 'Crease-preserving QEF snap + micro-rivet fracture pass', score: 96.8, clips: 0, groundMm: 0.42, verdict: 'COMMITTED' }
+        ]
+      },
+      {
+        id: 'f22_aero',
+        name: 'F-22 Aerostructure & 2D Thrust Nozzle',
+        triangles: 214680,
+        subAssemblies: 52,
+        fasteners: 3420,
+        pass1: {
+          score: 61.5,
+          clipCount: 184,
+          maxPenetrationMm: 11.4,
+          groundErrorMm: -4.9,
+          watertightPct: 98.1,
+          dihedralBins: [31.0, 22.8, 13.2, 9.6, 7.9, 5.8, 3.8, 2.3, 1.6, 1.0, 0.6, 0.4],
+          hotspots: [
+            { pair: 'Nozzle_Petal_12 <-> Aft_Fairing_L', clips: 64, penMm: 11.4, groundMm: 0.0, xyz: [-0.62, 0.04, -7.85], action: 'Clamp vector pitch hinge + recalibrate 20-petal spline', status: 'CLIP_FAIL' },
+            { pair: 'Canopy_Bow <-> Cockpit_Coaming', clips: 48, penMm: 6.9, groundMm: 0.0, xyz: [0.00, 1.18, 3.92], action: 'Align Fresnel canopy sill gasket (+7.2mm Z seal)', status: 'CLIP_FAIL' },
+            { pair: 'Main_Gear_Tire_L <-> Deck_Plate', clips: 41, penMm: 4.9, groundMm: -4.9, xyz: [-1.72, 0.00, -0.65], action: 'Compress oleo strut +5.0mm & seat tire contact patch', status: 'CLIP_FAIL' },
+            { pair: 'HUD_Combiner <-> Canopy_Glass', clips: 31, penMm: 5.2, groundMm: 0.0, xyz: [0.00, 1.09, 4.46], action: 'Lower HUD housing -6.5mm Y inside optical clearance cone', status: 'CLIP_FAIL' }
+          ],
+          aabbLabels: ['Fuselage', 'Canopy', 'HUD', 'Nozzle_L', 'AftFairing', 'MainGear'],
+          aabbMatrix: [
+            [0, -6.9, 8.4, 4.2, 2.8, 6.0],
+            [-6.9, 0, -5.2, 99.0, 99.0, 99.0],
+            [8.4, -5.2, 0, 99.0, 99.0, 99.0],
+            [4.2, 99.0, 99.0, 0, -11.4, 99.0],
+            [2.8, 99.0, 99.0, -11.4, 0, 52.0],
+            [6.0, 99.0, 99.0, 99.0, 52.0, 0]
+          ]
+        },
+        pass4: {
+          score: 98.2,
+          clipCount: 0,
+          maxPenetrationMm: 0.0,
+          groundErrorMm: 0.11,
+          watertightPct: 100.0,
+          dihedralBins: [37.4, 25.1, 14.2, 8.8, 6.7, 4.1, 2.0, 1.0, 0.4, 0.2, 0.1, 0.0],
+          hotspots: [
+            { pair: 'Nozzle_Petal_12 <-> Aft_Fairing_L', clips: 0, penMm: 0.0, groundMm: 0.0, xyz: [-0.62, 0.04, -7.85], action: 'All 20 articulated petals verified across +/-20 deg pitch sweep', status: 'RESOLVED' },
+            { pair: 'Canopy_Bow <-> Cockpit_Coaming', clips: 0, penMm: 0.0, groundMm: 0.0, xyz: [0.00, 1.18, 3.93], action: 'Fresnel gold-tint canopy sill seated (+2.2mm elastomer seal)', status: 'RESOLVED' },
+            { pair: 'Main_Gear_Tire_L <-> Deck_Plate', clips: 0, penMm: 0.0, groundMm: 0.11, xyz: [-1.72, 0.00, -0.65], action: 'Oleo strut & flattened tire contact patch flush within 0.11mm', status: 'RESOLVED' },
+            { pair: 'HUD_Combiner <-> Canopy_Glass', clips: 0, penMm: 0.0, groundMm: 0.0, xyz: [0.00, 1.08, 4.46], action: 'HUD optical assembly cleared (+8.6mm glass gap)', status: 'RESOLVED' }
+          ],
+          aabbLabels: ['Fuselage', 'Canopy', 'HUD', 'Nozzle_L', 'AftFairing', 'MainGear'],
+          aabbMatrix: [
+            [0, 5.6, 9.2, 6.8, 5.4, 7.2],
+            [5.6, 0, 8.6, 99.0, 99.0, 99.0],
+            [9.2, 8.6, 0, 99.0, 99.0, 99.0],
+            [6.8, 99.0, 99.0, 0, 6.1, 99.0],
+            [5.4, 99.0, 99.0, 6.1, 0, 52.0],
+            [7.2, 99.0, 99.0, 99.0, 52.0, 0]
+          ]
+        },
+        passes: [
+          { pass: 'Pass 1', mutation: 'Initial CAD-to-subdivision airframe assembly + 3,420 rivets', score: 61.5, clips: 184, groundMm: -4.9, verdict: 'BASELINE' },
+          { pass: 'Pass 2a', mutation: '20-petal thrust vector clearance + oleo strut ground-snap', score: 81.9, clips: 79, groundMm: 0.15, verdict: 'COMMITTED' },
+          { pass: 'Pass 2b', mutation: 'Auto-decimate internal turbine fan (lost silhouette sharpness)', score: 75.3, clips: 62, groundMm: 0.15, verdict: 'ROLLED BACK' },
+          { pass: 'Pass 3', mutation: 'Canopy coaming sill re-seat + HUD combiner clearance cone', score: 94.6, clips: 6, groundMm: 0.12, verdict: 'COMMITTED' },
+          { pass: 'Pass 4', mutation: 'Micro-hinge constraint lock + zero-degeneracy dihedral polish', score: 98.2, clips: 0, groundMm: 0.11, verdict: 'COMMITTED' }
+        ]
+      }
+    ]
+  };
+
+  /* =========================================================================
+     3. GLOBAL WORKBENCH STATE
+     ========================================================================= */
+  const state = {
+    presetId: PRESETS[0].id,
+    mode: 'remix',
+    weights: { ...ALLOWANCE_MODES.remix.weights },
+    tool: 'inspect',      // inspect | ruler | protractor | calibrate
+    view: 'dual',         // dual | wipe | diff
+    wipePct: 50,
+    maskMode: 'auto',
+    rdpEps: 4.5,
+    maxCorners: 48,
+    overlays: {
+      bbox: true,
+      contour: true,
+      corners: true,
+      pca: true,
+      sobel: false,
+      marks: true
+    },
+    ref: { img: null, name: '', width: 0, height: 0, metrics: null, videoEl: null, tainted: false },
+    cand: { img: null, name: '', width: 0, height: 0, metrics: null, videoEl: null, tainted: false },
+    comparison: null,
+    prescriptions: [],
+    calib: { pxPerUnit: null, unit: 'm', refLength: 4.52 },
+    marks: [],            // { type: 'ruler'|'protractor', side: 'ref'|'cand', pts: [{x,y}...] }
+    pendingPts: [],       // in-progress clicks on { side, x, y }
+    pendingSide: null,
+    meshReport: EMBEDDED_METROLOGY_REPORT,
+    activeMeshId: EMBEDDED_METROLOGY_REPORT.assets[0].id,
+    meshPassView: 'pass4',
+    liveJsonLoaded: false
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  /* =========================================================================
+     4. COLOR & MATH UTILITIES (BJORN OTTOSSON EXACT OKLAB)
+     ========================================================================= */
+  function srgbToLinear(c) {
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }
+
+  function rgbToOklab(r8, g8, b8) {
+    const r = srgbToLinear(r8 / 255);
+    const g = srgbToLinear(g8 / 255);
+    const b = srgbToLinear(b8 / 255);
+    const l = 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b;
+    const m = 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b;
+    const s = 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b;
+    const l_ = Math.cbrt(Math.max(0, l));
+    const m_ = Math.cbrt(Math.max(0, m));
+    const s_ = Math.cbrt(Math.max(0, s));
+    const L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
+    const a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
+    const bv = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
+    return { L, a, b: bv, C: Math.hypot(a, bv) };
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  function circularAngleDelta180(a, b) {
+    const d = Math.abs((((a - b) % 180) + 180) % 180);
+    return d > 90 ? 180 - d : d;
+  }
+
+  /* Separable box sum over radius R for fast O(N) filtering */
+  function boxFilterFloat(src, w, h, radius) {
+    const tmp = new Float32Array(w * h);
+    const dst = new Float32Array(w * h);
+    const win = radius * 2 + 1;
+    // Horizontal
+    for (let y = 0; y < h; y++) {
+      const row = y * w;
+      let acc = 0;
+      for (let k = -radius; k <= radius; k++) {
+        acc += src[row + clamp(k, 0, w - 1)];
+      }
+      for (let x = 0; x < w; x++) {
+        tmp[row + x] = acc / win;
+        const xSub = clamp(x - radius, 0, w - 1);
+        const xAdd = clamp(x + radius + 1, 0, w - 1);
+        acc += src[row + xAdd] - src[row + xSub];
+      }
+    }
+    // Vertical
+    for (let x = 0; x < w; x++) {
+      let acc = 0;
+      for (let k = -radius; k <= radius; k++) {
+        acc += tmp[clamp(k, 0, h - 1) * w + x];
+      }
+      for (let y = 0; y < h; y++) {
+        dst[y * w + x] = acc / win;
+        const ySub = clamp(y - radius, 0, h - 1);
+        const yAdd = clamp(y + radius + 1, 0, h - 1);
+        acc += tmp[yAdd * w + x] - tmp[ySub * w + x];
+      }
+    }
+    return dst;
+  }
+
+  function otsuThreshold(values) {
+    const hist = new Uint32Array(256);
+    const n = values.length;
+    for (let i = 0; i < n; i++) {
+      hist[clamp((values[i] * 255) | 0, 0, 255)]++;
+    }
+    let sum = 0;
+    for (let i = 0; i < 256; i++) sum += i * hist[i];
+    let sumB = 0;
+    let wB = 0;
+    let maxVar = -1;
+    let bestT = 128;
+    for (let t = 0; t < 256; t++) {
+      wB += hist[t];
+      if (wB === 0) continue;
+      const wF = n - wB;
+      if (wF === 0) break;
+      sumB += t * hist[t];
+      const mB = sumB / wB;
+      const mF = (sum - sumB) / wF;
+      const diff = mB - mF;
+      const between = wB * wF * diff * diff;
+      if (between > maxVar) {
+        maxVar = between;
+        bestT = t;
+      }
+    }
+    return bestT / 255;
+  }
+
+  /* =========================================================================
+     5. REAL CLIENT-SIDE COMPUTER VISION ENGINE
+     ========================================================================= */
+  const workCanvas = document.createElement('canvas');
+  const workCtx = workCanvas.getContext('2d', { willReadFrequently: true });
+
+  function extractAnalysisImageData(imgEl) {
+    const natW = imgEl.naturalWidth || imgEl.videoWidth || imgEl.width || 640;
+    const natH = imgEl.naturalHeight || imgEl.videoHeight || imgEl.height || 360;
+    const maxDim = 320;
+    const scale = Math.min(1, maxDim / Math.max(natW, natH));
+    const w = Math.max(64, Math.round(natW * scale));
+    const h = Math.max(48, Math.round(natH * scale));
+    workCanvas.width = w;
+    workCanvas.height = h;
+    workCtx.clearRect(0, 0, w, h);
+    workCtx.drawImage(imgEl, 0, 0, w, h);
+    const imageData = workCtx.getImageData(0, 0, w, h);
+    return { imageData, w, h, natW, natH };
+  }
+
+  /* Morphological 3x3 close (dilate -> erode) */
+  function morphClose(mask, w, h) {
+    const dil = new Uint8Array(w * h);
+    for (let y = 1; y < h - 1; y++) {
+      const r = y * w;
+      for (let x = 1; x < w - 1; x++) {
+        let on = 0;
+        for (let dy = -1; dy <= 1 && !on; dy++) {
+          const rr = (y + dy) * w;
+          for (let dx = -1; dx <= 1; dx++) {
+            if (mask[rr + x + dx]) { on = 1; break; }
+          }
+        }
+        dil[r + x] = on;
+      }
+    }
+    const ero = new Uint8Array(w * h);
+    for (let y = 1; y < h - 1; y++) {
+      const r = y * w;
+      for (let x = 1; x < w - 1; x++) {
+        let all = 1;
+        for (let dy = -1; dy <= 1 && all; dy++) {
+          const rr = (y + dy) * w;
+          for (let dx = -1; dx <= 1; dx++) {
+            if (!dil[rr + x + dx]) { all = 0; break; }
+          }
+        }
+        ero[r + x] = all;
+      }
+    }
+    return ero;
+  }
+
+  /* Extract largest connected component via iterative BFS */
+  function extractLargestComponent(mask, w, h) {
+    const n = w * h;
+    const visited = new Uint8Array(n);
+    const queue = new Int32Array(n);
+    let bestSize = 0;
+    let bestStart = -1;
+    let bestMask = null;
+
+    for (let i = 0; i < n; i++) {
+      if (!mask[i] || visited[i]) continue;
+      let head = 0;
+      let tail = 0;
+      queue[tail++] = i;
+      visited[i] = 1;
+      while (head < tail) {
+        const idx = queue[head++];
+        const x = idx % w;
+        const y = (idx / w) | 0;
+        if (x > 0) { const ni = idx - 1; if (mask[ni] && !visited[ni]) { visited[ni] = 1; queue[tail++] = ni; } }
+        if (x < w - 1) { const ni = idx + 1; if (mask[ni] && !visited[ni]) { visited[ni] = 1; queue[tail++] = ni; } }
+        if (y > 0) { const ni = idx - w; if (mask[ni] && !visited[ni]) { visited[ni] = 1; queue[tail++] = ni; } }
+        if (y < h - 1) { const ni = idx + w; if (mask[ni] && !visited[ni]) { visited[ni] = 1; queue[tail++] = ni; } }
+      }
+      if (tail > bestSize) {
+        bestSize = tail;
+        bestStart = i;
+      }
+    }
+
+    bestMask = new Uint8Array(n);
+    if (bestStart < 0) return { mask: bestMask, area: 0 };
+    // Re-BFS from bestStart to fill bestMask
+    let head = 0;
+    let tail = 0;
+    queue[tail++] = bestStart;
+    bestMask[bestStart] = 1;
+    while (head < tail) {
+      const idx = queue[head++];
+      const x = idx % w;
+      const y = (idx / w) | 0;
+      if (x > 0) { const ni = idx - 1; if (mask[ni] && !bestMask[ni]) { bestMask[ni] = 1; queue[tail++] = ni; } }
+      if (x < w - 1) { const ni = idx + 1; if (mask[ni] && !bestMask[ni]) { bestMask[ni] = 1; queue[tail++] = ni; } }
+      if (y > 0) { const ni = idx - w; if (mask[ni] && !bestMask[ni]) { bestMask[ni] = 1; queue[tail++] = ni; } }
+      if (y < h - 1) { const ni = idx + w; if (mask[ni] && !bestMask[ni]) { bestMask[ni] = 1; queue[tail++] = ni; } }
+    }
+    return { mask: bestMask, area: tail };
+  }
+
+  /* Moore-Neighbor outer boundary tracer on 1px-padded binary mask */
+  function traceMooreContour(fgMask, w, h) {
+    const pw = w + 2;
+    const ph = h + 2;
+    const pad = new Uint8Array(pw * ph);
+    let sx = -1;
+    let sy = -1;
+    for (let y = 0; y < h; y++) {
+      const srcRow = y * w;
+      const dstRow = (y + 1) * pw + 1;
+      for (let x = 0; x < w; x++) {
+        if (fgMask[srcRow + x]) {
+          pad[dstRow + x] = 1;
+          if (sy < 0) { sx = x + 1; sy = y + 1; }
+        }
+      }
+    }
+    if (sx < 0) return [];
+
+    // Clockwise 8-neighbors: W, NW, N, NE, E, SE, S, SW
+    const dx = [-1, -1, 0, 1, 1, 1, 0, -1];
+    const dy = [0, -1, -1, -1, 0, 1, 1, 1];
+
+    const contour = [{ x: sx - 1, y: sy - 1 }];
+    let cx = sx;
+    let cy = sy;
+    let scanStart = 0; // West of (sx, sy) is guaranteed 0
+    const maxSteps = Math.min(6000, (w + h) * 8);
+
+    for (let step = 0; step < maxSteps; step++) {
+      let foundDir = -1;
+      for (let k = 0; k < 8; k++) {
+        const d = (scanStart + k) & 7;
+        const nx = cx + dx[d];
+        const ny = cy + dy[d];
+        if (pad[ny * pw + nx]) {
+          foundDir = d;
+          break;
+        }
+      }
+      if (foundDir < 0) break; // isolated single pixel
+      cx += dx[foundDir];
+      cy += dy[foundDir];
+      const nextScan = (foundDir & 1) ? ((foundDir + 5) & 7) : ((foundDir + 6) & 7);
+      if (cx === sx && cy === sy && step > 2) break;
+      contour.push({ x: cx - 1, y: cy - 1 });
+      scanStart = nextScan;
+    }
+    return contour;
+  }
+
+  /* Ramer-Douglas-Peucker polyline simplification */
+  function pointLineDist(p, a, b) {
+    const vx = b.x - a.x;
+    const vy = b.y - a.y;
+    const lenSq = vx * vx + vy * vy;
+    if (lenSq < 1e-9) return Math.hypot(p.x - a.x, p.y - a.y);
+    const t = clamp(((p.x - a.x) * vx + (p.y - a.y) * vy) / lenSq, 0, 1);
+    const px = a.x + t * vx;
+    const py = a.y + t * vy;
+    return Math.hypot(p.x - px, p.y - py);
+  }
+
+  function rdpOpen(pts, eps) {
+    if (pts.length <= 2) return pts.slice();
+    const keep = new Uint8Array(pts.length);
+    keep[0] = 1;
+    keep[pts.length - 1] = 1;
+    const stack = [[0, pts.length - 1]];
+    while (stack.length) {
+      const [s, e] = stack.pop();
+      let maxD = -1;
+      let idx = -1;
+      const a = pts[s];
+      const b = pts[e];
+      for (let i = s + 1; i < e; i++) {
+        const d = pointLineDist(pts[i], a, b);
+        if (d > maxD) { maxD = d; idx = i; }
+      }
+      if (maxD > eps && idx > s && idx < e) {
+        keep[idx] = 1;
+        stack.push([s, idx], [idx, e]);
+      }
+    }
+    const out = [];
+    for (let i = 0; i < pts.length; i++) if (keep[i]) out.push(pts[i]);
+    return out;
+  }
+
+  function rdpClosed(contour, eps) {
+    if (contour.length <= 4) return contour.slice();
+    let farIdx = 1;
+    let maxD = -1;
+    const p0 = contour[0];
+    for (let i = 1; i < contour.length; i++) {
+      const d = (contour[i].x - p0.x) ** 2 + (contour[i].y - p0.y) ** 2;
+      if (d > maxD) { maxD = d; farIdx = i; }
+    }
+    const halfA = rdpOpen(contour.slice(0, farIdx + 1), eps);
+    const halfB = rdpOpen(contour.slice(farIdx).concat([contour[0]]), eps);
+    const merged = halfA.slice(0, -1).concat(halfB.slice(0, -1));
+    return merged.length >= 3 ? merged : contour.slice(0, Math.min(contour.length, 6));
+  }
+
+  /* Main CV Analysis Pipeline for a single image */
+  function analyzeImage(imgEl, opts) {
+    const t0 = performance.now();
+    const { imageData, w, h, natW, natH } = extractAnalysisImageData(imgEl);
+    const data = imageData.data;
+    const n = w * h;
+
+    const luma = new Float32Array(n);
+    const labL = new Float32Array(n);
+    const labA = new Float32Array(n);
+    const labB = new Float32Array(n);
+    const lumaHist256 = new Uint32Array(256);
+
+    let sumR = 0, sumG = 0, sumB = 0;
+    let sumL = 0, sumA = 0, sumBv = 0, sumC = 0;
+
+    for (let i = 0; i < n; i++) {
+      const p = i * 4;
+      const r = data[p];
+      const g = data[p + 1];
+      const b = data[p + 2];
+      sumR += r; sumG += g; sumB += b;
+      const yv = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      luma[i] = yv;
+      lumaHist256[clamp((yv * 255) | 0, 0, 255)]++;
+      const ok = rgbToOklab(r, g, b);
+      labL[i] = ok.L;
+      labA[i] = ok.a;
+      labB[i] = ok.b;
+      sumL += ok.L;
+      sumA += ok.a;
+      sumBv += ok.b;
+      sumC += ok.C;
+    }
+
+    const meanR = sumR / n, meanG = sumG / n, meanB = sumB / n;
+    const meanL = sumL / n, meanA = sumA / n, meanBv = sumBv / n, meanC = sumC / n;
+
+    // Luminance percentiles (P05, P50, P95, P99) & Specular Kurtosis
+    const getPercentile = (q) => {
+      const target = n * q;
+      let acc = 0;
+      for (let b = 0; b < 256; b++) {
+        acc += lumaHist256[b];
+        if (acc >= target) return b / 255;
+      }
+      return 1.0;
+    };
+    const p05 = getPercentile(0.05);
+    const p50 = getPercentile(0.50);
+    const p95 = getPercentile(0.95);
+    const p99 = getPercentile(0.99);
+    const specRatio = p99 / Math.max(p50, 0.025);
+
+    let lumaMean = 0;
+    for (let i = 0; i < n; i++) lumaMean += luma[i];
+    lumaMean /= n;
+    let m2 = 0, m4 = 0;
+    for (let i = 0; i < n; i++) {
+      const d = luma[i] - lumaMean;
+      const d2 = d * d;
+      m2 += d2;
+      m4 += d2 * d2;
+    }
+    const lumaVar = Math.max(m2 / n, 1e-7);
+    const kurtosis = (m4 / n) / (lumaVar * lumaVar);
+
+    // 32-bin normalized luma distribution for plotting
+    const lumaBins32 = new Float32Array(32);
+    for (let b = 0; b < 256; b++) lumaBins32[b >> 3] += lumaHist256[b];
+    let maxBin32 = 1;
+    for (let b = 0; b < 32; b++) if (lumaBins32[b] > maxBin32) maxBin32 = lumaBins32[b];
+    for (let b = 0; b < 32; b++) lumaBins32[b] /= maxBin32;
+
+    // Sobel Gradients + 18-Bin EOH + High-Frequency Laplacian Energy
+    const gxArr = new Float32Array(n);
+    const gyArr = new Float32Array(n);
+    const magArr = new Float32Array(n);
+    const eoh = new Float32Array(18);
+    let maxMag = 1e-6;
+    let sumMag = 0;
+    let lapSum = 0;
+
+    for (let y = 1; y < h - 1; y++) {
+      const r0 = (y - 1) * w;
+      const r1 = y * w;
+      const r2 = (y + 1) * w;
+      for (let x = 1; x < w - 1; x++) {
+        const tl = luma[r0 + x - 1], tc = luma[r0 + x], tr = luma[r0 + x + 1];
+        const ml = luma[r1 + x - 1], mc = luma[r1 + x], mr = luma[r1 + x + 1];
+        const bl = luma[r2 + x - 1], bc = luma[r2 + x], br = luma[r2 + x + 1];
+        const gx = -tl + tr - 2 * ml + 2 * mr - bl + br;
+        const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
+        const mag = Math.hypot(gx, gy);
+        const idx = r1 + x;
+        gxArr[idx] = gx;
+        gyArr[idx] = gy;
+        magArr[idx] = mag;
+        if (mag > maxMag) maxMag = mag;
+        sumMag += mag;
+        lapSum += Math.abs(4 * mc - tc - bc - ml - mr);
+      }
+    }
+
+    const edgeFloor = Math.max(0.08, (sumMag / n) * 0.85);
+    let eohSum = 0;
+    for (let y = 1; y < h - 1; y++) {
+      const row = y * w;
+      for (let x = 1; x < w - 1; x++) {
+        const idx = row + x;
+        const m = magArr[idx];
+        if (m > edgeFloor) {
+          // Edge tangent angle in [0, 180): 0 = horizontal edge, 90 = vertical edge
+          const deg = ((Math.atan2(gyArr[idx], gxArr[idx]) * 180 / Math.PI) + 270) % 180;
+          const bin = Math.min(17, Math.floor(deg / 10));
+          eoh[bin] += m;
+          eohSum += m;
+        }
+      }
+    }
+    if (eohSum > 0) {
+      for (let b = 0; b < 18; b++) eoh[b] /= eohSum;
+    }
+
+    // Dominant EOH Peak Angle (weighted circular interpolation around top bin)
+    let topBin = 0;
+    for (let b = 1; b < 18; b++) if (eoh[b] > eoh[topBin]) topBin = b;
+    const dominantEohDeg = (topBin + 0.5) * 10;
+
+    // Shi-Tomasi Corner Detector (structure tensor smoothed 5x5)
+    const ixx = new Float32Array(n);
+    const iyy = new Float32Array(n);
+    const ixy = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const gx = gxArr[i];
+      const gy = gyArr[i];
+      ixx[i] = gx * gx;
+      iyy[i] = gy * gy;
+      ixy[i] = gx * gy;
+    }
+    const sxx = boxFilterFloat(ixx, w, h, 2);
+    const syy = boxFilterFloat(iyy, w, h, 2);
+    const sxy = boxFilterFloat(ixy, w, h, 2);
+    const cornerResp = new Float32Array(n);
+    let maxCornerResp = 1e-9;
+
+    for (let y = 4; y < h - 4; y++) {
+      const row = y * w;
+      for (let x = 4; x < w - 4; x++) {
+        const idx = row + x;
+        const a = sxx[idx], c = syy[idx], b = sxy[idx];
+        const disc = Math.sqrt(Math.max(0, (a - c) * (a - c) + 4 * b * b));
+        const lmin = 0.5 * ((a + c) - disc);
+        cornerResp[idx] = lmin;
+        if (lmin > maxCornerResp) maxCornerResp = lmin;
+      }
+    }
+
+    const candCorners = [];
+    const cornerThresh = maxCornerResp * 0.025;
+    for (let y = 5; y < h - 5; y++) {
+      const row = y * w;
+      for (let x = 5; x < w - 5; x++) {
+        const idx = row + x;
+        const v = cornerResp[idx];
+        if (v < cornerThresh) continue;
+        if (
+          v >= cornerResp[idx - 1] && v >= cornerResp[idx + 1] &&
+          v >= cornerResp[idx - w] && v >= cornerResp[idx + w] &&
+          v >= cornerResp[idx - w - 1] && v >= cornerResp[idx - w + 1] &&
+          v >= cornerResp[idx + w - 1] && v >= cornerResp[idx + w + 1]
+        ) {
+          candCorners.push({ x, y, r: v / maxCornerResp });
+        }
+      }
+    }
+    candCorners.sort((a, b) => b.r - a.r);
+    const corners = [];
+    const minDistSq = 9 * 9;
+    const maxK = opts.maxCorners || 48;
+    for (let i = 0; i < candCorners.length && corners.length < maxK; i++) {
+      const c = candCorners[i];
+      let tooClose = false;
+      for (let j = 0; j < corners.length; j++) {
+        const dx = c.x - corners[j].ax;
+        const dy = c.y - corners[j].ay;
+        if (dx * dx + dy * dy < minDistSq) { tooClose = true; break; }
+      }
+      if (!tooClose) {
+        corners.push({ x: c.x / w, y: c.y / h, ax: c.x, ay: c.y, strength: c.r });
+      }
+    }
+
+    // Foreground Mask Segmentation
+    const fgScore = new Float32Array(n);
+    if (opts.maskMode === 'edge') {
+      const smoothEdge = boxFilterFloat(magArr, w, h, 4);
+      let mx = 1e-6;
+      for (let i = 0; i < n; i++) if (smoothEdge[i] > mx) mx = smoothEdge[i];
+      for (let i = 0; i < n; i++) fgScore[i] = smoothEdge[i] / mx;
+    } else if (opts.maskMode === 'otsu') {
+      for (let i = 0; i < n; i++) fgScore[i] = luma[i];
+    } else {
+      // Auto Border-Color OKLab Distance + Edge Density + Gentle Center Prior
+      let bL = 0, bA = 0, bB = 0, bCnt = 0;
+      const bw = Math.max(3, Math.round(w * 0.05));
+      const bh = Math.max(3, Math.round(h * 0.05));
+      for (let y = 0; y < h; y++) {
+        const row = y * w;
+        const yEdge = y < bh || y >= h - bh;
+        for (let x = 0; x < w; x++) {
+          if (yEdge || x < bw || x >= w - bw) {
+            const idx = row + x;
+            bL += labL[idx]; bA += labA[idx]; bB += labB[idx];
+            bCnt++;
+          }
+        }
+      }
+      bL /= Math.max(1, bCnt);
+      bA /= Math.max(1, bCnt);
+      bB /= Math.max(1, bCnt);
+
+      const colDist = new Float32Array(n);
+      let maxCol = 1e-6;
+      for (let i = 0; i < n; i++) {
+        const d = Math.hypot(labL[i] - bL, (labA[i] - bA) * 2.2, (labB[i] - bB) * 2.2);
+        colDist[i] = d;
+        if (d > maxCol) maxCol = d;
+      }
+      const smoothCol = boxFilterFloat(colDist, w, h, 2);
+      const smoothEdge = boxFilterFloat(magArr, w, h, 3);
+      let maxSE = 1e-6;
+      for (let i = 0; i < n; i++) if (smoothEdge[i] > maxSE) maxSE = smoothEdge[i];
+      for (let y = 0; y < h; y++) {
+        const ny = (y / h - 0.5) * 2;
+        const row = y * w;
+        for (let x = 0; x < w; x++) {
+          const nx = (x / w - 0.5) * 2;
+          const idx = row + x;
+          const centerPrior = Math.exp(-0.55 * (nx * nx + ny * ny));
+          fgScore[idx] = clamp(0.54 * (smoothCol[idx] / maxCol) + 0.34 * (smoothEdge[idx] / maxSE) + 0.12 * centerPrior, 0, 1);
+        }
+      }
+    }
+
+    let thr = otsuThreshold(fgScore);
+    const rawMask = new Uint8Array(n);
+    let fgCount = 0;
+    let borderOn = 0;
+    let borderTotal = 0;
+    for (let y = 0; y < h; y++) {
+      const row = y * w;
+      const isBorderY = y < 4 || y >= h - 4;
+      for (let x = 0; x < w; x++) {
+        const idx = row + x;
+        const on = fgScore[idx] >= thr ? 1 : 0;
+        rawMask[idx] = on;
+        fgCount += on;
+        if (isBorderY || x < 4 || x >= w - 4) {
+          borderTotal++;
+          borderOn += on;
+        }
+      }
+    }
+    // For luminance Otsu, flip polarity if foreground dominates image borders
+    if (opts.maskMode === 'otsu' && borderOn / Math.max(1, borderTotal) > 0.55) {
+      fgCount = 0;
+      for (let i = 0; i < n; i++) {
+        rawMask[i] = rawMask[i] ? 0 : 1;
+        fgCount += rawMask[i];
+      }
+    }
+    // Guard against degenerate near-empty or full-frame mask
+    if (fgCount < n * 0.05 || fgCount > n * 0.90) {
+      const sorted = Array.from(fgScore).sort((a, b) => a - b);
+      thr = sorted[Math.floor(n * 0.62)];
+      for (let i = 0; i < n; i++) rawMask[i] = fgScore[i] >= thr ? 1 : 0;
+    }
+
+    const closedMask = morphClose(rawMask, w, h);
+    const { mask: fgMask, area: fgArea } = extractLargestComponent(closedMask, w, h);
+
+    // Bounding Box, Centroid, PCA Moments & Bilateral Symmetry
+    let minX = w, minY = h, maxX = 0, maxY = 0;
+    let sumX = 0, sumY = 0;
+    for (let y = 0; y < h; y++) {
+      const row = y * w;
+      for (let x = 0; x < w; x++) {
+        if (fgMask[row + x]) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+          sumX += x;
+          sumY += y;
+        }
+      }
+    }
+    if (fgArea === 0 || maxX <= minX || maxY <= minY) {
+      minX = Math.round(w * 0.15); maxX = Math.round(w * 0.85);
+      minY = Math.round(h * 0.15); maxY = Math.round(h * 0.85);
+      sumX = w * 0.5 * 100; sumY = h * 0.5 * 100;
+    }
+    const safeArea = Math.max(1, fgArea);
+    const cx = fgArea > 0 ? sumX / safeArea : w * 0.5;
+    const cy = fgArea > 0 ? sumY / safeArea : h * 0.5;
+    const bwPx = Math.max(1, maxX - minX + 1);
+    const bhPx = Math.max(1, maxY - minY + 1);
+    const normW = bwPx / w;
+    const normH = bhPx / h;
+    // True aspect ratio in original pixel space
+    const trueBw = normW * natW;
+    const trueBh = normH * natH;
+    const aspectWH = trueBw / Math.max(1, trueBh);
+    const fillRatio = fgArea / Math.max(1, bwPx * bhPx);
+
+    // PCA principal axis from foreground central moments
+    let mu20 = 0, mu02 = 0, mu11 = 0;
+    for (let y = minY; y <= maxY; y++) {
+      const dy = y - cy;
+      const row = y * w;
+      for (let x = minX; x <= maxX; x++) {
+        if (fgMask[row + x]) {
+          const dx = x - cx;
+          mu20 += dx * dx;
+          mu02 += dy * dy;
+          mu11 += dx * dy;
+        }
+      }
+    }
+    mu20 /= safeArea; mu02 /= safeArea; mu11 /= safeArea;
+    const pcaRad = 0.5 * Math.atan2(2 * mu11, mu20 - mu02);
+    const pcaDeg = ((pcaRad * 180 / Math.PI) + 180) % 180;
+    const trace = mu20 + mu02;
+    const detRoot = Math.sqrt(Math.max(0, (mu20 - mu02) ** 2 + 4 * mu11 * mu11));
+    const eig1 = Math.max(1e-4, 0.5 * (trace + detRoot));
+    const eig2 = Math.max(1e-4, 0.5 * (trace - detRoot));
+    const elongation = Math.sqrt(eig1 / eig2);
+
+    // 5-Band Horizontal Taper Profile (at 10%, 30%, 50%, 70%, 90% of bbox height)
+    const bandFracs = [0.10, 0.30, 0.50, 0.70, 0.90];
+    const bands = [];
+    for (let b = 0; b < 5; b++) {
+      const yCenter = Math.round(minY + bhPx * bandFracs[b]);
+      const y0 = clamp(yCenter - 2, minY, maxY);
+      const y1 = clamp(yCenter + 2, minY, maxY);
+      let bx0 = w, bx1 = -1;
+      for (let y = y0; y <= y1; y++) {
+        const row = y * w;
+        for (let x = minX; x <= maxX; x++) {
+          if (fgMask[row + x]) {
+            if (x < bx0) bx0 = x;
+            if (x > bx1) bx1 = x;
+          }
+        }
+      }
+      const spanPx = bx1 >= bx0 ? (bx1 - bx0 + 1) : 0;
+      bands.push({
+        label: `B${b + 1}`,
+        yNorm: yCenter / h,
+        x0Norm: bx1 >= bx0 ? bx0 / w : cx / w,
+        x1Norm: bx1 >= bx0 ? (bx1 + 1) / w : cx / w,
+        ratio: spanPx / bwPx
+      });
+    }
+
+    // Bilateral Symmetry across x = cx
+    let symInter = 0, symUnion = 0;
+    for (let y = minY; y <= maxY; y++) {
+      const row = y * w;
+      for (let x = minX; x <= maxX; x++) {
+        const mx = Math.round(2 * cx - x);
+        const aOn = fgMask[row + x] ? 1 : 0;
+        const bOn = (mx >= 0 && mx < w && fgMask[row + mx]) ? 1 : 0;
+        if (aOn && bOn) symInter++;
+        if (aOn || bOn) symUnion++;
+      }
+    }
+    const symmetryPct = symUnion > 0 ? (symInter / symUnion) * 100 : 0;
+
+    // Moore Contour + RDP Polygon Simplification
+    const rawContour = traceMooreContour(fgMask, w, h);
+    const rdpVertsPx = rdpClosed(rawContour, opts.rdpEps || 4.5);
+    let perim = 0;
+    for (let i = 0; i < rawContour.length; i++) {
+      const a = rawContour[i];
+      const b = rawContour[(i + 1) % rawContour.length];
+      perim += Math.hypot(b.x - a.x, b.y - a.y);
+    }
+    const circularity = perim > 0 ? clamp((4 * Math.PI * fgArea) / (perim * perim), 0, 1.2) : 0;
+    const contourNorm = rawContour.map((pt) => ({ x: pt.x / w, y: pt.y / h }));
+    const rdpNorm = rdpVertsPx.map((pt) => ({ x: pt.x / w, y: pt.y / h }));
+
+    // GLCM Texture (16 gray levels, isotropic 4-direction co-occurrence)
+    const levels = 16;
+    const qLuma = new Uint8Array(n);
+    for (let i = 0; i < n; i++) qLuma[i] = Math.min(15, (luma[i] * 16) | 0);
+    const glcm = new Float64Array(levels * levels);
+    let pairs = 0;
+    const offsets = [[1, 0], [0, 1], [1, 1], [1, -1]];
+    for (let y = 1; y < h - 1; y++) {
+      const row = y * w;
+      for (let x = 1; x < w - 1; x++) {
+        const g1 = qLuma[row + x];
+        for (let k = 0; k < 4; k++) {
+          const g2 = qLuma[(y + offsets[k][1]) * w + (x + offsets[k][0])];
+          glcm[g1 * levels + g2] += 1;
+          glcm[g2 * levels + g1] += 1;
+          pairs += 2;
+        }
+      }
+    }
+    let glcmContrast = 0, glcmHomog = 0, glcmEnergy = 0, glcmEntropy = 0;
+    const invPairs = 1 / Math.max(1, pairs);
+    for (let i = 0; i < levels; i++) {
+      for (let j = 0; j < levels; j++) {
+        const p = glcm[i * levels + j] * invPairs;
+        if (p > 0) {
+          const diff = i - j;
+          glcmContrast += diff * diff * p;
+          glcmHomog += p / (1 + Math.abs(diff));
+          glcmEnergy += p * p;
+          glcmEntropy -= p * Math.log2(p);
+        }
+      }
+    }
+
+    // Local RMS Micro-Contrast (5x5 window)
+    const lumaSq = new Float32Array(n);
+    for (let i = 0; i < n; i++) lumaSq[i] = luma[i] * luma[i];
+    const mean5 = boxFilterFloat(luma, w, h, 2);
+    const meanSq5 = boxFilterFloat(lumaSq, w, h, 2);
+    let rmsAcc = 0;
+    for (let i = 0; i < n; i++) {
+      rmsAcc += Math.sqrt(Math.max(0, meanSq5[i] - mean5[i] * mean5[i]));
+    }
+    const rmsMicroContrast = rmsAcc / n;
+    const hfLaplacian = lapSum / n;
+
+    // Sobel edge image buffer for optional heatmap overlay
+    const edgeCanvas = document.createElement('canvas');
+    edgeCanvas.width = w;
+    edgeCanvas.height = h;
+    const eCtx = edgeCanvas.getContext('2d');
+    const eImg = eCtx.createImageData(w, h);
+    for (let i = 0; i < n; i++) {
+      const v = clamp(magArr[i] / (maxMag * 0.55), 0, 1);
+      const p = i * 4;
+      eImg.data[p] = Math.round(94 * v + 160 * v * v);
+      eImg.data[p + 1] = Math.round(212 * v);
+      eImg.data[p + 2] = Math.round(255 * Math.pow(v, 0.7));
+      eImg.data[p + 3] = Math.round(220 * v);
+    }
+    eCtx.putImageData(eImg, 0, 0);
+
+    return {
+      w, h, natW, natH,
+      elapsedMs: performance.now() - t0,
+      bbox: { minX: minX / w, minY: minY / h, maxX: (maxX + 1) / w, maxY: (maxY + 1) / h, normW, normH, aspectWH, fillRatio },
+      centroid: { x: cx / w, y: cy / h },
+      symmetryPct,
+      bands,
+      contourNorm,
+      rdpNorm,
+      contourPerimNorm: perim / (2 * (w + h)),
+      circularity,
+      corners,
+      meanCornerStrength: corners.length ? corners.reduce((s, c) => s + c.strength, 0) / corners.length : 0,
+      eoh: Array.from(eoh),
+      dominantEohDeg,
+      pcaDeg,
+      elongation,
+      glcm: { contrast: glcmContrast, homogeneity: glcmHomog, energy: glcmEnergy, entropy: glcmEntropy },
+      rmsMicroContrast,
+      hfLaplacian,
+      oklab: { L: meanL, a: meanA, b: meanBv, C: meanC, rgb: [Math.round(meanR), Math.round(meanG), Math.round(meanB)] },
+      lumaStats: { p05, p50, p95, p99, specRatio, kurtosis, bins32: Array.from(lumaBins32) },
+      edgeCanvas,
+      rawLuma: luma,
+      rawMag: magArr,
+      rawGx: gxArr,
+      rawGy: gyArr,
+      rawRgb: data
+    };
+  }
+
+  /* =========================================================================
+     6. COMPARISON SCORING & ACTIONABLE PRESCRIPTION ENGINE
+     ========================================================================= */
+  function computeComparison(refM, candM) {
+    if (!refM || !candM) return null;
+
+    // 1. Proportions & 5-Band Taper Score
+    const whDeltaPct = ((candM.bbox.aspectWH - refM.bbox.aspectWH) / Math.max(0.05, refM.bbox.aspectWH)) * 100;
+    let taperMae = 0;
+    for (let i = 0; i < 5; i++) taperMae += Math.abs(candM.bands[i].ratio - refM.bands[i].ratio);
+    taperMae /= 5;
+    const centroidShift = Math.hypot(candM.centroid.x - refM.centroid.x, candM.centroid.y - refM.centroid.y);
+    const symDelta = Math.abs(candM.symmetryPct - refM.symmetryPct);
+    const propScore = clamp(100 - Math.abs(whDeltaPct) * 1.15 - taperMae * 85 - centroidShift * 65 - symDelta * 0.25, 0, 100);
+
+    // 2. Contour RDP & Shi-Tomasi Corner Score
+    const vRef = Math.max(1, refM.rdpNorm.length);
+    const vCand = Math.max(1, candM.rdpNorm.length);
+    const vertexRatioDiff = Math.abs(vCand - vRef) / Math.max(vRef, vCand);
+    const circDelta = Math.abs(candM.circularity - refM.circularity);
+
+    // Symmetric Chamfer distance between normalized corner point clouds
+    const chamferDir = (aPts, bPts) => {
+      if (!aPts.length || !bPts.length) return 0.25;
+      let sum = 0;
+      for (let i = 0; i < aPts.length; i++) {
+        let best = 10;
+        for (let j = 0; j < bPts.length; j++) {
+          const d = Math.hypot(aPts[i].x - bPts[j].x, aPts[i].y - bPts[j].y);
+          if (d < best) best = d;
+        }
+        sum += best;
+      }
+      return sum / aPts.length;
+    };
+    const cornerChamfer = 0.5 * (chamferDir(refM.corners, candM.corners) + chamferDir(candM.corners, refM.corners));
+    let matchedCorners = 0;
+    for (let i = 0; i < refM.corners.length; i++) {
+      for (let j = 0; j < candM.corners.length; j++) {
+        if (Math.hypot(refM.corners[i].x - candM.corners[j].x, refM.corners[i].y - candM.corners[j].y) < 0.045) {
+          matchedCorners++;
+          break;
+        }
+      }
+    }
+    const cornerMatchPct = refM.corners.length ? (matchedCorners / refM.corners.length) * 100 : 0;
+    const contourScore = clamp(100 - cornerChamfer * 340 - vertexRatioDiff * 24 - circDelta * 28, 0, 100);
+
+    // 3. 18-Bin EOH & PCA Dominant Angles Score
+    let dot = 0, nA = 0, nB = 0, l1Eoh = 0;
+    for (let i = 0; i < 18; i++) {
+      dot += refM.eoh[i] * candM.eoh[i];
+      nA += refM.eoh[i] * refM.eoh[i];
+      nB += candM.eoh[i] * candM.eoh[i];
+      l1Eoh += Math.abs(refM.eoh[i] - candM.eoh[i]);
+    }
+    const eohCosine = dot / Math.max(1e-9, Math.sqrt(nA * nB));
+    const pcaDeltaDeg = circularAngleDelta180(refM.pcaDeg, candM.pcaDeg);
+    const eohPeakDeltaDeg = circularAngleDelta180(refM.dominantEohDeg, candM.dominantEohDeg);
+    const angleScore = clamp(eohCosine * 78 + Math.max(0, 22 - pcaDeltaDeg * 0.42 - eohPeakDeltaDeg * 0.14), 0, 100);
+
+    // 4. GLCM Texture & RMS Micro-Contrast Score
+    const glcmRatio = candM.glcm.contrast / Math.max(0.05, refM.glcm.contrast);
+    const rmsRatio = candM.rmsMicroContrast / Math.max(0.005, refM.rmsMicroContrast);
+    const homogDelta = Math.abs(candM.glcm.homogeneity - refM.glcm.homogeneity);
+    const hfRatio = candM.hfLaplacian / Math.max(0.005, refM.hfLaplacian);
+    const texScore = clamp(100 - Math.abs(1 - glcmRatio) * 32 - Math.abs(1 - rmsRatio) * 36 - homogDelta * 65 - Math.abs(1 - hfRatio) * 18, 0, 100);
+
+    // 5. OKLab Color & Specular Dynamic Range Score
+    const deltaE = Math.hypot(
+      candM.oklab.L - refM.oklab.L,
+      candM.oklab.a - refM.oklab.a,
+      candM.oklab.b - refM.oklab.b
+    );
+    const chromaDelta = candM.oklab.C - refM.oklab.C;
+    const shadowDelta = candM.lumaStats.p05 - refM.lumaStats.p05;
+    const specRatioDelta = Math.abs(candM.lumaStats.specRatio - refM.lumaStats.specRatio) / Math.max(0.5, refM.lumaStats.specRatio);
+
+    const modeCfg = ALLOWANCE_MODES[state.mode] || ALLOWANCE_MODES.remix;
+    const effectiveDeltaE = modeCfg.allowStyleRelight ? Math.max(0, deltaE - 0.12) * 0.55 : deltaE;
+    const colorScore = clamp(100 - effectiveDeltaE * 220 - specRatioDelta * 22 - Math.abs(shadowDelta) * 55, 0, 100);
+
+    // 6. Active 3D Mesh Integrity Score
+    const activeAsset = getActiveMeshAsset();
+    const passData = activeAsset[state.meshPassView] || activeAsset.pass4;
+    const meshScore = passData.score;
+
+    // Weighted Composite Score
+    const w = state.weights;
+    const wSum = Math.max(1, w.prop + w.contour + w.angle + w.tex + w.color + w.mesh);
+    const composite = (
+      propScore * w.prop +
+      contourScore * w.contour +
+      angleScore * w.angle +
+      texScore * w.tex +
+      colorScore * w.color +
+      meshScore * w.mesh
+    ) / wSum;
+
+    let grade = 'NEEDS_FIX';
+    let gradeClass = 'bad';
+    if (composite >= 90 && passData.clipCount === 0) { grade = 'PLATINUM'; gradeClass = 'ok'; }
+    else if (composite >= 82) { grade = 'GOLD'; gradeClass = 'gold'; }
+    else if (composite >= 70) { grade = 'SILVER'; gradeClass = 'cyan'; }
+    else if (composite >= 58) { grade = 'WARN'; gradeClass = 'warn'; }
+
+    return {
+      propScore, contourScore, angleScore, texScore, colorScore, meshScore,
+      composite, grade, gradeClass,
+      whDeltaPct, taperMae, centroidShift, symDelta,
+      vertexRatioDiff, circDelta, cornerChamfer, cornerMatchPct, matchedCorners,
+      eohCosine, l1Eoh, pcaDeltaDeg, eohPeakDeltaDeg,
+      glcmRatio, rmsRatio, homogDelta, hfRatio,
+      deltaE, chromaDelta, shadowDelta, specRatioDelta,
+      allowStyleRelight: modeCfg.allowStyleRelight,
+      meshClips: passData.clipCount,
+      meshPenMm: passData.maxPenetrationMm,
+      meshGroundMm: passData.groundErrorMm
+    };
+  }
+
+  function generatePrescriptions(comp, refM, candM) {
+    if (!comp || !refM || !candM) return [];
+    const rx = [];
+
+    // 1. Scale Width / Aspect Ratio
+    if (Math.abs(comp.whDeltaPct) > 4.5 || comp.taperMae > 0.08) {
+      const dir = comp.whDeltaPct > 0 ? 'Narrow' : 'Widen';
+      const factor = (refM.bbox.aspectWH / Math.max(0.05, candM.bbox.aspectWH)).toFixed(3);
+      const sev = Math.abs(comp.whDeltaPct) > 12 ? 'high' : 'moderate';
+      rx.push({
+        priority: sev === 'high' ? 88 : 66,
+        severity: sev,
+        axis: 'PROPORTION',
+        title: `${dir} Silhouette Width & Re-Match 5-Band Taper`,
+        detail: `Candidate W/H is ${candM.bbox.aspectWH.toFixed(2)} vs Reference ${refM.bbox.aspectWH.toFixed(2)} (${comp.whDeltaPct >= 0 ? '+' : ''}${comp.whDeltaPct.toFixed(1)}%), 5-band taper MAE ${(comp.taperMae * 100).toFixed(1)}%.`,
+        cmd: `mesh.scaleX *= ${factor} // target W/H=${refM.bbox.aspectWH.toFixed(2)}, centroid shift=${(comp.centroidShift * 100).toFixed(1)}%`
+      });
+    } else {
+      rx.push({
+        priority: 12,
+        severity: 'optimal',
+        axis: 'PROPORTION',
+        title: 'Silhouette Proportions & 5-Band Taper Locked',
+        detail: `W/H aspect tracks within ${Math.abs(comp.whDeltaPct).toFixed(1)}% and 5-band taper MAE is ${(comp.taperMae * 100).toFixed(1)}%.`,
+        cmd: `LOCKED: W/H=${candM.bbox.aspectWH.toFixed(2)} (ref ${refM.bbox.aspectWH.toFixed(2)}), sym=${candM.symmetryPct.toFixed(1)}%`
+      });
+    }
+
+    // 2. Dominant Angle / Tilt Adjustment
+    if (comp.pcaDeltaDeg > 5.0 || comp.eohCosine < 0.90) {
+      const signedTilt = (((candM.pcaDeg - refM.pcaDeg + 270) % 180) - 90);
+      const rotFix = (-signedTilt).toFixed(1);
+      const sev = comp.pcaDeltaDeg > 14 ? 'high' : 'moderate';
+      rx.push({
+        priority: sev === 'high' ? 84 : 62,
+        severity: sev,
+        axis: 'ANGLE / EOH',
+        title: `Adjust Camera Roll / Principal Axis by ${rotFix} deg`,
+        detail: `PCA principal axis differs by ${comp.pcaDeltaDeg.toFixed(1)} deg (Ref ${refM.pcaDeg.toFixed(1)} deg vs Cand ${candM.pcaDeg.toFixed(1)} deg); 18-bin EOH cosine similarity is ${(comp.eohCosine * 100).toFixed(1)}%.`,
+        cmd: `camera.rollDeg += ${rotFix}; // EOH peak delta=${comp.eohPeakDeltaDeg.toFixed(0)} deg`
+      });
+    } else {
+      rx.push({
+        priority: 10,
+        severity: 'optimal',
+        axis: 'ANGLE / EOH',
+        title: 'Edge Orientation Spectrum & PCA Axis Aligned',
+        detail: `18-bin EOH cosine similarity is ${(comp.eohCosine * 100).toFixed(1)}% with PCA axis delta ${comp.pcaDeltaDeg.toFixed(1)} deg.`,
+        cmd: `LOCKED: EOH_cos=${comp.eohCosine.toFixed(3)}, PCA_ref=${refM.pcaDeg.toFixed(1)} deg, PCA_cand=${candM.pcaDeg.toFixed(1)} deg`
+      });
+    }
+
+    // 3. Contour Vertices & Corner Correspondence
+    if (comp.cornerChamfer > 0.055 || comp.vertexRatioDiff > 0.28) {
+      rx.push({
+        priority: 72,
+        severity: 'moderate',
+        axis: 'CONTOUR / CORNERS',
+        title: 'Refine Silhouette Subdivisions & Structural Feature Corners',
+        detail: `RDP vertices ${candM.rdpNorm.length} vs ${refM.rdpNorm.length}; Shi-Tomasi Chamfer distance is ${(comp.cornerChamfer * 100).toFixed(2)}% of frame (${comp.cornerMatchPct.toFixed(0)}% corners within 4.5% radius).`,
+        cmd: `subdiv.creaseSnap(rdpTarget=${refM.rdpNorm.length}); // chamfer=${(comp.cornerChamfer * 100).toFixed(2)}%`
+      });
+    } else {
+      rx.push({
+        priority: 11,
+        severity: 'optimal',
+        axis: 'CONTOUR / CORNERS',
+        title: 'RDP Polygon & Shi-Tomasi Corners Matched',
+        detail: `${comp.matchedCorners}/${refM.corners.length} key structural corners correspond cleanly (Chamfer ${(comp.cornerChamfer * 100).toFixed(2)}%).`,
+        cmd: `LOCKED: RDP_cand=${candM.rdpNorm.length} verts, corner_match=${comp.cornerMatchPct.toFixed(0)}%`
+      });
+    }
+
+    // 4. Micro-Texture & GLCM Contrast
+    if (comp.glcmRatio < 0.80 || comp.rmsRatio < 0.82) {
+      const boost = ((1 / Math.max(0.35, comp.rmsRatio) - 1) * 100).toFixed(0);
+      rx.push({
+        priority: 82,
+        severity: 'high',
+        axis: 'TEXTURE / GLCM',
+        title: `Increase Micro-Texture Normal Detail (+${boost}% RMS Contrast)`,
+        detail: `Candidate GLCM contrast is ${candM.glcm.contrast.toFixed(2)} vs Reference ${refM.glcm.contrast.toFixed(2)} (${(comp.glcmRatio * 100).toFixed(0)}%); RMS micro-contrast ratio ${(comp.rmsRatio * 100).toFixed(0)}%.`,
+        cmd: `material.microDetailNormalTile = 8.0; material.normalScale *= ${(1 / Math.max(0.5, comp.rmsRatio)).toFixed(2)}; // LEADR AA on`
+      });
+    } else if (comp.glcmRatio > 1.35) {
+      rx.push({
+        priority: 58,
+        severity: 'moderate',
+        axis: 'TEXTURE / GLCM',
+        title: 'Dampen High-Frequency Surface Noise / Specular Aliasing',
+        detail: `Candidate GLCM contrast exceeds Reference by +${((comp.glcmRatio - 1) * 100).toFixed(0)}% (${candM.glcm.contrast.toFixed(2)} vs ${refM.glcm.contrast.toFixed(2)}).`,
+        cmd: `shader.enableLEADR_Toksvig(roughnessFloor=0.14); // target GLCM=${refM.glcm.contrast.toFixed(2)}`
+      });
+    } else {
+      rx.push({
+        priority: 14,
+        severity: 'optimal',
+        axis: 'TEXTURE / GLCM',
+        title: 'Micro-Texture & GLCM Surface Energy Balanced',
+        detail: `GLCM contrast ratio ${(comp.glcmRatio * 100).toFixed(0)}% and RMS micro-contrast ratio ${(comp.rmsRatio * 100).toFixed(0)}% sit inside photoreal bounds.`,
+        cmd: `LOCKED: GLCM=${candM.glcm.contrast.toFixed(2)}, Homog=${candM.glcm.homogeneity.toFixed(3)}, RMS=${candM.rmsMicroContrast.toFixed(3)}`
+      });
+    }
+
+    // 5. OKLab Color, Chroma, Shadow Floor & Speculars
+    if (comp.deltaE > 0.08 || comp.specRatioDelta > 0.30 || Math.abs(comp.shadowDelta) > 0.09) {
+      if (comp.allowStyleRelight) {
+        rx.push({
+          priority: 30,
+          severity: 'allowed',
+          axis: 'OKLAB / SPECULAR',
+          title: 'Style / Relighting Chromatic Shift Allowed by Remix Profile',
+          detail: `OKLab ΔE=${comp.deltaE.toFixed(3)} (ΔC*=${comp.chromaDelta >= 0 ? '+' : ''}${comp.chromaDelta.toFixed(3)}), shadow floor P05=${candM.lumaStats.p05.toFixed(2)}, specular P99/P50=${candM.lumaStats.specRatio.toFixed(2)}x. Permitted under Geometry-Locked Remix mode.`,
+          cmd: `ALLOWANCE_PASS: mode=REMIX_LOCK, ΔE_OK=${comp.deltaE.toFixed(3)} (switch to Strict Photoreal to clamp)`
+        });
+      } else {
+        const sev = comp.deltaE > 0.16 ? 'high' : 'moderate';
+        const chromaAct = comp.chromaDelta > 0.02 ? `Clamp OKLab chroma -${(comp.chromaDelta * 100).toFixed(1)}%` : `Boost OKLab chroma +${(Math.abs(comp.chromaDelta) * 100).toFixed(1)}%`;
+        rx.push({
+          priority: sev === 'high' ? 86 : 64,
+          severity: sev,
+          axis: 'OKLAB / SPECULAR',
+          title: `${chromaAct} & Match Specular P99/P50 Ratio`,
+          detail: `OKLab perceptual ΔE=${comp.deltaE.toFixed(3)} exceeds strict 0.06 ceiling; P05 shadow floor ${candM.lumaStats.p05.toFixed(2)} vs ${refM.lumaStats.p05.toFixed(2)}, P99/P50 ${candM.lumaStats.specRatio.toFixed(2)}x vs ${refM.lumaStats.specRatio.toFixed(2)}x.`,
+          cmd: `grade.oklabShift(dL=${(refM.oklab.L - candM.oklab.L).toFixed(3)}, da=${(refM.oklab.a - candM.oklab.a).toFixed(3)}, db=${(refM.oklab.b - candM.oklab.b).toFixed(3)})`
+        });
+      }
+    } else {
+      rx.push({
+        priority: 15,
+        severity: 'optimal',
+        axis: 'OKLAB / SPECULAR',
+        title: 'OKLab Chromaticity & Specular Dynamic Range Matched',
+        detail: `OKLab ΔE=${comp.deltaE.toFixed(3)}, P05 shadow=${candM.lumaStats.p05.toFixed(2)}, P99/P50=${candM.lumaStats.specRatio.toFixed(2)}x.`,
+        cmd: `LOCKED: ΔE_OK=${comp.deltaE.toFixed(3)}, SpecRatio=${candM.lumaStats.specRatio.toFixed(2)}x`
+      });
+    }
+
+    // 6. 3D Mesh Clipping & Ground Contact
+    const asset = getActiveMeshAsset();
+    const passObj = asset[state.meshPassView] || asset.pass4;
+    if (passObj.clipCount > 0 || Math.abs(passObj.groundErrorMm) > 1.0) {
+      const worst = passObj.hotspots[0];
+      rx.push({
+        priority: 98,
+        severity: 'critical',
+        axis: '3D MESH CLIPPING',
+        title: `Resolve ${passObj.clipCount} Möller Tri-Tri Intersections (${passObj.maxPenetrationMm.toFixed(1)}mm)`,
+        detail: `${asset.name} (${state.meshPassView.toUpperCase()}): worst hotspot ${worst ? worst.pair : 'sub-assembly'} penetrates ${passObj.maxPenetrationMm.toFixed(1)}mm; ground contact error ${passObj.groundErrorMm.toFixed(2)}mm.`,
+        cmd: worst ? `mesh_fix: ${worst.action}` : 'Run Pass 2->4 closed-loop clearance solver'
+      });
+    } else {
+      rx.push({
+        priority: 16,
+        severity: 'optimal',
+        axis: '3D MESH CLIPPING',
+        title: `Zero 3D Clipping Verified (${asset.triangles.toLocaleString()} tris)`,
+        detail: `${asset.name} converged at Pass 4 with 0 Möller Tri-Tri intersections, 0.00mm penetration, and ${passObj.groundErrorMm.toFixed(2)}mm flush ground contact.`,
+        cmd: `PASS_4_CERTIFIED: clips=0, watertight=${passObj.watertightPct.toFixed(1)}%, score=${passObj.score.toFixed(1)}`
+      });
+    }
+
+    rx.sort((a, b) => b.priority - a.priority);
+    return rx;
+  }
+
+  /* =========================================================================
+     7. CANVAS RENDERING (IMAGE + CV OVERLAYS + INTERACTIVE PROTRACTOR/RULER)
+     ========================================================================= */
+  function renderMetrologyCanvas(side) {
+    const slot = state[side];
+    const canvas = $(side === 'ref' ? 'refCanvas' : 'candCanvas');
+    const ctx = canvas.getContext('2d');
+    const cw = canvas.width;
+    const ch = canvas.height;
+    ctx.clearRect(0, 0, cw, ch);
+
+    if (!slot.img) {
+      ctx.fillStyle = '#070e1c';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = '#7b94bc';
+      ctx.font = '600 15px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Loading or Drop Image / Video Here', cw / 2, ch / 2);
+      return;
+    }
+
+    // Draw image letterboxed preserving true aspect ratio
+    const imgW = slot.width || 16;
+    const imgH = slot.height || 9;
+    const scale = Math.min(cw / imgW, ch / imgH);
+    const dw = imgW * scale;
+    const dh = imgH * scale;
+    const ox = (cw - dw) * 0.5;
+    const oy = (ch - dh) * 0.5;
+    slot.drawRect = { ox, oy, dw, dh };
+
+    ctx.fillStyle = '#040811';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(slot.img, ox, oy, dw, dh);
+
+    const m = slot.metrics;
+    const accent = side === 'ref' ? '#5ec2ff' : '#c09bff';
+
+    if (m) {
+      // Optional Sobel Edge Heatmap Overlay
+      if (state.overlays.sobel && m.edgeCanvas) {
+        ctx.save();
+        ctx.globalAlpha = 0.62;
+        ctx.drawImage(m.edgeCanvas, ox, oy, dw, dh);
+        ctx.restore();
+      }
+
+      // Bounding Box + 5-Band Taper Profile
+      if (state.overlays.bbox) {
+        const bx = ox + m.bbox.minX * dw;
+        const by = oy + m.bbox.minY * dh;
+        const bw = (m.bbox.maxX - m.bbox.minX) * dw;
+        const bh = (m.bbox.maxY - m.bbox.minY) * dh;
+
+        ctx.save();
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 4]);
+        ctx.strokeRect(bx, by, bw, bh);
+        ctx.setLineDash([]);
+
+        // Corner ticks
+        const tk = 10;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(bx, by + tk); ctx.lineTo(bx, by); ctx.lineTo(bx + tk, by);
+        ctx.moveTo(bx + bw - tk, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw, by + tk);
+        ctx.moveTo(bx, by + bh - tk); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + tk, by + bh);
+        ctx.moveTo(bx + bw - tk, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by + bh - tk);
+        ctx.stroke();
+
+        // 5-Band Horizontal Taper Bars
+        ctx.font = '700 11px ui-monospace, Menlo, monospace';
+        for (let i = 0; i < m.bands.length; i++) {
+          const b = m.bands[i];
+          const y = oy + b.yNorm * dh;
+          const x0 = ox + b.x0Norm * dw;
+          const x1 = ox + b.x1Norm * dw;
+          ctx.strokeStyle = 'rgba(53, 212, 156, 0.82)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(x0, y);
+          ctx.lineTo(x1, y);
+          ctx.stroke();
+
+          ctx.fillStyle = '#35d49c';
+          ctx.beginPath();
+          ctx.arc(x0, y, 2.5, 0, Math.PI * 2);
+          ctx.arc(x1, y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          const pctTxt = `${b.label} ${(b.ratio * 100).toFixed(0)}%`;
+          ctx.fillStyle = 'rgba(5, 10, 20, 0.78)';
+          ctx.fillRect(x1 + 5, y - 8, 56, 15);
+          ctx.fillStyle = '#b4ffe2';
+          ctx.fillText(pctTxt, x1 + 8, y + 3);
+        }
+
+        // BBox W/H Callout Badge
+        const dimLabel = state.calib.pxPerUnit
+          ? `${((m.bbox.normW * imgW) / state.calib.pxPerUnit).toFixed(2)}${state.calib.unit} x ${((m.bbox.normH * imgH) / state.calib.pxPerUnit).toFixed(2)}${state.calib.unit} (W/H ${m.bbox.aspectWH.toFixed(2)})`
+          : `W/H ${m.bbox.aspectWH.toFixed(2)} · ${(m.bbox.normW * 100).toFixed(0)}%W x ${(m.bbox.normH * 100).toFixed(0)}%H`;
+        ctx.font = '700 11.5px ui-monospace, Menlo, monospace';
+        const tw = ctx.measureText(dimLabel).width + 12;
+        const ly = Math.max(oy + 6, by - 22);
+        ctx.fillStyle = 'rgba(6, 12, 24, 0.86)';
+        ctx.fillRect(bx, ly, tw, 18);
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(bx, ly, tw, 18);
+        ctx.fillStyle = '#eef6ff';
+        ctx.fillText(dimLabel, bx + 6, ly + 13);
+        ctx.restore();
+      }
+
+      // Moore Contour + RDP Simplified Polygon Vertices
+      if (state.overlays.contour && m.contourNorm.length > 2) {
+        ctx.save();
+        // Fine Moore silhouette trace
+        ctx.strokeStyle = side === 'ref' ? 'rgba(94, 194, 255, 0.45)' : 'rgba(180, 140, 255, 0.45)';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        for (let i = 0; i < m.contourNorm.length; i++) {
+          const px = ox + m.contourNorm[i].x * dw;
+          const py = oy + m.contourNorm[i].y * dh;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        // Crisp RDP polygon + numbered vertex dots
+        if (m.rdpNorm.length >= 3) {
+          ctx.strokeStyle = '#ffbe55';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let i = 0; i < m.rdpNorm.length; i++) {
+            const px = ox + m.rdpNorm[i].x * dw;
+            const py = oy + m.rdpNorm[i].y * dh;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.font = '700 9.5px ui-monospace, Menlo, monospace';
+          for (let i = 0; i < m.rdpNorm.length; i++) {
+            const px = ox + m.rdpNorm[i].x * dw;
+            const py = oy + m.rdpNorm[i].y * dh;
+            ctx.fillStyle = '#070c18';
+            ctx.beginPath();
+            ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffbe55';
+            ctx.beginPath();
+            ctx.arc(px, py, 3, 0, Math.PI * 2);
+            ctx.fill();
+            if (m.rdpNorm.length <= 28) {
+              ctx.fillStyle = '#fff5d4';
+              ctx.fillText(String(i + 1), px + 6, py - 4);
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      // Shi-Tomasi Corners
+      if (state.overlays.corners && m.corners.length) {
+        ctx.save();
+        for (let i = 0; i < m.corners.length; i++) {
+          const c = m.corners[i];
+          const px = ox + c.x * dw;
+          const py = oy + c.y * dh;
+          const rad = 2.8 + c.strength * 3.2;
+          ctx.strokeStyle = '#35d49c';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(px, py, rad, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(px, py, 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // PCA Principal Axis Arrow + Centroid + Vertical Symmetry Line
+      if (state.overlays.pca) {
+        const cx = ox + m.centroid.x * dw;
+        const cy = oy + m.centroid.y * dh;
+        const rad = (m.pcaDeg * Math.PI) / 180;
+        const axisLen = Math.min(dw, dh) * 0.24;
+
+        ctx.save();
+        // Vertical symmetry guide
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(cx, oy + m.bbox.minY * dh);
+        ctx.lineTo(cx, oy + m.bbox.maxY * dh);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Principal Axis Vector Arrow
+        const x1 = cx - Math.cos(rad) * axisLen;
+        const y1 = cy - Math.sin(rad) * axisLen;
+        const x2 = cx + Math.cos(rad) * axisLen;
+        const y2 = cy + Math.sin(rad) * axisLen;
+        ctx.strokeStyle = '#ff6b8b';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        // Arrowhead
+        const head = 10;
+        ctx.fillStyle = '#ff6b8b';
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(rad - 0.42), y2 - head * Math.sin(rad - 0.42));
+        ctx.lineTo(x2 - head * Math.cos(rad + 0.42), y2 - head * Math.sin(rad + 0.42));
+        ctx.closePath();
+        ctx.fill();
+
+        // Centroid Crosshair
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx - 8, cy); ctx.lineTo(cx + 8, cy);
+        ctx.moveTo(cx, cy - 8); ctx.lineTo(cx, cy + 8);
+        ctx.stroke();
+
+        // Angle Tag
+        const tag = `PCA ${m.pcaDeg.toFixed(1)}°`;
+        ctx.font = '700 11px ui-monospace, Menlo, monospace';
+        const tw = ctx.measureText(tag).width + 10;
+        ctx.fillStyle = 'rgba(22, 8, 16, 0.85)';
+        ctx.fillRect(x2 + 6, y2 - 9, tw, 17);
+        ctx.strokeStyle = '#ff6b8b';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x2 + 6, y2 - 9, tw, 17);
+        ctx.fillStyle = '#ffd5df';
+        ctx.fillText(tag, x2 + 11, y2 + 3);
+        ctx.restore();
+      }
+    }
+
+    // Draw Interactive Ruler / Protractor Marks
+    if (state.overlays.marks) {
+      drawUserMarks(ctx, side, ox, oy, dw, dh, imgW, imgH);
+    }
+  }
+
+  function drawUserMarks(ctx, side, ox, oy, dw, dh, imgW, imgH) {
+    ctx.save();
+    const toPx = (pt) => ({ x: ox + pt.x * dw, y: oy + pt.y * dh });
+
+    for (let i = 0; i < state.marks.length; i++) {
+      const mk = state.marks[i];
+      if (mk.side !== side) continue;
+      if (mk.type === 'ruler' && mk.pts.length === 2) {
+        const a = toPx(mk.pts[0]);
+        const b = toPx(mk.pts[1]);
+        ctx.strokeStyle = '#35d49c';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+
+        for (const p of [a, b]) {
+          ctx.fillStyle = '#050b16';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#35d49c';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+        const distPx = Math.hypot((mk.pts[1].x - mk.pts[0].x) * imgW, (mk.pts[1].y - mk.pts[0].y) * imgH);
+        const label = state.calib.pxPerUnit
+          ? `${(distPx / state.calib.pxPerUnit).toFixed(2)}${state.calib.unit} (${distPx.toFixed(0)}px)`
+          : `${distPx.toFixed(1)}px (${((distPx / imgW) * 100).toFixed(1)}%W)`;
+        const mx = (a.x + b.x) * 0.5;
+        const my = (a.y + b.y) * 0.5;
+        ctx.font = '700 11px ui-monospace, Menlo, monospace';
+        const tw = ctx.measureText(label).width + 10;
+        ctx.fillStyle = 'rgba(5, 16, 14, 0.88)';
+        ctx.fillRect(mx - tw / 2, my - 20, tw, 17);
+        ctx.strokeStyle = '#35d49c';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(mx - tw / 2, my - 20, tw, 17);
+        ctx.fillStyle = '#c8ffeb';
+        ctx.fillText(label, mx - tw / 2 + 5, my - 8);
+      } else if (mk.type === 'protractor' && mk.pts.length === 3) {
+        const a = toPx(mk.pts[0]);
+        const v = toPx(mk.pts[1]);
+        const b = toPx(mk.pts[2]);
+        ctx.strokeStyle = '#ffbe55';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(v.x, v.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+
+        // Protractor arc
+        const angA = Math.atan2(a.y - v.y, a.x - v.x);
+        const angB = Math.atan2(b.y - v.y, b.x - v.x);
+        let diff = angB - angA;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        const arcR = Math.min(46, Math.hypot(a.x - v.x, a.y - v.y) * 0.5, Math.hypot(b.x - v.x, b.y - v.y) * 0.5);
+        ctx.fillStyle = 'rgba(255, 190, 85, 0.22)';
+        ctx.beginPath();
+        ctx.moveTo(v.x, v.y);
+        ctx.arc(v.x, v.y, Math.max(14, arcR), angA, angA + diff, diff < 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#ffe09e';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(v.x, v.y, Math.max(14, arcR), angA, angA + diff, diff < 0);
+        ctx.stroke();
+
+        for (const p of [a, v, b]) {
+          ctx.fillStyle = '#060c18';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 4.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ffbe55';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+        }
+        const deg = Math.abs(diff * 180 / Math.PI);
+        const label = `${deg.toFixed(1)}°`;
+        ctx.font = '700 12px ui-monospace, Menlo, monospace';
+        const tw = ctx.measureText(label).width + 10;
+        ctx.fillStyle = 'rgba(24, 16, 4, 0.90)';
+        ctx.fillRect(v.x + 10, v.y - 22, tw, 18);
+        ctx.strokeStyle = '#ffbe55';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(v.x + 10, v.y - 22, tw, 18);
+        ctx.fillStyle = '#ffebb8';
+        ctx.fillText(label, v.x + 15, v.y - 9);
+      }
+    }
+
+    // Pending click markers
+    if (state.pendingSide === side && state.pendingPts.length) {
+      ctx.strokeStyle = '#5ec2ff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < state.pendingPts.length; i++) {
+        const p = toPx(state.pendingPts[i]);
+        if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+      }
+      ctx.stroke();
+      for (const pt of state.pendingPts) {
+        const p = toPx(pt);
+        ctx.fillStyle = '#5ec2ff';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  /* Single-Canvas Wipe & Diff Heatmap Renderer */
+  function renderSingleStage() {
+    const canvas = $('diffCanvas');
+    const ctx = canvas.getContext('2d');
+    const cw = canvas.width;
+    const ch = canvas.height;
+    ctx.clearRect(0, 0, cw, ch);
+
+    if (!state.ref.img || !state.cand.img) return;
+    if (state.view === 'wipe') {
+      $('singleViewTitle').textContent = `Split Wipe Comparator (${state.wipePct}% Reference | ${100 - state.wipePct}% Candidate)`;
+      $('singleViewMeta').textContent = 'Drag slider or move pointer over canvas';
+      $('wipePosSlider').style.display = 'inline-block';
+
+      ctx.drawImage(state.cand.img, 0, 0, cw, ch);
+      const splitX = Math.round(cw * (state.wipePct / 100));
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, splitX, ch);
+      ctx.clip();
+      ctx.drawImage(state.ref.img, 0, 0, cw, ch);
+      ctx.restore();
+
+      // Divider
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(splitX, 0);
+      ctx.lineTo(splitX, ch);
+      ctx.stroke();
+
+      ctx.font = '700 13px ui-monospace, Menlo, monospace';
+      ctx.fillStyle = 'rgba(6, 12, 24, 0.84)';
+      ctx.fillRect(14, 14, 130, 24);
+      ctx.fillStyle = '#9ddaff';
+      ctx.fillText('REFERENCE', 24, 30);
+
+      ctx.fillStyle = 'rgba(20, 12, 36, 0.84)';
+      ctx.fillRect(cw - 144, 14, 130, 24);
+      ctx.fillStyle = '#e0caff';
+      ctx.fillText('CANDIDATE', cw - 128, 30);
+    } else if (state.view === 'diff') {
+      $('singleViewTitle').textContent = 'Per-Pixel Luminance & Edge Difference Heatmap (Blue = Locked | Amber/Red = Shift)';
+      $('wipePosSlider').style.display = 'none';
+      const rm = state.ref.metrics;
+      const cm = state.cand.metrics;
+      if (!rm || !cm) return;
+
+      const dw = Math.min(rm.w, cm.w);
+      const dh = Math.min(rm.h, cm.h);
+      const tmp = document.createElement('canvas');
+      tmp.width = dw;
+      tmp.height = dh;
+      const tCtx = tmp.getContext('2d');
+      const img = tCtx.createImageData(dw, dh);
+      let meanDiff = 0;
+      for (let y = 0; y < dh; y++) {
+        const ry = Math.min(rm.h - 1, Math.round((y / dh) * rm.h));
+        const cy = Math.min(cm.h - 1, Math.round((y / dh) * cm.h));
+        for (let x = 0; x < dw; x++) {
+          const rx = Math.min(rm.w - 1, Math.round((x / dw) * rm.w));
+          const cx = Math.min(cm.w - 1, Math.round((x / dw) * cm.w));
+          const dl = Math.abs(rm.rawLuma[ry * rm.w + rx] - cm.rawLuma[cy * cm.w + cx]);
+          const de = Math.abs(rm.rawMag[ry * rm.w + rx] - cm.rawMag[cy * cm.w + cx]) * 0.45;
+          const v = clamp(dl * 1.45 + de, 0, 1);
+          meanDiff += dl;
+          const p = (y * dw + x) * 4;
+          // Deep indigo -> cyan -> amber -> crimson
+          img.data[p] = Math.round(clamp(v * 2.1 - 0.35, 0, 1) * 255);
+          img.data[p + 1] = Math.round(clamp(Math.sin(v * Math.PI) * 215, 16, 235));
+          img.data[p + 2] = Math.round(clamp((1 - v * 1.2) * 225, 22, 235));
+          img.data[p + 3] = 255;
+        }
+      }
+      tCtx.putImageData(img, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(tmp, 0, 0, cw, ch);
+      $('singleViewMeta').textContent = `Mean Abs Luma Shift: ${((meanDiff / (dw * dh)) * 100).toFixed(2)}%`;
+    }
+  }
+
+  /* =========================================================================
+     8. SVG CHART RENDERERS (TAPER, CONTOUR OVERLAY, 18-BIN EOH, LUMA, 3D)
+     ========================================================================= */
+  function renderTaperChart(refM, candM) {
+    const svg = $('taperChartSvg');
+    const W = 540, H = 165, padL = 42, padR = 58, padT = 12, padB = 22;
+    const plotW = W - padL - padR;
+    const rowH = (H - padT - padB) / 5;
+    let html = '';
+
+    // Grid lines
+    for (let g = 0; g <= 4; g++) {
+      const gx = padL + (plotW * g) / 4;
+      html += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${H - padB}" stroke="#1c2c47" stroke-dasharray="3,3"/>`;
+      html += `<text x="${gx}" y="${H - 6}" fill="#7f96bd" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">${g * 25}%</text>`;
+    }
+
+    for (let i = 0; i < 5; i++) {
+      const y = padT + i * rowH;
+      const rw = clamp(refM.bands[i].ratio, 0, 1) * plotW;
+      const cw = clamp(candM.bands[i].ratio, 0, 1) * plotW;
+      const diffPct = (candM.bands[i].ratio - refM.bands[i].ratio) * 100;
+      html += `<text x="${padL - 8}" y="${y + 15}" fill="#cfe0fa" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace" text-anchor="end">B${i + 1}</text>`;
+      html += `<rect x="${padL}" y="${y + 3}" width="${rw.toFixed(1)}" height="9" rx="3" fill="#5ec2ff" fill-opacity="0.88"/>`;
+      html += `<rect x="${padL}" y="${y + 14}" width="${cw.toFixed(1)}" height="9" rx="3" fill="#b48cff" fill-opacity="0.88"/>`;
+      const tx = padL + Math.max(rw, cw) + 6;
+      const col = Math.abs(diffPct) < 8 ? '#35d49c' : (Math.abs(diffPct) < 16 ? '#ffbe55' : '#ff5b77');
+      html += `<text x="${Math.min(W - 46, tx).toFixed(1)}" y="${y + 16}" fill="${col}" font-size="10" font-weight="700" font-family="ui-monospace,monospace">${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%</text>`;
+    }
+    svg.innerHTML = html;
+  }
+
+  function renderContourOverlayChart(refM, candM) {
+    const svg = $('contourOverlaySvg');
+    const W = 540, H = 165;
+    const padX = 110, padY = 12;
+    const boxW = W - padX * 2;
+    const boxH = H - padY * 2;
+    let html = `<rect x="${padX}" y="${padY}" width="${boxW}" height="${boxH}" rx="6" fill="#050b16" stroke="#1e2f4d"/>`;
+    // Subtle crosshairs
+    html += `<line x1="${padX + boxW / 2}" y1="${padY}" x2="${padX + boxW / 2}" y2="${padY + boxH}" stroke="#16243d" stroke-dasharray="3,3"/>`;
+    html += `<line x1="${padX}" y1="${padY + boxH / 2}" x2="${padX + boxW}" y2="${padY + boxH / 2}" stroke="#16243d" stroke-dasharray="3,3"/>`;
+
+    const polyStr = (pts) => pts.map((p) => `${(padX + p.x * boxW).toFixed(1)},${(padY + p.y * boxH).toFixed(1)}`).join(' ');
+    if (refM.rdpNorm.length >= 3) {
+      html += `<polygon points="${polyStr(refM.rdpNorm)}" fill="#5ec2ff" fill-opacity="0.14" stroke="#5ec2ff" stroke-width="2"/>`;
+    }
+    if (candM.rdpNorm.length >= 3) {
+      html += `<polygon points="${polyStr(candM.rdpNorm)}" fill="#b48cff" fill-opacity="0.14" stroke="#b48cff" stroke-width="2" stroke-dasharray="5,3"/>`;
+    }
+
+    // Draw corner correspondence lines for matched pairs
+    for (let i = 0; i < refM.corners.length; i++) {
+      const rc = refM.corners[i];
+      let best = null, bestD = 0.05;
+      for (let j = 0; j < candM.corners.length; j++) {
+        const d = Math.hypot(rc.x - candM.corners[j].x, rc.y - candM.corners[j].y);
+        if (d < bestD) { bestD = d; best = candM.corners[j]; }
+      }
+      if (best) {
+        const x1 = padX + rc.x * boxW, y1 = padY + rc.y * boxH;
+        const x2 = padX + best.x * boxW, y2 = padY + best.y * boxH;
+        html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#35d49c" stroke-opacity="0.65" stroke-width="1.2"/>`;
+        html += `<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="2.2" fill="#35d49c"/>`;
+      }
+    }
+    html += `<text x="12" y="34" fill="#9ddaff" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">Ref RDP: ${refM.rdpNorm.length}v</text>`;
+    html += `<text x="12" y="52" fill="#d9c0ff" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">Cand RDP: ${candM.rdpNorm.length}v</text>`;
+    html += `<text x="${W - 12}" y="34" fill="#35d49c" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace" text-anchor="end">Corners: ${refM.corners.length}/${candM.corners.length}</text>`;
+    svg.innerHTML = html;
+  }
+
+  function renderEohChart(refM, candM) {
+    const svg = $('eohChartSvg');
+    const W = 540, H = 170, padL = 34, padR = 14, padT = 14, padB = 28;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxV = Math.max(0.12, ...refM.eoh, ...candM.eoh);
+    let html = '';
+
+    for (let g = 0; g <= 3; g++) {
+      const gy = padT + (plotH * g) / 3;
+      const pct = ((1 - g / 3) * maxV * 100).toFixed(0);
+      html += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#1a2942" stroke-dasharray="3,3"/>`;
+      html += `<text x="${padL - 5}" y="${gy + 3}" fill="#7f96bd" font-size="9.5" font-family="ui-monospace,monospace" text-anchor="end">${pct}%</text>`;
+    }
+
+    const binW = plotW / 18;
+    for (let b = 0; b < 18; b++) {
+      const x = padL + b * binW;
+      const hR = (refM.eoh[b] / maxV) * plotH;
+      const hC = (candM.eoh[b] / maxV) * plotH;
+      const bw = Math.max(4, binW * 0.40);
+      html += `<rect x="${(x + 2).toFixed(1)}" y="${(padT + plotH - hR).toFixed(1)}" width="${bw.toFixed(1)}" height="${hR.toFixed(1)}" rx="2" fill="#5ec2ff" fill-opacity="0.88"/>`;
+      html += `<rect x="${(x + 2 + bw + 1).toFixed(1)}" y="${(padT + plotH - hC).toFixed(1)}" width="${bw.toFixed(1)}" height="${hC.toFixed(1)}" rx="2" fill="#ffbe55" fill-opacity="0.88"/>`;
+      if (b % 3 === 0 || b === 17) {
+        html += `<text x="${(x + binW * 0.5).toFixed(1)}" y="${H - 8}" fill="#93a7c8" font-size="9.5" font-family="ui-monospace,monospace" text-anchor="middle">${b * 10}°</text>`;
+      }
+    }
+    svg.innerHTML = html;
+  }
+
+  function renderLumaChart(refM, candM) {
+    const svg = $('lumaChartSvg');
+    const W = 540, H = 132, padL = 24, padR = 14, padT = 14, padB = 22;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    let html = '';
+
+    const buildArea = (bins, color, opacity) => {
+      let pts = `${padL},${padT + plotH} `;
+      for (let i = 0; i < 32; i++) {
+        const x = padL + (i / 31) * plotW;
+        const y = padT + plotH - bins[i] * plotH;
+        pts += `${x.toFixed(1)},${y.toFixed(1)} `;
+      }
+      pts += `${padL + plotW},${padT + plotH}`;
+      return `<polygon points="${pts}" fill="${color}" fill-opacity="${opacity}" stroke="${color}" stroke-width="1.8"/>`;
+    };
+
+    html += buildArea(refM.lumaStats.bins32, '#5ec2ff', '0.20');
+    html += buildArea(candM.lumaStats.bins32, '#b48cff', '0.20');
+
+    // Percentile markers (P05, P50, P99 for Cand)
+    const markers = [
+      { v: candM.lumaStats.p05, lbl: 'P05', col: '#35d49c' },
+      { v: candM.lumaStats.p50, lbl: 'P50', col: '#eef3fc' },
+      { v: candM.lumaStats.p99, lbl: 'P99', col: '#ffbe55' }
+    ];
+    for (const mk of markers) {
+      const mx = padL + clamp(mk.v, 0, 1) * plotW;
+      html += `<line x1="${mx.toFixed(1)}" y1="${padT}" x2="${mx.toFixed(1)}" y2="${padT + plotH}" stroke="${mk.col}" stroke-dasharray="3,2" stroke-width="1.4"/>`;
+      html += `<text x="${mx.toFixed(1)}" y="${padT - 3}" fill="${mk.col}" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace" text-anchor="middle">${mk.lbl}</text>`;
+    }
+
+    html += `<text x="${padL}" y="${H - 6}" fill="#7f96bd" font-size="9.5" font-family="ui-monospace,monospace">0.0 Shadow</text>`;
+    html += `<text x="${padL + plotW / 2}" y="${H - 6}" fill="#7f96bd" font-size="9.5" font-family="ui-monospace,monospace" text-anchor="middle">0.5 Midtone</text>`;
+    html += `<text x="${padL + plotW}" y="${H - 6}" fill="#7f96bd" font-size="9.5" font-family="ui-monospace,monospace" text-anchor="end">1.0 Specular</text>`;
+    svg.innerHTML = html;
+  }
+
+  /* =========================================================================
+     9. UI TELEMETRY & PRESCRIPTION UPDATERS
+     ========================================================================= */
+  function scoreBadgeClass(v) {
+    if (v >= 85) return '';
+    if (v >= 68) return 'warn';
+    return 'bad';
+  }
+
+  function deltaClass(isGood, isWarn) {
+    if (isGood) return 'delta-ok';
+    if (isWarn) return 'delta-warn';
+    return 'delta-bad';
+  }
+
+  function renderTelemetryTables() {
+    const refM = state.ref.metrics;
+    const candM = state.cand.metrics;
+    const comp = state.comparison;
+    if (!refM || !candM || !comp) return;
+
+    // Top KPI Strip
+    $('kpiOverallVal').textContent = `${comp.composite.toFixed(1)} · ${comp.grade}`;
+    $('kpiOverallSub').textContent = `Mode: ${ALLOWANCE_MODES[state.mode].name}`;
+    $('kpiOverallCard').className = `kpi ${comp.gradeClass}`;
+
+    $('kpiPropVal').textContent = `${comp.propScore.toFixed(1)}%`;
+    $('kpiPropSub').textContent = `W/H ${refM.bbox.aspectWH.toFixed(2)} vs ${candM.bbox.aspectWH.toFixed(2)} (${comp.whDeltaPct >= 0 ? '+' : ''}${comp.whDeltaPct.toFixed(1)}%)`;
+
+    $('kpiContourVal').textContent = `${refM.rdpNorm.length}v / ${candM.rdpNorm.length}v`;
+    $('kpiContourSub').textContent = `${comp.cornerMatchPct.toFixed(0)}% Shi-Tomasi match · ${comp.contourScore.toFixed(1)}pt`;
+
+    $('kpiAngleVal').textContent = `${comp.pcaDeltaDeg.toFixed(1)}°`;
+    $('kpiAngleSub').textContent = `EOH cos ${(comp.eohCosine * 100).toFixed(1)}% · Peak Δ${comp.eohPeakDeltaDeg.toFixed(0)}°`;
+
+    $('kpiTexVal').textContent = `${(comp.glcmRatio * 100).toFixed(0)}% GLCM`;
+    $('kpiTexSub').textContent = `RMS ${(comp.rmsRatio * 100).toFixed(0)}% · Homog ${candM.glcm.homogeneity.toFixed(2)}`;
+
+    $('kpiColorVal').textContent = `ΔE ${comp.deltaE.toFixed(3)}`;
+    $('kpiColorSub').textContent = `P99/P50 ${candM.lumaStats.specRatio.toFixed(2)}x · P05 ${candM.lumaStats.p05.toFixed(2)}`;
+    $('kpiColorCard').className = `kpi ${comp.allowStyleRelight ? 'ai' : (comp.colorScore >= 82 ? 'ok' : 'warn')}`;
+
+    $('analysisTimingPill').textContent = `Live CV: ${(refM.elapsedMs + candM.elapsedMs).toFixed(1)} ms (${refM.w}×${refM.h})`;
+    $('cvEngineStatus').textContent = `CV Live: ${comp.grade} (${comp.composite.toFixed(1)})`;
+    $('cvEngineStatus').className = `status-pill ${comp.gradeClass === 'cyan' ? '' : comp.gradeClass}`;
+
+    // Panel A: Proportions
+    $('scorePropPill').textContent = `${comp.propScore.toFixed(1)} / 100`;
+    $('scorePropPill').className = `panel-score ${scoreBadgeClass(comp.propScore)}`;
+    const cScale = state.calib.pxPerUnit;
+    const u = state.calib.unit;
+    const refDimStr = cScale
+      ? `${((refM.bbox.normW * refM.natW) / cScale).toFixed(2)}×${((refM.bbox.normH * refM.natH) / cScale).toFixed(2)}${u}`
+      : `${(refM.bbox.normW * 100).toFixed(1)}% × ${(refM.bbox.normH * 100).toFixed(1)}%`;
+    const candDimStr = cScale
+      ? `${((candM.bbox.normW * candM.natW) / cScale).toFixed(2)}×${((candM.bbox.normH * candM.natH) / cScale).toFixed(2)}${u}`
+      : `${(candM.bbox.normW * 100).toFixed(1)}% × ${(candM.bbox.normH * 100).toFixed(1)}%`;
+
+    $('propTableBody').innerHTML = `
+      <tr><td>BBox Aspect Ratio (W/H)</td><td class="ref-col">${refM.bbox.aspectWH.toFixed(3)}</td><td class="cand-col">${candM.bbox.aspectWH.toFixed(3)}</td><td class="${deltaClass(Math.abs(comp.whDeltaPct) < 6, Math.abs(comp.whDeltaPct) < 14)}">${comp.whDeltaPct >= 0 ? '+' : ''}${comp.whDeltaPct.toFixed(1)}%</td></tr>
+      <tr><td>Silhouette Bounds (${cScale ? u : '% frame'})</td><td class="ref-col">${refDimStr}</td><td class="cand-col">${candDimStr}</td><td class="num">Fill ${(candM.bbox.fillRatio * 100).toFixed(0)}%</td></tr>
+      <tr><td>Centroid (X, Y norm)</td><td class="ref-col">${refM.centroid.x.toFixed(2)}, ${refM.centroid.y.toFixed(2)}</td><td class="cand-col">${candM.centroid.x.toFixed(2)}, ${candM.centroid.y.toFixed(2)}</td><td class="${deltaClass(comp.centroidShift < 0.05, comp.centroidShift < 0.12)}">Δ${(comp.centroidShift * 100).toFixed(1)}%</td></tr>
+      <tr><td>Bilateral Symmetry</td><td class="ref-col">${refM.symmetryPct.toFixed(1)}%</td><td class="cand-col">${candM.symmetryPct.toFixed(1)}%</td><td class="${deltaClass(comp.symDelta < 8, comp.symDelta < 18)}">${(candM.symmetryPct - refM.symmetryPct >= 0 ? '+' : '') + (candM.symmetryPct - refM.symmetryPct).toFixed(1)}%</td></tr>
+      <tr><td>5-Band Taper Mean Abs Err</td><td class="ref-col">Ref Profile</td><td class="cand-col">5 Bands</td><td class="${deltaClass(comp.taperMae < 0.08, comp.taperMae < 0.16)}">${(comp.taperMae * 100).toFixed(1)}% MAE</td></tr>
+    `;
+    renderTaperChart(refM, candM);
+
+    // Panel B: Contour & Corners
+    $('scoreContourPill').textContent = `${comp.contourScore.toFixed(1)} / 100`;
+    $('scoreContourPill').className = `panel-score ${scoreBadgeClass(comp.contourScore)}`;
+    $('contourTableBody').innerHTML = `
+      <tr><td>Moore Boundary Samples</td><td class="ref-col">${refM.contourNorm.length} px</td><td class="cand-col">${candM.contourNorm.length} px</td><td class="num">${((candM.contourNorm.length / Math.max(1, refM.contourNorm.length)) * 100).toFixed(0)}%</td></tr>
+      <tr><td>RDP Simplified Vertices (&epsilon;=${state.rdpEps}px)</td><td class="ref-col">${refM.rdpNorm.length} verts</td><td class="cand-col">${candM.rdpNorm.length} verts</td><td class="${deltaClass(comp.vertexRatioDiff < 0.25, comp.vertexRatioDiff < 0.45)}">${candM.rdpNorm.length - refM.rdpNorm.length >= 0 ? '+' : ''}${candM.rdpNorm.length - refM.rdpNorm.length}</td></tr>
+      <tr><td>Silhouette Circularity (4&pi;A/P&sup2;)</td><td class="ref-col">${refM.circularity.toFixed(3)}</td><td class="cand-col">${candM.circularity.toFixed(3)}</td><td class="${deltaClass(comp.circDelta < 0.12, comp.circDelta < 0.25)}">Δ${comp.circDelta.toFixed(3)}</td></tr>
+      <tr><td>Shi-Tomasi Corners Detected</td><td class="ref-col">${refM.corners.length}</td><td class="cand-col">${candM.corners.length}</td><td class="${deltaClass(comp.cornerMatchPct >= 60, comp.cornerMatchPct >= 35)}">${comp.cornerMatchPct.toFixed(0)}% match</td></tr>
+      <tr><td>Corner Chamfer Distance</td><td class="ref-col">0.00%</td><td class="cand-col">${(comp.cornerChamfer * 100).toFixed(2)}%</td><td class="${deltaClass(comp.cornerChamfer < 0.045, comp.cornerChamfer < 0.08)}">${(comp.cornerChamfer * 100).toFixed(2)}%</td></tr>
+    `;
+    renderContourOverlayChart(refM, candM);
+
+    // Panel C: 18-Bin EOH & PCA Angles
+    $('scoreAnglePill').textContent = `${comp.angleScore.toFixed(1)} / 100`;
+    $('scoreAnglePill').className = `panel-score ${scoreBadgeClass(comp.angleScore)}`;
+    $('angleTableBody').innerHTML = `
+      <tr><td>PCA Principal Axis Angle</td><td class="ref-col">${refM.pcaDeg.toFixed(1)}&deg;</td><td class="cand-col">${candM.pcaDeg.toFixed(1)}&deg;</td><td class="${deltaClass(comp.pcaDeltaDeg < 6, comp.pcaDeltaDeg < 15)}">Δ${comp.pcaDeltaDeg.toFixed(1)}&deg;</td></tr>
+      <tr><td>Dominant EOH Peak Bin</td><td class="ref-col">${refM.dominantEohDeg.toFixed(0)}&deg;</td><td class="cand-col">${candM.dominantEohDeg.toFixed(0)}&deg;</td><td class="${deltaClass(comp.eohPeakDeltaDeg <= 10, comp.eohPeakDeltaDeg <= 25)}">Δ${comp.eohPeakDeltaDeg.toFixed(0)}&deg;</td></tr>
+      <tr><td>18-Bin EOH Cosine Similarity</td><td class="ref-col">1.000</td><td class="cand-col">${comp.eohCosine.toFixed(3)}</td><td class="${deltaClass(comp.eohCosine >= 0.92, comp.eohCosine >= 0.80)}">${(comp.eohCosine * 100).toFixed(1)}%</td></tr>
+      <tr><td>PCA Elongation Ratio (&lambda;1/&lambda;2)</td><td class="ref-col">${refM.elongation.toFixed(2)}x</td><td class="cand-col">${candM.elongation.toFixed(2)}x</td><td class="num">Δ${Math.abs(candM.elongation - refM.elongation).toFixed(2)}x</td></tr>
+    `;
+    renderEohChart(refM, candM);
+
+    // Panel D: GLCM Texture & OKLab Color/Specular
+    const tcScore = 0.55 * comp.texScore + 0.45 * comp.colorScore;
+    $('scoreTexColorPill').textContent = comp.allowStyleRelight ? `Tex ${comp.texScore.toFixed(0)} · Remix OK` : `${tcScore.toFixed(1)} / 100`;
+    $('scoreTexColorPill').className = `panel-score ${comp.allowStyleRelight ? 'ai' : scoreBadgeClass(tcScore)}`;
+
+    $('refColorSwatch').style.background = `rgb(${refM.oklab.rgb.join(',')})`;
+    $('refColorInfo').innerHTML = `Ref L*${refM.oklab.L.toFixed(2)} a*${refM.oklab.a.toFixed(2)} b*${refM.oklab.b.toFixed(2)}<small>C*=${refM.oklab.C.toFixed(3)} · P05=${refM.lumaStats.p05.toFixed(2)} · P99=${refM.lumaStats.p99.toFixed(2)}</small>`;
+    $('candColorSwatch').style.background = `rgb(${candM.oklab.rgb.join(',')})`;
+    $('candColorInfo').innerHTML = `Cand L*${candM.oklab.L.toFixed(2)} a*${candM.oklab.a.toFixed(2)} b*${candM.oklab.b.toFixed(2)}<small>C*=${candM.oklab.C.toFixed(3)} · P05=${candM.lumaStats.p05.toFixed(2)} · P99=${candM.lumaStats.p99.toFixed(2)}</small>`;
+
+    $('texColorTableBody').innerHTML = `
+      <tr><td>GLCM Contrast (16-lvl)</td><td class="ref-col">${refM.glcm.contrast.toFixed(2)}</td><td class="cand-col">${candM.glcm.contrast.toFixed(2)}</td><td class="${deltaClass(comp.glcmRatio >= 0.78 && comp.glcmRatio <= 1.32, comp.glcmRatio >= 0.60)}">${(comp.glcmRatio * 100).toFixed(0)}%</td></tr>
+      <tr><td>GLCM Homogeneity (IDM)</td><td class="ref-col">${refM.glcm.homogeneity.toFixed(3)}</td><td class="cand-col">${candM.glcm.homogeneity.toFixed(3)}</td><td class="${deltaClass(comp.homogDelta < 0.08, comp.homogDelta < 0.16)}">Δ${comp.homogDelta.toFixed(3)}</td></tr>
+      <tr><td>RMS Micro-Contrast (5&times;5)</td><td class="ref-col">${refM.rmsMicroContrast.toFixed(3)}</td><td class="cand-col">${candM.rmsMicroContrast.toFixed(3)}</td><td class="${deltaClass(comp.rmsRatio >= 0.80 && comp.rmsRatio <= 1.30, comp.rmsRatio >= 0.62)}">${(comp.rmsRatio * 100).toFixed(0)}%</td></tr>
+      <tr><td>OKLab Perceptual &Delta;E / &Delta;C*</td><td class="ref-col">C* ${refM.oklab.C.toFixed(3)}</td><td class="cand-col">C* ${candM.oklab.C.toFixed(3)}</td><td class="${comp.allowStyleRelight ? 'num' : deltaClass(comp.deltaE < 0.07, comp.deltaE < 0.15)}">&Delta;E ${comp.deltaE.toFixed(3)}</td></tr>
+      <tr><td>Shadow Floor (P05) / Spec (P99/P50)</td><td class="ref-col">${refM.lumaStats.p05.toFixed(2)} / ${refM.lumaStats.specRatio.toFixed(2)}x</td><td class="cand-col">${candM.lumaStats.p05.toFixed(2)} / ${candM.lumaStats.specRatio.toFixed(2)}x</td><td class="num">Kurt ${candM.lumaStats.kurtosis.toFixed(1)}</td></tr>
+    `;
+    renderLumaChart(refM, candM);
+
+    // Prescriptions
+    state.prescriptions = generatePrescriptions(comp, refM, candM);
+    renderPrescriptions();
+  }
+
+  function renderPrescriptions() {
+    const grid = $('rxGrid');
+    grid.innerHTML = state.prescriptions.map((r) => `
+      <article class="rx-card sev-${r.severity}">
+        <div class="rx-top">
+          <span class="rx-badge ${r.severity}">${r.severity}</span>
+          <span class="rx-axis">${r.axis}</span>
+        </div>
+        <h4 class="rx-title">${r.title}</h4>
+        <p class="rx-detail">${r.detail}</p>
+        <div class="rx-cmd">${r.cmd}</div>
+      </article>
+    `).join('');
+  }
+
+  /* =========================================================================
+     10. 3D MESH CLIPPING, AABB MATRIX, DIHEDRAL & CONVERGENCE INSPECTOR
+     ========================================================================= */
+  function getActiveMeshAsset() {
+    const assets = state.meshReport.assets || EMBEDDED_METROLOGY_REPORT.assets;
+    return assets.find((a) => a.id === state.activeMeshId) || assets[0];
+  }
+
+  function renderMeshInspector() {
+    const assets = state.meshReport.assets || EMBEDDED_METROLOGY_REPORT.assets;
+    const asset = getActiveMeshAsset();
+    const passObj = asset[state.meshPassView] || asset.pass4;
+
+    // Asset selector tabs
+    $('meshAssetTabs').innerHTML = assets.map((a) => `
+      <button class="btn xs ${a.id === asset.id ? 'active' : ''}" data-mesh-id="${a.id}" type="button">
+        ${a.name} (${Math.round(a.triangles / 1000)}K)
+      </button>
+    `).join('');
+
+    $('meshAssetTabs').querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeMeshId = btn.dataset.meshId;
+        renderMeshInspector();
+        recomputeComparisonOnly();
+      });
+    });
+
+    $('meshPass1Btn').classList.toggle('active', state.meshPassView === 'pass1');
+    $('meshPass4Btn').classList.toggle('active', state.meshPassView === 'pass4');
+
+    // KPI Row
+    const clipCls = passObj.clipCount === 0 ? 'ok' : 'bad';
+    const gndCls = Math.abs(passObj.groundErrorMm) <= 0.6 ? 'ok' : 'warn';
+    $('meshKpiRow').innerHTML = `
+      <div class="kpi cyan"><span class="kpi-lbl">Triangle Density</span><span class="kpi-val">${asset.triangles.toLocaleString()}</span><span class="kpi-sub">${asset.subAssemblies} sub-assemblies · ${asset.fasteners.toLocaleString()} rivets</span></div>
+      <div class="kpi ${clipCls}"><span class="kpi-lbl">M&ouml;ller Tri-Tri Clips</span><span class="kpi-val">${passObj.clipCount}</span><span class="kpi-sub">${state.meshPassView === 'pass4' ? '0 intersections certified' : 'Pre-fix raw assembly'}</span></div>
+      <div class="kpi ${clipCls}"><span class="kpi-lbl">Max Penetration</span><span class="kpi-val">${passObj.maxPenetrationMm.toFixed(2)} mm</span><span class="kpi-sub">Sub-assembly interference</span></div>
+      <div class="kpi ${gndCls}"><span class="kpi-lbl">Ground Contact Err</span><span class="kpi-val">${passObj.groundErrorMm >= 0 ? '+' : ''}${passObj.groundErrorMm.toFixed(2)} mm</span><span class="kpi-sub">Flush tolerance &le; 0.50 mm</span></div>
+      <div class="kpi ok"><span class="kpi-lbl">Manifold Watertight</span><span class="kpi-val">${passObj.watertightPct.toFixed(1)}%</span><span class="kpi-sub">Closed boundary shells</span></div>
+      <div class="kpi ${passObj.score >= 90 ? 'ok' : 'warn'}"><span class="kpi-lbl">3D Metrology Score</span><span class="kpi-val">${passObj.score.toFixed(1)}</span><span class="kpi-sub">${state.meshPassView === 'pass4' ? 'PLATINUM CONVERGED' : 'PASS 1 BASELINE'}</span></div>
+    `;
+
+    // Hotspots Table
+    $('hotspotSummaryChip').textContent = passObj.clipCount === 0 ? '0 Active Clips (All Resolved)' : `${passObj.clipCount} Active Tri-Tri Clips`;
+    $('hotspotSummaryChip').className = `chip ${passObj.clipCount === 0 ? 'ok' : 'bad'}`;
+    $('hotspotTableBody').innerHTML = passObj.hotspots.map((h) => {
+      const sCls = h.status === 'RESOLVED' ? 'ok' : (h.status === 'MONITOR' ? 'warn' : 'bad');
+      return `
+        <tr>
+          <td style="font-weight:600;color:#eef5ff;">${h.pair}</td>
+          <td class="${h.clips === 0 ? 'delta-ok' : 'delta-bad'}">${h.clips}</td>
+          <td class="${h.penMm === 0 ? 'delta-ok' : 'delta-bad'}">${h.penMm.toFixed(1)} mm</td>
+          <td class="${Math.abs(h.groundMm) <= 0.5 ? 'delta-ok' : 'delta-warn'}">${h.groundMm >= 0 ? '+' : ''}${h.groundMm.toFixed(2)} mm</td>
+          <td style="font-family:var(--mono);font-size:11px;color:var(--muted);">(${h.xyz.map((v) => v.toFixed(2)).join(', ')})</td>
+          <td style="font-size:11.5px;color:#cddcf4;">${h.action}</td>
+          <td><span class="chip ${sCls}">${h.status}</span></td>
+        </tr>
+      `;
+    }).join('');
+
+    // AABB Overlap Matrix
+    const labels = passObj.aabbLabels;
+    const mat = passObj.aabbMatrix;
+    const cols = labels.length + 1;
+    let mHtml = `<div class="aabb-grid" style="grid-template-columns: 88px repeat(${labels.length}, minmax(56px, 1fr));">`;
+    mHtml += `<div class="aabb-hdr">mm</div>`;
+    for (const lb of labels) mHtml += `<div class="aabb-hdr" title="${lb}">${lb}</div>`;
+    for (let r = 0; r < labels.length; r++) {
+      mHtml += `<div class="aabb-row-lbl" title="${labels[r]}">${labels[r]}</div>`;
+      for (let c = 0; c < labels.length; c++) {
+        if (r === c) {
+          mHtml += `<div class="aabb-cell aabb-diag">&mdash;</div>`;
+        } else {
+          const val = mat[r][c];
+          let cls = 'aabb-clear';
+          let txt = val >= 90 ? '>90' : `+${val.toFixed(1)}`;
+          if (val < 0) { cls = 'aabb-clip'; txt = val.toFixed(1); }
+          else if (val < 5.0) { cls = 'aabb-tight'; txt = `+${val.toFixed(1)}`; }
+          mHtml += `<div class="aabb-cell ${cls}" title="${labels[r]} vs ${labels[c]}: ${val < 0 ? 'Clipping ' + val.toFixed(1) + 'mm' : 'Clearance +' + val.toFixed(1) + 'mm'}">${txt}</div>`;
+        }
+      }
+    }
+    mHtml += '</div>';
+    $('aabbMatrixWrap').innerHTML = mHtml;
+
+    // Convergence Curve SVG (Pass 1 -> Pass 4 with Rollback highlight)
+    renderConvergenceChart(asset);
+
+    // Dihedral Angle Histogram SVG
+    renderDihedralChart(asset);
+
+    // Rollback Ledger Table
+    const gain = (asset.pass4.score - asset.pass1.score).toFixed(1);
+    const rbCount = asset.passes.filter((p) => p.verdict === 'ROLLED BACK').length;
+    $('convergenceGainChip').textContent = `+${gain} pts · ${rbCount} Atomic Rollback`;
+    $('rollbackTableBody').innerHTML = asset.passes.map((p) => {
+      const cls = p.verdict === 'COMMITTED' ? 'ok' : (p.verdict === 'ROLLED BACK' ? 'warn' : 'ai');
+      return `
+        <tr>
+          <td style="font-family:var(--mono);font-weight:700;color:#fff;white-space:nowrap;">${p.pass}</td>
+          <td style="font-size:11.5px;color:#d0dff7;">${p.mutation}</td>
+          <td class="num">${p.score.toFixed(1)}</td>
+          <td class="${p.clips === 0 ? 'delta-ok' : 'delta-bad'}">${p.clips}</td>
+          <td class="num">${p.groundMm >= 0 ? '+' : ''}${p.groundMm.toFixed(2)}</td>
+          <td><span class="chip ${cls}">${p.verdict}</span></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderConvergenceChart(asset) {
+    const svg = $('convergenceSvg');
+    const passes = asset.passes;
+    const W = 540, H = 190, padL = 38, padR = 40, padT = 18, padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxClips = Math.max(20, ...passes.map((p) => p.clips));
+    let html = '';
+
+    for (let g = 0; g <= 4; g++) {
+      const y = padT + (plotH * g) / 4;
+      const sc = 100 - g * 20;
+      const cl = Math.round(((4 - g) / 4) * maxClips);
+      html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1a2942" stroke-dasharray="3,3"/>`;
+      html += `<text x="${padL - 6}" y="${y + 3}" fill="#35d49c" font-size="9.5" font-family="ui-monospace,monospace" text-anchor="end">${sc}</text>`;
+      html += `<text x="${W - padR + 6}" y="${y + 3}" fill="#ff7d95" font-size="9.5" font-family="ui-monospace,monospace">${cl}</text>`;
+    }
+
+    const xs = passes.map((_, i) => padL + (i / Math.max(1, passes.length - 1)) * plotW);
+    const scorePts = passes.map((p, i) => `${xs[i].toFixed(1)},${(padT + ((100 - clamp(p.score, 20, 100)) / 80) * plotH).toFixed(1)}`);
+    const clipPts = passes.map((p, i) => `${xs[i].toFixed(1)},${(padT + (1 - p.clips / maxClips) * plotH).toFixed(1)}`);
+
+    // Clip polyline
+    html += `<polyline points="${clipPts.join(' ')}" fill="none" stroke="#ff5b77" stroke-width="2" stroke-dasharray="5,3"/>`;
+    // Score polyline
+    html += `<polyline points="${scorePts.join(' ')}" fill="none" stroke="#35d49c" stroke-width="2.6"/>`;
+
+    passes.forEach((p, i) => {
+      const x = xs[i];
+      const yS = padT + ((100 - clamp(p.score, 20, 100)) / 80) * plotH;
+      const yC = padT + (1 - p.clips / maxClips) * plotH;
+      const isRb = p.verdict === 'ROLLED BACK';
+      const labelAbove = Math.abs(yS - yC) > 16 || yS < yC;
+      const yLbl = labelAbove ? (yS - 9) : (yS + 16);
+      html += `<circle cx="${x.toFixed(1)}" cy="${yC.toFixed(1)}" r="3.6" fill="#ff5b77"/>`;
+      html += `<circle cx="${x.toFixed(1)}" cy="${yS.toFixed(1)}" r="${isRb ? 6 : 4.6}" fill="${isRb ? '#ffbe55' : '#35d49c'}" stroke="#060c18" stroke-width="1.8"/>`;
+      html += `<text x="${x.toFixed(1)}" y="${clamp(yLbl, 12, padT + plotH - 4).toFixed(1)}" fill="${isRb ? '#ffe09e' : '#c6ffea'}" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace" text-anchor="middle">${p.score.toFixed(1)}${isRb ? ' ↺' : ''}</text>`;
+      html += `<text x="${x.toFixed(1)}" y="${H - 9}" fill="${isRb ? '#ffbe55' : '#9ab0d2'}" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace" text-anchor="middle">${p.pass}</text>`;
+    });
+    svg.innerHTML = html;
+  }
+
+  function renderDihedralChart(asset) {
+    const svg = $('dihedralSvg');
+    const b1 = asset.pass1.dihedralBins;
+    const b4 = asset.pass4.dihedralBins;
+    const W = 540, H = 135, padL = 32, padR = 14, padT = 12, padB = 24;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxV = Math.max(25, ...b1, ...b4);
+    let html = '';
+
+    for (let g = 0; g <= 2; g++) {
+      const y = padT + (plotH * g) / 2;
+      html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1a2942" stroke-dasharray="3,3"/>`;
+      html += `<text x="${padL - 5}" y="${y + 3}" fill="#7f96bd" font-size="9" font-family="ui-monospace,monospace" text-anchor="end">${Math.round((1 - g / 2) * maxV)}%</text>`;
+    }
+
+    const binW = plotW / b1.length;
+    for (let i = 0; i < b1.length; i++) {
+      const x = padL + i * binW;
+      const h1 = (b1[i] / maxV) * plotH;
+      const h4 = (b4[i] / maxV) * plotH;
+      const bw = Math.max(6, binW * 0.38);
+      html += `<rect x="${(x + 3).toFixed(1)}" y="${(padT + plotH - h1).toFixed(1)}" width="${bw.toFixed(1)}" height="${h1.toFixed(1)}" rx="2" fill="#ff944d" fill-opacity="0.80"/>`;
+      html += `<rect x="${(x + 3 + bw + 2).toFixed(1)}" y="${(padT + plotH - h4).toFixed(1)}" width="${bw.toFixed(1)}" height="${h4.toFixed(1)}" rx="2" fill="#5ec2ff" fill-opacity="0.90"/>`;
+      if (i % 2 === 0 || i === b1.length - 1) {
+        html += `<text x="${(x + binW * 0.5).toFixed(1)}" y="${H - 7}" fill="#93a7c8" font-size="9" font-family="ui-monospace,monospace" text-anchor="middle">${i * 15}°</text>`;
+      }
+    }
+    svg.innerHTML = html;
+  }
+
+  /* =========================================================================
+     11. INTERACTIVE RULER, PROTRACTOR, CALIBRATION & PIXEL EYEDROPPER
+     ========================================================================= */
+  function canvasEventToNorm(canvas, side, ev) {
+    const slot = state[side];
+    const rect = canvas.getBoundingClientRect();
+    const cx = ((ev.clientX - rect.left) / rect.width) * canvas.width;
+    const cy = ((ev.clientY - rect.top) / rect.height) * canvas.height;
+    const dr = slot.drawRect || { ox: 0, oy: 0, dw: canvas.width, dh: canvas.height };
+    const nx = clamp((cx - dr.ox) / Math.max(1, dr.dw), 0, 1);
+    const ny = clamp((cy - dr.oy) / Math.max(1, dr.dh), 0, 1);
+    return { x: nx, y: ny };
+  }
+
+  function handleCanvasClick(side, ev) {
+    if (state.tool === 'inspect') return;
+    const canvas = $(side === 'ref' ? 'refCanvas' : 'candCanvas');
+    const pt = canvasEventToNorm(canvas, side, ev);
+
+    if (state.pendingSide && state.pendingSide !== side) {
+      state.pendingPts = [];
+    }
+    state.pendingSide = side;
+    state.pendingPts.push(pt);
+
+    if (state.tool === 'calibrate' && state.pendingPts.length === 2) {
+      const slot = state[side];
+      const [a, b] = state.pendingPts;
+      const distPx = Math.hypot((b.x - a.x) * slot.width, (b.y - a.y) * slot.height);
+      const known = Math.max(0.001, parseFloat($('calibValInput').value) || 1.0);
+      const unit = $('calibUnitSelect').value || 'm';
+      if (distPx > 2) {
+        state.calib = { pxPerUnit: distPx / known, unit, refLength: known };
+        state.marks.push({ type: 'ruler', side, pts: [a, b], calibrated: true });
+        $('calibStatusPill').textContent = `Scale: ${state.calib.pxPerUnit.toFixed(1)} px/${unit} (${known}${unit})`;
+        $('calibStatusPill').className = 'status-pill ok';
+      }
+      state.pendingPts = [];
+      state.pendingSide = null;
+      renderAllCanvases();
+      renderMeasureLog();
+      renderTelemetryTables();
+      return;
+    }
+
+    if (state.tool === 'ruler' && state.pendingPts.length === 2) {
+      state.marks.push({ type: 'ruler', side, pts: state.pendingPts.slice() });
+      state.pendingPts = [];
+      state.pendingSide = null;
+      renderAllCanvases();
+      renderMeasureLog();
+      return;
+    }
+
+    if (state.tool === 'protractor' && state.pendingPts.length === 3) {
+      state.marks.push({ type: 'protractor', side, pts: state.pendingPts.slice() });
+      state.pendingPts = [];
+      state.pendingSide = null;
+      renderAllCanvases();
+      renderMeasureLog();
+      return;
+    }
+
+    renderAllCanvases();
+  }
+
+  function handleCanvasMove(side, ev) {
+    const slot = state[side];
+    const hud = $(side === 'ref' ? 'refHoverHud' : 'candHoverHud');
+    const m = slot.metrics;
+    if (!m) { hud.classList.remove('visible'); return; }
+    const canvas = $(side === 'ref' ? 'refCanvas' : 'candCanvas');
+    const pt = canvasEventToNorm(canvas, side, ev);
+    const ax = clamp(Math.floor(pt.x * m.w), 0, m.w - 1);
+    const ay = clamp(Math.floor(pt.y * m.h), 0, m.h - 1);
+    const idx = ay * m.w + ax;
+    const p = idx * 4;
+    const r = m.rawRgb[p], g = m.rawRgb[p + 1], b = m.rawRgb[p + 2];
+    const ok = rgbToOklab(r, g, b);
+    const mag = m.rawMag[idx];
+    const deg = ((Math.atan2(m.rawGy[idx], m.rawGx[idx]) * 180 / Math.PI) + 270) % 180;
+    const px = Math.round(pt.x * m.natW);
+    const py = Math.round(pt.y * m.natH);
+    hud.textContent = `(${px},${py}) RGB(${r},${g},${b}) OKLab(${ok.L.toFixed(2)},${ok.a.toFixed(2)},${ok.b.toFixed(2)}) |∇|=${mag.toFixed(2)} ${deg.toFixed(0)}°`;
+    hud.classList.add('visible');
+  }
+
+  function renderMeasureLog() {
+    const list = $('measureList');
+    if (!state.marks.length) {
+      list.innerHTML = `<span style="font-size:11.4px;color:var(--dim);">No manual measurements placed yet &mdash; select 2-Pt Distance Ruler, 3-Pt Angle Protractor, or Calibrate Scale above and click directly on either image.</span>`;
+      return;
+    }
+    list.innerHTML = state.marks.map((mk, idx) => {
+      const slot = state[mk.side];
+      const imgW = slot.width || 1344;
+      const imgH = slot.height || 756;
+      const sideTag = mk.side === 'ref' ? '<span class="tag ref">REF</span>' : '<span class="tag cand">CAND</span>';
+      if (mk.type === 'ruler') {
+        const dx = (mk.pts[1].x - mk.pts[0].x) * imgW;
+        const dy = (mk.pts[1].y - mk.pts[0].y) * imgH;
+        const dpx = Math.hypot(dx, dy);
+        const ang = ((Math.atan2(dy, dx) * 180 / Math.PI) + 360) % 180;
+        const metric = state.calib.pxPerUnit ? ` · <strong>${(dpx / state.calib.pxPerUnit).toFixed(2)} ${state.calib.unit}</strong>` : '';
+        return `<span class="measure-chip">${sideTag} R${idx + 1}: ${dpx.toFixed(1)}px (${((dpx / imgW) * 100).toFixed(1)}%W)${metric} · ${ang.toFixed(1)}&deg;</span>`;
+      } else {
+        const a = { x: mk.pts[0].x * imgW, y: mk.pts[0].y * imgH };
+        const v = { x: mk.pts[1].x * imgW, y: mk.pts[1].y * imgH };
+        const b = { x: mk.pts[2].x * imgW, y: mk.pts[2].y * imgH };
+        const angA = Math.atan2(a.y - v.y, a.x - v.x);
+        const angB = Math.atan2(b.y - v.y, b.x - v.x);
+        let diff = angB - angA;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        const deg = Math.abs(diff * 180 / Math.PI);
+        return `<span class="measure-chip">${sideTag}<span class="tag angle">ANGLE</span> P${idx + 1}: <strong>${deg.toFixed(1)}&deg;</strong> (supp ${(180 - deg).toFixed(1)}&deg;)</span>`;
+      }
+    }).join('');
+  }
+
+  /* =========================================================================
+     12. IMAGE & VIDEO LOADING + PIPELINE ORCHESTRATION
+     ========================================================================= */
+  function showNotice(msg) {
+    $('noticeText').textContent = msg;
+    $('noticeBar').classList.add('visible');
+  }
+
+  function hideNotice() {
+    $('noticeBar').classList.remove('visible');
+  }
+
+  function renderAllCanvases() {
+    renderMetrologyCanvas('ref');
+    renderMetrologyCanvas('cand');
+    if (state.view !== 'dual') renderSingleStage();
+  }
+
+  function recomputeComparisonOnly() {
+    if (state.ref.metrics && state.cand.metrics) {
+      state.comparison = computeComparison(state.ref.metrics, state.cand.metrics);
+      renderTelemetryTables();
+    }
+  }
+
+  function runFullAnalysis() {
+    const opts = {
+      maskMode: state.maskMode,
+      rdpEps: state.rdpEps,
+      maxCorners: state.maxCorners
+    };
+
+    for (const side of ['ref', 'cand']) {
+      const slot = state[side];
+      if (!slot.img) continue;
+      try {
+        slot.metrics = analyzeImage(slot.img, opts);
+        slot.tainted = false;
+      } catch (_err) {
+        slot.tainted = true;
+        slot.metrics = null;
+      }
+    }
+
+    if (state.ref.tainted || state.cand.tainted) {
+      showNotice('Local file:// canvas pixel read was blocked by browser security for relative preset images. Drag-and-drop any local image/video (FileReader never taints canvas) or serve via local HTTP server / GitHub Pages for live pixel CV.');
+      $('cvEngineStatus').textContent = 'CV: Drop Local Files or Serve HTTP';
+      $('cvEngineStatus').className = 'status-pill warn';
+    } else if (state.ref.metrics && state.cand.metrics) {
+      hideNotice();
+      state.comparison = computeComparison(state.ref.metrics, state.cand.metrics);
+      renderTelemetryTables();
+    }
+    renderAllCanvases();
+  }
+
+  function loadImageUrl(side, url, labelName) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        state[side].img = img;
+        state[side].name = labelName || url;
+        state[side].width = img.naturalWidth || img.width;
+        state[side].height = img.naturalHeight || img.height;
+        $(side === 'ref' ? 'refTitleLabel' : 'candTitleLabel').textContent =
+          `${side === 'ref' ? 'Reference' : 'Candidate'}: ${labelName}`;
+        $(side === 'ref' ? 'refMetaLabel' : 'candMetaLabel').textContent =
+          `${state[side].width}×${state[side].height} px`;
+        $(side === 'ref' ? 'refVideoBar' : 'candVideoBar').classList.remove('visible');
+        resolve(true);
+      };
+      img.onerror = () => {
+        showNotice(`Could not load ${url}. Drop a local image/video directly onto the ${side} canvas.`);
+        resolve(false);
+      };
+      img.src = url;
+    });
+  }
+
+  function loadLocalFile(side, file) {
+    if (!file) return;
+    if (file.type && file.type.startsWith('video/')) {
+      const url = URL.createObjectURL(file);
+      const vid = document.createElement('video');
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.preload = 'auto';
+      vid.src = url;
+      const bar = $(side === 'ref' ? 'refVideoBar' : 'candVideoBar');
+      const seek = $(side === 'ref' ? 'refVideoSeek' : 'candVideoSeek');
+      const timeLbl = $(side === 'ref' ? 'refVideoTime' : 'candVideoTime');
+      state[side].videoEl = vid;
+
+      const captureFrame = () => {
+        const fc = document.createElement('canvas');
+        fc.width = vid.videoWidth || 1280;
+        fc.height = vid.videoHeight || 720;
+        fc.getContext('2d').drawImage(vid, 0, 0, fc.width, fc.height);
+        const snap = new Image();
+        snap.onload = () => {
+          state[side].img = snap;
+          state[side].name = `${file.name} @ ${vid.currentTime.toFixed(2)}s`;
+          state[side].width = snap.width;
+          state[side].height = snap.height;
+          $(side === 'ref' ? 'refTitleLabel' : 'candTitleLabel').textContent =
+            `${side === 'ref' ? 'Reference Video' : 'Candidate Video'}: ${file.name}`;
+          $(side === 'ref' ? 'refMetaLabel' : 'candMetaLabel').textContent =
+            `${snap.width}×${snap.height} @ ${vid.currentTime.toFixed(2)}s`;
+          runFullAnalysis();
+        };
+        snap.src = fc.toDataURL('image/png');
+      };
+
+      vid.onloadedmetadata = () => {
+        seek.max = String(Math.max(0.1, vid.duration || 10));
+        seek.value = String(Math.min(0.25, (vid.duration || 1) * 0.1));
+        vid.currentTime = parseFloat(seek.value);
+        bar.classList.add('visible');
+      };
+      vid.onseeked = () => {
+        timeLbl.textContent = `${vid.currentTime.toFixed(2)}s`;
+        captureFrame();
+      };
+      seek.oninput = () => {
+        vid.currentTime = parseFloat(seek.value);
+      };
+      $(side === 'ref' ? 'refVideoCaptureBtn' : 'candVideoCaptureBtn').onclick = captureFrame;
+      return;
+    }
+
+    // Standard Image FileReader (never taints canvas even on file://)
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      loadImageUrl(side, ev.target.result, file.name).then(() => {
+        state.presetId = null;
+        highlightPresetButtons();
+        runFullAnalysis();
+      });
+    };
+    reader.readAsDataURL(file);
+  }
+
+  async function loadPreset(presetId) {
+    const p = PRESETS.find((x) => x.id === presetId) || PRESETS[0];
+    state.presetId = p.id;
+    highlightPresetButtons();
+    $('calibValInput').value = String(p.defaultCalibM);
+    if (p.linkedMeshId) {
+      state.activeMeshId = p.linkedMeshId;
+      renderMeshInspector();
+    }
+    const [okR, okC] = await Promise.all([
+      loadImageUrl('ref', p.refUrl, p.refName),
+      loadImageUrl('cand', p.candUrl, p.candName)
+    ]);
+    if (okR && okC) {
+      runFullAnalysis();
+    }
+  }
+
+  function highlightPresetButtons() {
+    $('presetGrid').querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.presetId === state.presetId);
+    });
+  }
+
+  /* =========================================================================
+     13. LIVE JSON REPORT LOADER (FETCH WITH EMBEDDED FALLBACK)
+     ========================================================================= */
+  function normalizeExternalMetrologyJson(raw) {
+    if (!raw || typeof raw !== 'object') return EMBEDDED_METROLOGY_REPORT;
+    if (Array.isArray(raw.assets) && raw.assets.length && raw.assets[0].pass1 && raw.assets[0].pass4) {
+      return raw;
+    }
+    const cloned = JSON.parse(JSON.stringify(EMBEDDED_METROLOGY_REPORT));
+    cloned.source = raw.source || raw.title || 'Live metrology_report.json';
+
+    // Native ingestion of metrology_harness/metrology_report.json (closed_loop_proof + live_threejs_probe_summary)
+    if (raw.closed_loop_proof && raw.closed_loop_proof.pass1_audit && raw.closed_loop_proof.pass4_audit) {
+      const clp = raw.closed_loop_proof;
+      const p1 = clp.pass1_audit;
+      const p4 = clp.pass4_audit;
+      const mapPairsToHotspots = (audit, isFinal) => {
+        const pairs = Array.isArray(audit.clipping_pairs) ? audit.clipping_pairs : [];
+        if (!pairs.length) {
+          return [{
+            pair: 'All Sub-Assemblies Verified',
+            clips: 0,
+            penMm: 0,
+            groundMm: Number(((audit.ground_contact_gap || 0) * 1000).toFixed(2)),
+            xyz: [0, 0, 0],
+            action: 'Zero Möller Tri-Tri intersections in live harness audit',
+            status: 'RESOLVED'
+          }];
+        }
+        return pairs.slice(0, 8).map((cp) => ({
+          pair: `${cp.part_a} <-> ${cp.part_b}`,
+          clips: cp.intersecting ? Math.max(1, Math.round((cp.penetration_depth || 0.05) * 120)) : 0,
+          penMm: Number(((cp.penetration_depth || 0) * 1000).toFixed(1)),
+          groundMm: Number(((audit.ground_contact_gap || 0) * 1000).toFixed(2)),
+          xyz: Array.isArray(cp.centroid) && cp.centroid.length === 3 ? cp.centroid : [0, 0, 0],
+          action: Array.isArray(cp.separation_vector)
+            ? `Translate (${cp.separation_vector.map((v) => (v * 1000).toFixed(1) + 'mm').join(', ')})`
+            : (isFinal ? 'Residual clearance verified' : 'Push clipping submesh along separation vector'),
+          status: cp.intersecting ? (isFinal ? 'MONITOR' : 'CLIP_FAIL') : 'RESOLVED'
+        }));
+      };
+      const buildAabb = (audit) => {
+        const pairs = Array.isArray(audit.clipping_pairs) ? audit.clipping_pairs : [];
+        const namesSet = new Set();
+        pairs.forEach((cp) => { if (cp.part_a) namesSet.add(cp.part_a); if (cp.part_b) namesSet.add(cp.part_b); });
+        const labels = Array.from(namesSet).slice(0, 6);
+        if (labels.length < 3) return { labels: cloned.assets[0].pass1.aabbLabels, matrix: cloned.assets[0].pass4.aabbMatrix };
+        const n = labels.length;
+        const mat = Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, c) => (r === c ? 0 : 12.0)));
+        pairs.forEach((cp) => {
+          const i = labels.indexOf(cp.part_a);
+          const j = labels.indexOf(cp.part_b);
+          if (i >= 0 && j >= 0 && i !== j) {
+            const val = cp.intersecting ? -Number(((cp.penetration_depth || 0.02) * 1000).toFixed(1)) : 6.0;
+            mat[i][j] = val;
+            mat[j][i] = val;
+          }
+        });
+        return { labels, matrix: mat };
+      };
+      const aabb1 = buildAabb(p1);
+      const aabb4 = buildAabb(p4);
+      const livePasses = (Array.isArray(clp.passes) ? clp.passes : []).map((ps) => ({
+        pass: `Pass ${ps.pass}`,
+        mutation: Array.isArray(ps.top_prescriptions) && ps.top_prescriptions.length
+          ? ps.top_prescriptions.join(', ')
+          : (ps.label || 'Closed-loop adjustment'),
+        score: Number((ps.overall_score || 0).toFixed(1)),
+        clips: ps.clipping_pairs || 0,
+        groundMm: Number(((ps.ground_contact_gap_m || 0) * 1000).toFixed(2)),
+        verdict: ps.decision === 'ATOMIC_ROLLBACK' ? 'ROLLED BACK' : (ps.pass === 1 ? 'BASELINE' : 'COMMITTED')
+      }));
+      if (clp.rollback_test) {
+        const rb = clp.rollback_test;
+        livePasses.push({
+          pass: 'Pass 5 (Guard)',
+          mutation: 'Injected regression test (AP-R07 atomic rollback)',
+          score: Number((rb.mutated_score || 0).toFixed(1)),
+          clips: rb.mutated_clipping_pairs || 0,
+          groundMm: Number(((p4.ground_contact_gap || 0) * 1000).toFixed(2)),
+          verdict: rb.decision === 'ATOMIC_ROLLBACK' ? 'ROLLED BACK' : 'COMMITTED'
+        });
+      }
+      const s1 = livePasses.length ? livePasses[0].score : 62.5;
+      const s4 = (clp.rollback_test && clp.rollback_test.restored_score) || (livePasses.length ? livePasses[Math.min(3, livePasses.length - 1)].score : 85.8);
+      cloned.assets.push({
+        id: 'live_closed_loop_proof',
+        name: 'Live Harness Closed-Loop Proof',
+        triangles: p4.total_triangles || 1312,
+        subAssemblies: p4.part_count || 6,
+        fasteners: p4.total_vertices || 668,
+        pass1: {
+          score: s1,
+          clipCount: p1.clipping_pair_count || 0,
+          maxPenetrationMm: Number(((p1.max_penetration_depth || 0) * 1000).toFixed(2)),
+          groundErrorMm: Number(((p1.ground_contact_gap || 0) * 1000).toFixed(2)),
+          watertightPct: Number(((p1.manifold_ratio || 1) * 100).toFixed(1)),
+          dihedralBins: cloned.assets[0].pass1.dihedralBins,
+          hotspots: mapPairsToHotspots(p1, false),
+          aabbLabels: aabb1.labels,
+          aabbMatrix: aabb1.matrix
+        },
+        pass4: {
+          score: s4,
+          clipCount: p4.clipping_pair_count || 0,
+          maxPenetrationMm: Number(((p4.max_penetration_depth || 0) * 1000).toFixed(2)),
+          groundErrorMm: Number(((p4.ground_contact_gap || 0) * 1000).toFixed(2)),
+          watertightPct: Number(((p4.manifold_ratio || 1) * 100).toFixed(1)),
+          dihedralBins: cloned.assets[0].pass4.dihedralBins,
+          hotspots: mapPairsToHotspots(p4, true),
+          aabbLabels: aabb4.labels,
+          aabbMatrix: aabb4.matrix
+        },
+        passes: livePasses.length ? livePasses : cloned.assets[0].passes
+      });
+    }
+
+    const meshList = raw.meshes || raw.mesh_reports || raw.mesh_audits || raw.scenes;
+    if (Array.isArray(meshList) && meshList.length) {
+      meshList.forEach((m, idx) => {
+        const target = cloned.assets[idx] || JSON.parse(JSON.stringify(cloned.assets[0]));
+        if (m.name || m.asset_name) target.name = m.name || m.asset_name;
+        if (m.id) target.id = m.id;
+        if (typeof m.triangles === 'number') target.triangles = m.triangles;
+        if (typeof m.clip_count === 'number') target.pass4.clipCount = m.clip_count;
+        if (typeof m.max_penetration_mm === 'number') target.pass4.maxPenetrationMm = m.max_penetration_mm;
+        if (typeof m.ground_error_mm === 'number') target.pass4.groundErrorMm = m.ground_error_mm;
+        if (typeof m.score === 'number') target.pass4.score = m.score;
+        if (Array.isArray(m.passes) && m.passes.length) target.passes = m.passes;
+        if (!cloned.assets[idx]) cloned.assets.push(target);
+      });
+    }
+    return cloned;
+  }
+
+  async function tryFetchLiveMetrologyReport() {
+    // On file:// protocol, avoid noisy CORS network console errors and keep rich embedded fallback
+    if (window.location.protocol === 'file:') {
+      $('jsonSourcePill').textContent = '3D Data: Embedded Offline Mode';
+      return;
+    }
+    try {
+      const resp = await fetch('./metrology_harness/metrology_report.json', { cache: 'no-store' });
+      if (!resp.ok) {
+        $('jsonSourcePill').textContent = '3D Data: Embedded Reference';
+        return;
+      }
+      const data = await resp.json();
+      state.meshReport = normalizeExternalMetrologyJson(data);
+      state.activeMeshId = state.meshReport.assets[0].id;
+      state.liveJsonLoaded = true;
+      $('jsonSourcePill').textContent = '3D Data: Live metrology_report.json';
+      $('jsonSourcePill').className = 'status-pill ok';
+      renderMeshInspector();
+      recomputeComparisonOnly();
+    } catch (_err) {
+      $('jsonSourcePill').textContent = '3D Data: Embedded Reference';
+    }
+  }
+
+  /* =========================================================================
+     14. EVENT WIRING & INITIALIZATION
+     ========================================================================= */
+  function initUI() {
+    // Render 6 Preset Buttons
+    $('presetGrid').innerHTML = PRESETS.map((p) => `
+      <button class="preset-btn" data-preset-id="${p.id}" type="button">
+        <span class="preset-num">${p.num}</span>
+        <span class="preset-title">${p.title}</span>
+        <span class="preset-sub">${p.sub}</span>
+      </button>
+    `).join('');
+
+    $('presetGrid').querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => loadPreset(btn.dataset.presetId));
+    });
+
+    // Allowance Modes
+    const setMode = (mode) => {
+      state.mode = mode;
+      const cfg = ALLOWANCE_MODES[mode];
+      $('modeExplain').textContent = cfg.desc;
+      document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+      $('weightsDrawer').classList.toggle('open', mode === 'custom');
+      if (mode !== 'custom') {
+        state.weights = { ...cfg.weights };
+        syncWeightSliders();
+      }
+      recomputeComparisonOnly();
+    };
+    $('modeRemixBtn').addEventListener('click', () => setMode('remix'));
+    $('modeStrictBtn').addEventListener('click', () => setMode('strict'));
+    $('modeCustomBtn').addEventListener('click', () => setMode('custom'));
+
+    const weightKeys = [
+      ['wProp', 'wValProp', 'prop'],
+      ['wContour', 'wValContour', 'contour'],
+      ['wAngle', 'wValAngle', 'angle'],
+      ['wTex', 'wValTex', 'tex'],
+      ['wColor', 'wValColor', 'color'],
+      ['wMesh', 'wValMesh', 'mesh']
+    ];
+    function syncWeightSliders() {
+      const sum = Math.max(1, Object.values(state.weights).reduce((a, b) => a + b, 0));
+      for (const [id, lbl, key] of weightKeys) {
+        $(id).value = String(state.weights[key]);
+        $(lbl).textContent = `${Math.round((state.weights[key] / sum) * 100)}%`;
+      }
+    }
+    for (const [id, _lbl, key] of weightKeys) {
+      $(id).addEventListener('input', () => {
+        state.weights[key] = parseInt($(id).value, 10) || 0;
+        syncWeightSliders();
+        recomputeComparisonOnly();
+      });
+    }
+    syncWeightSliders();
+
+    // Tool Mode Buttons
+    const toolHelp = {
+      inspect: 'Inspect mode: hover either canvas for live RGB / OKLab / Sobel gradient readout, or switch to 2-Pt Ruler / 3-Pt Angle Protractor.',
+      ruler: '2-Pt Distance Ruler: click Point A then Point B on either canvas to measure exact distance (px, %W, calibrated meters/cm, and angle).',
+      protractor: '3-Pt Angle Protractor: click Ray-1, then Vertex, then Ray-2 on either canvas to draw an illuminated interior angle protractor.',
+      calibrate: 'Metric Calibration: enter a known length (m/cm) above, then click the 2 endpoints of that feature on either image to calibrate all distances & BBoxes.'
+    };
+    document.querySelectorAll('[data-tool]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tool = btn.dataset.tool;
+        state.pendingPts = [];
+        state.pendingSide = null;
+        document.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('active', b.dataset.tool === state.tool));
+        $('toolInstruction').textContent = toolHelp[state.tool] || '';
+        renderAllCanvases();
+      });
+    });
+
+    $('undoMarkBtn').addEventListener('click', () => {
+      if (state.pendingPts.length) state.pendingPts.pop();
+      else state.marks.pop();
+      renderAllCanvases();
+      renderMeasureLog();
+    });
+    $('clearMarksBtn').addEventListener('click', () => {
+      state.marks = [];
+      state.pendingPts = [];
+      state.pendingSide = null;
+      state.calib.pxPerUnit = null;
+      $('calibStatusPill').textContent = 'Scale: Uncalibrated (px & %W)';
+      $('calibStatusPill').className = 'status-pill';
+      renderAllCanvases();
+      renderMeasureLog();
+      renderTelemetryTables();
+    });
+
+    // View Mode Buttons
+    document.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.view;
+        document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === state.view));
+        $('dualStageGrid').style.display = state.view === 'dual' ? 'grid' : 'none';
+        $('singleStageGrid').style.display = state.view === 'dual' ? 'none' : 'grid';
+        renderAllCanvases();
+      });
+    });
+    $('wipePosSlider').addEventListener('input', () => {
+      state.wipePct = parseInt($('wipePosSlider').value, 10);
+      renderSingleStage();
+    });
+    $('diffCanvas').addEventListener('pointermove', (ev) => {
+      if (state.view !== 'wipe') return;
+      if (ev.buttons === 1) {
+        const rect = $('diffCanvas').getBoundingClientRect();
+        state.wipePct = clamp(Math.round(((ev.clientX - rect.left) / rect.width) * 100), 0, 100);
+        $('wipePosSlider').value = String(state.wipePct);
+        renderSingleStage();
+      }
+    });
+
+    // Overlays
+    const ovMap = [
+      ['ovBbox', 'bbox'],
+      ['ovContour', 'contour'],
+      ['ovCorners', 'corners'],
+      ['ovPca', 'pca'],
+      ['ovSobel', 'sobel'],
+      ['ovMarks', 'marks']
+    ];
+    for (const [id, key] of ovMap) {
+      $(id).addEventListener('change', () => {
+        state.overlays[key] = $(id).checked;
+        renderAllCanvases();
+      });
+    }
+
+    // CV Sensitivity Parameters
+    $('maskModeSelect').addEventListener('change', () => {
+      state.maskMode = $('maskModeSelect').value;
+      runFullAnalysis();
+    });
+    $('rdpEpsSlider').addEventListener('input', () => {
+      state.rdpEps = parseFloat($('rdpEpsSlider').value);
+      $('rdpEpsVal').textContent = `${state.rdpEps.toFixed(1)}px`;
+      runFullAnalysis();
+    });
+    $('cornerCountSlider').addEventListener('input', () => {
+      state.maxCorners = parseInt($('cornerCountSlider').value, 10);
+      $('cornerCountVal').textContent = String(state.maxCorners);
+      runFullAnalysis();
+    });
+
+    // File Upload Inputs & Drag-and-Drop
+    $('refUploadInput').addEventListener('change', (ev) => {
+      if (ev.target.files && ev.target.files[0]) loadLocalFile('ref', ev.target.files[0]);
+    });
+    $('candUploadInput').addEventListener('change', (ev) => {
+      if (ev.target.files && ev.target.files[0]) loadLocalFile('cand', ev.target.files[0]);
+    });
+
+    const wireDropZone = (cardId, side) => {
+      const card = $(cardId);
+      card.addEventListener('dragover', (ev) => { ev.preventDefault(); card.classList.add('drag-over'); });
+      card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
+      card.addEventListener('drop', (ev) => {
+        ev.preventDefault();
+        card.classList.remove('drag-over');
+        const file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+        if (file) loadLocalFile(side, file);
+      });
+    };
+    wireDropZone('refDropCard', 'ref');
+    wireDropZone('candDropCard', 'cand');
+
+    // Canvas Mouse Events
+    $('refCanvas').addEventListener('click', (ev) => handleCanvasClick('ref', ev));
+    $('candCanvas').addEventListener('click', (ev) => handleCanvasClick('cand', ev));
+    $('refCanvas').addEventListener('mousemove', (ev) => handleCanvasMove('ref', ev));
+    $('candCanvas').addEventListener('mousemove', (ev) => handleCanvasMove('cand', ev));
+    $('refCanvas').addEventListener('mouseleave', () => $('refHoverHud').classList.remove('visible'));
+    $('candCanvas').addEventListener('mouseleave', () => $('candHoverHud').classList.remove('visible'));
+
+    // Swap & Re-Run
+    $('swapBtn').addEventListener('click', () => {
+      const tmp = { ...state.ref };
+      state.ref = { ...state.cand };
+      state.cand = tmp;
+      $('refTitleLabel').textContent = `Reference: ${state.ref.name}`;
+      $('candTitleLabel').textContent = `Candidate: ${state.cand.name}`;
+      $('refMetaLabel').textContent = `${state.ref.width}×${state.ref.height} px`;
+      $('candMetaLabel').textContent = `${state.cand.width}×${state.cand.height} px`;
+      runFullAnalysis();
+    });
+    $('reanalyzeBtn').addEventListener('click', runFullAnalysis);
+    $('noticeDismissBtn').addEventListener('click', hideNotice);
+
+    // 3D Mesh Pass Toggle
+    $('meshPass1Btn').addEventListener('click', () => {
+      state.meshPassView = 'pass1';
+      renderMeshInspector();
+      recomputeComparisonOnly();
+    });
+    $('meshPass4Btn').addEventListener('click', () => {
+      state.meshPassView = 'pass4';
+      renderMeshInspector();
+      recomputeComparisonOnly();
+    });
+
+    // Load External JSON Report via File Picker
+    $('jsonFileInput').addEventListener('change', (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          state.meshReport = normalizeExternalMetrologyJson(parsed);
+          state.activeMeshId = state.meshReport.assets[0].id;
+          $('jsonSourcePill').textContent = `3D Data: ${file.name}`;
+          $('jsonSourcePill').className = 'status-pill ok';
+          renderMeshInspector();
+          recomputeComparisonOnly();
+        } catch (_err) {
+          showNotice(`Invalid JSON in ${file.name}. Keeping current 3D metrology dataset.`);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Export Live Metrology JSON
+    $('exportReportBtn').addEventListener('click', () => {
+      const payload = {
+        exported_at: new Date().toISOString(),
+        allowance_mode: state.mode,
+        weights: state.weights,
+        reference_name: state.ref.name,
+        candidate_name: state.cand.name,
+        calibration: state.calib,
+        comparison: state.comparison,
+        prescriptions: state.prescriptions,
+        manual_marks: state.marks,
+        active_mesh_asset: getActiveMeshAsset()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `metrology_report_${state.presetId || 'custom'}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Copy Prescriptions JSON
+    $('copyRxBtn').addEventListener('click', () => {
+      const txt = JSON.stringify(state.prescriptions, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          $('copyRxBtn').textContent = 'Copied!';
+          setTimeout(() => { $('copyRxBtn').textContent = 'Copy Prescriptions JSON'; }, 1400);
+        }).catch(() => {});
+      }
+    });
+
+    // Expose read-only diagnostic hook for automated QA inspection
+    window.__METROLOGY_LAB__ = {
+      getState: () => ({
+        presetId: state.presetId,
+        mode: state.mode,
+        refDims: [state.ref.width, state.ref.height],
+        candDims: [state.cand.width, state.cand.height],
+        refMetrics: state.ref.metrics ? {
+          aspectWH: state.ref.metrics.bbox.aspectWH,
+          bands: state.ref.metrics.bands.map((b) => Number(b.ratio.toFixed(3))),
+          rdpVerts: state.ref.metrics.rdpNorm.length,
+          corners: state.ref.metrics.corners.length,
+          pcaDeg: Number(state.ref.metrics.pcaDeg.toFixed(2)),
+          eohBins: state.ref.metrics.eoh.length,
+          glcmContrast: Number(state.ref.metrics.glcm.contrast.toFixed(3)),
+          oklabL: Number(state.ref.metrics.oklab.L.toFixed(3))
+        } : null,
+        candMetrics: state.cand.metrics ? {
+          aspectWH: state.cand.metrics.bbox.aspectWH,
+          bands: state.cand.metrics.bands.map((b) => Number(b.ratio.toFixed(3))),
+          rdpVerts: state.cand.metrics.rdpNorm.length,
+          corners: state.cand.metrics.corners.length,
+          pcaDeg: Number(state.cand.metrics.pcaDeg.toFixed(2)),
+          eohBins: state.cand.metrics.eoh.length,
+          glcmContrast: Number(state.cand.metrics.glcm.contrast.toFixed(3)),
+          oklabL: Number(state.cand.metrics.oklab.L.toFixed(3))
+        } : null,
+        comparison: state.comparison,
+        prescriptionCount: state.prescriptions.length,
+        liveJsonLoaded: state.liveJsonLoaded
+      }),
+      loadPreset
+    };
+
+    renderMeshInspector();
+    loadPreset(PRESETS[0].id);
+    tryFetchLiveMetrologyReport();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initUI);
+  } else {
+    initUI();
+  }
+})();
+</script>
+</body>
+</html>

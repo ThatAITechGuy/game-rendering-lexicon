@@ -9,3 +9,4 @@ node_modules/
 *.db
 .env
 .env.*
+metrology_harness/live_probe_captures/

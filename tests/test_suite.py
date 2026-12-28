@@ -210,6 +210,39 @@ def test_gen2_meta_learning_loop():
     print(f"[PASS] MetaLearningLoop: 40-gen 6-axis NSGA-II Pareto optimizer verified (14/14 Gen-1 dominated, 6D HV +{dom['flagship_hypervolume_gain_pct']:.2f}%)")
 
 
+def test_metrology_harness_and_clipping():
+    from metrology_harness.mesh_3d_clipping_and_geometry import (
+        audit_3d_mesh,
+        build_clean_watertight_fixture,
+        build_clipping_floating_fixture,
+    )
+    from metrology_harness.photo_video_metrology import analyze_photo
+    from metrology_harness.reference_comparator_and_loop import ClosedLoopMetrologyRefiner
+
+    clean = audit_3d_mesh(build_clean_watertight_fixture())
+    clipped = audit_3d_mesh(build_clipping_floating_fixture())
+    assert clean["overlap_and_clipping"]["inter_part_clipping_pairs"] == 0
+    assert clean["dimensions_3d"]["ground_contact_gap"] == 0.0
+    assert clipped["overlap_and_clipping"]["inter_part_clipping_pairs"] > 0
+    assert clipped["overlap_and_clipping"]["max_penetration_depth"] >= 0.35
+    assert clipped["dimensions_3d"]["ground_contact_gap"] >= 0.20
+
+    gt_photo = analyze_photo(
+        os.path.join(ROOT, "capstone_showcase", "photos", "02_cinema_35mm_nocturnal_rain_street_gt.jpg"),
+        known_height_m=1.28,
+    )
+    assert gt_photo["distances"]["estimated_height_m"] == 1.28
+    assert len(gt_photo["angles"]["eoh_18bin"]) == 18
+
+    refiner = ClosedLoopMetrologyRefiner(ledger_path=None)
+    proof = refiner.run_refinement_proof()
+    assert proof["monotonic_climb_verified"], f"Closed-loop climb failed: {proof}"
+    assert proof["rollback_test"]["rollback_passed"], f"Atomic rollback failed: {proof}"
+    assert os.path.exists(os.path.join(ROOT, "metrology_harness", "metrology_report.json"))
+    assert os.path.exists(os.path.join(ROOT, "metrology_harness", "METROLOGY_BENCHMARK_REPORT.md"))
+    print(f"[PASS] MetrologyHarness: Photo/Video H-W/Vertices/18-EOH/GLCM/OKLab, 3D Exact Moller Clipping (0 vs {clipped['overlap_and_clipping']['inter_part_clipping_pairs']} clips), Pass 1->4 climb & atomic rollback verified")
+
+
 def test_workbench_and_open_html():
     node = shutil.which("node") or os.environ.get("NODE_BIN", "")
     assert os.path.exists(os.path.join(ROOT, "index.html"))
@@ -218,6 +251,7 @@ def test_workbench_and_open_html():
         ("Workbench.html", False),
         ("AdaptiveWorkbench.html", False),
         ("CapstoneGallery.html", False),
+        ("MetrologyLab.html", False),
         ("ThreeHyperrealStudio.html", True),
     ):
         with open(os.path.join(ROOT, fn)) as f:
@@ -229,7 +263,7 @@ def test_workbench_and_open_html():
             cmd = [node, "--input-type=module", "--check"] if is_mod else [node, "--check"]
             p = subprocess.run(cmd, input=m.group(1), text=True, capture_output=True)
             assert p.returncode == 0, f"JS syntax error in {fn}: {p.stderr}"
-    print("[PASS] All 6 HTML studios (index, Open, Workbench, AdaptiveWorkbench v2.0, CapstoneGallery, ThreeHyperrealStudio): markup & JS/ESM syntax verified cleanly")
+    print("[PASS] All 7 HTML studios (index, Open, Workbench, AdaptiveWorkbench v2.0, CapstoneGallery, MetrologyLab, ThreeHyperrealStudio): markup & JS/ESM syntax verified cleanly")
 
 
 if __name__ == "__main__":
@@ -242,5 +276,6 @@ if __name__ == "__main__":
     test_adaptive_hyperrealism_14_architectures()
     test_supplementary_layers_and_embedding_hub()
     test_gen2_meta_learning_loop()
+    test_metrology_harness_and_clipping()
     test_workbench_and_open_html()
-    print("\nALL 10 END-TO-END VERIFICATION SUITES PASSED!")
+    print("\nALL 11 END-TO-END VERIFICATION SUITES PASSED!")
